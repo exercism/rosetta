@@ -62,10 +62,14 @@ module Rosetta::Languages::Elm::Analysis
 
     # A code can also be the type of a node, such as :case_of_expr, for
     # code that a pattern can't match. A pattern for a `case` or a `let`
-    # would have to spell out its branches or its values.
+    # would have to spell out its branches or its values. A code that is
+    # one name, such as "max", only matches a use of a function with that
+    # name (see uses_name?).
     def contains?(node, *codes, bindings: {})
       types, patterns = codes.partition { |code| code.is_a?(Symbol) }
+      names, patterns = patterns.partition { |code| code.match?(/\A[a-z]\w*\z/) }
       return true if types.any? && has_type?(node, types)
+      return true if names.any? && uses_name?(node, names)
 
       patterns.any? && super(node, *patterns, bindings:)
     end
@@ -75,6 +79,18 @@ module Rosetta::Languages::Elm::Analysis
     def has_type?(node, types)
       found = false
       node&.each_descendant { |descendant| found ||= types.include?(descendant.type.to_sym) }
+      found
+    end
+
+    # Leave out a record field with the name, and a name bound in the code
+    # itself.
+    # card1.max, (bounds a b).max, .max, let max = 1 in max  ->  no use of `max`
+    def uses_name?(node, names)
+      names -= BoundNames.(node)
+      found = false
+      node&.each_descendant do |descendant|
+        found ||= descendant.type == "value_qid" && descendant.children.one? && names.include?(descendant.children.first.text)
+      end
       found
     end
 

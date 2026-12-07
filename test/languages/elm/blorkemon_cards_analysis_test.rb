@@ -9,6 +9,20 @@ class ElmBlorkemonCardsAnalysisTest < Minitest::Test
     assert_equal ["elm.blorkemon-cards.use_max"], analyse("maxPower a b =\n    if a.power > b.power then a.power else b.power")
     assert_empty analyse("maxPower a b =\n    max a.power b.power")
     assert_empty analyse("maxPower a b =\n    Basics.max a.power b.power")
+    assert_empty analyse("maxPower a b =\n    List.foldl max 0 [ a.power, b.power ]")
+  end
+
+  def test_max_power_with_a_field_called_max
+    assert_equal ["elm.blorkemon-cards.use_max"],
+      analyse("bounds a b =\n    { min = a, max = b }\n\nmaxPower a b =\n    (bounds a.power b.power).max")
+    assert_equal ["elm.blorkemon-cards.use_max"], analyse("maxPower a b =\n    a.max")
+    assert_equal ["elm.blorkemon-cards.use_max"], analyse("maxPower a b =\n    List.map .max [ a, b ]")
+  end
+
+  def test_max_power_with_its_own_max
+    assert_equal ["elm.blorkemon-cards.use_max"],
+      analyse("maxPower a b =\n    let\n        max = a.power\n    in\n    max")
+    assert_equal ["elm.blorkemon-cards.use_max"], analyse("maxPower { max } b =\n    max")
   end
 
   def test_sort_by_monster_name_without_sort_by
