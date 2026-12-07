@@ -1,46 +1,129 @@
-basic
-#import "\"Sublist.h\""
-@interface NSArray ( Sublist )
-- ( BOOL ) atOffset :( NSUInteger ) offset isEqualToArray :( NSArray * ) other ;
-@end
-@implementation SublistExample
-+ ( SublistKind ) classifierForFirstList :( NSArray * ) first andSecondList :( NSArray * ) second {
-if ( first . count == second . count ) {
-return [ first isEqualToArray : second ] ? SublistKindEqual : SublistKindUnequal ;
-}
-for ( NSInteger i = 0 ; i <= ( NSInteger )( second . count - first . count ); ++ i ) {
-if ([ second atOffset : i isEqualToArray : first ]) {
-return SublistKindSublist ;
-}
-}
-for ( NSInteger i = 0 ; i <= ( NSInteger )( first . count - second . count ); ++ i ) {
-if ([ first atOffset : i isEqualToArray : second ]) {
-return SublistKindSuperlist ;
-}
-}
-return SublistKindUnequal ;
-}
-@end
-@implementation NSArray ( Sublist )
-- ( BOOL ) atOffset :( NSUInteger ) offset isEqualToArray :( NSArray * ) other {
-__block BOOL result = YES ;
-[ other enumerateObjectsUsingBlock : ^ ( id item2 , NSUInteger idx , BOOL * stop ) {
-id item1 = [ self objectAtIndex :( offset + idx )];
-if ( ! [ item1 isEqual : item2 ]) {
-result = NO ;
-* stop = YES ;
-}
-}];
-return result ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_CLOSED_ENUM ( NSInteger , SublistKind ) {
-SublistKindUnequal ,
-SublistKindEqual ,
-SublistKindSublist ,
-SublistKindSuperlist ,
-};
-@interface SublistExample : NSObject
-+ ( SublistKind ) classifierForFirstList :( NSArray * ) first andSecondList :( NSArray * ) second ;
-@end
+(translation_unit
+  (class_interface NSArray "(" PLACEHOLDER_1 ")"
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_3) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_5)))
+  (class_implementation PLACEHOLDER_6
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_7))) PLACEHOLDER_8
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_9) PLACEHOLDER_10
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_11)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_9 . count) ==
+              (field_expression PLACEHOLDER_11 . count))
+            (compound_statement
+              (return_statement
+                (conditional_expression
+                  (message_expression PLACEHOLDER_9 PLACEHOLDER_4 : PLACEHOLDER_11) ? PLACEHOLDER_12 : PLACEHOLDER_13))))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_14 = 0))
+            (binary_expression PLACEHOLDER_14 <=
+              (call_expression NSInteger
+                (argument_list
+                  (binary_expression
+                    (field_expression PLACEHOLDER_11 . count) -
+                    (field_expression PLACEHOLDER_9 . count))))) ;
+            (update_expression ++ PLACEHOLDER_14)
+            (compound_statement
+              (if_statement
+                (message_expression PLACEHOLDER_11 PLACEHOLDER_2 : PLACEHOLDER_14 PLACEHOLDER_4 : PLACEHOLDER_9)
+                (compound_statement
+                  (return_statement PLACEHOLDER_15)))))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_14 = 0))
+            (binary_expression PLACEHOLDER_14 <=
+              (call_expression NSInteger
+                (argument_list
+                  (binary_expression
+                    (field_expression PLACEHOLDER_9 . count) -
+                    (field_expression PLACEHOLDER_11 . count))))) ;
+            (update_expression ++ PLACEHOLDER_14)
+            (compound_statement
+              (if_statement
+                (message_expression PLACEHOLDER_9 PLACEHOLDER_2 : PLACEHOLDER_14 PLACEHOLDER_4 : PLACEHOLDER_11)
+                (compound_statement
+                  (return_statement PLACEHOLDER_16)))))
+          (return_statement PLACEHOLDER_13)))))
+  (class_implementation NSArray "(" PLACEHOLDER_1 ")"
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (declaration
+            (type_qualifier __block)
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_17 = YES))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 enumerateObjectsUsingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration
+                    (typedefed_specifier id) PLACEHOLDER_18)
+                  (parameter_declaration NSUInteger PLACEHOLDER_19)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_20)))
+                (compound_statement
+                  (declaration
+                    (typedefed_specifier id)
+                    (init_declarator PLACEHOLDER_21 =
+                      (message_expression self objectAtIndex :
+                        (binary_expression PLACEHOLDER_3 + PLACEHOLDER_19))))
+                  (if_statement
+                    (unary_expression !
+                      (message_expression PLACEHOLDER_21 isEqual : PLACEHOLDER_18))
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_17 = NO))
+                      (expression_statement
+                        (assignment_expression
+                          (pointer_expression * PLACEHOLDER_20) = YES))))))))
+          (return_statement PLACEHOLDER_17)))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_7)
+      (enumerator_list
+        (enumerator PLACEHOLDER_13)
+        (enumerator PLACEHOLDER_12)
+        (enumerator PLACEHOLDER_15)
+        (enumerator PLACEHOLDER_16))))
+  (class_interface PLACEHOLDER_6 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_7))) PLACEHOLDER_8
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_9) PLACEHOLDER_10
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_11))))

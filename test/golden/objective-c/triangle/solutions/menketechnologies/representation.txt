@@ -1,32 +1,86 @@
-basic
-#import "\"Triangle.h\""
-@implementation Triangle
-+ ( TriangleKind ) kindForSides :( float ) side1 : ( float ) side2 : ( float ) side3 {
-NSArray * sides = @[ @ ( side1 ), @ ( side2 ), @ ( side3 )];
-NSSet * countedSet = [[ NSSet alloc ] initWithArray : sides ];
-NSArray * sorted = [ sides sortedArrayUsingSelector : @selector ( compare :)];
-if ([ sorted [ 0 ] floatValue ] <= 0 ) {
-[ NSException raise : @"ArgumentException"
-format: "@\"For a shape to be a triangle at all, all sides have to be of length > 0\"" ];
-}
-if ([ sorted [ 0 ] floatValue ] + [ sorted [ 1 ] floatValue ] < [ sorted [ 2 ] floatValue ]) {
-[ NSException raise : @"ArgumentException"
-format: "@\"For a shape to be a triangle at all, the sum of the lengths of any two sides must be greater than or equal to the length of the third side.\"" ];
-}
-if ([ countedSet count ] == 1 ) {
-return TriangleKindEquilateral ;
-} else if ([ countedSet count ] == 3 ) {
-return TriangleKindScalene ;
-}
-return TriangleKindIsosceles ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_CLOSED_ENUM ( NSInteger , TriangleKind ) {
-TriangleKindEquilateral ,
-TriangleKindIsosceles ,
-TriangleKindScalene ,
-};
-@interface Triangle : NSObject
-+ ( TriangleKind ) kindForSides :( float ) a : ( float ) b : ( float ) c ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_4)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_5)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (array_literal
+                (at_expression PLACEHOLDER_4)
+                (at_expression PLACEHOLDER_5)
+                (at_expression PLACEHOLDER_6))))
+          (declaration NSSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression
+                (message_expression NSSet alloc) initWithArray : PLACEHOLDER_7)))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (message_expression PLACEHOLDER_7 sortedArrayUsingSelector :
+                (selector_expression compare:))))
+          (if_statement
+            (binary_expression
+              (message_expression
+                (subscript_expression PLACEHOLDER_9 0) floatValue) <= 0)
+            (compound_statement
+              (expression_statement
+                (message_expression NSException raise :
+                  (at_expression "ArgumentException") format :
+                  (at_expression "For a shape to be a triangle at all, all sides have to be of length > 0")))))
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (message_expression
+                  (subscript_expression PLACEHOLDER_9 0) floatValue) +
+                (message_expression
+                  (subscript_expression PLACEHOLDER_9 1) floatValue)) <
+              (message_expression
+                (subscript_expression PLACEHOLDER_9 2) floatValue))
+            (compound_statement
+              (expression_statement
+                (message_expression NSException raise :
+                  (at_expression "ArgumentException") format :
+                  (at_expression "For a shape to be a triangle at all, the sum of the lengths of any two sides must be greater than or equal to the length of the third side.")))))
+          (if_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_8 count) == 1)
+            (compound_statement
+              (return_statement PLACEHOLDER_10))
+            (if_statement
+              (binary_expression
+                (message_expression PLACEHOLDER_8 count) == 3)
+              (compound_statement
+                (return_statement PLACEHOLDER_11))))
+          (return_statement PLACEHOLDER_12)))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_2)
+      (enumerator_list
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_12)
+        (enumerator PLACEHOLDER_11))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_13)
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_14)
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_15))))

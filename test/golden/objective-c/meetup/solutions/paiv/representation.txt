@@ -1,62 +1,165 @@
-basic
-#import "\"Meetup.h\""
-@interface Meetup ()
-@property ( assign , nonatomic ) NSInteger year ;
-@property ( assign , nonatomic ) NSInteger month ;
-@end
-@implementation Meetup
-- ( instancetype ) initWithYear :( NSInteger ) year andMonth :( NSInteger ) month {
-self = [ super init ];
-self . year = year ;
-self . month = month ;
-return self ;
-}
-- ( NSDate * ) dayForDayOfWeek :( MeetupDayOfWeek ) dayOfWeek andOptions :( MeetupOptions ) options {
-NSCalendar * calendar = [ NSCalendar calendarWithIdentifier : NSCalendarIdentifierGregorian ];
-NSDateComponents * components = [[ NSDateComponents alloc ] init ];
-components . year = self . year ;
-components . month = self . month ;
-if ( options == MeetupOptionsTeenth ) {
-NSDate * firstDay = [ calendar dateFromComponents : components ];
-NSInteger firstDayWeekday = [ calendar components : NSCalendarUnitWeekday fromDate : firstDay ]. weekday ;
-NSInteger day = (( dayOfWeek - firstDayWeekday ) % 7 + 7 ) % 7 ;
-components . day = day + ( day < 5 ? 14 : 7 ) + 1 ;
-}
-else {
-NSInteger ordinal ;
-switch ( options ) {
-case MeetupOptionsFirst : ordinal = 1 ; break ;
-case MeetupOptionsSecond : ordinal = 2 ; break ;
-case MeetupOptionsThird : ordinal = 3 ; break ;
-case MeetupOptionsFourth : ordinal = 4 ; break ;
-case MeetupOptionsLast : ordinal = - 1 ; break ;
-default: ordinal = 0 ; break ;;
-}
-components . weekdayOrdinal = ordinal ;
-components . weekday = dayOfWeek ;
-}
-return [ calendar dateFromComponents : components ];
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_CLOSED_ENUM ( NSInteger , MeetupDayOfWeek ) {
-MeetupDayOfWeekSunday = 1 ,
-MeetupDayOfWeekMonday = 2 ,
-MeetupDayOfWeekTuesday = 3 ,
-MeetupDayOfWeekWednesday = 4 ,
-MeetupDayOfWeekThursday = 5 ,
-MeetupDayOfWeekFriday = 6 ,
-MeetupDayOfWeekSaturday = 7 ,
-};
-typedef NS_CLOSED_ENUM ( NSInteger , MeetupOptions ) {
-MeetupOptionsFirst ,
-MeetupOptionsSecond ,
-MeetupOptionsThird ,
-MeetupOptionsFourth ,
-MeetupOptionsLast ,
-MeetupOptionsTeenth ,
-};
-@interface Meetup : NSObject
-- ( instancetype ) initWithYear :( NSInteger ) year andMonth :( NSInteger ) month ;
-- ( NSDate * ) dayForDayOfWeek :( MeetupDayOfWeek ) dayOfWeek andOptions :( MeetupOptions ) options ;
-@end
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_3))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_2) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_3))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_7))) PLACEHOLDER_8) PLACEHOLDER_9
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_10))) PLACEHOLDER_11)
+        (compound_statement
+          (declaration NSCalendar
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_12) =
+              (message_expression NSCalendar calendarWithIdentifier : NSCalendarIdentifierGregorian)))
+          (declaration NSDateComponents
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_13) =
+              (message_expression
+                (message_expression NSDateComponents alloc) init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_13 . (field_identifier PLACEHOLDER_2)) =
+              (field_expression self . (field_identifier PLACEHOLDER_2))))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_13 . (field_identifier PLACEHOLDER_3)) =
+              (field_expression self . (field_identifier PLACEHOLDER_3))))
+          (if_statement
+            (binary_expression PLACEHOLDER_11 == PLACEHOLDER_14)
+            (compound_statement
+              (declaration NSDate
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_15) =
+                  (message_expression PLACEHOLDER_12 dateFromComponents : PLACEHOLDER_13)))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_16 =
+                  (field_expression
+                    (message_expression PLACEHOLDER_12 PLACEHOLDER_13 : NSCalendarUnitWeekday fromDate : PLACEHOLDER_15) . weekday)))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_17 =
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_8 - PLACEHOLDER_16) % 7) + 7) % 7)))
+              (expression_statement
+                (assignment_expression
+                  (field_expression PLACEHOLDER_13 . (field_identifier PLACEHOLDER_17)) =
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_17 +
+                      (conditional_expression
+                        (binary_expression PLACEHOLDER_17 < 5) ? 14 : 7)) + 1))))
+            (compound_statement
+              (declaration NSInteger PLACEHOLDER_18)
+              (switch_statement PLACEHOLDER_11
+                (compound_statement
+                  (case_statement case PLACEHOLDER_19 :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = 1))
+                    (break_statement))
+                  (case_statement case PLACEHOLDER_20 :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = 2))
+                    (break_statement))
+                  (case_statement case PLACEHOLDER_21 :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = 3))
+                    (break_statement))
+                  (case_statement case PLACEHOLDER_22 :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = 4))
+                    (break_statement))
+                  (case_statement case PLACEHOLDER_23 :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = -1))
+                    (break_statement))
+                  (case_statement default :
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_18 = 0))
+                    (break_statement)
+                    (expression_statement))))
+              (expression_statement
+                (assignment_expression
+                  (field_expression PLACEHOLDER_13 . weekdayOrdinal) = PLACEHOLDER_18))
+              (expression_statement
+                (assignment_expression
+                  (field_expression PLACEHOLDER_13 . weekday) = PLACEHOLDER_8))))
+          (return_statement
+            (message_expression PLACEHOLDER_12 dateFromComponents : PLACEHOLDER_13))))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_7)
+      (enumerator_list
+        (enumerator PLACEHOLDER_24 = 1)
+        (enumerator PLACEHOLDER_25 = 2)
+        (enumerator PLACEHOLDER_26 = 3)
+        (enumerator PLACEHOLDER_27 = 4)
+        (enumerator PLACEHOLDER_28 = 5)
+        (enumerator PLACEHOLDER_29 = 6)
+        (enumerator PLACEHOLDER_30 = 7))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_10)
+      (enumerator_list
+        (enumerator PLACEHOLDER_19)
+        (enumerator PLACEHOLDER_20)
+        (enumerator PLACEHOLDER_21)
+        (enumerator PLACEHOLDER_22)
+        (enumerator PLACEHOLDER_23)
+        (enumerator PLACEHOLDER_14))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_6
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_7))) PLACEHOLDER_8) PLACEHOLDER_9
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_10))) PLACEHOLDER_11))))

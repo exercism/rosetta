@@ -1,37 +1,100 @@
-basic
-#import "\"PerfectNumbers.h\""
-@interface NumberClassifier ()
-@property ( nonatomic , readwrite , assign ) NSUInteger number ;
-@end
-@implementation NumberClassifier
-- ( instancetype ) initWithNumber :( NSUInteger ) number {
-if ( ! ( self = [ super init ])) { return nil ; }
-_number = number ;
-return self ;
-}
-- ( NumberClassification ) classification {
-NSMutableArray * factors = [ NSMutableArray array ];
-for ( NSUInteger i = 1 ; i < self . number ; i ++ ) {
-if ( self . number % i == 0 ) {
-[ factors addObject : @ ( i )];
-}
-}
-NSArray < NSNumber *> * factorsI = [ factors copy ];
-NSUInteger aliquot = [[ factorsI valueForKeyPath : @"@sum.unsignedIntegerValue" ] unsignedIntegerValue ];
-if ( aliquot == self . number ) { return NumberClassificationPerfect ; }
-if ( aliquot > self . number ) { return NumberClassificationAbundant ; }
-if ( aliquot < self . number ) { return NumberClassificationDeficient ; }
-return NumberClassificationNone ;
-}
-@end
-@import Foundation ;
-typedef NS_ENUM ( NSUInteger , NumberClassification ) {
-NumberClassificationNone = 0 ,
-NumberClassificationPerfect ,
-NumberClassificationDeficient ,
-NumberClassificationAbundant
-};
-@interface NumberClassifier : NSObject
-@property ( nonatomic , readonly , assign ) NumberClassification classification ;
-- ( instancetype ) initWithNumber :( NSUInteger ) number ;
-@end
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readwrite)
+        (property_attribute assign))
+      (struct_declaration NSUInteger
+        (struct_declarator PLACEHOLDER_2))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_2)
+        (compound_statement
+          (if_statement
+            (unary_expression !
+              (assignment_expression self =
+                (message_expression super init)))
+            (compound_statement
+              (return_statement nil)))
+          (expression_statement
+            (assignment_expression _PLACEHOLDER_2 = PLACEHOLDER_2))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_4))) PLACEHOLDER_5
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSUInteger
+              (init_declarator PLACEHOLDER_7 = 1))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression self . (field_identifier PLACEHOLDER_2))) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) % PLACEHOLDER_7) == 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_6 addObject :
+                      (at_expression PLACEHOLDER_7)))))))
+          (declaration
+            (generic_specifier NSArray <
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression PLACEHOLDER_6 copy)))
+          (declaration NSUInteger
+            (init_declarator PLACEHOLDER_9 =
+              (message_expression
+                (message_expression PLACEHOLDER_8 valueForKeyPath :
+                  (at_expression "@sum.unsignedIntegerValue")) unsignedIntegerValue)))
+          (if_statement
+            (binary_expression PLACEHOLDER_9 ==
+              (field_expression self . (field_identifier PLACEHOLDER_2)))
+            (compound_statement
+              (return_statement PLACEHOLDER_10)))
+          (if_statement
+            (binary_expression PLACEHOLDER_9 >
+              (field_expression self . (field_identifier PLACEHOLDER_2)))
+            (compound_statement
+              (return_statement PLACEHOLDER_11)))
+          (if_statement
+            (binary_expression PLACEHOLDER_9 <
+              (field_expression self . (field_identifier PLACEHOLDER_2)))
+            (compound_statement
+              (return_statement PLACEHOLDER_12)))
+          (return_statement PLACEHOLDER_13)))))
+  (type_definition
+    (enum_specifier NS_ENUM NSUInteger (type_identifier PLACEHOLDER_4)
+      (enumerator_list
+        (enumerator PLACEHOLDER_13 = 0)
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_12)
+        (enumerator PLACEHOLDER_11))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readonly)
+        (property_attribute assign))
+      (struct_declaration (type_identifier PLACEHOLDER_4)
+        (struct_declarator PLACEHOLDER_5)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_2))))

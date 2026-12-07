@@ -1,30 +1,70 @@
-basic
-#import "\"Allergies.h\""
-@interface Allergies ()
-@property ( assign , nonatomic ) Allergen score ;
-@end
-@implementation Allergies
-- ( instancetype ) initWithScore :( Allergen ) score {
-self = [ super init ];
-self . score = score ;
-return self ;
-}
-- ( BOOL ) hasAllergy :( Allergen ) allergen {
-return ( self . score & allergen ) == allergen ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_OPTIONS ( NSInteger , Allergen ) {
-AllergenEggs = 1 << 0 ,
-AllergenPeanuts = 1 << 1 ,
-AllergenShellfish = 1 << 2 ,
-AllergenStrawberries = 1 << 3 ,
-AllergenTomatoes = 1 << 4 ,
-AllergenChocolate = 1 << 5 ,
-AllergenPollen = 1 << 6 ,
-AllergenCats = 1 << 7 ,
-};
-@interface Allergies : NSObject
-- ( instancetype ) initWithScore :( Allergen ) score ;
-- ( BOOL ) hasAllergy :( Allergen ) allergen ;
-@end
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration (type_identifier PLACEHOLDER_2)
+        (struct_declarator PLACEHOLDER_3))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_3))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_6)
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) & PLACEHOLDER_6) == PLACEHOLDER_6))))))
+  (type_definition
+    (enum_specifier NS_OPTIONS NSInteger (type_identifier PLACEHOLDER_2)
+      (enumerator_list
+        (enumerator PLACEHOLDER_7 =
+          (binary_expression 1 << 0))
+        (enumerator PLACEHOLDER_8 =
+          (binary_expression 1 << 1))
+        (enumerator PLACEHOLDER_9 =
+          (binary_expression 1 << 2))
+        (enumerator PLACEHOLDER_10 =
+          (binary_expression 1 << 3))
+        (enumerator PLACEHOLDER_11 =
+          (binary_expression 1 << 4))
+        (enumerator PLACEHOLDER_12 =
+          (binary_expression 1 << 5))
+        (enumerator PLACEHOLDER_13 =
+          (binary_expression 1 << 6))
+        (enumerator PLACEHOLDER_14 =
+          (binary_expression 1 << 7)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_6))))

@@ -1,36 +1,75 @@
-basic
-#import "\"PerfectNumbers.h\""
-@implementation NumberClassifier
-- ( instancetype ) initWithNumber :( NSInteger ) number {
-if ( self = [ super init ]) {
-NSMutableSet * set = [ NSMutableSet set ];
-for ( NSInteger i = 2 ; i < number ; ++ i ) {
-if ( number % i == 0 ) {
-[ set addObject : @ ( i )];
-}
-}
-NSInteger sum = 1 ;
-for ( NSNumber * number in set ) {
-sum += [ number integerValue ];
-}
-if ( sum == number ) {
-self . classification = NumberClassificationPerfect ;
-} else if ( sum > number ) {
-self . classification = NumberClassificationAbundant ;
-} else {
-self . classification = NumberClassificationDeficient ;
-}
-}
-return self ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_ENUM ( NSUInteger , NumberClassification ) {
-NumberClassificationPerfect ,
-NumberClassificationDeficient ,
-NumberClassificationAbundant ,
-};
-@interface NumberClassifier : NSObject
-@property ( nonatomic , assign ) NumberClassification classification ;
-- ( instancetype ) initWithNumber :( NSInteger ) number ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration NSMutableSet
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (message_expression NSMutableSet PLACEHOLDER_4)))
+              (for_statement
+                (declaration NSInteger
+                  (init_declarator PLACEHOLDER_5 = 2))
+                (binary_expression PLACEHOLDER_5 < PLACEHOLDER_3) ;
+                (update_expression ++ PLACEHOLDER_5)
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_3 % PLACEHOLDER_5) == 0)
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_4 addObject :
+                          (at_expression PLACEHOLDER_5)))))))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_6 = 1))
+              (for_statement NSNumber
+                (pointer_declarator * PLACEHOLDER_3) in PLACEHOLDER_4
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 +=
+                      (message_expression PLACEHOLDER_3 integerValue)))))
+              (if_statement
+                (binary_expression PLACEHOLDER_6 == PLACEHOLDER_3)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_7)) = PLACEHOLDER_8)))
+                (if_statement
+                  (binary_expression PLACEHOLDER_6 > PLACEHOLDER_3)
+                  (compound_statement
+                    (expression_statement
+                      (assignment_expression
+                        (field_expression self . (field_identifier PLACEHOLDER_7)) = PLACEHOLDER_9)))
+                  (compound_statement
+                    (expression_statement
+                      (assignment_expression
+                        (field_expression self . (field_identifier PLACEHOLDER_7)) = PLACEHOLDER_10)))))))
+          (return_statement self)))))
+  (type_definition
+    (enum_specifier NS_ENUM NSUInteger (type_identifier PLACEHOLDER_11)
+      (enumerator_list
+        (enumerator PLACEHOLDER_8)
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_9))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration (type_identifier PLACEHOLDER_11)
+        (struct_declarator PLACEHOLDER_7)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))
