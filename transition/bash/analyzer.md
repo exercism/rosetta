@@ -16,7 +16,7 @@ There is one comment that students no longer get:
 
 ### Fixes
 
-`bash.reverse-string.uses_rev` now reads the code, and finds a `rev` command anywhere in it: in a pipe, with a herestring or inside `$(...)`. The original analyzer ran the script once with the input `input`, with a fake `rev` first on the `PATH`, so it only caught a `rev` reached by that run.
+`bash.reverse-string.uses_rev` now reads the code, and finds the word `rev` anywhere in it, as a command or as any argument: in a pipe, with a herestring, inside `$(...)`, or given to another command, as in `xargs -n 1 rev`. It also finds `rev` by its path (`/usr/bin/rev`), and a variable set to `rev` in the script and then run (`$cmd`, `${cmd}` or `"$cmd"`). A variable called `rev`, as in `rev=""` or `$rev`, doesn't count. The original analyzer ran the script once with the input `input`, with a fake `rev` first on the `PATH`, so it only caught a `rev` reached by that run.
 
 This means it now fires on more solutions. For example, this solution used to get no comment, because `input` is shorter than 1,000 characters, and now gets `bash.reverse-string.uses_rev`:
 
@@ -31,7 +31,7 @@ fi
 
 ### Regressions
 
-`bash.reverse-string.uses_rev` also fires on fewer solutions, because it misses a `rev` if the script builds its name at run time. The original analyzer caught that, because it ran the script. For example, `cmd=rev; echo "$1" | $cmd` used to get `bash.reverse-string.uses_rev`, and now gets no comment.
+`bash.reverse-string.uses_rev` also fires on fewer solutions, because it misses a `rev` if its name only appears when the script runs. It misses a `rev` run by `eval`, and a `rev` named by a variable built from pieces, such as `cmd=r; cmd+=ev`. The original analyzer caught these, because it ran the script. For example, `eval "rev <<< $1"` used to get `bash.reverse-string.uses_rev`, and now gets no comment.
 
 ## Global changes
 
