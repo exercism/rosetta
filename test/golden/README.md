@@ -120,8 +120,8 @@ The variants find 26 near-miss merges. 24 are accepted, and 2 are still `undecid
 
 The data holds 21,381 solutions in 85 tracks: 4,199 production groups of two or three solutions, and 8,815 singles.
 Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68).
-Compared with production, Rosetta today makes 197 splits and 251 merges, and 26 singles get the same representation as their variant.
-250 of the merges, 24 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
+Compared with production, Rosetta today makes 197 splits and 252 merges, and 26 singles get the same representation as their variant.
+251 of the merges, 24 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
 
 ### The 26 tracks that use Basic
 
@@ -136,7 +136,7 @@ Today's Basic does the opposite: it keeps line breaks, the spaces between tokens
 
 ### The 59 tracks with a language of their own
 
-These tracks have 57 splits and 231 merges.
+These tracks have 57 splits and 232 merges.
 
 The main causes of splits are:
 
@@ -148,9 +148,9 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-14 solutions get Basic's representation this way: 2 each in ABAP, Batch, Delphi and Objective-C, and 1 each in C#, Free Pascal, MIPS, Odin, Tcl and Vim script.
+9 solutions get Basic's representation this way: 2 each in Batch, Delphi and Objective-C, and 1 each in ABAP, Tcl and Vim script.
 The Vim script one uses a Vim9 class, which the grammar doesn't parse.
-8 of the 14 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Objective-C's pangram/menketechnologies and sublist/jaishreedhage, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+8 of the 9 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Objective-C's pangram/menketechnologies and sublist/jaishreedhage, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
 The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own outside any block, which cmd.exe ignores and the grammar doesn't parse.
 
 ### Per track
@@ -160,7 +160,7 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | Track | Language | Solutions | Groups | Singles | Exercises | Variants | Splits | Merges | Unrepresentable | Near-miss merges |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 8th | Eighth | 166 | 22 | 100 | 65 | 94 | 0 | 1 | 0 | 2 |
-| abap | Abap | 400 | 100 | 100 | 45 | 94 | 1 | 13 | 0 | 1 |
+| abap | Abap | 400 | 100 | 100 | 45 | 94 | 1 | 14 | 0 | 1 |
 | arm64-assembly | Arm64Assembly | 111 | 4 | 100 | 70 | 98 | 0 | 1 | 0 | 0 |
 | arturo | Arturo | 109 | 3 | 100 | 69 | 96 | 0 | 1 | 0 | 0 |
 | awk | Awk | 202 | 34 | 100 | 69 | 100 | 3 | 6 | 0 | 0 |

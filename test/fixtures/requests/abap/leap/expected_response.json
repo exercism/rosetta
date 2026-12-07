@@ -7,7 +7,7 @@
       "PLACEHOLDER_3": "year",
       "PLACEHOLDER_4": "result"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "  METHOD leap.\n    result = xsdbool( year MOD 4 = 0 AND ( year MOD 100 <> 0 OR year MOD 400 = 0 ) ).\n  ENDMETHOD.\n\nENDCLASS.\n",

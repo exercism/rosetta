@@ -29,5 +29,6 @@ Basic kept each of them as written.
 - Number syntax: `$FF` → `255`, `%11` → `3`, `&10` → `8` and `1.50` → `1.5`. An integer and a real stay apart, so `1` and `1.0` stay apart.
 - A negative number and a minus sign before a number: `-1` → `- 1`.
 - `otherwise` and `else` in a `case`: `case x of 1: a; otherwise b end` → `case x of 1: a; else b end`.
+- `>>` and `shr`, and `<<` and `shl`: `n >> 1` → `n shr 1`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
 - A `;` before `end`: `begin a; b; end` → `begin a; b end`.

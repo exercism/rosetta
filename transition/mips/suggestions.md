@@ -17,7 +17,3 @@ None of them is made, because a change to MIPS's own behaviour needs the maintai
 6. **Replace each `.eqv` constant with its value.** The assembler replaces the name with its text before it assembles the code, so `.eqv LIMIT 10` with `li $t0, LIMIT` and `li $t0, 10` give the same program. Mentors would comment on magic numbers, so the two may deserve to stay apart.
 7. **Reorder the data and code sections.** The assembler places each `.data` and `.text` section in its own segment, so a solution that puts its `.data` block before its code and one that puts it after give the same program. A Reorder stage could put the data sections first.
 8. **Drop the `.globl` lines, or sort them.** Every solution exports the labels used by the tests, so `.globl` lines in another place or order make no difference.
-
-## The grammar
-
-9. **Read a comma after an instruction's name.** The pinned grammar rejects `addi, $t0, $t0, 1`, which the assembler accepts, so one golden solution (luhn) gets Basic's representation.

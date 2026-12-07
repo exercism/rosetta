@@ -2,7 +2,7 @@
 # because the two dialects define names and load units in the same way.
 module Rosetta::Languages::Delphi::Representation
   class Spec < Rosetta::Languages::FreePascal::Representation::Spec
-    version 3
+    version 4
 
     # Rename the variables declared inside a block, which Delphi allows and
     # Free Pascal doesn't.

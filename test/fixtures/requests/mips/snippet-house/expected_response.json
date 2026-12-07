@@ -10,7 +10,7 @@
       "PLACEHOLDER_6": "line",
       "PLACEHOLDER_7": "copy_string"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": ".eqv THIS 0x73696854\n.eqv IS   0x20736920\n\nlyrics: .asciiz \"This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that m\n\ntable:\n        .word -1, 389, 368, 351, 331, 310, 267, 232, 190, 145, 99, 62, 8\n\nrecite:\n        la      $t5, lyrics\n        la      $t6, table\n        li      $t7, THIS\n        li      $t8, IS\n\n        sll     $a0, $a0, 2\n",

@@ -22,7 +22,7 @@
       "PLACEHOLDER_18": "return",
       "PLACEHOLDER_19": "loop"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": ".eqv WINK 0x01\n.eqv DOUBLE_BLINK 0x02\n.eqv CLOSE_YOUR_EYES 0x04\n.eqv JUMP 0x08\n.eqv REVERSE 0x10\n\n.macro consider (%place, %action)\n        la      $t2, %action\n        li      $t3, %place\n        jal     consider_action\n.end_macro              \n\nwink:            .asciiz \"wink, \"\ndouble_blink:    .asciiz \"double blink, \"\nclose_your_eyes: .asciiz \"close your eyes, \"\n",

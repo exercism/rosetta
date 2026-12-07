@@ -86,6 +86,14 @@
   status: accepted
   why: "ABAP's parser ignores the case of keywords and reads `EQ` as `=`."
   note: "The solutions differ only in comments, whitespace, the case of keywords, and `EQ` for `=`, which ABAP reads as the same operator: `IF year MOD 4 = 0.` and `IF year MOD 4 eq 0.`."
+- exercise: leap
+  kind: merge
+  solutions:
+    - [T0mas21, eyaMtss, richardcruz22]
+    - [Subodh07]
+  status: accepted
+  why: "The code only differs in comments, formatting, the case of keywords and brackets that only group, and both solutions pass the tests."
+  note: "The code first differs at `IF ( year MOD 4 = 0 AND year MOD 100 <> 0 ) OR ( year MOD 400 = 0 ).` and `* add solution here`."
 - exercise: raindrops
   kind: merge
   solutions:
