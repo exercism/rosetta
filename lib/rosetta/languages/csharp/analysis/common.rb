@@ -15,6 +15,10 @@ module Rosetta::Languages::CSharp::Analysis
       def guard_getter_only!(*names) = guards << [:check_for_properties_with_setters!, names]
       def guard_string_concatenation! = guards << [:check_for_string_concatenation!]
 
+      # Some exercises, such as strain, ask the student to write what LINQ
+      # does, so a call to LINQ skips the work of the exercise.
+      def guard_linq! = guards << [:check_for_linq!]
+
       # The tests only read what a method returns, so a solution can drop
       # any output that it writes.
       def guard_console_output!
@@ -53,6 +57,12 @@ module Rosetta::Languages::CSharp::Analysis
 
     private
     ### Checks ###
+
+    # collection.Where(predicate)  ->  a foreach that yields each item
+    def check_for_linq!
+      methods = LinqMethods.(tree)
+      essential!("csharp.general.do_not_use_linq", methods: methods.join("`, `")) if methods.any?
+    end
 
     # A `+` joins strings if both its sides are strings (see TypeOf).
     # "One for " + name  ->  $"One for {name}"

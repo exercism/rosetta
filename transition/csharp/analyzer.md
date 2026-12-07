@@ -1,6 +1,7 @@
 # How Rosetta differs from the original C# analyzer
 
 Rosetta analyses the four exercises that had comments (gigasecond, leap, two-fer and weighing-machine), with the same comment keys, params and types.
+It also analyses accumulate, list-ops and strain, which get a new comment.
 The original analyzer's tree had type information. Rosetta reads only the code, so some rules match by name.
 
 ## Other exercises
@@ -30,6 +31,16 @@ The following comment now fires on more solutions:
 The following comment now fires on fewer solutions:
 
 - `csharp.general.property_better_use_initializer` fires if a constructor sets a property to a value that uses none of the constructor's parameters, because its text is about default values. The original analyzer also gave it for a value that uses a parameter. For example, `Name = name.Trim();` in a constructor used to get this comment, and now gets no comment.
+
+## Accumulate, list-ops and strain
+
+### Fixes
+
+There is one new comment:
+
+- `csharp.general.do_not_use_linq` is essential, and fires on a call to a LINQ method, in method syntax or query syntax, because the instructions ask the student to write these methods themselves. Its `methods` param lists the LINQ methods called by the solution. For example, `collection.Where(predicate)` in strain used to get no comment, and now gets this one with `methods: "Where"`.
+
+Rosetta finds the methods by name, and leaves out a call when the name could belong to another type's method, so a solution may get the comment for fewer of its methods, or not at all. A call on a type, such as `string.Concat`, never counts, and nor do `Append`, `Contains`, `Reverse` and `ToArray`, because `List`, `string` and `StringBuilder` have methods of their own with these names. In query syntax, each clause counts as its LINQ method, so `from x in xs where x > 1 select x` gives `Select` and `Where`.
 
 ## Gigasecond
 
