@@ -1,20 +1,94 @@
-basic
-BEGIN {
-RS = "\"[[:space:]]+\""
-! x && x = 0 ; ! y && y = 0 ; ! dir && dir = "\"north\""
-split ( "\"north east south west\"" , dir_names , "\" \"" )
-for ( i = 1 ; i <= 4 ; i ++ )
-dir_nums [ dir_names [ i ]] = i
-if ( ! ( dir in dir_nums ) ) {
-error = "\"invalid direction\""
-exit 1
-}
-split ( "\"0 1 0 -1\"" , x_moves , "\" \"" )
-split ( "\"1 0 -1 0\"" , y_moves , "\" \"" )
-compass = dir_nums [ dir ]
-}
-/[^ALR]/ { error = "\"invalid instruction\"" ; exit 1 }
-/A/ { x += x_moves [ compass ]; y += y_moves [ compass ] }
-/R/ { compass ++ ; if ( compass > 4 ) compass = 1 }
-/L/ { compass -- ; if ( compass < 1 ) compass = 4 }
-END { print ( error ? error : x "\" \"" y "\" \"" dir_names [ compass ] ) }
+(program
+  (rule
+    (special_pattern BEGIN)
+    (statement_list
+      (expression_statement
+        (assignment_expression RS = "[[:space:]]+"))
+      (expression_statement
+        (binary_expression
+          (unary_expression ! PLACEHOLDER_1) &&
+          (assignment_expression PLACEHOLDER_1 = 0)))
+      (expression_statement
+        (binary_expression
+          (unary_expression ! PLACEHOLDER_2) &&
+          (assignment_expression PLACEHOLDER_2 = 0)))
+      (expression_statement
+        (binary_expression
+          (unary_expression ! PLACEHOLDER_3) &&
+          (assignment_expression PLACEHOLDER_3 = "north")))
+      (expression_statement
+        (function_call split
+          (argument_list "north east south west" PLACEHOLDER_4 " ")))
+      (for_statement
+        (assignment_expression PLACEHOLDER_5 = 1) ;
+        (binary_expression PLACEHOLDER_5 <= 4) ;
+        (update_expression PLACEHOLDER_5 ++)
+        (statement_list
+          (expression_statement
+            (assignment_expression
+              (subscript_expression PLACEHOLDER_6
+                (subscript_list
+                  (subscript_expression PLACEHOLDER_4
+                    (subscript_list PLACEHOLDER_5)))) = PLACEHOLDER_5))))
+      (if_statement
+        (unary_expression !
+          (membership_expression PLACEHOLDER_3 PLACEHOLDER_6))
+        (statement_list
+          (expression_statement
+            (assignment_expression PLACEHOLDER_7 = "invalid direction"))
+          (exit_statement 1)))
+      (expression_statement
+        (function_call split
+          (argument_list "0 1 0 -1" PLACEHOLDER_8 " ")))
+      (expression_statement
+        (function_call split
+          (argument_list "1 0 -1 0" PLACEHOLDER_9 " ")))
+      (expression_statement
+        (assignment_expression PLACEHOLDER_10 =
+          (subscript_expression PLACEHOLDER_6
+            (subscript_list PLACEHOLDER_3))))))
+  (rule /[^ALR]/
+    (statement_list
+      (expression_statement
+        (assignment_expression PLACEHOLDER_7 = "invalid instruction"))
+      (exit_statement 1)))
+  (rule /A/
+    (statement_list
+      (expression_statement
+        (assignment_expression PLACEHOLDER_1 +=
+          (subscript_expression PLACEHOLDER_8
+            (subscript_list PLACEHOLDER_10))))
+      (expression_statement
+        (assignment_expression PLACEHOLDER_2 +=
+          (subscript_expression PLACEHOLDER_9
+            (subscript_list PLACEHOLDER_10))))))
+  (rule /R/
+    (statement_list
+      (expression_statement
+        (update_expression PLACEHOLDER_10 ++))
+      (if_statement
+        (binary_expression PLACEHOLDER_10 > 4)
+        (statement_list
+          (expression_statement
+            (assignment_expression PLACEHOLDER_10 = 1))))))
+  (rule /L/
+    (statement_list
+      (expression_statement
+        (update_expression PLACEHOLDER_10 --))
+      (if_statement
+        (binary_expression PLACEHOLDER_10 < 1)
+        (statement_list
+          (expression_statement
+            (assignment_expression PLACEHOLDER_10 = 4))))))
+  (rule
+    (special_pattern END)
+    (statement_list
+      (print_statement
+        (output_arguments
+          (conditional_expression PLACEHOLDER_7 PLACEHOLDER_7
+            (concatenation_expression
+              (concatenation_expression
+                (concatenation_expression
+                  (concatenation_expression PLACEHOLDER_1 " ") PLACEHOLDER_2) " ")
+              (subscript_expression PLACEHOLDER_4
+                (subscript_list PLACEHOLDER_10)))))))))

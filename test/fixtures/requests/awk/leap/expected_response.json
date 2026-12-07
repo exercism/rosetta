@@ -6,7 +6,7 @@
       "PLACEHOLDER_2": "year",
       "PLACEHOLDER_3": "n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "function divisible_by(year, n) {\n    return year % n == 0\n}\n\n{\n    if (divisible_by($1, 4) && (!divisible_by($1, 100) || divisible_by($1, 400)))\n        print \"true\"\n    else\n        print \"false\"\n}\n",

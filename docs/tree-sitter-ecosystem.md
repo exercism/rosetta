@@ -32,13 +32,13 @@ For the other tracks, the column shows the share of the track's own example and 
 
 Every track has a grammar. Exercism's own repos supply the grammars for the tracks that had no usable upstream grammar (8th, euphoria, yamlscript, futhark, reasonml and uiua among them), so no track is rated None or Stale.
 
-Tracks whose grammar is not in the Exercism org and has 2 stars or fewer: awk, factor, mips, odin, red and wren. Their rating can fall quickly if the one maintainer stops.
+Tracks whose grammar is not in the Exercism org and has 2 stars or fewer: factor, mips, odin, red and wren. Their rating can fall quickly if the one maintainer stops.
 
 ## Summary of the data
 
-These counts cover the 85 rows of the table. Three rows (awk, cairo and factor) have no checked `highlights.scm` entry.
+These counts cover the 85 rows of the table. Two rows (cairo and factor) have no checked `highlights.scm` entry.
 
-- 70 rows ship `queries/highlights.scm` and 12 do not.
+- 71 rows ship `queries/highlights.scm` and 12 do not.
 - 53 of the 85 languages are in nvim-treesitter's main branch (not always the grammar Rosetta pins). The master branch is frozen at 2026-03-23, and main was last updated on 2026-11-21. In main every parser has a tier (stable, unstable, unmaintained). Only three of the languages are marked unmaintained: gdscript, roc and unison. Only csharp and python are marked stable.
 - 19 grammars have a committed `parser.c` at ABI 14 and 60 have one at ABI 15. libtree-sitter 0.25 loads ABI 13 to 15. Rosetta's own requirement is ABI 15 (libtree-sitter 0.25), so ABI 14 grammars load, and the ones that need regenerating are easy to spot in the ABI column.
 - 6 grammars do not commit `parser.c` and need `tree-sitter generate` at build time: abap, cfml, perl5, raku, sqlite and swift. For these the ABI column shows "gen", and the CLI version named in `package.json` decides the ABI.
@@ -53,7 +53,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 | abap | exercism/tree-sitter-abap (da477b07a1a4) | Exercism org | 0 | 2026-12-07 | 524 | gen (CLI ^0.25.10) | yes | no | Active | 99.5% (398/400) golden, has_error | Fork of kennyhml/tree-sitter-abap, which has a single maintainer whose commits come in large bursts. The fork reads doubled quotes in literals, bracketed numeric expressions (`DO ( n - 1 ) TIMES`), keywords used as names (`field`, `add`) and the classic `WRITE` statement. The two files that fail write `(name` with no blank after the bracket, and `SHIFT ... BY n` with no `PLACES`. |
 | arm64-assembly | exercism/tree-sitter-arm64-assembly (014867d05aed) | Exercism org | 0 | 2026-11-28 | 1 | 15 | yes | yes (unstable) | Active | 100.0% (111/111) golden | Standalone repo. |
 | arturo | exercism/tree-sitter-arturo (48de8dde9954) | Exercism org | 0 | 2026-11-28 | 1 | 15 | yes | no | Active | 100.0% (109/109) golden | Standalone repo. |
-| awk | konomanoasa/tree-sitter-awk | individual | 0 | 2026-11-04 | 23 | 15 | not checked | no | Active | 98.9% (92/93) | MIT. Fails only on the regex `/^[-+*/]$/`. Alternative: Beaglefoot/tree-sitter-awk (26 stars, last commit 2024-11-02, ABI 14, in nvim-treesitter, Helix and Zed), 94.6% (88/93). It fails on regex literals with `/` or `[` inside a bracket expression, and on a bare `length < 10 { ... }` pattern. |
+| awk | exercism/tree-sitter-awk (23669a1807e2) | Exercism org | 0 | 2026-12-08 | 24 | 15 | yes | no | Active | 100.0% (194/194) golden .awk files | Fork of konomanoasa/tree-sitter-awk (an individual's repo, 23 commits in 12 months, MIT), on the `exercism` branch. The fork accepts a rule straight after the `}` of another rule on the same line, and an assignment on the right of `&&` or `\|\|`, as gawk does. Alternative: Beaglefoot/tree-sitter-awk (26 stars, last commit 2024-11-02, ABI 14, in nvim-treesitter, Helix and Zed). It fails on regex literals with `/` or `[` inside a bracket expression, and on a bare `length < 10 { ... }` pattern. |
 | ballerina | exercism/tree-sitter-ballerina (9d1468b6d19e) | Exercism org | 0 | 2026-11-26 | 2 | 15 | no | no | Active | not measured | Standalone repo with only a `main` branch. No `queries/highlights.scm`. |
 | bash | exercism/tree-sitter-bash (b8b2d323be65) | Exercism org | 0 | 2026-11-28 | 17 | 15 | yes | yes (unstable) | Active | 100.0% (379/379) golden, has_error | Standalone repo with only a `main` branch. |
 | batch | exercism/tree-sitter-batch (c1c66479e3cc) | Exercism org | 0 | 2026-12-07 | 77 | 14 | yes | no | Active | 99.0% (198/200) golden, has_error | Fork of wharflab/tree-sitter-batch (15 stars, last human commit 2026-04-21), which parsed 59.0% (118/200) of the golden solutions. The fork adds the constructs those solutions use, such as a last line with no newline, `set name[%i%]=1`, `set /a` inside a block, and `else` after a `^` line continuation. Of the two files that fail, one uses `if %n% %% 2 EQU 0`, which cmd.exe rejects, and one has a `)` on a line of its own outside any block. Alternatives: davidevofficial/tree-sitter-batch and imDMG/tree-sitter-bat, which parse none of the track's example solutions. |

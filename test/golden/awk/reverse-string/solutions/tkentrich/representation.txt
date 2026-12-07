@@ -1,2 +1,21 @@
-basic
-{ for ( i = length ; i != 0 ; i -- ) x = x substr ( $0 , i , 1 ); } END { print x }
+(program
+  (rule
+    (statement_list
+      (for_statement
+        (assignment_expression PLACEHOLDER_1 =
+          (function_call length
+            (argument_list))) ;
+        (binary_expression PLACEHOLDER_1 != 0) ;
+        (update_expression PLACEHOLDER_1 --)
+        (statement_list
+          (expression_statement
+            (assignment_expression PLACEHOLDER_2 =
+              (concatenation_expression PLACEHOLDER_2
+                (function_call substr
+                  (argument_list
+                    (field_reference 0) PLACEHOLDER_1 1)))))))))
+  (rule
+    (special_pattern END)
+    (statement_list
+      (print_statement
+        (output_arguments PLACEHOLDER_2)))))
