@@ -11,7 +11,7 @@
   },
   "snippet": {
     "snippet": "  METHOD leap.\n    result = xsdbool( year MOD 4 = 0 AND ( year MOD 100 <> 0 OR year MOD 400 = 0 ) ).\n  ENDMETHOD.\n\nENDCLASS.\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

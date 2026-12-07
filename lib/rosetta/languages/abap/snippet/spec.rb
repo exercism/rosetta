@@ -3,9 +3,12 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::Abap::Snippet
   class Spec < Rosetta::Engine::Snippet
+    # Bump the version whenever the snippet of any solution could change.
+    version 2
+
     # Work on lines, because the snippet skips the class's DEFINITION as a
     # block of lines.
-    lines_only
+    lines_only comments_from_tree: true
 
     # Remove every comment, wherever it is.
     remove :comments # DATA x TYPE i. «" The answer»

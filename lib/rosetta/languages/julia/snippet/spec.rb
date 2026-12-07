@@ -4,7 +4,7 @@
 module Rosetta::Languages::Julia::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # x = 1 «# The answer»
@@ -17,6 +17,6 @@ module Rosetta::Languages::Julia::Snippet
                 :export  # «export is_leap_year»
 
     # Skip only the header line of a module, and show the code inside it.
-    containers :module_definition # «module Leap» ...
+    containers module_definition: :block # «module Leap» ...
   end
 end
