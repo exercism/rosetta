@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: EliudsEggs.bat
+line: 19
+change: Changes the operator `leq` to `LSS` on line 19 of EliudsEggs.bat.

@@ -1,0 +1,58 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_2 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_3 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_4 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_5 ])
+    (value "0"))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (for /f
+    (argument "\"delims=ACGT\"") (loop_variable PLACEHOLDER_7)
+    (items
+      (item "\""
+        (expand PLACEHOLDER_1) "\""))
+    (block
+      (command echo
+        (text "Invalid nucleotide in strand"))
+      (exit /b "1")))
+  (for /l (loop_variable PLACEHOLDER_8)
+    (items
+      (item "0")
+      (item "1")
+      (item "255"))
+    (block
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_8)) ",1"))))
+      (set_arithmetic
+        (target PLACEHOLDER_1 [
+          (expand_delayed PLACEHOLDER_9) ]) += 1)
+      (if not
+        (defined PLACEHOLDER_9)
+        (block
+          (goto (label_name PLACEHOLDER_6))))))
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_2 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_3 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_4 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_5 ]))))

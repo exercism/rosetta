@@ -1,0 +1,78 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) lss
+      (operand "2"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand_delayed PLACEHOLDER_5) " "
+          (loop_reference (loop_variable PLACEHOLDER_4))))))
+  (for /l (loop_variable PLACEHOLDER_6)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_5 [
+              (loop_reference (loop_variable PLACEHOLDER_6)) ])) equ
+          (operand "0"))
+        (block
+          (if
+            (defined PLACEHOLDER_7)
+            (block
+              (set
+                (target PLACEHOLDER_7)
+                (value
+                  (expand_delayed PLACEHOLDER_7) " "
+                  (loop_reference (loop_variable PLACEHOLDER_6)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_7)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_6)))))))
+          (for /l (loop_variable PLACEHOLDER_8)
+            (items
+              (item
+                (loop_reference (loop_variable PLACEHOLDER_6)))
+              (item
+                (loop_reference (loop_variable PLACEHOLDER_6)))
+              (item
+                (expand PLACEHOLDER_1)))
+            (block
+              (set
+                (target PLACEHOLDER_5 [
+                  (loop_reference (loop_variable PLACEHOLDER_8)) ])
+                (value "1"))))))))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_7)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2)))
+  (label (label_name PLACEHOLDER_3)))

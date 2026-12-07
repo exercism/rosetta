@@ -1,0 +1,59 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 60)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 24)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_1)) * 60)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) +
+    (name
+      (expand_delayed PLACEHOLDER_2)))
+  (set_arithmetic
+    (target PLACEHOLDER_6) = "("
+    (name PLACEHOLDER_6) + 1440 ")" % 1440)
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand_delayed PLACEHOLDER_6)) / 60)
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name
+      (expand_delayed PLACEHOLDER_6)) % 60)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "0"
+          (expand PLACEHOLDER_7)))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value "0"
+          (expand PLACEHOLDER_8)))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_7) ":"
+      (expand PLACEHOLDER_8))))

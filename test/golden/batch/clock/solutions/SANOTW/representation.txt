@@ -1,0 +1,111 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 60)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 24)
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand PLACEHOLDER_2)) /
+    (name PLACEHOLDER_3))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand PLACEHOLDER_2)) - "("
+    (name
+      (expand PLACEHOLDER_6)) * 60 ")")
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) lss
+      (operand "0"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_7) += 60)
+      (set_arithmetic
+        (target PLACEHOLDER_5) -= 1)))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") geq
+      (operand "\"60\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_7) -= 60)
+      (set_arithmetic
+        (target PLACEHOLDER_5) += 1)))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_5) "\"") lss
+      (operand "0"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_6) +=
+        (name
+          (expand PLACEHOLDER_5)))))
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name
+      (expand PLACEHOLDER_1)) +
+    (name
+      (expand PLACEHOLDER_6)))
+  (set_arithmetic
+    (name PLACEHOLDER_8) % = 24)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_8)) lss
+      (operand "0"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_8) += 24)))
+  (label (label_name PLACEHOLDER_9))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_8)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "0"
+          (expand PLACEHOLDER_8))))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_1)
+          (value
+            (expand PLACEHOLDER_8))))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "0"
+          (expand PLACEHOLDER_7))))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_2)
+          (value
+            (expand PLACEHOLDER_7))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_1) ":"
+      (expand PLACEHOLDER_2))))

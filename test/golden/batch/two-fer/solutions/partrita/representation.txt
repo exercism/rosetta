@@ -1,0 +1,16 @@
+(program
+  (quiet
+    (echo off))
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (if
+    (defined PLACEHOLDER_1)
+    (block
+      (command echo
+        (text "One for "
+          (expand PLACEHOLDER_1) ", one for me.")))
+    (else
+      (block
+        (command echo
+          (text "One for you, one for me."))))))

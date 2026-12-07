@@ -1,0 +1,81 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_2)
+    (value "Leap Year"))
+  (label (label_name PLACEHOLDER_3))
+  (set_arithmetic
+    (target PLACEHOLDER_1) += 1)
+  (set_prompt
+    (target PLACEHOLDER_4)
+    (value "Enter a Year:"))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name PLACEHOLDER_4) % 4)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_4) % 100)
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name PLACEHOLDER_4) % 400)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) ==
+      (operand "0"))
+    (block
+      (command echo
+        (text
+          (expand PLACEHOLDER_4) " is a "
+          (expand PLACEHOLDER_2))))
+    (else
+      (block
+        (if
+          (compare
+            (operand
+              (expand PLACEHOLDER_6)) ==
+            (operand "0"))
+          (block
+            (command echo
+              (text
+                (expand PLACEHOLDER_4) " is not a "
+                (expand PLACEHOLDER_2))))
+          (else
+            (block
+              (if
+                (compare
+                  (operand
+                    (expand PLACEHOLDER_5)) ==
+                  (operand "0"))
+                (block
+                  (command echo
+                    (text
+                      (expand PLACEHOLDER_4) " is a "
+                      (expand PLACEHOLDER_2))))
+                (else
+                  (block
+                    (command echo
+                      (text
+                        (expand PLACEHOLDER_4) " is not a "
+                        (expand PLACEHOLDER_2))))))))))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) geq
+      (operand "5"))
+    (block
+      (command echo
+        (text "You have reached 5 entries"))
+      (command echo
+        (text "Please wait 15 seconds..."))
+      (command timeout /t
+        (argument "15") /nobreak)
+      (set
+        (target PLACEHOLDER_1)
+        (value "0"))))
+  (goto (label_name PLACEHOLDER_3)))

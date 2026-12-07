@@ -1,0 +1,84 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set
+    (target PLACEHOLDER_4 "(" PLACEHOLDER_5 ")")
+    (value "( x=(N)/(11*1024)+40, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2 )"))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand PLACEHOLDER_1)) *
+    (name
+      (expand PLACEHOLDER_1)))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand PLACEHOLDER_2)) *
+    (name
+      (expand PLACEHOLDER_2)))
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name
+      (expand PLACEHOLDER_6)) +
+    (name
+      (expand PLACEHOLDER_7)))
+  (set_arithmetic
+    (target PLACEHOLDER_9) =
+    (name
+      (expand PLACEHOLDER_8)))
+  (set_arithmetic
+    (target PLACEHOLDER_10) = 1 * 1)
+  (set_arithmetic
+    (target PLACEHOLDER_11) = 5 * 5)
+  (set_arithmetic
+    (target PLACEHOLDER_12) = 10 * 10)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_9)) gtr
+      (operand
+        (expand PLACEHOLDER_12)))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "0")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_9)) gtr
+          (operand
+            (expand PLACEHOLDER_11)))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value "1")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand PLACEHOLDER_9)) gtr
+              (operand
+                (expand PLACEHOLDER_10)))
+            (block
+              (set
+                (target PLACEHOLDER_3)
+                (value "5")))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_3)
+                  (value "10")))))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

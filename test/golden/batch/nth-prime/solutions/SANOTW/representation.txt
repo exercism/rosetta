@@ -1,0 +1,88 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "there is no zeroth prime"))
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_4)
+    (value "2"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (label (label_name PLACEHOLDER_6))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) lss
+      (operand
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "1"))
+      (set
+        (target PLACEHOLDER_8)
+        (value "2"))
+      (label (label_name PLACEHOLDER_9))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_8)) lss
+          (operand
+            (expand_delayed PLACEHOLDER_4)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_10) =
+            (name
+              (expand_delayed PLACEHOLDER_4)) %
+            (name
+              (expand_delayed PLACEHOLDER_8)))
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_10)) equ
+              (operand "0"))
+            (block
+              (set
+                (target PLACEHOLDER_7)
+                (value "0"))
+              (goto (label_name PLACEHOLDER_11))))
+          (set_arithmetic
+            (target PLACEHOLDER_8) += 1)
+          (goto (label_name PLACEHOLDER_9))))
+      (label (label_name PLACEHOLDER_11))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_7)) equ
+          (operand "1"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_5) += 1)))
+      (set_arithmetic
+        (target PLACEHOLDER_4) += 1)
+      (goto (label_name PLACEHOLDER_6))))
+  (label (label_name PLACEHOLDER_12))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) - 1)
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

@@ -1,0 +1,100 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "true"))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "false"))
+      (goto (label_name PLACEHOLDER_3))))
+  (for (loop_variable PLACEHOLDER_4)
+    (items
+      (item "a")
+      (item "b")
+      (item "c")
+      (item "d")
+      (item "e")
+      (item "f")
+      (item "g")
+      (item "h")
+      (item "i")
+      (item "j")
+      (item "k")
+      (item "l")
+      (item "m")
+      (item "n")
+      (item "o")
+      (item "p")
+      (item "q")
+      (item "r")
+      (item "s")
+      (item "t")
+      (item "u")
+      (item "v")
+      (item "w")
+      (item "x")
+      (item "y")
+      (item "z"))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_4)) "="
+              (loop_reference (loop_variable PLACEHOLDER_4))))))))
+  (for (loop_variable PLACEHOLDER_5)
+    (items
+      (item "a")
+      (item "b")
+      (item "c")
+      (item "d")
+      (item "e")
+      (item "f")
+      (item "g")
+      (item "h")
+      (item "i")
+      (item "j")
+      (item "k")
+      (item "l")
+      (item "m")
+      (item "n")
+      (item "o")
+      (item "p")
+      (item "q")
+      (item "r")
+      (item "s")
+      (item "t")
+      (item "u")
+      (item "v")
+      (item "w")
+      (item "x")
+      (item "y")
+      (item "z"))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_1
+              (modifier ":"
+                (loop_reference (loop_variable PLACEHOLDER_5)) "=")) "\"") ==
+          (operand "\""
+            (expand_delayed PLACEHOLDER_1) "\""))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "false"))
+          (goto (label_name PLACEHOLDER_3))))))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0"))

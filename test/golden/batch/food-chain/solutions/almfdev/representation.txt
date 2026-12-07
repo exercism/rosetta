@@ -1,0 +1,133 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value "fly"))
+  (set
+    (target PLACEHOLDER_4)
+    (value "spider"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "bird"))
+  (set
+    (target PLACEHOLDER_6)
+    (value "cat"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "dog"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "goat"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "cow"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "horse"))
+  (set
+    (target PLACEHOLDER_11)
+    (value "It wriggled and jiggled and tickled inside her."))
+  (set
+    (target PLACEHOLDER_12)
+    (value "How absurd to swallow a bird!"))
+  (set
+    (target PLACEHOLDER_13)
+    (value "Imagine that, to swallow a cat!"))
+  (set
+    (target PLACEHOLDER_14)
+    (value "What a hog, to swallow a dog!"))
+  (set
+    (target PLACEHOLDER_15)
+    (value "Just opened her throat and swallowed a goat!"))
+  (set
+    (target PLACEHOLDER_16)
+    (value "I don't know how she swallowed a cow!"))
+  (set
+    (target PLACEHOLDER_17)
+    (value "She's dead, of course!"))
+  (for /l (loop_variable PLACEHOLDER_18)
+    (items
+      (item
+        (expand PLACEHOLDER_1))
+      (item "1")
+      (item
+        (expand PLACEHOLDER_2)))
+    (block
+      (call (label_name PLACEHOLDER_19)
+        (argument
+          (loop_reference (loop_variable PLACEHOLDER_18))))))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_19))
+  (set
+    (target PLACEHOLDER_20)
+    (value %~1))
+  (command echo
+    (text "I know an old lady who swallowed a "
+      (expand_delayed animal_
+        (expand PLACEHOLDER_20)) "."))
+  (if
+    (defined remark_
+      (expand PLACEHOLDER_20))
+    (block
+      (command echo
+        (text
+          (expand_delayed remark_
+            (expand PLACEHOLDER_20))))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_20)) equ
+      (operand "8"))
+    (block
+      (exit /b "0")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_20)) gtr
+      (operand "1"))
+    (block
+      (for /l (loop_variable PLACEHOLDER_21)
+        (items
+          (item
+            (expand PLACEHOLDER_20))
+          (item "-1")
+          (item "2"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_22) =
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_21))) - 1)
+          (for (loop_variable PLACEHOLDER_23)
+            (items
+              (item
+                (expand_delayed PLACEHOLDER_22)))
+            (block
+              (if
+                (compare
+                  (operand
+                    (loop_reference (loop_variable PLACEHOLDER_23))) equ
+                  (operand "2"))
+                (block
+                  (command echo
+                    (text "She swallowed the "
+                      (expand_delayed animal_
+                        (loop_reference (loop_variable PLACEHOLDER_21))) " to catch the spider that wriggled and jiggled and tickled inside her.")))
+                (else
+                  (block
+                    (command echo
+                      (text "She swallowed the "
+                        (expand_delayed animal_
+                          (loop_reference (loop_variable PLACEHOLDER_21))) " to catch the "
+                        (expand_delayed animal_
+                          (loop_reference (loop_variable PLACEHOLDER_23))) ".")))))))))))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (exit /b "0"))

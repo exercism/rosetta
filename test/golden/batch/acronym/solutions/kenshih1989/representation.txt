@@ -1,0 +1,358 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":-= "))))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":_= "))))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand_delayed PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~0,1"))))
+      (call (label_name PLACEHOLDER_6)
+        (argument
+          (expand_delayed PLACEHOLDER_5))
+        (argument "upper"))
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2)
+          (expand_delayed upper)))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_6))
+  (set
+    (target PLACEHOLDER_7)
+    (value %~1))
+  (for (loop_variable PLACEHOLDER_8)
+    (items
+      (item "A")
+      (item "B")
+      (item "C")
+      (item "D")
+      (item "E")
+      (item "F")
+      (item "G")
+      (item "H")
+      (item "I")
+      (item "J")
+      (item "K")
+      (item "L")
+      (item "M")
+      (item "N")
+      (item "O")
+      (item "P")
+      (item "Q")
+      (item "R")
+      (item "S")
+      (item "T")
+      (item "U")
+      (item "V")
+      (item "W")
+      (item "X")
+      (item "Y")
+      (item "Z"))
+    (block
+      (call
+        (command set
+          (argument "\"char=%char:"
+            (loop_reference (loop_variable PLACEHOLDER_8)) "="
+            (loop_reference (loop_variable PLACEHOLDER_8)) "%\"")))))
+  (for (loop_variable PLACEHOLDER_8)
+    (items
+      (item "a")
+      (item "b")
+      (item "c")
+      (item "d")
+      (item "e")
+      (item "f")
+      (item "g")
+      (item "h")
+      (item "i")
+      (item "j")
+      (item "k")
+      (item "l")
+      (item "m")
+      (item "n")
+      (item "o")
+      (item "p")
+      (item "q")
+      (item "r")
+      (item "s")
+      (item "t")
+      (item "u")
+      (item "v")
+      (item "w")
+      (item "x")
+      (item "y")
+      (item "z"))
+    (block
+      (call
+        (command set
+          (argument "\"char=%char:"
+            (loop_reference (loop_variable PLACEHOLDER_8)) "="
+            (loop_reference (loop_variable PLACEHOLDER_8)) "%\"")))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"a\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "A"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"b\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "B"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"c\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "C"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"d\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "D"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"e\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "E"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"f\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "F"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"g\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "G"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"h\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "H"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"i\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "I"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"j\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "J"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"k\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "K"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"l\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "L"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"m\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "M"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"n\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "N"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"o\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "O"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"p\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "P"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"q\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "Q"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"r\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "R"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"s\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "S"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"t\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "T"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"u\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "U"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"v\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "V"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"w\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "W"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"x\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "X"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"y\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "Y"))))
+  (if
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"z\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "Z"))))
+  (set
+    (target %~2)
+    (value
+      (expand PLACEHOLDER_7)))
+  (exit /b "0"))

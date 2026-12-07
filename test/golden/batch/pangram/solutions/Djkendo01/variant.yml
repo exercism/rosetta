@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Pangram.bat
+line: 15
+change: Changes the operator `NEQ` to `EQU` on line 15 of Pangram.bat.

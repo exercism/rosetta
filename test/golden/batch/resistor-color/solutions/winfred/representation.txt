@@ -1,0 +1,62 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "black brown red orange yellow green blue violet gray white"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (for (loop_variable PLACEHOLDER_4)
+        (items
+          (item
+            (expand PLACEHOLDER_3)))
+        (block
+          (command echo
+            (text
+              (loop_reference (loop_variable PLACEHOLDER_4)))))))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_5)
+          (value "0"))
+        (for (loop_variable PLACEHOLDER_4)
+          (items
+            (item
+              (expand PLACEHOLDER_3)))
+          (block
+            (if
+              (compare /i
+                (operand "\""
+                  (loop_reference (loop_variable PLACEHOLDER_4)) "\"") ==
+                (operand "\""
+                  (expand PLACEHOLDER_1) "\""))
+              (block
+                (set
+                  (target PLACEHOLDER_2)
+                  (value
+                    (expand_delayed PLACEHOLDER_5)))
+                (goto (label_name PLACEHOLDER_6))))
+            (set_arithmetic
+              (target PLACEHOLDER_5) += 1)))
+        (label (label_name PLACEHOLDER_6))
+        (if
+          (defined PLACEHOLDER_2)
+          (block
+            (command echo
+              (text
+                (expand PLACEHOLDER_2))))
+          (else
+            (block
+              (command echo
+                (text "Invalid color code")))))))))

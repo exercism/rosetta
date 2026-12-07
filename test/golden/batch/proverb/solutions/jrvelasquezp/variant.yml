@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Proverb.bat
+line: 39
+change: Changes the operator `+` to `-` on line 39 of Proverb.bat.

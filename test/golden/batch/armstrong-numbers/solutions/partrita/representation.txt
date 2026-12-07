@@ -1,0 +1,83 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "100"))
+    (block
+      (if
+        (defined number_str [
+          (expand_delayed PLACEHOLDER_3) ])
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_3) += 1))
+        (else
+          (block
+            (goto (label_name PLACEHOLDER_5)))))))
+  (label (label_name PLACEHOLDER_5))
+  (set
+    (target PLACEHOLDER_6)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand_delayed PLACEHOLDER_3))
+      (item "-")
+      (item "1"))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed number_str
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+      (set
+        (target PLACEHOLDER_8)
+        (value "1"))
+      (for /l (loop_variable PLACEHOLDER_9)
+        (items
+          (item "1")
+          (item "1")
+          (item
+            (expand_delayed PLACEHOLDER_3)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_8) *=
+            (name
+              (expand_delayed PLACEHOLDER_7)))))
+      (set_arithmetic
+        (target PLACEHOLDER_6) +=
+        (name
+          (expand_delayed PLACEHOLDER_8)))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) equ
+      (operand
+        (expand_delayed original_number)))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "true")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_2)
+          (value "false")))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

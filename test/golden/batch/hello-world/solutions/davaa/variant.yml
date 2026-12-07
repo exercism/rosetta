@@ -1,0 +1,5 @@
+---
+mutation: string
+file: HelloWorld.bat
+line: 1
+change: Changes the letter `G` to `H` in a string on line 1 of HelloWorld.bat.

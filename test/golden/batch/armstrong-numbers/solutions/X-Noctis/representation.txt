@@ -1,0 +1,93 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %1))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "999"))
+    (block
+      (if not
+        (compare
+          (operand "\"numbers:~"
+            (loop_reference (loop_variable PLACEHOLDER_4)) ",1!\"") ==
+          (operand "\"\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_3) += 1)))))
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "999"))
+    (block
+      (if not
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_1
+              (modifier ":~"
+                (loop_reference (loop_variable PLACEHOLDER_4)) ",1")) "\"") ==
+          (operand "\"\""))
+        (block
+          (set
+            (target PLACEHOLDER_6)
+            (value
+              (expand_delayed PLACEHOLDER_1
+                (modifier ":~"
+                  (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+          (call (label_name PLACEHOLDER_7)
+            (argument
+              (expand_delayed PLACEHOLDER_6))
+            (argument
+              (expand_delayed PLACEHOLDER_3)))
+          (set_arithmetic
+            (target PLACEHOLDER_5) +=
+            (name PLACEHOLDER_2))))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) equ
+      (operand
+        (expand_delayed PLACEHOLDER_2)))
+    (block
+      (command echo
+        (text "Armstrong Number")))
+    (else
+      (block
+        (command echo
+          (text "Not an Armstrong Number")))))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_7))
+  (set
+    (target PLACEHOLDER_8)
+    (value %1))
+  (set
+    (target PLACEHOLDER_9)
+    (value %2))
+  (set
+    (target PLACEHOLDER_2)
+    (value "1"))
+  (for /l (loop_variable PLACEHOLDER_10)
+    (items
+      (item "1")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_9)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) *=
+        (name PLACEHOLDER_8))))
+  (exit /b))

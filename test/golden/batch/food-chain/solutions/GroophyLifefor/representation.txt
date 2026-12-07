@@ -1,0 +1,127 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (goto (label_name PLACEHOLDER_3))
+  (label (label_name PLACEHOLDER_4))
+  (command echo
+    (text "I know an old lady who swallowed a fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text "I know an old lady who swallowed a spider."))
+  (command echo
+    (text "It wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text "I know an old lady who swallowed a bird."))
+  (command echo
+    (text "How absurd to swallow a bird!"))
+  (command echo
+    (text "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_7))
+  (command echo
+    (text "I know an old lady who swallowed a cat."))
+  (command echo
+    (text "Imagine that, to swallow a cat!"))
+  (command echo
+    (text "She swallowed the cat to catch the bird."))
+  (command echo
+    (text "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_8))
+  (command echo
+    (text "I know an old lady who swallowed a dog."))
+  (command echo
+    (text "What a hog, to swallow a dog!"))
+  (command echo
+    (text "She swallowed the dog to catch the cat."))
+  (command echo
+    (text "She swallowed the cat to catch the bird."))
+  (command echo
+    (text "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_9))
+  (command echo
+    (text "I know an old lady who swallowed a goat."))
+  (command echo
+    (text "Just opened her throat and swallowed a goat!"))
+  (command echo
+    (text "She swallowed the goat to catch the dog."))
+  (command echo
+    (text "She swallowed the dog to catch the cat."))
+  (command echo
+    (text "She swallowed the cat to catch the bird."))
+  (command echo
+    (text "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_10))
+  (command echo
+    (text "I know an old lady who swallowed a cow."))
+  (command echo
+    (text "I don't know how she swallowed a cow!"))
+  (command echo
+    (text "She swallowed the cow to catch the goat."))
+  (command echo
+    (text "She swallowed the goat to catch the dog."))
+  (command echo
+    (text "She swallowed the dog to catch the cat."))
+  (command echo
+    (text "She swallowed the cat to catch the bird."))
+  (command echo
+    (text "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her."))
+  (command echo
+    (text "She swallowed the spider to catch the fly."))
+  (command echo
+    (text "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_11))
+  (command echo
+    (text "I know an old lady who swallowed a horse."))
+  (command echo
+    (text "She's dead, of course!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_3))
+  (for /l (loop_variable PLACEHOLDER_12)
+    (items
+      (item
+        (expand PLACEHOLDER_1))
+      (item "1")
+      (item
+        (expand PLACEHOLDER_2)))
+    (block
+      (call "verse"
+        (loop_reference (loop_variable PLACEHOLDER_12)))
+      (command echo.
+        (text))))
+  (exit /b "0"))

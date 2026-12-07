@@ -2,8 +2,9 @@
 
 This folder holds real solutions that students published on Exercism, for every track.
 For each track there are up to 100 groups of solutions that production gave the same representation (usually three solutions each), and up to 100 solutions that production gave a representation of their own (the singles).
-All of them passed the tests, apart from Delphi's and Objective-C's.
+All of them passed the tests, apart from Delphi's, Objective-C's and Batch's.
 The Delphi and Objective-C tracks have no test runner, so their solutions are the ones their students published, and nothing checked them against the tests. Production grouped few of them, so each of these tracks has up to 300 singles.
+Batch's solutions are the first ten published solutions of each exercise, in the order of the website's community solutions, and the download didn't record their test results. Production gave each of them a representation of its own, so all of Batch's solutions are singles.
 Each single also has a near-miss variant: a copy with one small change to its code, which must get a different representation.
 
 Three tests in [`test/golden_test.rb`](../golden_test.rb) run over every track:
@@ -104,8 +105,8 @@ For a Basic track, it uses the track's lexer tokens (or, for a track with no lex
 It never changes comments, docstrings, or the names in an import or include.
 It can change other parts of an import, such as a path, an Erlang export's arity or a Haskell import list, and those variants no longer compile.
 
-Of the 8,615 singles, 8,255 have a variant: 5,848 change an operator, 1,777 a number, 364 a string, 217 a library call and 49 a boolean.
-The other 360 have `mutation: none`. For 320 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 38 a file of the solution didn't parse when the variants were made (20 in Delphi and 18 in Objective-C), and for 2 no change left code that still parses.
+Of the 8,815 singles, 8,452 have a variant: 5,968 change an operator, 1,845 a number, 373 a string, 217 a library call and 49 a boolean.
+The other 363 have `mutation: none`. For 321 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 40 a file of the solution didn't parse when the variants were made (20 in Delphi, 18 in Objective-C and 2 in Batch), and for 2 no change left code that still parses.
 
 ### The near-miss merges today
 
@@ -117,10 +118,10 @@ The variants find 25 near-miss merges. 23 are accepted, and 2 are still `undecid
 
 ## The differences today
 
-The data holds 21,181 solutions in 84 tracks: 4,199 production groups of two or three solutions, and 8,615 singles.
-Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68.5).
-Compared with production, Rosetta today makes 198 splits and 248 merges, and 25 singles get the same representation as their variant.
-247 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
+The data holds 21,381 solutions in 85 tracks: 4,199 production groups of two or three solutions, and 8,815 singles.
+Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68).
+Compared with production, Rosetta today makes 198 splits and 251 merges, and 25 singles get the same representation as their variant.
+250 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
 
 ### The 26 tracks that use Basic
 
@@ -133,9 +134,9 @@ Today's Basic does the opposite: it keeps line breaks, the spaces between tokens
 - 19 merges are solutions that differ only in comments or whitespace.
 - 1 Pharo merge is of a solution that also holds a `TestResults.txt`. Basic ignores that file, and the code is the same as the other group's.
 
-### The 58 tracks with a language of their own
+### The 59 tracks with a language of their own
 
-These tracks have 58 splits and 228 merges.
+These tracks have 58 splits and 231 merges.
 
 The main causes of splits are:
 
@@ -147,10 +148,11 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-46 solutions get Basic's representation this way: 18 in Objective-C, 14 in AWK, 5 in Vim script, 2 each in ABAP and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin and Tcl.
+48 solutions get Basic's representation this way: 18 in Objective-C, 14 in AWK, 5 in Vim script, 2 each in ABAP, Batch and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin and Tcl.
 Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
 10 of the AWK ones are the basics exercise's `basics.sh`, a shell script that runs awk, and the Vim script ones use Vim9 script, which the Vim script language refuses.
-5 of the 46 are not valid code: ABAP's scrabble-score/jarzyna1312, Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+6 of the 48 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own outside any block, which cmd.exe ignores and the grammar doesn't parse.
 
 ### Per track
 
@@ -165,6 +167,7 @@ Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASS
 | awk | Awk | 202 | 34 | 100 | 69 | 100 | 4 | 6 | 0 | 0 |
 | ballerina | Ballerina | 210 | 37 | 100 | 51 | 98 | 0 | 5 | 0 | 10 |
 | bash | Bash | 379 | 93 | 100 | 60 | 93 | 0 | 2 | 0 | 0 |
+| batch | Batch | 200 | 0 | 200 | 23 | 197 | 0 | 3 | 0 | 0 |
 | c | C | 394 | 98 | 100 | 69 | 100 | 0 | 1 | 0 | 0 |
 | cairo | Cairo | 112 | 4 | 100 | 52 | 90 | 0 | 4 | 0 | 0 |
 | cfml | CFML | 95 | 1 | 93 | 43 | 89 | 0 | 1 | 0 | 0 |

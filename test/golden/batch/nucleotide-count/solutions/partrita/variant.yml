@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: NucleotideCount.bat
+line: 17
+change: Changes the operator `equ` to `NEQ` on line 17 of NucleotideCount.bat.

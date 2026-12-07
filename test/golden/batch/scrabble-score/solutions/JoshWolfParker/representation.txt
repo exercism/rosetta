@@ -1,0 +1,232 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1 "#"))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (label (label_name PLACEHOLDER_3))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_1
+        (modifier ":~0,1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_4) "\"") equ
+      (operand "\"#\""))
+    (block
+      (goto (label_name PLACEHOLDER_5))))
+  (call (label_name PLACEHOLDER_6)
+    (argument "char")
+    (argument "_LetterScore"))
+  (set_arithmetic
+    (target PLACEHOLDER_2) +=
+    (name
+      (expand_delayed _letterscore)))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand PLACEHOLDER_1
+        (modifier ":~1"))))
+  (goto (label_name PLACEHOLDER_3))
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2)))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_6))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_7)
+    (value
+      (expand_delayed %~1)))
+  (set
+    (target PLACEHOLDER_8)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "qzQZ"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "jxJX"))
+  (set
+    (target PLACEHOLDER_11)
+    (value "kK"))
+  (set
+    (target PLACEHOLDER_12)
+    (value "fhvwyFHVWY"))
+  (set
+    (target PLACEHOLDER_13)
+    (value "bcmpBCMP"))
+  (set
+    (target PLACEHOLDER_14)
+    (value "dgDG"))
+  (set
+    (target PLACEHOLDER_15)
+    (value "aeioulnrstAEIOULNRST"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "tens")
+    (argument "IsIncludedTen"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "eights")
+    (argument "IsIncludedEight"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "fives")
+    (argument "IsIncludedFive"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "fours")
+    (argument "IsIncludedFour"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "threes")
+    (argument "IsIncludedThree"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "twos")
+    (argument "IsIncludedTwo"))
+  (call (label_name PLACEHOLDER_16)
+    (argument "c")
+    (argument "ones")
+    (argument "IsIncludedOne"))
+  (if
+    (compare
+      (operand "["
+        (expand isincludedten) "]") ==
+      (operand "[1]"))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value "10")))
+    (else
+      (block
+        (if
+          (compare
+            (operand "["
+              (expand isincludedeight) "]") ==
+            (operand "[1]"))
+          (block
+            (set
+              (target PLACEHOLDER_8)
+              (value "8")))
+          (else
+            (block
+              (if
+                (compare
+                  (operand "["
+                    (expand isincludedfive) "]") ==
+                  (operand "[1]"))
+                (block
+                  (set
+                    (target PLACEHOLDER_8)
+                    (value "5")))
+                (else
+                  (block
+                    (if
+                      (compare
+                        (operand "["
+                          (expand isincludedfour) "]") ==
+                        (operand "[1]"))
+                      (block
+                        (set
+                          (target PLACEHOLDER_8)
+                          (value "4")))
+                      (else
+                        (block
+                          (if
+                            (compare
+                              (operand "["
+                                (expand isincludedthree) "]") ==
+                              (operand "[1]"))
+                            (block
+                              (set
+                                (target PLACEHOLDER_8)
+                                (value "3")))
+                            (else
+                              (block
+                                (if
+                                  (compare
+                                    (operand "["
+                                      (expand isincludedtwo) "]") ==
+                                    (operand "[1]"))
+                                  (block
+                                    (set
+                                      (target PLACEHOLDER_8)
+                                      (value "2")))
+                                  (else
+                                    (block
+                                      (if
+                                        (compare
+                                          (operand "["
+                                            (expand isincludedone) "]") ==
+                                          (operand "[1]"))
+                                        (block
+                                          (set
+                                            (target PLACEHOLDER_8)
+                                            (value "1"))))))))))))))))))))))
+  (then
+    (endlocal)
+    (set
+      (target %~2)
+      (value
+        (expand PLACEHOLDER_8))))
+  (exit /b)
+  (label (label_name PLACEHOLDER_16))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_7)
+    (value
+      (expand_delayed %~1)))
+  (set
+    (target PLACEHOLDER_17)
+    (value
+      (expand_delayed %~2) "#"))
+  (label (label_name PLACEHOLDER_18))
+  (set
+    (target PLACEHOLDER_19)
+    (value
+      (expand PLACEHOLDER_17
+        (modifier ":~0,1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_19) "\"") equ
+      (operand "\"#\""))
+    (block
+      (goto (label_name PLACEHOLDER_20))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_19) "\"") equ
+      (operand "\""
+        (expand PLACEHOLDER_7) "\""))
+    (block
+      (goto (label_name PLACEHOLDER_21))))
+  (set
+    (target PLACEHOLDER_17)
+    (value
+      (expand PLACEHOLDER_17
+        (modifier ":~1"))))
+  (goto (label_name PLACEHOLDER_18))
+  (label (label_name PLACEHOLDER_20))
+  (then
+    (endlocal)
+    (set
+      (target %~3)
+      (value "0")))
+  (exit /b)
+  (label (label_name PLACEHOLDER_21))
+  (then
+    (endlocal)
+    (set
+      (target %~3)
+      (value "1")))
+  (exit /b))

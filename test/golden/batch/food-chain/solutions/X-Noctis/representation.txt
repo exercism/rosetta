@@ -1,0 +1,125 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1 [ 1 ])
+    (value "fly"))
+  (set
+    (target PLACEHOLDER_1 [ 2 ])
+    (value "spider"))
+  (set
+    (target PLACEHOLDER_1 [ 3 ])
+    (value "bird"))
+  (set
+    (target PLACEHOLDER_1 [ 4 ])
+    (value "cat"))
+  (set
+    (target PLACEHOLDER_1 [ 5 ])
+    (value "dog"))
+  (set
+    (target PLACEHOLDER_1 [ 6 ])
+    (value "goat"))
+  (set
+    (target PLACEHOLDER_1 [ 7 ])
+    (value "cow"))
+  (set
+    (target PLACEHOLDER_1 [ 8 ])
+    (value "horse"))
+  (set
+    (target PLACEHOLDER_2 [ 1 ])
+    (value))
+  (set
+    (target PLACEHOLDER_2 [ 2 ])
+    (value "It wriggled and jiggled and tickled inside her "))
+  (set
+    (target PLACEHOLDER_2 [ 3 ])
+    (value "How absurd to swallow a bird!"))
+  (set
+    (target PLACEHOLDER_2 [ 4 ])
+    (value "Imagine that, to swallow a cat!"))
+  (set
+    (target PLACEHOLDER_2 [ 5 ])
+    (value "What a hog, to swallow a dog!"))
+  (set
+    (target PLACEHOLDER_2 [ 6 ])
+    (value "Just opened her throat and swallowed a goat!"))
+  (set
+    (target PLACEHOLDER_2 [ 7 ])
+    (value "I don't know how she swallowed a cow!"))
+  (for /l (loop_variable PLACEHOLDER_3)
+    (items
+      (item "1")
+      (item "1")
+      (item "8"))
+    (block
+      (command echo
+        (text "I know an old lady who swallowed a "
+          (expand_delayed PLACEHOLDER_1 [
+            (loop_reference (loop_variable PLACEHOLDER_3)) ])))
+      (if
+        (compare
+          (operand
+            (loop_reference (loop_variable PLACEHOLDER_3))) equ
+          (operand "8"))
+        (block
+          (command echo
+            (text "She's dead, of course!"))
+          (command echo.
+            (text)))
+        (else
+          (block
+            (if
+              (defined PLACEHOLDER_2 [
+                (loop_reference (loop_variable PLACEHOLDER_3)) ])
+              (block
+                (command echo
+                  (text
+                    (expand_delayed PLACEHOLDER_2 [
+                      (loop_reference (loop_variable PLACEHOLDER_3)) ])))))
+            (for /l (loop_variable PLACEHOLDER_4)
+              (items
+                (item
+                  (loop_reference (loop_variable PLACEHOLDER_3)))
+                (item "-1")
+                (item "2"))
+              (block
+                (set_arithmetic
+                  (target PLACEHOLDER_5) =
+                  (name
+                    (loop_reference (loop_variable PLACEHOLDER_4))) - 1)
+                (if
+                  (compare
+                    (operand
+                      (loop_reference (loop_variable PLACEHOLDER_4))) equ
+                    (operand "2"))
+                  (block
+                    (command echo
+                      (text "She swallowed the spider to catch the fly.")))
+                  (else
+                    (block
+                      (if
+                        (compare
+                          (operand
+                            (expand_delayed PLACEHOLDER_5)) equ
+                          (operand "2"))
+                        (block
+                          (command echo
+                            (text "She swallowed the "
+                              (expand_delayed PLACEHOLDER_1 [
+                                (loop_reference (loop_variable PLACEHOLDER_4)) ]) " to catch the spider that wriggled and jiggled and tickled inside her.")))
+                        (else
+                          (block
+                            (call
+                              (command set
+                                (argument "\"prev_animal=%a["
+                                  (expand_delayed PLACEHOLDER_5) "]%\"")))
+                            (command echo
+                              (text "She swallowed the "
+                                (expand_delayed PLACEHOLDER_1 [
+                                  (loop_reference (loop_variable PLACEHOLDER_4)) ]) " to catch the "
+                                (expand_delayed prev_animal) "."))))))))))
+            (command echo
+              (text "I don't know why she swallowed the fly. Perhaps she'll die.")))))
+      (command echo.
+        (text)))))

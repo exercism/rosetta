@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Leap.bat
+line: 42
+change: Changes the operator `equ` to `NEQ` on line 42 of Leap.bat.

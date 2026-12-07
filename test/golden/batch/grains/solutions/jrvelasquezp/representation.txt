@@ -1,0 +1,74 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) lss
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "square must be between 1 and 31"))
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) geq
+      (operand "65"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "square must be between 1 and 31"))
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_4)
+    (value "2"))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) equ
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "1"))
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_2)
+    (value "2"))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) equ
+      (operand "2"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (label (label_name PLACEHOLDER_5))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_4)) equ
+      (operand
+        (expand_delayed PLACEHOLDER_1)))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand PLACEHOLDER_4)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_2) * 2)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

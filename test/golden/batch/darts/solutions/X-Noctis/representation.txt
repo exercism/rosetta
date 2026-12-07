@@ -1,0 +1,64 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set
+    (target PLACEHOLDER_4 "(" PLACEHOLDER_5 ")")
+    (value "(x=(N)/(11*1024)+40,x=((N)/x+x)/2,x=((N)/x+x)/2,x=((N)/x+x)/2,x=((N)/x+x)/2,x=((N)/x+x)/2)"))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_1) *
+    (name PLACEHOLDER_1))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name PLACEHOLDER_2) *
+    (name PLACEHOLDER_2))
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name PLACEHOLDER_6) +
+    (name PLACEHOLDER_7))
+  (set_arithmetic
+    (target PLACEHOLDER_9) =
+    (name
+      (expand PLACEHOLDER_4 "(" PLACEHOLDER_5 ")"
+        (modifier ":N=sum"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_9)) leq
+      (operand "1"))
+    (block
+      (command echo
+        (text "score: 10 points")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_9)) leq
+          (operand "5"))
+        (block
+          (command echo
+            (text "score: 5 points")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_9)) leq
+              (operand "10"))
+            (block
+              (command echo
+                (text "score: 1 point")))
+            (else
+              (block
+                (command echo
+                  (text "score: 0 points")))))))))
+  (command pause))

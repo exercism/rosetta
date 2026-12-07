@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Series.bat
+line: 20
+change: Changes the operator `LSS` to `LEQ` on line 20 of Series.bat.

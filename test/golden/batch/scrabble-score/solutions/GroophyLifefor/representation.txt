@@ -1,0 +1,260 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (command echo
+        (text "0"))
+      (exit /b)))
+  (call (label_name PLACEHOLDER_3)
+    (argument "word"))
+  (set
+    (target PLACEHOLDER_4)
+    (value "a e i o u l n r s t"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "d g"))
+  (set
+    (target PLACEHOLDER_6)
+    (value "b c m p"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "f h v w y"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "k"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "j x"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "q z"))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_4)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=1+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_5)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=2+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_6)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=3+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_7)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=4+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_8)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=5+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_9)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=8+"))))))
+  (for (loop_variable PLACEHOLDER_11)
+    (items
+      (item
+        (expand PLACEHOLDER_10)))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_11)) "=10+"))))))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand PLACEHOLDER_1) "0"))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand PLACEHOLDER_1)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2)))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_3))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":A=a"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":B=b"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":C=c"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":D=d"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":E=e"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":F=f"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":G=g"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":H=h"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":I=i"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":J=j"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":K=k"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":L=l"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":M=m"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":N=n"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":O=o"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":P=p"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":Q=q"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":R=r"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":S=s"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":T=t"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":U=u"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":V=v"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":W=w"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":X=x"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":Y=y"))))
+  (set
+    (target %~1)
+    (value
+      (expand_delayed %~1
+        (modifier ":Z=z"))))
+  (goto :eof))

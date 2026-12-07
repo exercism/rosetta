@@ -1,0 +1,65 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set
+    (target PLACEHOLDER_4 "(" PLACEHOLDER_5 ")")
+    (value "( x=(N)/(11*1024)+40, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2 )"))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_1) *
+    (name PLACEHOLDER_1) +
+    (name PLACEHOLDER_2) *
+    (name PLACEHOLDER_2))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand_delayed PLACEHOLDER_4 "(" PLACEHOLDER_5 ")"
+        (modifier ":n="
+          (expand PLACEHOLDER_6)))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) leq
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "10")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_7)) leq
+          (operand "5"))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value "5")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand PLACEHOLDER_7)) lss
+              (operand "10"))
+            (block
+              (set
+                (target PLACEHOLDER_3)
+                (value "1")))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_3)
+                  (value "0")))))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

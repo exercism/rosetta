@@ -1,0 +1,43 @@
+basic
+@echo off
+setlocal enabledelayedexpansion
+set "\"targetNTH=" % ~1"
+set "\"result=\""
+set "\"prime_count=0\""
+set "\"candidate_num=1\""
+:find _nth_prime_loop
+set /a "\"candidate_num+=1\""
+set "\"is_current_num_prime=true\""
+if %candidate_num% LEQ 1 (
+set "\"is_current_num_prime=false\""
+goto :continue _find_nth_prime_loop
+)
+if %candidate_num% EQU 2 (
+goto :continue _find_nth_prime_loop
+)
+if %candidate_num% %% 2 EQU 0 (
+set "\"is_current_num_prime=false\""
+goto :continue _find_nth_prime_loop
+)
+set /a "\"divisor=3\""
+:check _divisor_loop
+set /a "\"divisor_squared = divisor * divisor\""
+if !divisor_squared! GTR %candidate_num% goto :end _check_divisor_loop
+if %candidate_num% %% !divisor! EQU 0 (
+set "\"is_current_num_prime=false\""
+goto :end _check_divisor_loop
+)
+set /a "\"divisor+=2\""
+goto :check _divisor_loop
+:end _check_divisor_loop
+:continue _find_nth_prime_loop
+if "\"" %is_current_num_prime% "\"" == "\"true\"" (
+set /a "\"prime_count+=1\""
+if !prime_count! EQU %targetNTH% (
+set "\"result=" !candidate_num! "\""
+goto :end _find_nth_prime_loop
+)
+)
+goto :find _nth_prime_loop
+:end _find_nth_prime_loop
+echo %result%

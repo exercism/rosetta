@@ -1,0 +1,55 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand "0"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_1)))
+  (label (label_name PLACEHOLDER_5))
+  (set_arithmetic
+    (target PLACEHOLDER_6) = "("
+    (name PLACEHOLDER_4) +
+    (name PLACEHOLDER_1) /
+    (name PLACEHOLDER_4) ")" / 2)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_6)) lss
+      (operand
+        (expand PLACEHOLDER_4)))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand PLACEHOLDER_6)))
+      (goto (label_name PLACEHOLDER_5))))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_4)))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0"))

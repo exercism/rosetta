@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Darts.bat
+line: 16
+change: Changes the operator `GTR` to `GEQ` on line 16 of Darts.bat.

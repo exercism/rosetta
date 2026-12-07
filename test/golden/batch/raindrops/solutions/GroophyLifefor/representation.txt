@@ -1,0 +1,90 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1) "\"") ==
+      (operand "\"0\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "0")))
+    (else
+      (block
+        (if
+          (compare
+            (operand
+              (expand_delayed PLACEHOLDER_1)) gtr
+            (operand "0"))
+          (block
+            (if
+              (compare
+                (operand
+                  (expand_delayed PLACEHOLDER_1)) lss
+                (operand "3"))
+              (block
+                (set
+                  (target PLACEHOLDER_2)
+                  (value
+                    (expand_delayed PLACEHOLDER_1))))
+              (else
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_3) =
+                    (name
+                      (expand_delayed PLACEHOLDER_1)) % 3)
+                  (if
+                    (compare
+                      (operand
+                        (expand_delayed PLACEHOLDER_3)) ==
+                      (operand "0"))
+                    (block
+                      (set
+                        (target PLACEHOLDER_2)
+                        (value "Pling"))))
+                  (set_arithmetic
+                    (target PLACEHOLDER_4) =
+                    (name
+                      (expand_delayed PLACEHOLDER_1)) % 5)
+                  (if
+                    (compare
+                      (operand
+                        (expand_delayed PLACEHOLDER_4)) ==
+                      (operand "0"))
+                    (block
+                      (set
+                        (target PLACEHOLDER_2)
+                        (value
+                          (expand_delayed PLACEHOLDER_2) "Plang"))))
+                  (set_arithmetic
+                    (target PLACEHOLDER_5) =
+                    (name
+                      (expand_delayed PLACEHOLDER_1)) % 7)
+                  (if
+                    (compare
+                      (operand
+                        (expand_delayed PLACEHOLDER_5)) ==
+                      (operand "0"))
+                    (block
+                      (set
+                        (target PLACEHOLDER_2)
+                        (value
+                          (expand_delayed PLACEHOLDER_2) "Plong"))))
+                  (if not
+                    (defined PLACEHOLDER_2)
+                    (block
+                      (set
+                        (target PLACEHOLDER_2)
+                        (value
+                          (expand PLACEHOLDER_1)))))))))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2))))

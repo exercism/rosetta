@@ -1,0 +1,200 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "8"))))
+  (set
+    (target PLACEHOLDER_3 [ 1 ])
+    (value "fly"))
+  (set
+    (target PLACEHOLDER_4 [ 1 ])
+    (value))
+  (set
+    (target PLACEHOLDER_3 [ 2 ])
+    (value "spider"))
+  (set
+    (target PLACEHOLDER_4 [ 2 ])
+    (value "It wriggled and jiggled and tickled inside her."))
+  (set
+    (target PLACEHOLDER_3 [ 3 ])
+    (value "bird"))
+  (set
+    (target PLACEHOLDER_4 [ 3 ])
+    (value "How absurd to swallow a bird!"))
+  (set
+    (target PLACEHOLDER_3 [ 4 ])
+    (value "cat"))
+  (set
+    (target PLACEHOLDER_4 [ 4 ])
+    (value "Imagine that, to swallow a cat!"))
+  (set
+    (target PLACEHOLDER_3 [ 5 ])
+    (value "dog"))
+  (set
+    (target PLACEHOLDER_4 [ 5 ])
+    (value "What a hog, to swallow a dog!"))
+  (set
+    (target PLACEHOLDER_3 [ 6 ])
+    (value "goat"))
+  (set
+    (target PLACEHOLDER_4 [ 6 ])
+    (value "Just opened her throat and swallowed a goat!"))
+  (set
+    (target PLACEHOLDER_3 [ 7 ])
+    (value "cow"))
+  (set
+    (target PLACEHOLDER_4 [ 7 ])
+    (value "I don't know how she swallowed a cow!"))
+  (set
+    (target PLACEHOLDER_3 [ 8 ])
+    (value "horse"))
+  (set
+    (target PLACEHOLDER_4 [ 8 ])
+    (value "She's dead, of course!"))
+  (set
+    (target PLACEHOLDER_5)
+    (value))
+  (for /l (loop_variable PLACEHOLDER_6)
+    (items
+      (item
+        (expand PLACEHOLDER_1))
+      (item "1")
+      (item
+        (expand PLACEHOLDER_2)))
+    (block
+      (call (label_name PLACEHOLDER_7)
+        (argument
+          (loop_reference (loop_variable PLACEHOLDER_6))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_5)))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_7))
+  (set
+    (target PLACEHOLDER_8)
+    (value %1))
+  (set
+    (target PLACEHOLDER_9)
+    (value
+      (expand_delayed PLACEHOLDER_3 [
+        (expand PLACEHOLDER_8) ])))
+  (set
+    (target PLACEHOLDER_10)
+    (value
+      (expand_delayed PLACEHOLDER_4 [
+        (expand PLACEHOLDER_8) ])))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_9) "\"") ==
+      (operand "\"horse\""))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand_delayed PLACEHOLDER_5) "I know an old lady who swallowed a "
+          (expand_delayed PLACEHOLDER_9) ".^\n\n"
+          (expand_delayed PLACEHOLDER_10) "^\n\n^\n\n"))
+      (goto :eof)))
+  (set
+    (target PLACEHOLDER_11)
+    (value "I know an old lady who swallowed a "
+      (expand_delayed PLACEHOLDER_9) ".^\n\n"))
+  (if not
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_10) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_11)
+        (value
+          (expand_delayed PLACEHOLDER_11)
+          (expand_delayed PLACEHOLDER_10) "^\n\n"))))
+  (for /l (loop_variable PLACEHOLDER_12)
+    (items
+      (item
+        (expand PLACEHOLDER_8))
+      (item "-1")
+      (item "2"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) =
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_12))) - 1)
+      (set
+        (target PLACEHOLDER_14)
+        (value
+          (expand_delayed PLACEHOLDER_3 [
+            (loop_reference (loop_variable PLACEHOLDER_12)) ])))
+      (set
+        (target PLACEHOLDER_15)
+        (value
+          (expand_delayed PLACEHOLDER_3 [) "prevIndex"
+          (expand_delayed ])))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_14) "\"") ==
+          (operand "\"spider\""))
+        (block
+          (set
+            (target PLACEHOLDER_11)
+            (value
+              (expand_delayed PLACEHOLDER_11) "She swallowed the "
+              (expand_delayed PLACEHOLDER_14) " to catch the "
+              (expand_delayed PLACEHOLDER_15) ".^\n\n")))
+        (else
+          (if
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_15) "\"") ==
+              (operand "\"spider\""))
+            (block
+              (set
+                (target PLACEHOLDER_11)
+                (value
+                  (expand_delayed PLACEHOLDER_11) "She swallowed the "
+                  (expand_delayed PLACEHOLDER_14) " to catch the "
+                  (expand_delayed PLACEHOLDER_15) " that wriggled and jiggled and tickled inside her.^\n\n")))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_11)
+                  (value
+                    (expand_delayed PLACEHOLDER_11) "She swallowed the "
+                    (expand_delayed PLACEHOLDER_14) " to catch the "
+                    (expand_delayed PLACEHOLDER_15) ".^\n\n")))))))))
+  (set
+    (target PLACEHOLDER_11)
+    (value
+      (expand_delayed PLACEHOLDER_11) "I don't know why she swallowed the fly. Perhaps she'll die.^\n\n^\n\n"))
+  (set
+    (target PLACEHOLDER_5)
+    (value
+      (expand_delayed PLACEHOLDER_5)
+      (expand_delayed PLACEHOLDER_11)))
+  (goto :eof))

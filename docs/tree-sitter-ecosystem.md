@@ -8,8 +8,8 @@ All data was pulled on 2026-11-26 through the GitHub API (read only), apart from
 
 | Rating | Tracks |
 |---|---|
-| Active | 67 |
-| Slow but alive | 18 |
+| Active | 68 |
+| Slow but alive | 17 |
 | Stale | 0 |
 | None | 0 |
 
@@ -56,7 +56,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 | awk | konomanoasa/tree-sitter-awk | individual | 0 | 2026-11-04 | 23 | 15 | not checked | no | Active | 98.9% (92/93) | MIT. Fails only on the regex `/^[-+*/]$/`. Alternative: Beaglefoot/tree-sitter-awk (26 stars, last commit 2024-11-02, ABI 14, in nvim-treesitter, Helix and Zed), 94.6% (88/93). It fails on regex literals with `/` or `[` inside a bracket expression, and on a bare `length < 10 { ... }` pattern. |
 | ballerina | exercism/tree-sitter-ballerina (9d1468b6d19e) | Exercism org | 0 | 2026-11-26 | 2 | 15 | no | no | Active | not measured | Standalone repo with only a `main` branch. No `queries/highlights.scm`. |
 | bash | exercism/tree-sitter-bash (b8b2d323be65) | Exercism org | 0 | 2026-11-28 | 17 | 15 | yes | yes (unstable) | Active | 100.0% (379/379) golden, has_error | Standalone repo with only a `main` branch. |
-| batch | wharflab/tree-sitter-batch | community org | 15 | 2026-07-22 | 76 | 14 | yes | no | Slow but alive | 87% (20/23) | Half of the commits in the last 12 months are by renovate[bot]. One human maintainer. 11 open PRs. Not in nvim-treesitter. Alternative: davidevofficial/tree-sitter-batch (2 stars, last commit 2025-02-21). Fails on `set^` caret escapes, `!sqrt(n):...` delayed expansion and `if not defined a[%b%]`. |
+| batch | exercism/tree-sitter-batch (c1c66479e3cc) | Exercism org | 0 | 2026-12-07 | 77 | 14 | yes | no | Active | 99.0% (198/200) golden, has_error | Fork of wharflab/tree-sitter-batch (15 stars, last human commit 2026-04-21), which parsed 59.0% (118/200) of the golden solutions. The fork adds the constructs those solutions use, such as a last line with no newline, `set name[%i%]=1`, `set /a` inside a block, and `else` after a `^` line continuation. Of the two files that fail, one uses `if %n% %% 2 EQU 0`, which cmd.exe rejects, and one has a `)` on a line of its own outside any block. Alternatives: davidevofficial/tree-sitter-batch and imDMG/tree-sitter-bat, which parse none of the track's example solutions. |
 | c | tree-sitter/tree-sitter-c | tree-sitter org | 396 | 2026-04-22 | 5 | 15 | yes | yes (unstable), but uses tree-sitter-grammars/tree-sitter-c | Slow but alive | 99% (152/154) | Official repo had 5 commits in the last 12 months, all by one person (clason). nvim-treesitter main now points to the tree-sitter-grammars fork, which is 2 commits ahead. Alternative: tree-sitter-grammars/tree-sitter-c (fork of the official repo, 2 commits ahead, used by nvim-treesitter main). The two failures are a macro used as a `for` header and `#undef` after a backslash-continued macro. Missing syntax: `_BitInt`, C23 enum underlying types, `_Thread_local` and `case a ... b:`. |
 | cairo | starkware-libs/tree-sitter-cairo | company org | 10 | 2026-07-23 | 5 | 15 | not checked | no (nvim-treesitter uses the older fork) | Active | 100% (91/91) | Apache-2.0. Owned by StarkWare, which maintains Cairo. Used by Helix and Zed. Alternatives: tree-sitter-grammars/tree-sitter-cairo (3 stars, last commit 2024-04-27, ABI 14, in nvim-treesitter) and JoranHonig/tree-sitter-cairo (16 stars, 2022). Both parse 4.4% (4/91) because they predate Cairo 2 syntax (`pub`, `+Drop<T>`, `array!`). The tree-sitter-grammars repo is a fork whose original (archseer/tree-sitter-cairo) no longer resolves. |
 | cfml | cfmleditor/tree-sitter-cfml | community org | 13 | 2026-10-31 | 534 | gen (CLI 0.27.0) | no | no | Active | not measured | Very active (329 commits in 6 months), but many recent commits are authored by an account called "claude". No committed parser.c (it needs `tree-sitter generate`), so ABI follows the CLI (0.27 in package.json). No queries folder found. Not in nvim-treesitter. |
@@ -182,7 +182,7 @@ Other risks:
 
 - Three grammars have many recent commits authored by an account named "claude" (cfml, perl5 and emacs-lisp). Their activity numbers are high, and the grammar may change a lot between pins.
 - Two grammars are generic and do not match the track: sqlite (general SQL) and delphi (Pascal). A tree-sitter grammar for these tracks will parse more than the track teaches, or fail on the track's dialect.
-- Few grammars belong to the language's own organisation. Of the 85 repos, 45 belong to the Exercism org, 14 to individuals, 15 to the tree-sitter or tree-sitter-grammars orgs, 5 to community orgs, 4 to a language org (elixir-lang, gleam-lang, rescript-lang, red) and 2 to a company.
+- Few grammars belong to the language's own organisation. Of the 85 repos, 46 belong to the Exercism org, 14 to individuals, 15 to the tree-sitter or tree-sitter-grammars orgs, 4 to community orgs, 4 to a language org (elixir-lang, gleam-lang, rescript-lang, red) and 2 to a company.
 - 12 of the 85 grammars have no `queries/highlights.scm`. Rosetta's tree-sitter prototype relies on each grammar's own `highlights.scm` and `locals.scm`, so these tracks need their queries written.
 - Release tags are rare, so Rosetta pins every grammar to a commit.
 

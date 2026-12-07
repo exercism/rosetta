@@ -1,0 +1,3 @@
+(program
+  (command echo
+    (text "\"\u00A1Hola, ,mundo!\"")))

@@ -1,0 +1,56 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) lss
+      (operand "1"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) gtr
+      (operand "31"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_1) - 1)
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 1)
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "1")
+      (item "1")
+      (item
+        (expand_delayed PLACEHOLDER_4)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) *= 2)))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text "square must be between 1 and 31"))
+  (exit /b "1")
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

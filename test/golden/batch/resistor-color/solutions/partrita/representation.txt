@@ -1,0 +1,235 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3 [ 0 ])
+    (value "black"))
+  (set
+    (target PLACEHOLDER_3 [ 1 ])
+    (value "brown"))
+  (set
+    (target PLACEHOLDER_3 [ 2 ])
+    (value "red"))
+  (set
+    (target PLACEHOLDER_3 [ 3 ])
+    (value "orange"))
+  (set
+    (target PLACEHOLDER_3 [ 4 ])
+    (value "yellow"))
+  (set
+    (target PLACEHOLDER_3 [ 5 ])
+    (value "green"))
+  (set
+    (target PLACEHOLDER_3 [ 6 ])
+    (value "blue"))
+  (set
+    (target PLACEHOLDER_3 [ 7 ])
+    (value "violet"))
+  (set
+    (target PLACEHOLDER_3 [ 8 ])
+    (value "grey"))
+  (set
+    (target PLACEHOLDER_3 [ 9 ])
+    (value "white"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_5 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_6 ])
+    (value "1"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_7 ])
+    (value "2"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_8 ])
+    (value "3"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_9 ])
+    (value "4"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_10 ])
+    (value "5"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_11 ])
+    (value "6"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_12 ])
+    (value "7"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_13 ])
+    (value "8"))
+  (set
+    (target PLACEHOLDER_4 [ PLACEHOLDER_14 ])
+    (value "9"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"help\""))
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"/?\""))
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"--help\""))
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (for (loop_variable PLACEHOLDER_16)
+    (items
+      (item "A")
+      (item "B")
+      (item "C")
+      (item "D")
+      (item "E")
+      (item "F")
+      (item "G")
+      (item "H")
+      (item "I")
+      (item "J")
+      (item "K")
+      (item "L")
+      (item "M")
+      (item "N")
+      (item "O")
+      (item "P")
+      (item "Q")
+      (item "R")
+      (item "S")
+      (item "T")
+      (item "U")
+      (item "V")
+      (item "W")
+      (item "X")
+      (item "Y")
+      (item "Z"))
+    (block
+      (call
+        (command set
+          (argument "\"colorCode=%colorCode:"
+            (loop_reference (loop_variable PLACEHOLDER_16)) "="
+            (loop_reference (loop_variable PLACEHOLDER_16)) "%\"")))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"list\""))
+    (block
+      (goto (label_name PLACEHOLDER_17))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"colors\""))
+    (block
+      (goto (label_name PLACEHOLDER_17))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"all\""))
+    (block
+      (goto (label_name PLACEHOLDER_17))))
+  (set
+    (target PLACEHOLDER_18)
+    (value
+      (expand_delayed PLACEHOLDER_4 [
+        (expand PLACEHOLDER_1) ])))
+  (if
+    (defined PLACEHOLDER_18)
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_18))))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_2)
+          (value "Invalid color. Use 'help' to see available colors.")))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_17))
+  (command echo
+    (text "Available resistor color codes:"))
+  (command echo.
+    (text))
+  (for /l (loop_variable PLACEHOLDER_16)
+    (items
+      (item "0")
+      (item "1")
+      (item "9"))
+    (block
+      (command echo
+        (text
+          (loop_reference (loop_variable PLACEHOLDER_16)) ": "
+          (expand_delayed PLACEHOLDER_3 [
+            (loop_reference (loop_variable PLACEHOLDER_16)) ])))))
+  (command echo.
+    (text))
+  (command echo
+    (text "Mnemonic: Better Be Right Or Your Great Big Values Go Wrong"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_15))
+  (command echo
+    (text "Resistor Color Code Lookup Tool"))
+  (command echo.
+    (text))
+  (command echo
+    (text "Usage: " %~nx0 " [color_name^|command]"))
+  (command echo.
+    (text))
+  (command echo
+    (text "Commands:"))
+  (command echo
+    (text "help     - Show this help message"))
+  (command echo
+    (text "list     - List all available colors and their values"))
+  (command echo
+    (text "colors   - Same as 'list'"))
+  (command echo
+    (text "all      - Same as 'list'"))
+  (command echo.
+    (text))
+  (command echo
+    (text "Color Names:"))
+  (command echo
+    (text "black, brown, red, orange, yellow, green, blue, violet, grey, white"))
+  (command echo.
+    (text))
+  (command echo
+    (text "Examples:"))
+  (command echo
+    (text %~nx0 " red        - Returns: 2"))
+  (command echo
+    (text %~nx0 " blue       - Returns: 6"))
+  (command echo
+    (text %~nx0 " list       - Shows all colors and values"))
+  (command echo.
+    (text))
+  (command echo
+    (text "Mnemonic to remember: Better Be Right Or Your Great Big Values Go Wrong"))
+  (goto :eof))

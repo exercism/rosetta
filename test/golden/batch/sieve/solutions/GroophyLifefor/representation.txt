@@ -1,0 +1,134 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value))
+  (set
+    (target PLACEHOLDER_2)
+    (value "Y"))
+  (set
+    (target PLACEHOLDER_3)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_4)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_5) = 3 ,
+    (target PLACEHOLDER_6) = 3)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_3)) geq
+      (operand "2"))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand PLACEHOLDER_4) " 2"))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_3)) geq
+      (operand "3"))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand PLACEHOLDER_4) " 3"))))
+  (label (label_name PLACEHOLDER_7))
+  (set_arithmetic
+    (target PLACEHOLDER_5) += 2 ,
+    (target PLACEHOLDER_8) = 0 ,
+    (target PLACEHOLDER_9) = 3)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) lss
+      (operand "8000"))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand PLACEHOLDER_1)
+          (expand PLACEHOLDER_2)))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) gtr
+      (operand "64000000"))
+    (block
+      (exit /b)))
+  (label (label_name PLACEHOLDER_10))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1
+          (modifier ":~"
+            (expand PLACEHOLDER_8) ",1")) "\"") ==
+      (operand "\"N\""))
+    (block
+      (goto (label_name PLACEHOLDER_11))))
+  (set_arithmetic
+    (target PLACEHOLDER_12) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) %
+    (name
+      (expand_delayed PLACEHOLDER_9)))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_12)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "N& goto nextpri"))))
+  (label (label_name PLACEHOLDER_11))
+  (set_arithmetic
+    (target PLACEHOLDER_8) += 1 ,
+    (target PLACEHOLDER_9) += 2)
+  (set_arithmetic
+    (target PLACEHOLDER_13) =
+    (name PLACEHOLDER_9) *
+    (name PLACEHOLDER_9))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) gtr
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (goto (label_name PLACEHOLDER_14))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_13)) gtr
+      (operand
+        (expand PLACEHOLDER_5)))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "Y"))
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand PLACEHOLDER_4) " "
+          (expand PLACEHOLDER_5)))
+      (set_arithmetic
+        (target PLACEHOLDER_6) += 1)
+      (goto (label_name PLACEHOLDER_7))))
+  (goto (label_name PLACEHOLDER_10))
+  (label (label_name PLACEHOLDER_14))
+  (if
+    (defined PLACEHOLDER_4)
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand PLACEHOLDER_4
+            (modifier ":~1"))))
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_4))))))

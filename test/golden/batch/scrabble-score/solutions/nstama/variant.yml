@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ScrabbleScore.bat
+line: 18
+change: Changes the operator `*` to `/` on line 18 of ScrabbleScore.bat.

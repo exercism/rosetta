@@ -1,0 +1,37 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set_arithmetic
+    (target PLACEHOLDER_1) =
+    (name %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 0)
+  (label (label_name PLACEHOLDER_4))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_1) % 2)
+  (set_arithmetic
+    (target PLACEHOLDER_1) =
+    (name PLACEHOLDER_1) / 2)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) equ
+      (operand "1"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) += 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) gtr
+      (operand "0"))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_3))))

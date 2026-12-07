@@ -1,0 +1,65 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_1) % 3)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name PLACEHOLDER_1) % 5)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_1) % 7)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_4)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2) "Pling"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2) "Plang"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2) "Plong"))))
+  (if not
+    (defined PLACEHOLDER_2)
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_1)))))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0"))

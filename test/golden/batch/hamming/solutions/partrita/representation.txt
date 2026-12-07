@@ -1,0 +1,103 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set
+    (target PLACEHOLDER_4)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "0")
+      (item "1")
+      (item "8192"))
+    (block
+      (if
+        (defined strand1 [
+          (loop_reference (loop_variable PLACEHOLDER_5)) ])
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_4) += 1))
+        (else
+          (block
+            (goto (label_name PLACEHOLDER_6)))))))
+  (label (label_name PLACEHOLDER_6))
+  (set
+    (target PLACEHOLDER_7)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "0")
+      (item "1")
+      (item "8192"))
+    (block
+      (if
+        (defined strand2 [
+          (loop_reference (loop_variable PLACEHOLDER_5)) ])
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_7) += 1))
+        (else
+          (block
+            (goto (label_name PLACEHOLDER_8)))))))
+  (label (label_name PLACEHOLDER_8))
+  (if not
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_4)) equ
+      (operand
+        (expand_delayed PLACEHOLDER_7)))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "Error: Strands must be of equal length.")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_9)
+          (value "0"))
+        (for /l (loop_variable PLACEHOLDER_5)
+          (items
+            (item "0")
+            (item "1")
+            (item
+              (expand_delayed PLACEHOLDER_4))
+            (item "-")
+            (item "1"))
+          (block
+            (set
+              (target PLACEHOLDER_10)
+              (value
+                (expand_delayed strand1
+                  (modifier ":~"
+                    (loop_reference (loop_variable PLACEHOLDER_5)) ",1"))))
+            (set
+              (target PLACEHOLDER_11)
+              (value
+                (expand_delayed strand2
+                  (modifier ":~"
+                    (loop_reference (loop_variable PLACEHOLDER_5)) ",1"))))
+            (if not
+              (compare
+                (operand "\""
+                  (expand_delayed PLACEHOLDER_10) "\"") ==
+                (operand "\""
+                  (expand_delayed PLACEHOLDER_11) "\""))
+              (block
+                (set_arithmetic
+                  (target PLACEHOLDER_9) += 1)))))
+        (set
+          (target PLACEHOLDER_3)
+          (value
+            (expand_delayed PLACEHOLDER_9))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

@@ -1,0 +1,74 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (for /l (loop_variable PLACEHOLDER_3)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_4 [
+          (loop_reference (loop_variable PLACEHOLDER_3)) ])
+        (value "1"))))
+  (for /l (loop_variable PLACEHOLDER_3)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4 [
+              (loop_reference (loop_variable PLACEHOLDER_3)) ])) equ
+          (operand "1"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_5) =
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_3))) * 2)
+          (for /l (loop_variable PLACEHOLDER_6)
+            (items
+              (item
+                (expand_delayed PLACEHOLDER_5))
+              (item
+                (loop_reference (loop_variable PLACEHOLDER_3)))
+              (item
+                (expand PLACEHOLDER_1)))
+            (block
+              (set
+                (target PLACEHOLDER_4 [
+                  (loop_reference (loop_variable PLACEHOLDER_6)) ])
+                (value "0"))))))))
+  (for /l (loop_variable PLACEHOLDER_3)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4 [
+              (loop_reference (loop_variable PLACEHOLDER_3)) ])) equ
+          (operand "1"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value
+              (expand_delayed PLACEHOLDER_2) " "
+              (loop_reference (loop_variable PLACEHOLDER_3))))
+          (command echo
+            (text
+              (expand_delayed PLACEHOLDER_2))))))))

@@ -1,0 +1,24 @@
+(program
+  (quiet
+    (echo off))
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "you"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") equ
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "you"))))
+  (command echo
+    (text "One for "
+      (expand PLACEHOLDER_1) ", one for me.")))

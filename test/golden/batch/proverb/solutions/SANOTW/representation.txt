@@ -1,0 +1,103 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (if
+    (compare
+      (operand "\"" %~1 "\"") equ
+      (operand "\"\""))
+    (block
+      (exit /b "0")))
+  (for /f
+    (argument "\"tokens=1\"") (loop_variable PLACEHOLDER_4)
+    (items
+      (item "\""
+        (expand PLACEHOLDER_1) "\""))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_4))))))
+  (set
+    (target PLACEHOLDER_6)
+    (value "And all for the want of a "
+      (expand PLACEHOLDER_5) "."))
+  (for (loop_variable PLACEHOLDER_4)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) += 1)
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_3)) geq
+          (operand "2"))
+        (block
+          (goto (label_name PLACEHOLDER_7))))))
+  (goto (label_name PLACEHOLDER_8))
+  (label (label_name PLACEHOLDER_7))
+  (set
+    (target PLACEHOLDER_9)
+    (value))
+  (for (loop_variable PLACEHOLDER_10)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (if
+        (defined PLACEHOLDER_9)
+        (block
+          (if not
+            (defined PLACEHOLDER_2)
+            (block
+              (set
+                (target PLACEHOLDER_2)
+                (value "For want of a "
+                  (expand_delayed PLACEHOLDER_9) " the "
+                  (loop_reference (loop_variable PLACEHOLDER_10)) " was lost.")))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_2)
+                  (value
+                    (expand_delayed PLACEHOLDER_2) "\\nFor want of a "
+                    (expand_delayed PLACEHOLDER_9) " the "
+                    (loop_reference (loop_variable PLACEHOLDER_10)) " was lost.")))))))
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_10))))))
+  (label (label_name PLACEHOLDER_11))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_2) "\\n"
+      (expand PLACEHOLDER_6)))
+  (goto (label_name PLACEHOLDER_12))
+  (label (label_name PLACEHOLDER_8))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_3)) geq
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand PLACEHOLDER_6)))))
+  (label (label_name PLACEHOLDER_12))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2)))
+  (exit /b "0"))

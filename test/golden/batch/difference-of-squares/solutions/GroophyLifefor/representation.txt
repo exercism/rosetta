@@ -1,0 +1,47 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 0)
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 0)
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "1")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) +=
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_4))))
+      (set_arithmetic
+        (target PLACEHOLDER_5) =
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_4))) *
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_4))))
+      (set_arithmetic
+        (target PLACEHOLDER_3) +=
+        (name
+          (expand_delayed PLACEHOLDER_5)))))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) *
+    (name
+      (expand_delayed PLACEHOLDER_2)))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand_delayed PLACEHOLDER_6)) -
+    (name
+      (expand_delayed PLACEHOLDER_3)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_7))))

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: DifferenceOfSquares.bat
+line: 36
+change: Changes the operator `/` to `*` on line 36 of DifferenceOfSquares.bat.

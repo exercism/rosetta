@@ -1,0 +1,115 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 0)
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand "0"))
+    (block
+      (command echo
+        (text "there is no zeroth prime"))
+      (exit /b "0")))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "1")
+      (item "1")
+      (item "10001"))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_4))))
+      (and
+        (redirect_stmt
+          (redirection 2> nul)
+          (set_arithmetic 1 / "("
+            (name
+              (expand_delayed PLACEHOLDER_5)) % 2 ")"))
+        (block
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_5)) neq
+              (operand "1"))
+            (block
+              (set
+                (target PLACEHOLDER_6)
+                (value "true"))
+              (for (loop_variable PLACEHOLDER_7)
+                (items
+                  (item
+                    (expand_delayed PLACEHOLDER_3)))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_8) =
+                    (name
+                      (expand_delayed PLACEHOLDER_5)) %
+                    (name
+                      (loop_reference (loop_variable PLACEHOLDER_7))))
+                  (if
+                    (compare
+                      (operand
+                        (expand_delayed PLACEHOLDER_8)) equ
+                      (operand "0"))
+                    (block
+                      (set
+                        (target PLACEHOLDER_6)
+                        (value "false"))))))
+              (if
+                (compare
+                  (operand
+                    (expand_delayed PLACEHOLDER_6)) equ
+                  (operand "true"))
+                (block
+                  (set
+                    (target PLACEHOLDER_3)
+                    (value
+                      (expand_delayed PLACEHOLDER_3) " "
+                      (expand_delayed PLACEHOLDER_5)))
+                  (set_arithmetic
+                    (target PLACEHOLDER_2) += 1)
+                  (if
+                    (compare
+                      (operand
+                        (expand_delayed PLACEHOLDER_2)) equ
+                      (operand
+                        (expand PLACEHOLDER_1)))
+                    (block
+                      (command echo
+                        (text
+                          (expand_delayed PLACEHOLDER_5)))
+                      (exit /b "0")))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_5)) equ
+          (operand "2"))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value
+              (expand_delayed PLACEHOLDER_3) " "
+              (expand_delayed PLACEHOLDER_5)))
+          (set_arithmetic
+            (target PLACEHOLDER_2) += 1)
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_2)) equ
+              (operand
+                (expand PLACEHOLDER_1)))
+            (block
+              (command echo
+                (text
+                  (expand_delayed PLACEHOLDER_5)))
+              (exit /b "0"))))))))

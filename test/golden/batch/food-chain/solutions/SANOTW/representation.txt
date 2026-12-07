@@ -1,0 +1,204 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (if
+    (compare
+      (operand "\"" %~1 "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "[ Missing Start Verse ]"))))
+  (if
+    (compare
+      (operand "\"" %~2 "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "[ Missing End Verse ]"))))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item
+        (expand PLACEHOLDER_1))
+      (item "1")
+      (item
+        (expand PLACEHOLDER_2)))
+    (block
+      (call (label_name PLACEHOLDER_5)
+        (argument
+          (loop_reference (loop_variable PLACEHOLDER_4))))
+      (command echo.
+        (text))))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_5))
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_6)
+    (value "fly"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "spider"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "bird"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "cat"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "dog"))
+  (set
+    (target PLACEHOLDER_11)
+    (value "goat"))
+  (set
+    (target PLACEHOLDER_12)
+    (value "cow"))
+  (set
+    (target PLACEHOLDER_13)
+    (value "horse"))
+  (set
+    (target PLACEHOLDER_14)
+    (value "spider that wriggled and jiggled and tickled inside her"))
+  (call (label_name PLACEHOLDER_15)
+    (argument "%o"
+      (expand PLACEHOLDER_1) "%"))
+  (if
+    (compare
+      (operand %~1) ==
+      (operand "1"))
+    (block
+      (goto (label_name PLACEHOLDER_16))))
+  (if
+    (compare
+      (operand %~1) ==
+      (operand "8"))
+    (block
+      (goto (label_name PLACEHOLDER_16))))
+  (call (label_name PLACEHOLDER_17)
+    (argument
+      (expand PLACEHOLDER_1)))
+  (call (label_name PLACEHOLDER_18)
+    (argument
+      (expand PLACEHOLDER_1)))
+  (goto (label_name PLACEHOLDER_16))
+  (label (label_name PLACEHOLDER_15))
+  (command echo
+    (text "I know an old lady who swallowed a " %~1 "."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_17))
+  (if
+    (compare
+      (operand %~1) equ
+      (operand "1"))
+    (block
+      (goto :eof)))
+  (or
+    (redirect_stmt
+      (goto "s" %~1)
+      (redirection 2> nul))
+    (block
+      (command echo
+        (text "Second line setter error."))))
+  (label (label_name PLACEHOLDER_19))
+  (command echo
+    (text "It wriggled and jiggled and tickled inside her."))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_20))
+  (command echo
+    (text "How absurd to swallow a bird!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_21))
+  (command echo
+    (text "Imagine that, to swallow a cat!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_22))
+  (command echo
+    (text "What a hog, to swallow a dog!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_23))
+  (command echo
+    (text "Just opened her throat and swallowed a goat!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_24))
+  (command echo
+    (text "I don't know how she swallowed a cow!"))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_25))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_18))
+  (set
+    (target PLACEHOLDER_26)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_27)
+    (value "1"))
+  (label (label_name PLACEHOLDER_28))
+  (set_arithmetic
+    (target PLACEHOLDER_29) =
+    (name
+      (expand_delayed PLACEHOLDER_26)) - 1)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_29)) equ
+      (operand "2"))
+    (block
+      (command echo
+        (text "She swallowed the "
+          (expand_delayed o
+            (expand PLACEHOLDER_26)) " to catch the spider that wriggled and jiggled and tickled inside her.")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_29)) geq
+          (operand
+            (expand PLACEHOLDER_27)))
+        (block
+          (command echo
+            (text "She swallowed the "
+              (expand_delayed o
+                (expand PLACEHOLDER_26)) " to catch the "
+              (expand_delayed o
+                (expand PLACEHOLDER_29)) "."))))))
+  (set_arithmetic
+    (target PLACEHOLDER_26) -= 1)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_26)) geq
+      (operand
+        (expand PLACEHOLDER_27)))
+    (block
+      (goto (label_name PLACEHOLDER_28))))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_16))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) ==
+      (operand "8"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "She's dead, of course!")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_3)
+          (value "I don't know why she swallowed the fly. Perhaps she'll die.")))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3)))
+  (goto :eof))

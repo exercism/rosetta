@@ -1,0 +1,72 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_1)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) = 0)
+  (label (label_name PLACEHOLDER_6))
+  (if
+    (defined PLACEHOLDER_4)
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~1"))))
+      (set_arithmetic
+        (target PLACEHOLDER_5) += 1)
+      (goto (label_name PLACEHOLDER_6))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) leq
+      (operand "0"))
+    (block
+      (command echo
+        (text "Error: number must be positive"))
+      (exit /b "1")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) gtr
+      (operand
+        (expand PLACEHOLDER_5)))
+    (block
+      (command echo
+        (text "Error: slice length is greater than the input string length"))
+      (exit /b "1")))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name PLACEHOLDER_5) -
+    (name PLACEHOLDER_2))
+  (for /l (loop_variable PLACEHOLDER_8)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_7)))
+    (block
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_8)) ","
+              (expand PLACEHOLDER_2)))))
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_9)))))
+  (command pause))

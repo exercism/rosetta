@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Series.bat
+line: 27
+change: Changes the operator `GTR` to `GEQ` on line 27 of Series.bat.

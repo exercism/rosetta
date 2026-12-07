@@ -1,0 +1,127 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value
+      (expand PLACEHOLDER_3
+        (modifier ":~6,10"))))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand PLACEHOLDER_1)) % 4)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand PLACEHOLDER_1)) % 100)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand PLACEHOLDER_1)) % 400)
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_4) "\"") equ
+      (operand "\"0\""))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand PLACEHOLDER_5) "\"") equ
+          (operand "\"0\""))
+        (block
+          (if
+            (compare
+              (operand "\""
+                (expand PLACEHOLDER_6) "\"") equ
+              (operand "\"0\""))
+            (block
+              (goto (label_name PLACEHOLDER_7))))
+          (goto (label_name PLACEHOLDER_8))))
+      (goto (label_name PLACEHOLDER_7))))
+  (label (label_name PLACEHOLDER_9))
+  (goto (label_name PLACEHOLDER_10))
+  (label (label_name PLACEHOLDER_8))
+  (set
+    (target PLACEHOLDER_11)
+    (value "a leap year as it's not divisible by 400."))
+  (label (label_name PLACEHOLDER_10))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "is not"))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) gtr
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "will not be"))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) lss
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "was not"))))
+  (goto (label_name PLACEHOLDER_13))
+  (label (label_name PLACEHOLDER_7))
+  (set
+    (target PLACEHOLDER_11)
+    (value "a leap year^!"))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "is"))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) gtr
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "will be"))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) lss
+      (operand
+        (expand PLACEHOLDER_3)))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "was"))))
+  (goto (label_name PLACEHOLDER_13))
+  (label (label_name PLACEHOLDER_13))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_1) " "
+      (expand_delayed PLACEHOLDER_12) " "
+      (expand_delayed PLACEHOLDER_11))))

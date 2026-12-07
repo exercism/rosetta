@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Acronym.bat
+line: 47
+change: Changes the operator `NEQ` to `EQU` on line 47 of Acronym.bat.

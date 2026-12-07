@@ -1,0 +1,118 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (call (label_name PLACEHOLDER_3)
+    (argument "numbersLen")
+    (argument "numbers"))
+  (for /f
+    (argument "\"delims=\"") (loop_variable PLACEHOLDER_4)
+    (items
+      (item "'cmd")
+      (item "/D")
+      (item "/U")
+      (item "/C")
+      (item "echo")
+      (item
+        (expand PLACEHOLDER_1) "^|")
+      (item "find")
+      (item "/V")
+      (item "\"\"'"))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value "1"))
+      (for /l (loop_variable PLACEHOLDER_6)
+        (items
+          (item "1")
+          (item "1")
+          (item
+            (expand_delayed numberslen)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_5) *=
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_4))))))
+      (set_arithmetic
+        (target PLACEHOLDER_2) +=
+        (name
+          (expand_delayed PLACEHOLDER_5)))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand
+        (expand PLACEHOLDER_2)))
+    (block
+      (command echo
+        (text "true")))
+    (else
+      (block
+        (command echo
+          (text "false")))))
+  (label (label_name PLACEHOLDER_3))
+  (block
+    (setlocal enabledelayedexpansion)
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed %~2))))
+    (if
+      (defined PLACEHOLDER_7)
+      (block
+        (set
+          (target PLACEHOLDER_8)
+          (value "1"))
+        (for (loop_variable PLACEHOLDER_9)
+          (items
+            (item "4096")
+            (item "2048")
+            (item "1024")
+            (item "512")
+            (item "256")
+            (item "128")
+            (item "64")
+            (item "32")
+            (item "16")
+            (item "8")
+            (item "4")
+            (item "2")
+            (item "1"))
+          (block
+            (if
+              (compare
+                (operand "\""
+                  (expand_delayed PLACEHOLDER_7
+                    (modifier ":~"
+                      (loop_reference (loop_variable PLACEHOLDER_9)) ",1")) "\"") neq
+                (operand "\"\""))
+              (block
+                (set_arithmetic
+                  (target PLACEHOLDER_8) +=
+                  (name
+                    (loop_reference (loop_variable PLACEHOLDER_9))))
+                (set
+                  (target PLACEHOLDER_7)
+                  (value
+                    (expand_delayed PLACEHOLDER_7
+                      (modifier ":~"
+                        (loop_reference (loop_variable PLACEHOLDER_9)))))))))))
+      (else
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "0"))))))
+  (block
+    (endlocal)
+    (set
+      (target %~1)
+      (value
+        (expand PLACEHOLDER_8)))
+    (exit /b)))

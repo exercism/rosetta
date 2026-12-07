@@ -1,0 +1,45 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "3"))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item "Pling")
+      (item "Plang")
+      (item "Plong"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_4) =
+        (name
+          (expand_delayed PLACEHOLDER_1)) %
+        (name
+          (expand_delayed PLACEHOLDER_2)))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4)) ==
+          (operand "0"))
+        (block
+          (set
+            (target PLACEHOLDER_5)
+            (value
+              (expand_delayed PLACEHOLDER_5)
+              (loop_reference (loop_variable PLACEHOLDER_3))))))
+      (set_arithmetic
+        (target PLACEHOLDER_2) += 2)))
+  (if not
+    (defined PLACEHOLDER_5)
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand PLACEHOLDER_1)))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_5))))

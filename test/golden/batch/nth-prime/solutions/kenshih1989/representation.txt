@@ -1,0 +1,102 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 0)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 1)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) equ
+      (operand "0"))
+    (block
+      (command echo
+        (text "there is no zeroth prime"))
+      (exit /b "0")))
+  (label (label_name PLACEHOLDER_5))
+  (set_arithmetic
+    (target PLACEHOLDER_4) += 1)
+  (call (label_name PLACEHOLDER_6)
+    (argument
+      (expand PLACEHOLDER_4))
+    (argument "result"))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) equ
+      (operand "1"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) += 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_3)) lss
+      (operand
+        (expand_delayed PLACEHOLDER_1)))
+    (block
+      (goto (label_name PLACEHOLDER_5))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_3)) equ
+      (operand
+        (expand_delayed PLACEHOLDER_1)))
+    (block
+      (command echo
+        (text
+          (expand PLACEHOLDER_4)))))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_6))
+  (set
+    (target PLACEHOLDER_7)
+    (value %1))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) lss
+      (operand "2"))
+    (block
+      (set
+        (target %2)
+        (value "0"))
+      (exit /b)))
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name PLACEHOLDER_7))
+  (set_arithmetic
+    (target PLACEHOLDER_8) /= 2)
+  (for /l (loop_variable PLACEHOLDER_9)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand_delayed PLACEHOLDER_8)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_10) =
+        (name PLACEHOLDER_7) %
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_9))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_10)) ==
+          (operand "0"))
+        (block
+          (set
+            (target %2)
+            (value "0"))
+          (exit /b)))))
+  (set
+    (target %2)
+    (value "1"))
+  (exit /b))

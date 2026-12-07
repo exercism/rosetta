@@ -1,0 +1,73 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (for (loop_variable PLACEHOLDER_2)
+        (items
+          (item "black")
+          (item "brown")
+          (item "red")
+          (item "orange")
+          (item "yellow")
+          (item "green")
+          (item "blue")
+          (item "violet")
+          (item "gray")
+          (item "white"))
+        (block
+          (command echo
+            (text
+              (loop_reference
+                (modifier "~") (loop_variable PLACEHOLDER_2))))))
+      (exit /b "1")))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_4 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_5 ])
+    (value "1"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_6 ])
+    (value "2"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_7 ])
+    (value "3"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_8 ])
+    (value "4"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_9 ])
+    (value "5"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_10 ])
+    (value "6"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_11 ])
+    (value "7"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_12 ])
+    (value "8"))
+  (set
+    (target PLACEHOLDER_3 [ PLACEHOLDER_13 ])
+    (value "9"))
+  (if not
+    (defined PLACEHOLDER_3 [
+      (expand PLACEHOLDER_1) ])
+    (block
+      (command echo
+        (text "invalid color"))
+      (exit /b "1")))
+  (set
+    (target PLACEHOLDER_14)
+    (value
+      (expand_delayed PLACEHOLDER_3 [
+        (expand PLACEHOLDER_1) ])))
+  (command echo
+    (text
+      (expand PLACEHOLDER_14))))

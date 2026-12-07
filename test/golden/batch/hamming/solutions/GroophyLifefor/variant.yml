@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Hamming.bat
+line: 7
+change: Changes the operator `NEQ` to `EQU` on line 7 of Hamming.bat.

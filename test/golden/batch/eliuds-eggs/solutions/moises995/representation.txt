@@ -1,0 +1,203 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (command chcp
+    (argument "65001"))
+  (label (label_name PLACEHOLDER_1))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_2)
+    (value "Bienvenido, introduzca un n\u00FAmero:"))
+  (if not
+    (defined PLACEHOLDER_2)
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (pipe
+    (command echo
+      (text
+        (expand PLACEHOLDER_2)))
+    (redirect_stmt
+      (command findstr /x /r
+        (argument "\"^[0-9]*$\""))
+      (redirection > nul)))
+  (if
+    (errorlevel "1")
+    (block
+      (and
+        (and
+          (command echo
+            (text "Introduzca un n\u00FAmero v\u00E1lido"))
+          (command pause))
+        (goto (label_name PLACEHOLDER_1)))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) gtr
+      (operand "2147483646"))
+    (block
+      (and
+        (and
+          (and
+            (command echo
+              (text "Numero demasiado grande. El limite para el CMD es 2147483647"))
+            (command echo
+              (text "Vuelva a intentarlo")))
+          (command pause))
+        (goto (label_name PLACEHOLDER_1)))))
+  (label (label_name PLACEHOLDER_3))
+  (command cls)
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_2)))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "0")
+      (item "1")
+      (item "32"))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4)) gtr
+          (operand "0"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_6) =
+            (name
+              (expand_delayed PLACEHOLDER_4)) % 2)
+          (set_arithmetic
+            (target PLACEHOLDER_4) /= 2)
+          (set
+            (target PLACEHOLDER_3)
+            (value
+              (expand_delayed PLACEHOLDER_6)
+              (expand_delayed PLACEHOLDER_3)))))))
+  (command echo
+    (text "Tu n\u00FAmero decimal en binario es: "
+      (expand_delayed PLACEHOLDER_3)))
+  (command echo
+    (text "Pulse una tecla para continuar"))
+  (redirect_stmt
+    (command pause)
+    (redirection > nul))
+  (label (label_name PLACEHOLDER_7))
+  (set
+    (target PLACEHOLDER_8)
+    (value
+      (expand_delayed PLACEHOLDER_3)))
+  (set
+    (target PLACEHOLDER_7)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_9)
+    (items
+      (item "0")
+      (item "1")
+      (item "32"))
+    (block
+      (set
+        (target PLACEHOLDER_10)
+        (value
+          (expand_delayed PLACEHOLDER_8
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_9)) ",1"))))
+      (if not
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_10) "\"") ==
+          (operand "\"\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_7) += 1)))))
+  (label (label_name PLACEHOLDER_11))
+  (set
+    (target PLACEHOLDER_12)
+    (value
+      (expand_delayed PLACEHOLDER_3)))
+  (set
+    (target PLACEHOLDER_11)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_13)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand_delayed PLACEHOLDER_7) "-1"))
+    (block
+      (set
+        (target PLACEHOLDER_14)
+        (value
+          (expand_delayed PLACEHOLDER_12
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_13)) ",1"))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_14)) ==
+          (operand "1"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_11) += 1)))))
+  (command echo
+    (text "El n\u00FAmero de huevos en la granja es "
+      (expand_delayed PLACEHOLDER_11)))
+  (command pause)
+  (label (label_name PLACEHOLDER_15))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_15)
+    (value "\u00BFQuiere volver a intentarlo?(Si/No):"))
+  (if not
+    (defined PLACEHOLDER_15)
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_15)) ==
+      (operand "Si"))
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_15)) ==
+      (operand "no"))
+    (block
+      (and
+        (and
+          (and
+            (command echo
+              (text "Gracias por participar"))
+            (command echo
+              (text "Pulse una tecla para salir")))
+          (redirect_stmt
+            (command pause)
+            (redirection > nul)))
+        (exit))))
+  (pipe
+    (command echo
+      (text
+        (expand PLACEHOLDER_15)))
+    (redirect_stmt
+      (command findstr /r /x /i
+        (argument "\"Si No\""))
+      (redirection > nul)))
+  (if
+    (errorlevel "1")
+    (block
+      (and
+        (and
+          (and
+            (command echo
+              (text "Por favor, introduzca una respuesta v\u00E1lida"))
+            (command echo
+              (text "Pulse una tecla para volver a intentarlo")))
+          (redirect_stmt
+            (command pause)
+            (redirection > nul)))
+        (goto (label_name PLACEHOLDER_15))))))

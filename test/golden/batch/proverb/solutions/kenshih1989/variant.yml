@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Proverb.bat
+line: 36
+change: Changes the operator `GTR` to `GEQ` on line 36 of Proverb.bat.

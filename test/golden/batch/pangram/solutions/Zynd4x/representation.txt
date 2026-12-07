@@ -1,0 +1,13 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "The quick brown fox jumps over the lazy dog"))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

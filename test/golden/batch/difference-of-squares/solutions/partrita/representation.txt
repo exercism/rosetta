@@ -1,0 +1,59 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand PLACEHOLDER_1)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand PLACEHOLDER_1)) *
+    (name
+      (expand_delayed PLACEHOLDER_3)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) / 2)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) *
+    (name
+      (expand_delayed PLACEHOLDER_5)))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand PLACEHOLDER_1)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_8) = 2 *
+    (name
+      (expand PLACEHOLDER_1)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_9) =
+    (name
+      (expand PLACEHOLDER_1)) *
+    (name
+      (expand_delayed PLACEHOLDER_7)) *
+    (name
+      (expand_delayed PLACEHOLDER_8)))
+  (set_arithmetic
+    (target PLACEHOLDER_10) =
+    (name
+      (expand_delayed PLACEHOLDER_9)) / 6)
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand_delayed PLACEHOLDER_6)) -
+    (name
+      (expand_delayed PLACEHOLDER_10)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

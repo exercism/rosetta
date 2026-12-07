@@ -1,0 +1,77 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (then
+    (set
+      (target PLACEHOLDER_1)
+      (value %~1))
+    (set_arithmetic
+      (target PLACEHOLDER_2) =
+      (name PLACEHOLDER_1)))
+  (then
+    (if
+      (compare
+        (operand
+          (expand PLACEHOLDER_2)) lss
+        (operand "0"))
+      (block
+        (set
+          (target PLACEHOLDER_3)
+          (value "i"))))
+    (set_arithmetic
+      (target PLACEHOLDER_2) = -
+      (name PLACEHOLDER_2)))
+  (then
+    (if
+      (compare
+        (operand
+          (expand PLACEHOLDER_2)) equ
+        (operand "1"))
+      (block
+        (set_arithmetic
+          (target PLACEHOLDER_4) = 1 ,
+          (target PLACEHOLDER_5) = 1)))
+    (goto (label_name PLACEHOLDER_6)))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_2) / 2 ,
+    (target PLACEHOLDER_5) =
+    (name PLACEHOLDER_2) /
+    (name PLACEHOLDER_4))
+  (label (label_name PLACEHOLDER_6))
+  (set_arithmetic
+    (target PLACEHOLDER_4) = "("
+    (name PLACEHOLDER_4) +
+    (name PLACEHOLDER_5) ")" / 2 ,
+    (target PLACEHOLDER_5) =
+    (name PLACEHOLDER_2) /
+    (name PLACEHOLDER_4))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_4)) gtr
+      (operand
+        (expand PLACEHOLDER_5)))
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name PLACEHOLDER_4) *
+    (name PLACEHOLDER_4))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) equ
+      (operand
+        (expand PLACEHOLDER_2)))
+    (block
+      (command echo
+        (text
+          (expand PLACEHOLDER_4)
+          (expand PLACEHOLDER_3))))
+    (else
+      (block
+        (command echo
+          (text
+            (expand PLACEHOLDER_1) " is not a perfect square"))))))

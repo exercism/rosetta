@@ -1,0 +1,92 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) lss
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be negative"))
+      (exit /b "0")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be zero"))
+      (exit /b "0")))
+  (set
+    (target PLACEHOLDER_4)
+    (value "0"))
+  (label (label_name PLACEHOLDER_5))
+  (if not
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1
+          (modifier ":~"
+            (expand PLACEHOLDER_4) ",1")) "\"") ==
+      (operand "\"\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_4) += 1)
+      (goto (label_name PLACEHOLDER_5))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) gtr
+      (operand
+        (expand PLACEHOLDER_4)))
+    (block
+      (command echo
+        (text "slice length cannot be greater than series length"))
+      (exit /b "0")))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_4) -
+    (name PLACEHOLDER_2))
+  (for /l (loop_variable PLACEHOLDER_7)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_6)))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_7)) ","
+              (expand PLACEHOLDER_2)))))
+      (if
+        (defined PLACEHOLDER_3)
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value
+              (expand_delayed PLACEHOLDER_3) " "
+              (expand_delayed PLACEHOLDER_8))))
+        (else
+          (block
+            (set
+              (target PLACEHOLDER_3)
+              (value
+                (expand_delayed PLACEHOLDER_8))))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_3)))
+  (exit /b "0"))

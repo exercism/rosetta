@@ -1,0 +1,44 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (exit /b)))
+  (label (label_name PLACEHOLDER_3))
+  (if not
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~-1"))))
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2)
+          (expand_delayed PLACEHOLDER_4)))
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~0,-1"))))
+      (goto (label_name PLACEHOLDER_3))))
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

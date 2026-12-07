@@ -1,0 +1,137 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 1)
+  (set
+    (target PLACEHOLDER_4)
+    (value "I know an old lady who swallowed a"))
+  (then
+    (set
+      (target PLACEHOLDER_5)
+      (value "She swallowed the"))
+    (set
+      (target PLACEHOLDER_6)
+      (value "to catch the")))
+  (set
+    (target PLACEHOLDER_7)
+    (value "I don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_9 ])
+    (value "It wriggled and jiggled and tickled inside her.\\n"))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_10 ])
+    (value "How absurd to swallow a bird^!\\n"))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_11 ])
+    (value "Imagine that, to swallow a cat^!\\n"))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_12 ])
+    (value "What a hog, to swallow a dog^!\\n"))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_13 ])
+    (value "Just opened her throat and swallowed a goat^!\\n"))
+  (set
+    (target PLACEHOLDER_8 [ PLACEHOLDER_14 ])
+    (value "I don't know how she swallowed a cow^!\\n"))
+  (for (loop_variable PLACEHOLDER_15)
+    (items
+      (item "fly")
+      (item "spider")
+      (item "bird")
+      (item "cat")
+      (item "dog")
+      (item "goat")
+      (item "cow")
+      (item "horse"))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_3)) gtr
+          (operand "1"))
+        (block
+          (set
+            (target PLACEHOLDER_16)
+            (value
+              (expand PLACEHOLDER_5) " "
+              (loop_reference (loop_variable PLACEHOLDER_15)) " "
+              (expand_delayed PLACEHOLDER_17 [
+                (expand PLACEHOLDER_3) ]) ".\\n"
+              (expand_delayed PLACEHOLDER_16)))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_3)) geq
+          (operand
+            (expand PLACEHOLDER_1)))
+        (block
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_3)) leq
+              (operand
+                (expand PLACEHOLDER_2)))
+            (block
+              (if not
+                (compare
+                  (operand "\""
+                    (loop_reference (loop_variable PLACEHOLDER_15)) "\"") ==
+                  (operand "\"horse\""))
+                (block
+                  (set
+                    (target PLACEHOLDER_18)
+                    (value
+                      (expand_delayed PLACEHOLDER_18) "\\n"
+                      (expand PLACEHOLDER_4) " "
+                      (loop_reference (loop_variable PLACEHOLDER_15)) ".\\n"
+                      (expand_delayed PLACEHOLDER_8 [
+                        (loop_reference (loop_variable PLACEHOLDER_15)) ])
+                      (expand_delayed PLACEHOLDER_16)
+                      (expand PLACEHOLDER_7))))
+                (else
+                  (if
+                    (compare
+                      (operand "\""
+                        (loop_reference (loop_variable PLACEHOLDER_15)) "\"") ==
+                      (operand "\"horse\""))
+                    (block
+                      (set
+                        (target PLACEHOLDER_18)
+                        (value
+                          (expand_delayed PLACEHOLDER_18) "\\n"
+                          (expand PLACEHOLDER_4) " "
+                          (loop_reference (loop_variable PLACEHOLDER_15)) ".\\nShe's dead, of course^!"))))))))))
+      (set_arithmetic
+        (target PLACEHOLDER_3) += 1)
+      (set
+        (target PLACEHOLDER_17 [
+          (expand PLACEHOLDER_3) ])
+        (value
+          (expand PLACEHOLDER_6) " "
+          (loop_reference (loop_variable PLACEHOLDER_15))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_3)) equ
+          (operand "3"))
+        (block
+          (set
+            (target PLACEHOLDER_17 [
+              (expand PLACEHOLDER_3) ])
+            (value
+              (expand_delayed PLACEHOLDER_17 [
+                (expand PLACEHOLDER_3) ]) " that "
+              (expand_delayed PLACEHOLDER_8 [ PLACEHOLDER_9 ]
+                (modifier ":~3,43"))))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_18
+        (modifier ":~2")))))

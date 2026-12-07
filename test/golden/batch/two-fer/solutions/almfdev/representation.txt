@@ -1,0 +1,34 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if not
+    (defined PLACEHOLDER_1)
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "you"))))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "you"))))
+  (set
+    (target PLACEHOLDER_2)
+    (value "One for "
+      (expand_delayed PLACEHOLDER_1) ", one for me."))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0"))

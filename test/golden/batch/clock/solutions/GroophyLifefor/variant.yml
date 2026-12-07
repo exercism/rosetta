@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Clock.bat
+line: 10
+change: Changes the operator `LSS` to `LEQ` on line 10 of Clock.bat.

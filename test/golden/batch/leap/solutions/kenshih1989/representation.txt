@@ -1,0 +1,48 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_1) % 4)
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name PLACEHOLDER_1) % 100)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_1) % 400)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_3)) neq
+          (operand "0"))
+        (block
+          (command echo
+            (text "1")))
+        (else
+          (block
+            (if
+              (compare
+                (operand
+                  (expand_delayed PLACEHOLDER_4)) equ
+                (operand "0"))
+              (block
+                (command echo
+                  (text "1")))
+              (else
+                (block
+                  (command echo
+                    (text "0")))))))))
+    (else
+      (block
+        (command echo
+          (text "0"))))))

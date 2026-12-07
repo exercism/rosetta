@@ -1,0 +1,58 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item "a")
+      (item "b")
+      (item "c")
+      (item "d")
+      (item "e")
+      (item "f")
+      (item "g")
+      (item "h")
+      (item "i")
+      (item "j")
+      (item "k")
+      (item "l")
+      (item "m")
+      (item "n")
+      (item "o")
+      (item "p")
+      (item "q")
+      (item "r")
+      (item "s")
+      (item "t")
+      (item "u")
+      (item "v")
+      (item "w")
+      (item "x")
+      (item "y")
+      (item "z"))
+    (block
+      (pipe
+        (command echo
+          (text
+            (expand_delayed PLACEHOLDER_1)))
+        (redirect_stmt
+          (command find /i
+            (argument "\""
+              (loop_reference (loop_variable PLACEHOLDER_3)) "\""))
+          (redirection > nul)))
+      (if
+        (errorlevel "1")
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "0"))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2)))
+  (command pasue))

@@ -1,0 +1,4 @@
+(program
+  (quiet
+    (command echo
+      (text "Hello, World!"))))

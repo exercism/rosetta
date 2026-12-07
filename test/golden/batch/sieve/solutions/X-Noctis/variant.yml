@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Sieve.bat
+line: 22
+change: Changes the operator `EQU` to `NEQ` on line 22 of Sieve.bat.

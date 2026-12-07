@@ -1,0 +1,194 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 60)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 24)
+  (set_arithmetic
+    (target PLACEHOLDER_1) =
+    (name
+      (expand PLACEHOLDER_1)))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand PLACEHOLDER_2)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) = - 1 *
+    (name
+      (expand_delayed PLACEHOLDER_3)))
+  (set_arithmetic
+    (target PLACEHOLDER_6) = - 1 *
+    (name
+      (expand_delayed PLACEHOLDER_4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) geq
+      (operand
+        (expand_delayed PLACEHOLDER_3)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_7) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) /
+        (name
+          (expand_delayed PLACEHOLDER_3)))
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) %
+        (name
+          (expand_delayed PLACEHOLDER_3)))
+      (set_arithmetic
+        (target PLACEHOLDER_1) =
+        (name
+          (expand_delayed PLACEHOLDER_7)) +
+        (name
+          (expand_delayed PLACEHOLDER_1))))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_2)) geq
+          (operand "0"))
+        (block)
+        (else
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_2)) leq
+              (operand
+                (expand_delayed PLACEHOLDER_5)))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_7) =
+                (name
+                  (expand_delayed PLACEHOLDER_2)) /
+                (name
+                  (expand_delayed PLACEHOLDER_3)))
+              (set_arithmetic
+                (target PLACEHOLDER_2) =
+                (name
+                  (expand_delayed PLACEHOLDER_2)) %
+                (name
+                  (expand_delayed PLACEHOLDER_3)))
+              (if
+                (compare
+                  (operand
+                    (expand_delayed PLACEHOLDER_2)) lss
+                  (operand "0"))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_2) = 60 +
+                    (name
+                      (expand_delayed PLACEHOLDER_2)))
+                  (set_arithmetic
+                    (target PLACEHOLDER_7) =
+                    (name
+                      (expand_delayed PLACEHOLDER_7)) - 1)))
+              (set_arithmetic
+                (target PLACEHOLDER_1) =
+                (name
+                  (expand_delayed PLACEHOLDER_7)) +
+                (name
+                  (expand_delayed PLACEHOLDER_1))))
+            (else
+              (if
+                (compare
+                  (operand
+                    (expand_delayed PLACEHOLDER_2)) lss
+                  (operand "0"))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_7) = - 1)
+                  (set_arithmetic
+                    (target PLACEHOLDER_2) = 60 +
+                    (name
+                      (expand_delayed PLACEHOLDER_2)))
+                  (set_arithmetic
+                    (target PLACEHOLDER_1) =
+                    (name
+                      (expand_delayed PLACEHOLDER_7)) +
+                    (name
+                      (expand_delayed PLACEHOLDER_1)))))))))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) geq
+      (operand
+        (expand_delayed PLACEHOLDER_4)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_1) =
+        (name
+          (expand_delayed PLACEHOLDER_1)) %
+        (name
+          (expand_delayed PLACEHOLDER_4))))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) geq
+          (operand "0"))
+        (block)
+        (else
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_1)) leq
+              (operand
+                (expand_delayed PLACEHOLDER_6)))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_1) =
+                (name
+                  (expand_delayed PLACEHOLDER_1)) %
+                (name
+                  (expand_delayed PLACEHOLDER_4)))
+              (set_arithmetic
+                (target PLACEHOLDER_1) = 24 +
+                (name
+                  (expand_delayed PLACEHOLDER_1))))
+            (else
+              (if
+                (compare
+                  (operand
+                    (expand_delayed PLACEHOLDER_1)) lss
+                  (operand "0"))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_1) = 24 +
+                    (name
+                      (expand_delayed PLACEHOLDER_1)))))))))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_1)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "0"
+          (expand_delayed PLACEHOLDER_1)))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) lss
+      (operand "10"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "0"
+          (expand_delayed PLACEHOLDER_2)))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_1) ":"
+      (expand_delayed PLACEHOLDER_2))))

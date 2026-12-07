@@ -1,0 +1,53 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 0)
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 1)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_1) - 1)
+  (set_arithmetic
+    (target PLACEHOLDER_5) = 2)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) gtr
+      (operand "31"))
+    (block
+      (command echo
+        (text "Error: Batch limit reached, negative result expected"))
+      (exit /b "1")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) lss
+      (operand "1"))
+    (block
+      (command echo
+        (text "Error: square must be between 1 and 31"))
+      (exit /b "1")))
+  (for /l (loop_variable PLACEHOLDER_6)
+    (items
+      (item "1")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_4)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) +=
+        (name PLACEHOLDER_3))
+      (set_arithmetic
+        (target PLACEHOLDER_3) *=
+        (name PLACEHOLDER_5))))
+  (set_arithmetic
+    (target PLACEHOLDER_2) +=
+    (name PLACEHOLDER_3))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))
