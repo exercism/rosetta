@@ -10,7 +10,7 @@ These are the Vim script-specific changes from Basic:
 - **Every number is written as its value.** For example, `0x1F`, `037` and `31` now generate the same representation, and so do `1.5e3` and `1500.0`. `1` and `1.0` get different representations, because Vim reads one as a number and the other as a float.
 - **`.` and `..` are the same operator**, because Vim reads them the same way. For example, `a . b` and `a .. b` now generate the same representation, and so do `let s .= t` and `let s ..= t`. The grammar reads a dot with spaces around it as a dictionary member, and Rosetta reads it as joining two strings, as Vim does. A dot with no spaces, as in `d.key`, stays a member.
 - **`source` and `runtime` count as imports.** For example, `source foo.vim` followed by `let x = 1`, and `let x = 1` on its own, now generate the same representation.
-- **Vim9 script still gets Basic's representation**, because the grammar reads Vim9 script's declarations and types as plain words. This applies to a file that starts with `vim9script` or defines a function with `def`.
+- **Vim9 script gets a tree.** The names defined by `def`, `var`, `const`, typed parameters and `=>` lambdas get placeholders, and `#` comments make no difference. Types stay, so `n: number` and `n: string` get different representations, and a `def` function stays apart from a legacy `function`. For example, `var total = n` followed by `return total`, and `var sum = n` followed by `return sum`, used to get different representations, and now generate the same representation.
 
 ## Global changes
 

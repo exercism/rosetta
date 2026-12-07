@@ -1,9 +1,20 @@
-basic
-vim9script
-const COLORS = "'black brown red orange yellow green blue violet grey white'" -> split ()
-def g:ColorCode ( color : string ): number
-return index ( COLORS , color )
-enddef
-def g:Colors (): list < string >
-return COLORS
-enddef
+(script_file vim9script
+  (const_statement PLACEHOLDER_1
+    (method_expression "black brown red orange yellow green blue violet grey white"
+      (call_expression split)))
+  (function_definition def
+    (function_declaration PLACEHOLDER_2
+      (parameters
+        (typed_parameter PLACEHOLDER_3
+          (type string)))
+      (return_type number))
+    (body
+      (return_statement
+        (call_expression index PLACEHOLDER_1 PLACEHOLDER_3))))
+  (function_definition def
+    (function_declaration PLACEHOLDER_4
+      (parameters)
+      (return_type list <
+        (type string) >))
+    (body
+      (return_statement PLACEHOLDER_1))))

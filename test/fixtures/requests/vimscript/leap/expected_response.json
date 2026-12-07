@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "year",
       "PLACEHOLDER_3": "by4"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "function! LeapYear(year) abort\n  let l:by4 = a:year % 4 == 0\n  return l:by4 && (a:year % 100 != 0 || a:year % 400 == 0)\nendfunction\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Vimscript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers. Vim's own variables, such as `v:val`, have a type
     # of their own, so they keep their names.
@@ -11,6 +11,7 @@ module Rosetta::Languages::Vimscript::Representation
     # each of these names the field `name`).
     names_are_defined_by function_declaration: :name, # function! «Response»(remark) abort
                          let_statement: :name,        # let «total» = 0
+                         var_statement: :name,        # var «total» = 0
                          const_statement: :name,      # const «limit» = 10
                          for_loop: :name,             # for «word» in words
                          list_assignment: :name,      # let [«first»; «rest»] = list
@@ -20,7 +21,8 @@ module Rosetta::Languages::Vimscript::Representation
     # Rename parameters, including those of lambdas and those with a default.
     names_are_defined_by :parameters,               # function! F(«first», «second»)
                          lambda_expression: :name,  # {«acc», «val» -> acc + val}
-                         default_parameter: :name   # function! F(«count» = 1)
+                         default_parameter: :name,  # function! F(«count» = 1)
+                         typed_parameter: :name     # def F(«count»: number)
 
     # Drop the files that the solution loads, because a solution that passes
     # its tests has already loaded everything it needs.

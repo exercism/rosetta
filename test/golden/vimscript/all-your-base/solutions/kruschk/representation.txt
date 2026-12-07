@@ -1,37 +1,51 @@
-basic
-vim9script
-# Convert a sequence of digits representing a number in the input base to a
-# sequence of digits in the output base .
-#
-# Input and output bases must be >= 2 .
-# All digits in the sequence must be positive but less than the input base .
-#
-# Examples :
-# : echo Rebase ([ 1 , 0 , 1 ], 2 , 10 )
-# [ 5 ]
-def g:Rebase ( digits : list < number >,
-inputBase : number ,
-outputBase : number ): list < number >
-if inputBase < 2
-throw "'input base must be >= 2'"
-endif
-if outputBase < 2
-throw "'output base must be >= 2'"
-endif
-# Collect the digits into an integer that we can perform arithmetic on .
-var intermediate = 0
-for digit in digits
-if digit < 0 || inputBase <= digit
-throw "'all digits must satisfy 0 <= d < input base'"
-endif
-intermediate = digit + inputBase * intermediate
-endfor
-# Convert the integer to digits in the new base .
-var result = []
-while intermediate != 0
-result -> add ( intermediate % outputBase )
-intermediate / = outputBase
-endwhile
-return result == [] ? [ 0 ] : reverse ( result )
-enddef
-defcompile
+(script_file vim9script
+  (function_definition def
+    (function_declaration PLACEHOLDER_1
+      (parameters
+        (typed_parameter PLACEHOLDER_2
+          (type list
+            (type number)))
+        (typed_parameter PLACEHOLDER_3
+          (type number))
+        (typed_parameter PLACEHOLDER_4
+          (type number)))
+      (return_type list <
+        (type number) >))
+    (body
+      (if_statement
+        (binary_operation PLACEHOLDER_3 < 2)
+        (body
+          (throw_statement "input base must be >= 2")))
+      (if_statement
+        (binary_operation PLACEHOLDER_4 < 2)
+        (body
+          (throw_statement "output base must be >= 2")))
+      (var_statement PLACEHOLDER_5 0)
+      (for_loop PLACEHOLDER_6 PLACEHOLDER_2
+        (body
+          (if_statement
+            (binary_operation
+              (binary_operation PLACEHOLDER_6 < 0) ||
+              (binary_operation PLACEHOLDER_3 <= PLACEHOLDER_6))
+            (body
+              (throw_statement "all digits must satisfy 0 <= d < input base")))
+          (assignment_statement PLACEHOLDER_5
+            (binary_operation PLACEHOLDER_6 +
+              (binary_operation PLACEHOLDER_3 * PLACEHOLDER_5)))))
+      (var_statement PLACEHOLDER_7
+        (list))
+      (while_loop
+        (binary_operation PLACEHOLDER_5 != 0)
+        (body
+          (expression_statement
+            (method_expression PLACEHOLDER_7
+              (call_expression add
+                (binary_operation PLACEHOLDER_5 % PLACEHOLDER_4))))
+          (assignment_statement PLACEHOLDER_5 /= PLACEHOLDER_4)))
+      (return_statement
+        (ternary_expression
+          (binary_operation PLACEHOLDER_7 ==
+            (list))
+          (list 0)
+          (call_expression reverse PLACEHOLDER_7)))))
+  (unknown_builtin_statement defcompile))

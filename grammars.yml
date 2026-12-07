@@ -301,7 +301,7 @@ pascal:
 
 vim:
   repo: https://github.com/exercism/tree-sitter-vim
-  commit: 5e7643b3f507c0fc675c67dd6ebc0c7f69f505e8
+  commit: a864d8a55eb9c1f23a49323d6c82dc9d450cbbcc
 
 pharo_smalltalk:
   repo: https://github.com/exercism/tree-sitter-pharo-smalltalk
