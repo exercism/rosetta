@@ -1,18 +1,96 @@
-basic
-module main
-fn row(str string, index int) []int {
-rows := str.split('\n')
-return rows[index - 1].split(' ').map(it.int())
-}
-fn column(str string, index int) []int {
-rows := str.split('\n').map(it.split(' ')).map(it.map(it.int()))
-mut cols := [][]int{}
-for i in 0..rows[0].len {
-mut col := []int{}
-for j in 0..rows.len{
-col << rows[j][i]
-}
-cols << col
-}
-return cols[index - 1]
-}
+(source_file
+  (module_clause main)
+  (function_declaration PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 string)
+        (parameter_declaration PLACEHOLDER_3 int))
+      (array_type int))
+    (block
+      (var_declaration
+        (identifier_list PLACEHOLDER_4)
+        (expression_list
+          (call_expression
+            (selector_expression PLACEHOLDER_2 split)
+            (argument_list "\n"))))
+      (return_statement
+        (expression_list
+          (call_expression
+            (selector_expression
+              (call_expression
+                (selector_expression
+                  (index_expression PLACEHOLDER_4
+                    (binary_expression PLACEHOLDER_3 - 1)) split)
+                (argument_list " ")) map)
+            (argument_list
+              (call_expression
+                (selector_expression it int)
+                (argument_list))))))))
+  (function_declaration PLACEHOLDER_5
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 string)
+        (parameter_declaration PLACEHOLDER_3 int))
+      (array_type int))
+    (block
+      (var_declaration
+        (identifier_list PLACEHOLDER_4)
+        (expression_list
+          (call_expression
+            (selector_expression
+              (call_expression
+                (selector_expression
+                  (call_expression
+                    (selector_expression PLACEHOLDER_2 split)
+                    (argument_list "\n")) map)
+                (argument_list
+                  (call_expression
+                    (selector_expression it split)
+                    (argument_list " ")))) map)
+            (argument_list
+              (call_expression
+                (selector_expression it map)
+                (argument_list
+                  (call_expression
+                    (selector_expression it int)
+                    (argument_list))))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_6))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_7))
+          (range 0 ..
+            (selector_expression
+              (index_expression PLACEHOLDER_4 0) len)))
+        (block
+          (var_declaration
+            (identifier_list
+              (mutable_identifier
+                (mutability_modifiers mut) PLACEHOLDER_8))
+            (expression_list
+              (type_initializer
+                (array_type int)
+                (type_initializer_body))))
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_9))
+              (range 0 ..
+                (selector_expression PLACEHOLDER_4 len)))
+            (block
+              (append_statement PLACEHOLDER_8 <<
+                (index_expression
+                  (index_expression PLACEHOLDER_4 PLACEHOLDER_9) PLACEHOLDER_7))))
+          (append_statement PLACEHOLDER_6 << PLACEHOLDER_8)))
+      (return_statement
+        (expression_list
+          (index_expression PLACEHOLDER_6
+            (binary_expression PLACEHOLDER_3 - 1)))))))

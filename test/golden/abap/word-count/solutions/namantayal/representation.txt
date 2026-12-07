@@ -1,44 +1,118 @@
-basic
-CLASS zcl_word_count DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-TYPES :
-BEGIN OF return_structure ,
-word TYPE string ,
-count TYPE i ,
-END OF return_structure ,
-return_table TYPE STANDARD TABLE OF return_structure WITH KEY word .
-METHODS count_words
-IMPORTING
-! phrase TYPE string
-RETURNING
-VALUE ( result ) TYPE return_table .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_word_count IMPLEMENTATION .
-METHOD count_words .
-phrase = phrase && '.' .
-DATA ( phrase_len ) = strlen ( phrase ).
-DATA ( i ) = 0 .
-DATA lv_word TYPE string .
-WHILE i < phrase_len .
-DATA ( lv_char ) = to_lower ( phrase + i ( 1 ) ).
-IF lv_char CA 'abcdefghijklmnopqrstuvwxyz1234567890''' .
-IF lv_char <> '''' .
-lv_word = lv_word && lv_char .
-ENDIF .
-ELSE .
-IF strlen ( lv_word ) <> 0 .
-DATA ( idx ) = line_index ( result [ word = lv_word ] ).
-IF idx = 0 .
-DATA ( ls_word ) = VALUE return_structure ( word = lv_word count = 1 ).
-APPEND ls_word TO result .
-ELSE .
-result [ idx ] - count = result [ idx ] - count + 1 .
-ENDIF .
-CLEAR lv_word .
-ENDIF .
-IF lv_char = "'\\'.\n      i = i + 1.\n    ENDIF.\n  ENDIF.\n  i = i + 1.\nENDWHILE.\n  ENDMETHOD.\nENDCLASS.\n"
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (types_declaration
+          (begin_of_struct_spec begin of PLACEHOLDER_2))
+        (types_declaration
+          (types_spec PLACEHOLDER_3
+            (referred_type type string)))
+        (types_declaration
+          (types_spec PLACEHOLDER_4
+            (referred_type type PLACEHOLDER_5)))
+        (types_declaration
+          (end_of_struct_spec end of PLACEHOLDER_2))
+        (types_declaration
+          (types_spec PLACEHOLDER_6
+            (table_type type
+              (standard_table standard table) of PLACEHOLDER_2
+              (with_key_spec with
+                (table_key_definition_spec key
+                  (key_components_spec PLACEHOLDER_3))))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_7 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_8)
+                (referred_type type string))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_9)
+              (referred_type type PLACEHOLDER_6)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_7
+      (method_body
+        (assignment PLACEHOLDER_8 =
+          (string_concatenation PLACEHOLDER_8 &&
+            (text_literal ".")))
+        (assignment
+          (declaration_expression data PLACEHOLDER_10) =
+          (function_call strlen
+            (call_argument_list
+              (positional_argument PLACEHOLDER_8))))
+        (assignment
+          (declaration_expression data PLACEHOLDER_5) = 0)
+        (data_declaration data
+          (data_spec PLACEHOLDER_11
+            (referred_type type string)))
+        (while_statement
+          (comparison_expression PLACEHOLDER_5 < PLACEHOLDER_10)
+          (statement_block
+            (assignment
+              (declaration_expression data PLACEHOLDER_12) =
+              (function_call to_lower
+                (call_argument_list
+                  (positional_argument
+                    (substring_access PLACEHOLDER_8 + PLACEHOLDER_5 1)))))
+            (if_statement
+              (comparison_expression PLACEHOLDER_12 ca
+                (text_literal "abcdefghijklmnopqrstuvwxyz1234567890''"))
+              (statement_block
+                (if_statement
+                  (comparison_expression PLACEHOLDER_12 <>
+                    (text_literal "''"))
+                  (statement_block
+                    (assignment PLACEHOLDER_11 =
+                      (string_concatenation PLACEHOLDER_11 && PLACEHOLDER_12)))))
+              (else_clause
+                (statement_block
+                  (if_statement
+                    (comparison_expression
+                      (function_call strlen
+                        (call_argument_list
+                          (positional_argument PLACEHOLDER_11))) <> 0)
+                    (statement_block
+                      (assignment
+                        (declaration_expression data PLACEHOLDER_13) =
+                        (function_call line_index
+                          (call_argument_list
+                            (positional_argument
+                              (table_expression PLACEHOLDER_9
+                                (free_key_spec
+                                  (key_component_list
+                                    (itab_comp_spec PLACEHOLDER_3 = PLACEHOLDER_11))))))))
+                      (if_statement
+                        (comparison_expression PLACEHOLDER_13 = 0)
+                        (statement_block
+                          (assignment
+                            (declaration_expression data PLACEHOLDER_14) =
+                            (value_expression PLACEHOLDER_2
+                              (argument_list
+                                (named_argument PLACEHOLDER_3 = PLACEHOLDER_11)
+                                (named_argument PLACEHOLDER_4 = 1))))
+                          (append_statement PLACEHOLDER_14 to PLACEHOLDER_9))
+                        (else_clause
+                          (statement_block
+                            (assignment
+                              (component_selection
+                                (table_expression PLACEHOLDER_9
+                                  (index_read PLACEHOLDER_13)) - PLACEHOLDER_4) =
+                              (arithmetic_expression
+                                (component_selection
+                                  (table_expression PLACEHOLDER_9
+                                    (index_read PLACEHOLDER_13)) - PLACEHOLDER_4) + 1)))))
+                      (clear_statement clear
+                        (clear_spec PLACEHOLDER_11))))
+                  (if_statement
+                    (comparison_expression PLACEHOLDER_12 =
+                      (text_literal "\\"))
+                    (statement_block
+                      (assignment PLACEHOLDER_5 =
+                        (arithmetic_expression PLACEHOLDER_5 + 1)))))))
+            (assignment PLACEHOLDER_5 =
+              (arithmetic_expression PLACEHOLDER_5 + 1))))))))

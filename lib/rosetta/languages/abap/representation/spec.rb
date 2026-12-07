@@ -1,6 +1,6 @@
 module Rosetta::Languages::Abap::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers and field symbols.
     names_are :identifier,  # «count»

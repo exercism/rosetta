@@ -1,73 +1,213 @@
-basic
-module main
-// Detect palindrome products in a given range.
-struct Palindrome {
-value ?int
-factors [][]int
-}
-fn is_palindrome(product int) bool {
-s := product.str()
-return s == s.reverse()
-}
-fn smallest(min int, max int) !Palindrome {
-if min > max {
-return error('min must be <= max')
-}
-mut value := max * max + 1
-mut factors := [][]int{}
-for first in min .. (max + 1) {
-for second in first .. (max + 1) {
-product := first * second
-if product > value {
-break
-}
-if !is_palindrome(product) {
-continue
-}
-if product < value {
-value = product
-factors = [][]int{}
-}
-factors << [first, second]
-}
-}
-if factors.len == 0 {
-return Palindrome{}
-}
-return Palindrome{
-value: value
-factors: factors
-}
-}
-fn largest(min int, max int) !Palindrome {
-if min > max {
-return error('min must be <= max')
-}
-mut value := -1
-mut factors := [][]int{}
-for i in 0 .. (max - min + 1) {
-first := max - i
-for j in 0 .. (max - first + 1) {
-second := max - j
-product := first * second
-if product < value {
-break
-}
-if !is_palindrome(product) {
-continue
-}
-if product > value {
-value = product
-factors = [][]int{}
-}
-factors << [first, second]
-}
-}
-if factors.len == 0 {
-return Palindrome{}
-}
-return Palindrome{
-value: value
-factors: factors.reverse()
-}
-}
+(source_file
+  (module_clause main)
+  (struct_declaration PLACEHOLDER_1
+    (struct_field_declaration PLACEHOLDER_2
+      (option_type ? int))
+    (struct_field_declaration PLACEHOLDER_3
+      (array_type
+        (array_type int))))
+  (function_declaration PLACEHOLDER_4
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_5 int)) bool)
+    (block
+      (var_declaration
+        (identifier_list PLACEHOLDER_6)
+        (expression_list
+          (call_expression
+            (selector_expression PLACEHOLDER_5 str)
+            (argument_list))))
+      (return_statement
+        (expression_list
+          (binary_expression PLACEHOLDER_6 ==
+            (call_expression
+              (selector_expression PLACEHOLDER_6 reverse)
+              (argument_list)))))))
+  (function_declaration PLACEHOLDER_7
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_8 int)
+        (parameter_declaration PLACEHOLDER_9 int))
+      (result_type ! PLACEHOLDER_1))
+    (block
+      (if_expression
+        (binary_expression PLACEHOLDER_8 > PLACEHOLDER_9)
+        (block
+          (return_statement
+            (expression_list
+              (call_expression error
+                (argument_list "min must be <= max"))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_2))
+        (expression_list
+          (binary_expression
+            (binary_expression PLACEHOLDER_9 * PLACEHOLDER_9) + 1)))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_10))
+          (range PLACEHOLDER_8 ..
+            (binary_expression PLACEHOLDER_9 + 1)))
+        (block
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_11))
+              (range PLACEHOLDER_10 ..
+                (binary_expression PLACEHOLDER_9 + 1)))
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_5)
+                (expression_list
+                  (binary_expression PLACEHOLDER_10 * PLACEHOLDER_11)))
+              (if_expression
+                (binary_expression PLACEHOLDER_5 > PLACEHOLDER_2)
+                (block
+                  (break_statement)))
+              (if_expression
+                (unary_expression !
+                  (call_expression PLACEHOLDER_4
+                    (argument_list PLACEHOLDER_5)))
+                (block
+                  (continue_statement)))
+              (if_expression
+                (binary_expression PLACEHOLDER_5 < PLACEHOLDER_2)
+                (block
+                  (assignment_statement
+                    (expression_list PLACEHOLDER_2) =
+                    (expression_list PLACEHOLDER_5))
+                  (assignment_statement
+                    (expression_list PLACEHOLDER_3) =
+                    (expression_list
+                      (type_initializer
+                        (array_type
+                          (array_type int))
+                        (type_initializer_body))))))
+              (append_statement PLACEHOLDER_3 <<
+                (array_creation PLACEHOLDER_10 PLACEHOLDER_11))))))
+      (if_expression
+        (binary_expression
+          (selector_expression PLACEHOLDER_3 len) == 0)
+        (block
+          (return_statement
+            (expression_list
+              (type_initializer PLACEHOLDER_1
+                (type_initializer_body))))))
+      (return_statement
+        (expression_list
+          (type_initializer PLACEHOLDER_1
+            (type_initializer_body
+              (element_list
+                (keyed_element PLACEHOLDER_2 PLACEHOLDER_2)
+                (keyed_element PLACEHOLDER_3 PLACEHOLDER_3))))))))
+  (function_declaration PLACEHOLDER_12
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_8 int)
+        (parameter_declaration PLACEHOLDER_9 int))
+      (result_type ! PLACEHOLDER_1))
+    (block
+      (if_expression
+        (binary_expression PLACEHOLDER_8 > PLACEHOLDER_9)
+        (block
+          (return_statement
+            (expression_list
+              (call_expression error
+                (argument_list "min must be <= max"))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_2))
+        (expression_list
+          (unary_expression - 1)))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_13))
+          (range 0 ..
+            (binary_expression
+              (binary_expression PLACEHOLDER_9 - PLACEHOLDER_8) + 1)))
+        (block
+          (var_declaration
+            (identifier_list PLACEHOLDER_10)
+            (expression_list
+              (binary_expression PLACEHOLDER_9 - PLACEHOLDER_13)))
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_14))
+              (range 0 ..
+                (binary_expression
+                  (binary_expression PLACEHOLDER_9 - PLACEHOLDER_10) + 1)))
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_11)
+                (expression_list
+                  (binary_expression PLACEHOLDER_9 - PLACEHOLDER_14)))
+              (var_declaration
+                (identifier_list PLACEHOLDER_5)
+                (expression_list
+                  (binary_expression PLACEHOLDER_10 * PLACEHOLDER_11)))
+              (if_expression
+                (binary_expression PLACEHOLDER_5 < PLACEHOLDER_2)
+                (block
+                  (break_statement)))
+              (if_expression
+                (unary_expression !
+                  (call_expression PLACEHOLDER_4
+                    (argument_list PLACEHOLDER_5)))
+                (block
+                  (continue_statement)))
+              (if_expression
+                (binary_expression PLACEHOLDER_5 > PLACEHOLDER_2)
+                (block
+                  (assignment_statement
+                    (expression_list PLACEHOLDER_2) =
+                    (expression_list PLACEHOLDER_5))
+                  (assignment_statement
+                    (expression_list PLACEHOLDER_3) =
+                    (expression_list
+                      (type_initializer
+                        (array_type
+                          (array_type int))
+                        (type_initializer_body))))))
+              (append_statement PLACEHOLDER_3 <<
+                (array_creation PLACEHOLDER_10 PLACEHOLDER_11))))))
+      (if_expression
+        (binary_expression
+          (selector_expression PLACEHOLDER_3 len) == 0)
+        (block
+          (return_statement
+            (expression_list
+              (type_initializer PLACEHOLDER_1
+                (type_initializer_body))))))
+      (return_statement
+        (expression_list
+          (type_initializer PLACEHOLDER_1
+            (type_initializer_body
+              (element_list
+                (keyed_element PLACEHOLDER_2 PLACEHOLDER_2)
+                (keyed_element PLACEHOLDER_3
+                  (call_expression
+                    (selector_expression PLACEHOLDER_3 reverse)
+                    (argument_list)))))))))))

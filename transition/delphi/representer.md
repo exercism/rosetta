@@ -27,7 +27,7 @@ Basic kept each of them as written.
 
 - The case of keywords and names: `BEGIN Result := X END` → `begin result := x end`.
 - Quote style and character codes: `'it''s'` → `'it'#39's'`, `'a'#10'b'` → `'a'#$0A'b'`, and `#65` → `'A'`.
-- Number syntax: `$FF` → `255`, `%11` → `3` and `1.50` → `1.5`. An integer and a real stay apart, so `1` and `1.0` stay apart.
+- Number syntax: `$FF` → `255`, `%11` → `3`, `1_000` → `1000` and `1.50` → `1.5`. An integer and a real stay apart, so `1` and `1.0` stay apart.
 - A negative number and a minus sign before a number: `-1` → `- 1`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
 - A `;` before `end`: `begin a; b; end` → `begin a; b end`.

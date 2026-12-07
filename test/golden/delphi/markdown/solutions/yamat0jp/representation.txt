@@ -1,49 +1,132 @@
-basic
-unit uMarkdown ;
-interface
-uses
-System . Sysutils , RegularExpressions ;
-type
-TMarkdown = class
-class function Parse ( input : String ): String ;
-end ;
-implementation
-class function TMarkdown . Parse ( input : String ): String ;
-var
-isNormalText : Boolean ;
-Lines : TArray < String >;
-HeaderLevel : integer ;
-str : string ;
-begin
-Lines := input . Split ([ '\n' ], TStringSplitOptions . ExcludeEmpty );
-for var i := Low ( Lines ) to High ( Lines ) do
-begin
-Lines [ i ] := TRegEx . Replace ( Lines [ i ], '\_\_(.+)\_\_' , '<strong>$1</strong>' );
-Lines [ i ] := TRegEx . Replace ( Lines [ i ], '\_(.+)\_' , '<em>$1</em>' );
-HeaderLevel := 0 ;
-for var ch in Lines [ i ] do
-if ch = '#' then
-inc ( HeaderLevel )
-else
-break ;
-if ( HeaderLevel = 0 ) then
-isNormalText := True
-else
-begin
-str := Lines [ i ]. Remove ( 0 , HeaderLevel ). Trim ;
-Lines [ i ] := Format ( '<h%0:d>%s</h%0:d>' , [ HeaderLevel , str , HeaderLevel ]);
-isNormalText := false ;
-end ;
-if Lines [ i ]. TrimLeft . StartsWith ( '*' ) then
-begin
-str := Lines [ i ]. TrimLeft . Remove ( 0 , 1 );
-result := result + '<li>' + str . Trim + '</li>' ;
-end
-else if isNormalText then
-result := result + '<p>' + Lines [ i ] + '</p>'
-else
-result := result + Lines [ i ];
-end ;
-result := TRegEx . Replace ( result , '<li>.*?</li>(?!<li>)' , '<ul>$0</ul>' );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref boolean)))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_8
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_6
+            (exprCall
+              (exprDot PLACEHOLDER_4 split)
+              (exprArgs
+                (exprBrackets "\\n")
+                (exprDot tstringsplitoptions excludeempty))))
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_9)
+              (exprCall low
+                (exprArgs PLACEHOLDER_6))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_6))
+            (block
+              (assignment
+                (exprSubscript PLACEHOLDER_6
+                  (exprArgs PLACEHOLDER_9))
+                (exprCall
+                  (exprDot tregex replace)
+                  (exprArgs
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs PLACEHOLDER_9)) "\\_\\_(.+)\\_\\_" "<strong>$1</strong>")))
+              (assignment
+                (exprSubscript PLACEHOLDER_6
+                  (exprArgs PLACEHOLDER_9))
+                (exprCall
+                  (exprDot tregex replace)
+                  (exprArgs
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs PLACEHOLDER_9)) "\\_(.+)\\_" "<em>$1</em>")))
+              (assignment PLACEHOLDER_7 0)
+              (foreach
+                (varAssignDef var PLACEHOLDER_10)
+                (exprSubscript PLACEHOLDER_6
+                  (exprArgs PLACEHOLDER_9))
+                (ifElse
+                  (exprBinary PLACEHOLDER_10 = "#")
+                  (statement
+                    (exprCall inc
+                      (exprArgs PLACEHOLDER_7)))
+                  (statement break)))
+              (ifElse
+                (exprBinary PLACEHOLDER_7 = 0)
+                (assignment PLACEHOLDER_5 true)
+                (block
+                  (assignment PLACEHOLDER_8
+                    (exprDot
+                      (exprCall
+                        (exprDot
+                          (exprSubscript PLACEHOLDER_6
+                            (exprArgs PLACEHOLDER_9)) remove)
+                        (exprArgs 0 PLACEHOLDER_7)) trim))
+                  (assignment
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs PLACEHOLDER_9))
+                    (exprCall format
+                      (exprArgs "<h%0:d>%s</h%0:d>"
+                        (exprBrackets PLACEHOLDER_7 PLACEHOLDER_8 PLACEHOLDER_7))))
+                  (assignment PLACEHOLDER_5 false)))
+              (ifElse
+                (exprCall
+                  (exprDot
+                    (exprDot
+                      (exprSubscript PLACEHOLDER_6
+                        (exprArgs PLACEHOLDER_9)) trimleft) startswith)
+                  (exprArgs "*"))
+                (block
+                  (assignment PLACEHOLDER_8
+                    (exprCall
+                      (exprDot
+                        (exprDot
+                          (exprSubscript PLACEHOLDER_6
+                            (exprArgs PLACEHOLDER_9)) trimleft) remove)
+                      (exprArgs 0 1)))
+                  (assignment result
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary result + "<li>") +
+                        (exprDot PLACEHOLDER_8 trim)) + "</li>")))
+                (ifElse PLACEHOLDER_5
+                  (assignment result
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary result + "<p>") +
+                        (exprSubscript PLACEHOLDER_6
+                          (exprArgs PLACEHOLDER_9))) + "</p>"))
+                  (assignment result
+                    (exprBinary result +
+                      (exprSubscript PLACEHOLDER_6
+                        (exprArgs PLACEHOLDER_9))))))))
+          (assignment result
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs result "<li>.*?</li>(?!<li>)" "<ul>$0</ul>"))))))))

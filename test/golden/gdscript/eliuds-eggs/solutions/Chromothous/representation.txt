@@ -30,16 +30,16 @@
   (function_definition (name PLACEHOLDER_7)
     (parameters PLACEHOLDER_8) :
     (body
-      (variable_statement (name PLACEHOLDER_9) = PLACEHOLDER_8)))
-  (variable_statement (name PLACEHOLDER_10) = 0)
-  (variable_statement (name PLACEHOLDER_11) =
-    (call PLACEHOLDER_1
-      (arguments PLACEHOLDER_9)))
-  (for_statement PLACEHOLDER_5 in PLACEHOLDER_11 :
-    (body
-      (if_statement
-        (binary_operator PLACEHOLDER_5 == "1") :
+      (variable_statement (name PLACEHOLDER_9) = PLACEHOLDER_8)
+      (variable_statement (name PLACEHOLDER_10) = 0)
+      (variable_statement (name PLACEHOLDER_11) =
+        (call PLACEHOLDER_1
+          (arguments PLACEHOLDER_9)))
+      (for_statement PLACEHOLDER_5 in PLACEHOLDER_11 :
         (body
-          (expression_statement
-            (augmented_assignment PLACEHOLDER_10 += 1))))))
-  (return_statement PLACEHOLDER_10))
+          (if_statement
+            (binary_operator PLACEHOLDER_5 == "1") :
+            (body
+              (expression_statement
+                (augmented_assignment PLACEHOLDER_10 += 1))))))
+      (return_statement PLACEHOLDER_10))))

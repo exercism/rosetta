@@ -1,39 +1,103 @@
-basic
-def fill_col(row_length; row_max):
-reduce range(row_length; row_max) as $index (.; .[$index] |= . + "\"" "\")"
-;
-def transpose_cols(row_length):
-.row_max as $row_max |
-if .result | length == 0
-then .row | fill_col(row_length; $row_max)
-elif .row | length == 0
-then .result | fill_col(row_length; $row_max)
-else . as {row: $row, index: $index} | {
-row: .row[1:],
-index: (.index + 1),
-row_max: .row_max,
-result: (.result | .[$index] |= (. + $row[0]))
-} | transpose_cols(row_length)
-end
-;
-def transpose_rows:
-if .rows | length == 0
-then .result
-else
-(.rows[0] | length) as $row_length
-| {
-rows: .rows[1:],
-result: {
-row: (.rows[0] / "\"\"),"
-row_max: (.rows[1:] | map(length) | max // 0),
-index: 0,
-result: .result
-} | transpose_cols($row_length)
-} | transpose_rows
-end
-;
-{
-rows: .lines,
-result: []
-}
-| transpose_rows
+(program
+  (function_definition PLACEHOLDER_1
+    (parameter_list PLACEHOLDER_2 PLACEHOLDER_3)
+    (reduce_expression
+      (binding_expression
+        (call_expression range
+          (argument_list PLACEHOLDER_2 PLACEHOLDER_3)) (variable PLACEHOLDER_4)) .
+      (assignment_expression
+        (subscript_expression . (variable PLACEHOLDER_4)) |=
+        (binary_expression . + " "))))
+  (function_definition PLACEHOLDER_5
+    (parameter_list PLACEHOLDER_2)
+    (pipeline
+      (binding_expression
+        (subscript_expression . "row_max") (variable PLACEHOLDER_6))
+      (if_expression
+        (pipeline
+          (subscript_expression . "result")
+          (binary_expression length == 0))
+        (pipeline
+          (subscript_expression . "row")
+          (call_expression PLACEHOLDER_1
+            (argument_list PLACEHOLDER_2 (variable PLACEHOLDER_6))))
+        (else_expression
+          (if_expression
+            (pipeline
+              (subscript_expression . "row")
+              (binary_expression length == 0))
+            (pipeline
+              (subscript_expression . "result")
+              (call_expression PLACEHOLDER_1
+                (argument_list PLACEHOLDER_2 (variable PLACEHOLDER_6))))
+            (else_expression
+              (pipeline
+                (binding_expression .
+                  (object_pattern
+                    (pair_pattern "row" (variable PLACEHOLDER_7))
+                    (pair_pattern "index" (variable PLACEHOLDER_4))))
+                (pipeline
+                  (object
+                    (pair "row"
+                      (subscript_expression
+                        (subscript_expression . "row")
+                        (slice_expression 1 :)))
+                    (pair "index"
+                      (binary_expression
+                        (subscript_expression . "index") + 1))
+                    (pair "row_max"
+                      (subscript_expression . "row_max"))
+                    (pair "result"
+                      (pipeline
+                        (subscript_expression . "result")
+                        (assignment_expression
+                          (subscript_expression . (variable PLACEHOLDER_4)) |=
+                          (binary_expression . +
+                            (subscript_expression (variable PLACEHOLDER_7) 0))))))
+                  (call_expression PLACEHOLDER_5
+                    (argument_list PLACEHOLDER_2))))))))))
+  (function_definition PLACEHOLDER_8
+    (if_expression
+      (pipeline
+        (subscript_expression . "rows")
+        (binary_expression length == 0))
+      (subscript_expression . "result")
+      (else_expression
+        (pipeline
+          (binding_expression
+            (pipeline
+              (subscript_expression
+                (subscript_expression . "rows") 0) length) (variable PLACEHOLDER_9))
+          (pipeline
+            (object
+              (pair "rows"
+                (subscript_expression
+                  (subscript_expression . "rows")
+                  (slice_expression 1 :)))
+              (pair "result"
+                (pipeline
+                  (object
+                    (pair "row"
+                      (binary_expression
+                        (subscript_expression
+                          (subscript_expression . "rows") 0) / ""))
+                    (pair "row_max"
+                      (pipeline
+                        (subscript_expression
+                          (subscript_expression . "rows")
+                          (slice_expression 1 :))
+                        (pipeline
+                          (call_expression map
+                            (argument_list length))
+                          (binary_expression max // 0))))
+                    (pair "index" 0)
+                    (pair "result"
+                      (subscript_expression . "result")))
+                  (call_expression PLACEHOLDER_5
+                    (argument_list (variable PLACEHOLDER_9)))))) PLACEHOLDER_8)))))
+  (pipeline
+    (object
+      (pair "rows"
+        (subscript_expression . "lines"))
+      (pair "result"
+        (array))) PLACEHOLDER_8))

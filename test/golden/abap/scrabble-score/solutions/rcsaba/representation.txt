@@ -1,67 +1,209 @@
-basic
-CLASS zcl_scrabble_score DEFINITION PUBLIC .
-PUBLIC SECTION .
-METHODS score
-IMPORTING
-input TYPE string OPTIONAL
-RETURNING
-VALUE ( result ) TYPE i .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_scrabble_score IMPLEMENTATION .
-METHOD score .
-DATA :
-length TYPE i ,
-input_char TYPE c ,
-counter TYPE i VALUE 0 .
-TYPES :
-BEGIN OF st_lvalue ,
-letter TYPE c ,
-val TYPE i ,
-END OF st_lvalue .
-DATA : itab_lvalue TYPE STANDARD TABLE OF st_lvalue WITH EMPTY KEY ,
-itab_line LIKE LINE OF itab_lvalue .
-itab_lvalue = VALUE # (
-( letter = 'A' val = 1 )
-( letter = 'E' val = 1 )
-( letter = 'I' val = 1 )
-( letter = 'O' val = 1 )
-( letter = 'U' val = 1 )
-( letter = 'L' val = 1 )
-( letter = 'N' val = 1 )
-( letter = 'R' val = 1 )
-( letter = 'S' val = 1 )
-( letter = 'T' val = 1 )
-( letter = 'D' val = 2 )
-( letter = 'G' val = 2 )
-( letter = 'B' val = 3 )
-( letter = 'C' val = 3 )
-( letter = 'M' val = 3 )
-( letter = 'P' val = 3 )
-( letter = 'F' val = 4 )
-( letter = 'H' val = 4 )
-( letter = 'V' val = 4 )
-( letter = 'W' val = 4 )
-( letter = 'Y' val = 4 )
-( letter = 'K' val = 5 )
-( letter = 'J' val = 8 )
-( letter = 'X' val = 8 )
-( letter = 'Q' val = 10 )
-( letter = 'Z' val = 10 )
-).
-length = strlen ( input ).
-input = to_upper ( input ).
-result = 0 .
-WRITE length .
-DO length TIMES .
-input_char = input + counter ( 1 ).
-LOOP AT itab_lvalue INTO itab_line .
-IF itab_line-letter = input_char .
-result += itab_line-val .
-ENDIF .
-ENDLOOP .
-counter += 1 .
-ENDDO .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type string)
+                (optional))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type i)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (data_declaration data
+          (data_spec PLACEHOLDER_5
+            (referred_type type i)))
+        (data_declaration data
+          (data_spec PLACEHOLDER_6
+            (referred_type type c)))
+        (data_declaration data
+          (data_spec PLACEHOLDER_7
+            (referred_type type i
+              (default_data_value_spec 0))))
+        (types_declaration
+          (begin_of_struct_spec begin of PLACEHOLDER_8))
+        (types_declaration
+          (types_spec PLACEHOLDER_9
+            (referred_type type c)))
+        (types_declaration
+          (types_spec PLACEHOLDER_10
+            (referred_type type i)))
+        (types_declaration
+          (end_of_struct_spec end of PLACEHOLDER_8))
+        (data_declaration data
+          (data_spec PLACEHOLDER_11
+            (table_type type
+              (standard_table standard table) of PLACEHOLDER_8
+              (with_key_spec with
+                (empty_key key)))))
+        (data_declaration data
+          (data_spec PLACEHOLDER_12
+            (type_line_of like line of PLACEHOLDER_11)))
+        (assignment PLACEHOLDER_11 =
+          (value_expression #
+            (table_comprehension
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "A"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "E"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "I"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "O"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "U"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "L"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "N"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "R"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "S"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "T"))
+                  (named_argument PLACEHOLDER_10 = 1)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "D"))
+                  (named_argument PLACEHOLDER_10 = 2)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "G"))
+                  (named_argument PLACEHOLDER_10 = 2)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "B"))
+                  (named_argument PLACEHOLDER_10 = 3)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "C"))
+                  (named_argument PLACEHOLDER_10 = 3)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "M"))
+                  (named_argument PLACEHOLDER_10 = 3)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "P"))
+                  (named_argument PLACEHOLDER_10 = 3)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "F"))
+                  (named_argument PLACEHOLDER_10 = 4)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "H"))
+                  (named_argument PLACEHOLDER_10 = 4)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "V"))
+                  (named_argument PLACEHOLDER_10 = 4)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "W"))
+                  (named_argument PLACEHOLDER_10 = 4)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "Y"))
+                  (named_argument PLACEHOLDER_10 = 4)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "K"))
+                  (named_argument PLACEHOLDER_10 = 5)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "J"))
+                  (named_argument PLACEHOLDER_10 = 8)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "X"))
+                  (named_argument PLACEHOLDER_10 = 8)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "Q"))
+                  (named_argument PLACEHOLDER_10 = 10)))
+              (line_spec
+                (argument_list
+                  (named_argument PLACEHOLDER_9 =
+                    (text_literal "Z"))
+                  (named_argument PLACEHOLDER_10 = 10))))))
+        (assignment PLACEHOLDER_5 =
+          (function_call strlen
+            (call_argument_list
+              (positional_argument PLACEHOLDER_3))))
+        (assignment PLACEHOLDER_3 =
+          (function_call to_upper
+            (call_argument_list
+              (positional_argument PLACEHOLDER_3))))
+        (assignment PLACEHOLDER_4 = 0)
+        (write_statement
+          (write_spec PLACEHOLDER_5))
+        (do_statement
+          (times_spec PLACEHOLDER_5)
+          (statement_block
+            (assignment PLACEHOLDER_6 =
+              (substring_access PLACEHOLDER_3 + PLACEHOLDER_7 1))
+            (loop_at_statement PLACEHOLDER_11
+              (into_spec into PLACEHOLDER_12)
+              (loop_at_body
+                (if_statement
+                  (comparison_expression
+                    (component_selection PLACEHOLDER_12 - PLACEHOLDER_9) = PLACEHOLDER_6)
+                  (statement_block
+                    (calculation_assignment PLACEHOLDER_4 +=
+                      (component_selection PLACEHOLDER_12 - PLACEHOLDER_10))))))
+            (calculation_assignment PLACEHOLDER_7 += 1)))))))

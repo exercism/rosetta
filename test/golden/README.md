@@ -105,7 +105,7 @@ It never changes comments, docstrings, or the names in an import or include.
 It can change other parts of an import, such as a path, an Erlang export's arity or a Haskell import list, and those variants no longer compile.
 
 Of the 8,615 singles, 8,255 have a variant: 5,848 change an operator, 1,777 a number, 364 a string, 217 a library call and 49 a boolean.
-The other 360 have `mutation: none`. For 320 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 38 the solution gets Basic's representation because a file doesn't parse (20 in Delphi and 18 in Objective-C), and for 2 no change left code that still parses.
+The other 360 have `mutation: none`. For 320 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 38 a file of the solution didn't parse when the variants were made (20 in Delphi and 18 in Objective-C), and for 2 no change left code that still parses.
 
 ### The near-miss merges today
 
@@ -147,7 +147,10 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-43 solutions get Basic's representation this way: 20 in Delphi, 18 in Objective-C, four in GDScript and one in C#. Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
+46 solutions get Basic's representation this way: 18 in Objective-C, 14 in AWK, 5 in Vim script, 2 each in ABAP and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin and Tcl.
+Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
+10 of the AWK ones are the basics exercise's `basics.sh`, a shell script that runs awk, and the Vim script ones use Vim9 script, which the Vim script language refuses.
+5 of the 46 are not valid code: ABAP's scrabble-score/jarzyna1312, Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
 
 ### Per track
 
@@ -156,7 +159,7 @@ If the pinned grammar rejects a solution's code, the solution gets Basic's repre
 | Track | Language | Solutions | Groups | Singles | Exercises | Variants | Splits | Merges | Unrepresentable | Near-miss merges |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 8th | Eighth | 166 | 22 | 100 | 65 | 94 | 0 | 1 | 0 | 2 |
-| abap | Abap | 400 | 100 | 100 | 45 | 94 | 2 | 13 | 0 | 1 |
+| abap | Abap | 400 | 100 | 100 | 45 | 94 | 1 | 13 | 0 | 1 |
 | arm64-assembly | Arm64Assembly | 111 | 4 | 100 | 70 | 98 | 0 | 1 | 0 | 0 |
 | arturo | Arturo | 109 | 3 | 100 | 69 | 96 | 0 | 1 | 0 | 0 |
 | awk | Awk | 202 | 34 | 100 | 69 | 100 | 4 | 6 | 0 | 0 |
@@ -193,7 +196,7 @@ If the pinned grammar rejects a solution's code, the solution gets Basic's repre
 | idris | Idris | 132 | 11 | 100 | 53 | 92 | 0 | 5 | 0 | 0 |
 | java | Java | 388 | 96 | 100 | 80 | 98 | 3 | 0 | 0 | 0 |
 | javascript | JavaScript | 381 | 94 | 100 | 74 | 96 | 1 | 0 | 0 | 0 |
-| jq | Jq | 400 | 100 | 100 | 62 | 100 | 5 | 8 | 0 | 0 |
+| jq | Jq | 400 | 100 | 100 | 62 | 100 | 1 | 10 | 0 | 0 |
 | julia | Julia | 392 | 98 | 100 | 85 | 100 | 2 | 0 | 0 | 0 |
 | kotlin | Kotlin | 388 | 96 | 100 | 71 | 95 | 0 | 0 | 0 | 0 |
 | lean | Lean | 121 | 7 | 100 | 81 | 94 | 0 | 2 | 0 | 0 |

@@ -1,31 +1,51 @@
-basic
-CLASS zcl_darts DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS score
-IMPORTING
-x TYPE f
-y TYPE f
-RETURNING
-VALUE ( result ) TYPE i .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_darts IMPLEMENTATION .
-METHOD score .
-DATA value TYPE f .
-value = x * x + y * y .
-value = sqrt ( value ).
-if value <= 1 .
-result = 10 .
-elseif value <= 5 .
-result = 5 .
-elseif value <= 10 .
-result = 1 .
-else .
-result = 0 .
-endif .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type f))
+              (parameter
+                (implicit_reference PLACEHOLDER_4)
+                (referred_type type f))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_5)
+              (referred_type type i)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (data_declaration data
+          (data_spec PLACEHOLDER_6
+            (referred_type type f)))
+        (assignment PLACEHOLDER_6 =
+          (arithmetic_expression
+            (arithmetic_expression PLACEHOLDER_3 * PLACEHOLDER_3) +
+            (arithmetic_expression PLACEHOLDER_4 * PLACEHOLDER_4)))
+        (assignment PLACEHOLDER_6 =
+          (function_call sqrt
+            (call_argument_list
+              (positional_argument PLACEHOLDER_6))))
+        (if_statement
+          (comparison_expression PLACEHOLDER_6 <= 1)
+          (statement_block
+            (assignment PLACEHOLDER_5 = 10))
+          (elseif_clause
+            (comparison_expression PLACEHOLDER_6 <= 5)
+            (statement_block
+              (assignment PLACEHOLDER_5 = 5)))
+          (elseif_clause
+            (comparison_expression PLACEHOLDER_6 <= 10)
+            (statement_block
+              (assignment PLACEHOLDER_5 = 1)))
+          (else_clause
+            (statement_block
+              (assignment PLACEHOLDER_5 = 0))))))))

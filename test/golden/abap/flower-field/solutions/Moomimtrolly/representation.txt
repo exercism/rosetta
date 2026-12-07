@@ -1,38 +1,134 @@
-basic
-CLASS zcl_flower_field DEFINITION PUBLIC FINAL CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS annotate
-IMPORTING
-! input TYPE string_table
-RETURNING
-VALUE ( result ) TYPE string_table .
-ENDCLASS .
-CLASS zcl_flower_field IMPLEMENTATION .
-METHOD annotate .
-DATA :
-lv_num ( 1 ) TYPE n .
-result = input .
-LOOP AT result ASSIGNING FIELD-SYMBOL ( < lv_row > ).
-DO STRLEN ( < lv_row > ) TIMES .
-CHECK substring ( val = < lv_row > off = sy-index - 1 len = 1 ) = '*' .
-DATA ( lv_col ) = sy-index .
-DO 3 TIMES .
-DATA ( lv_row_off ) = sy-index - 2 .
-DO 3 TIMES .
-DATA ( lv_col_off ) = sy-index - 2 .
-CHECK lv_row_off <> 0
-OR lv_col_off <> 0 .
-CHECK sy-tabix + lv_row_off > 0
-AND sy-tabix + lv_row_off <= LINES ( input ).
-CHECK lv_col + lv_col_off > 0
-AND lv_col + lv_col_off <= STRLEN ( < lv_row > ).
-CHECK substring ( val = result [ ( sy-tabix + lv_row_off ) ] off = ( lv_col + lv_col_off - 1 ) len = 1 ) <> '*' .
-lv_num = substring ( val = result [ ( sy-tabix + lv_row_off ) ] off = ( lv_col + lv_col_off - 1 ) len = 1 ).
-lv_num += 1 .
-result [ ( sy-tabix + lv_row_off ) ] = replace ( val = result [ ( sy-tabix + lv_row_off ) ] off = ( lv_col + lv_col_off - 1 ) len = 1 WITH = lv_num ).
-ENDDO .
-ENDDO .
-ENDDO .
-ENDLOOP .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type string_table))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type string_table)))))))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (data_declaration data
+          (data_spec PLACEHOLDER_5
+            (builtin_type_spec
+              (parenthesized_length 1) type n)))
+        (assignment PLACEHOLDER_4 = PLACEHOLDER_3)
+        (loop_at_statement PLACEHOLDER_4
+          (assigning_spec
+            (declaration_expression field-symbol (field_symbol PLACEHOLDER_6)))
+          (loop_at_body
+            (do_statement
+              (times_spec
+                (function_call strlen
+                  (call_argument_list
+                    (positional_argument (field_symbol PLACEHOLDER_6)))))
+              (statement_block
+                (check_statement
+                  (comparison_expression
+                    (function_call substring
+                      (call_argument_list
+                        (argument_list
+                          (named_argument val = (field_symbol PLACEHOLDER_6))
+                          (named_argument off =
+                            (arithmetic_expression
+                              (component_selection sy - index) - 1))
+                          (named_argument len = 1)))) =
+                    (text_literal "*")))
+                (assignment
+                  (declaration_expression data PLACEHOLDER_7) =
+                  (component_selection sy - index))
+                (do_statement
+                  (times_spec 3)
+                  (statement_block
+                    (assignment
+                      (declaration_expression data PLACEHOLDER_8) =
+                      (arithmetic_expression
+                        (component_selection sy - index) - 2))
+                    (do_statement
+                      (times_spec 3)
+                      (statement_block
+                        (assignment
+                          (declaration_expression data PLACEHOLDER_9) =
+                          (arithmetic_expression
+                            (component_selection sy - index) - 2))
+                        (check_statement
+                          (logical_expression
+                            (comparison_expression PLACEHOLDER_8 <> 0) or
+                            (comparison_expression PLACEHOLDER_9 <> 0)))
+                        (check_statement
+                          (logical_expression
+                            (comparison_expression
+                              (arithmetic_expression
+                                (component_selection sy - tabix) + PLACEHOLDER_8) > 0) and
+                            (comparison_expression
+                              (arithmetic_expression
+                                (component_selection sy - tabix) + PLACEHOLDER_8) <=
+                              (function_call lines
+                                (call_argument_list
+                                  (positional_argument PLACEHOLDER_3))))))
+                        (check_statement
+                          (logical_expression
+                            (comparison_expression
+                              (arithmetic_expression PLACEHOLDER_7 + PLACEHOLDER_9) > 0) and
+                            (comparison_expression
+                              (arithmetic_expression PLACEHOLDER_7 + PLACEHOLDER_9) <=
+                              (function_call strlen
+                                (call_argument_list
+                                  (positional_argument (field_symbol PLACEHOLDER_6)))))))
+                        (check_statement
+                          (comparison_expression
+                            (function_call substring
+                              (call_argument_list
+                                (argument_list
+                                  (named_argument val =
+                                    (table_expression PLACEHOLDER_4
+                                      (index_read
+                                        (arithmetic_expression
+                                          (component_selection sy - tabix) + PLACEHOLDER_8))))
+                                  (named_argument off =
+                                    (arithmetic_expression
+                                      (arithmetic_expression PLACEHOLDER_7 + PLACEHOLDER_9) - 1))
+                                  (named_argument len = 1)))) <>
+                            (text_literal "*")))
+                        (assignment PLACEHOLDER_5 =
+                          (function_call substring
+                            (call_argument_list
+                              (argument_list
+                                (named_argument val =
+                                  (table_expression PLACEHOLDER_4
+                                    (index_read
+                                      (arithmetic_expression
+                                        (component_selection sy - tabix) + PLACEHOLDER_8))))
+                                (named_argument off =
+                                  (arithmetic_expression
+                                    (arithmetic_expression PLACEHOLDER_7 + PLACEHOLDER_9) - 1))
+                                (named_argument len = 1)))))
+                        (calculation_assignment PLACEHOLDER_5 += 1)
+                        (assignment
+                          (table_expression PLACEHOLDER_4
+                            (index_read
+                              (arithmetic_expression
+                                (component_selection sy - tabix) + PLACEHOLDER_8))) =
+                          (function_call replace
+                            (call_argument_list
+                              (argument_list
+                                (named_argument val =
+                                  (table_expression PLACEHOLDER_4
+                                    (index_read
+                                      (arithmetic_expression
+                                        (component_selection sy - tabix) + PLACEHOLDER_8))))
+                                (named_argument off =
+                                  (arithmetic_expression
+                                    (arithmetic_expression PLACEHOLDER_7 + PLACEHOLDER_9) - 1))
+                                (named_argument len = 1)
+                                (named_argument with = PLACEHOLDER_5)))))))))))))))))

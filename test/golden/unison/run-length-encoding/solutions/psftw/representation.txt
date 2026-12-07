@@ -1,42 +1,136 @@
-basic
-type runLengthEncoding . Val = Val Char Nat
-runLengthEncoding . Val . toText : Val -> Text
-runLengthEncoding . Val . toText = cases
-  Val c n -> repeat n ( toText c )
-runLengthEncoding . Val . toEncodedText : Val -> Text
-runLengthEncoding . Val . toEncodedText = cases
-  Val c n | n == 1 -> ( toText c )
-  Val c n -> ( toText n ) ++ ( toText c )
-runLengthEncoding . decodeText : [ Val ] -> Text
-runLengthEncoding . decodeText vals =
-  List . foldLeft ( acc v -> acc ++ Val . toText v ) "\"\"" vals
-runLengthEncoding . encodeText : [ Val ] -> Text
-runLengthEncoding . encodeText vals =
-  List . foldLeft ( acc v -> acc ++ Val . toEncodedText v ) "\"\"" vals
-runLengthEncoding . encode : Text -> Text
-runLengthEncoding . encode input =
-  input
-    |> toCharList
-    |> List . foldLeft ( cases
-      [] , c -> [ Val c 1 ]
-      prev :+ Val pc n , c | pc == c -> prev :+ Val pc ( n + 1 )
-      prev @ ( _ :+ Val _ _ ), c -> prev :+ Val c 1 ) []
-    |> encodeText
-runLengthEncoding . decodeVals : Text -> [ Val ]
-runLengthEncoding . decodeVals txt = let
-  valPattern = ( many ( Pattern . join [ Pattern . capture ( many patterns . number ),
-    Pattern . capture ( Pattern . or patterns . letter patterns . space ]))
-  txtVals = captures valPattern txt
-  go acc = cases
-    [ natTxt , charTxt ] ++ rest ->
-      n = Nat . fromText natTxt |> Optional . getOrElse 1
-      c = charTxt |> toCharList |> at 0
-      match c with
-        Some c -> go ( acc :+ Val c n ) rest
-        None -> go acc rest
-    _ -> acc
-  go [] txtVals
-runLengthEncoding . decode : Text -> Text
-runLengthEncoding . decode input =
-  decodeVals input
-    |> decodeText
+(unison
+  (type_declaration
+    (type_constructor
+      (type_name runLengthEncoding. PLACEHOLDER_1)) PLACEHOLDER_1 Char Nat)
+  (term_declaration
+    (type_signature runLengthEncoding.Val. PLACEHOLDER_2
+      (term_type PLACEHOLDER_1 -> Text))
+    (term_definition runLengthEncoding.Val. PLACEHOLDER_2
+      (block_term
+        (match_expression_lambda
+          (pattern_case
+            (pattern
+              (var_or_nullary_ctor PLACEHOLDER_1)
+              (variable_pattern PLACEHOLDER_3)
+              (variable_pattern PLACEHOLDER_4)) ->
+            (block_term repeat PLACEHOLDER_4
+              (tuple_or_parenthesized PLACEHOLDER_2 PLACEHOLDER_3)))))))
+  (term_declaration
+    (type_signature runLengthEncoding.Val. PLACEHOLDER_5
+      (term_type PLACEHOLDER_1 -> Text))
+    (term_definition runLengthEncoding.Val. PLACEHOLDER_5
+      (block_term
+        (match_expression_lambda
+          (pattern_case
+            (pattern
+              (var_or_nullary_ctor PLACEHOLDER_1)
+              (variable_pattern PLACEHOLDER_3)
+              (variable_pattern PLACEHOLDER_4))
+            (guarded_block
+              (guard PLACEHOLDER_4 == 1) ->
+              (block_term PLACEHOLDER_2 PLACEHOLDER_3)))
+          (pattern_case
+            (pattern
+              (var_or_nullary_ctor PLACEHOLDER_1)
+              (variable_pattern PLACEHOLDER_3)
+              (variable_pattern PLACEHOLDER_4)) ->
+            (block_term
+              (tuple_or_parenthesized PLACEHOLDER_2 PLACEHOLDER_4) ++
+              (tuple_or_parenthesized PLACEHOLDER_2 PLACEHOLDER_3)))))))
+  (term_declaration
+    (type_signature runLengthEncoding. PLACEHOLDER_6
+      (term_type
+        (sequence_type PLACEHOLDER_1) -> Text))
+    (term_definition runLengthEncoding. PLACEHOLDER_6 PLACEHOLDER_7
+      (block_term List. foldLeft
+        (literal_function PLACEHOLDER_8 PLACEHOLDER_9 -> PLACEHOLDER_8 ++ Val. PLACEHOLDER_2 PLACEHOLDER_9) "" PLACEHOLDER_7)))
+  (term_declaration
+    (type_signature runLengthEncoding. PLACEHOLDER_10
+      (term_type
+        (sequence_type PLACEHOLDER_1) -> Text))
+    (term_definition runLengthEncoding. PLACEHOLDER_10 PLACEHOLDER_7
+      (block_term List. foldLeft
+        (literal_function PLACEHOLDER_8 PLACEHOLDER_9 -> PLACEHOLDER_8 ++ Val. PLACEHOLDER_5 PLACEHOLDER_9) "" PLACEHOLDER_7)))
+  (term_declaration
+    (type_signature runLengthEncoding. PLACEHOLDER_11
+      (term_type Text -> Text))
+    (term_definition runLengthEncoding. PLACEHOLDER_11 PLACEHOLDER_12
+      (block_term PLACEHOLDER_12 |> toCharList |> List. foldLeft
+        (match_expression_lambda
+          (pattern_case
+            (literal_list_pattern) ,
+            (variable_pattern PLACEHOLDER_3) ->
+            (block_term
+              (literal_list PLACEHOLDER_1 PLACEHOLDER_3 1)))
+          (pattern_case
+            (variable_pattern PLACEHOLDER_13) :+
+            (pattern
+              (var_or_nullary_ctor PLACEHOLDER_1)
+              (variable_pattern PLACEHOLDER_14)
+              (variable_pattern PLACEHOLDER_4)) ,
+            (variable_pattern PLACEHOLDER_3)
+            (guarded_block
+              (guard PLACEHOLDER_14 == PLACEHOLDER_3) ->
+              (block_term PLACEHOLDER_13 :+ PLACEHOLDER_1 PLACEHOLDER_14
+                (tuple_or_parenthesized PLACEHOLDER_4 + 1))))
+          (pattern_case
+            (pattern
+              (variable_pattern PLACEHOLDER_13) @
+              (parenthesized_or_tuple_pattern _ :+
+                (pattern
+                  (var_or_nullary_ctor PLACEHOLDER_1) _ _))) ,
+            (variable_pattern PLACEHOLDER_3) ->
+            (block_term PLACEHOLDER_13 :+ PLACEHOLDER_1 PLACEHOLDER_3 1)))
+        (literal_list) |> PLACEHOLDER_10)))
+  (term_declaration
+    (type_signature runLengthEncoding. PLACEHOLDER_15
+      (term_type Text ->
+        (sequence_type PLACEHOLDER_1)))
+    (term_definition runLengthEncoding. PLACEHOLDER_15 PLACEHOLDER_16
+      (block_term
+        (exp_let
+          (term_declaration
+            (term_definition PLACEHOLDER_17
+              (block_term many
+                (tuple_or_parenthesized Pattern. join
+                  (literal_list Pattern. capture
+                    (tuple_or_parenthesized many patterns. number) , Pattern. capture
+                    (tuple_or_parenthesized Pattern. or patterns. letter patterns. space))))))
+          (term_declaration
+            (term_definition PLACEHOLDER_18
+              (block_term captures PLACEHOLDER_17 PLACEHOLDER_16)))
+          (term_declaration
+            (term_definition PLACEHOLDER_19 PLACEHOLDER_8
+              (block_term
+                (match_expression_lambda
+                  (pattern_case
+                    (literal_list_pattern
+                      (variable_pattern PLACEHOLDER_20) ,
+                      (variable_pattern PLACEHOLDER_21)) ++
+                    (variable_pattern PLACEHOLDER_22) ->
+                    (term_declaration
+                      (term_definition PLACEHOLDER_4
+                        (block_term Nat. fromText PLACEHOLDER_20 |> Optional. getOrElse 1)))
+                    (term_declaration
+                      (term_definition PLACEHOLDER_3
+                        (block_term PLACEHOLDER_21 |> toCharList |> at 0)))
+                    (block_term
+                      (match_expression PLACEHOLDER_3
+                        (pattern_case
+                          (pattern
+                            (var_or_nullary_ctor Some)
+                            (variable_pattern PLACEHOLDER_3)) ->
+                          (block_term PLACEHOLDER_19
+                            (tuple_or_parenthesized PLACEHOLDER_8 :+ PLACEHOLDER_1 PLACEHOLDER_3 PLACEHOLDER_4) PLACEHOLDER_22))
+                        (pattern_case
+                          (var_or_nullary_ctor None) ->
+                          (block_term PLACEHOLDER_19 PLACEHOLDER_8 PLACEHOLDER_22)))))
+                  (pattern_case _ ->
+                    (block_term PLACEHOLDER_8))))))
+          (block_term PLACEHOLDER_19
+            (literal_list) PLACEHOLDER_18)))))
+  (term_declaration
+    (type_signature runLengthEncoding. PLACEHOLDER_23
+      (term_type Text -> Text))
+    (term_definition runLengthEncoding. PLACEHOLDER_23 PLACEHOLDER_12
+      (block_term PLACEHOLDER_15 PLACEHOLDER_12 |> PLACEHOLDER_6))))

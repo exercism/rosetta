@@ -1,6 +1,16 @@
-basic
-.legacy
-| to_entries
-| map({key: .value[] | ascii_downcase, value: .key | tonumber})
-| sort
-| from_entries
+(program
+  (pipeline
+    (subscript_expression . "legacy")
+    (pipeline to_entries
+      (pipeline
+        (call_expression map
+          (argument_list
+            (object
+              (pair "key"
+                (pipeline
+                  (subscript_expression
+                    (subscript_expression . "value")) ascii_downcase))
+              (pair "value"
+                (pipeline
+                  (subscript_expression . "key") tonumber)))))
+        (pipeline sort from_entries)))))

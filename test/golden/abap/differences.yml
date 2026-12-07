@@ -15,13 +15,6 @@
 # status is undecided until iHiD decides whether the difference is right
 # (accepted) or a bug to fix (rejected), and why then says why.
 - exercise: clock
-  kind: split
-  solutions:
-    - [Mendzyy, brehberg]
-    - [meet47]
-  status: undecided
-  note: "The solutions differ in line breaks. The representations first differ at `CLASS zcl_clock DEFINITION PUBLIC CREATE PUBLIC .` and `CLASS zcl_clock DEFINITION`."
-- exercise: clock
   kind: merge
   solutions:
     - [HPatel4462, Smasher, schmelto]

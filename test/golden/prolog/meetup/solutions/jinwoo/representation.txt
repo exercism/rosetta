@@ -1,47 +1,262 @@
-basic
-meetup ( Year , Month , first , WeekDay , Date ) :-
-first_week_day ( Year , Month , WeekDay0 ),
-week_day_diff ( WeekDay , WeekDay0 , Diff ),
-date_create ( Year , Month , 1 , Date0 ),
-date_add ( Date0 , Diff days , Date ).
-meetup ( Year , Month , second , WeekDay , Date ) :-
-meetup ( Year , Month , first , WeekDay , Date0 ),
-date_add ( Date0 , 7 days , Date ).
-meetup ( Year , Month , third , WeekDay , Date ) :-
-meetup ( Year , Month , first , WeekDay , Date0 ),
-date_add ( Date0 , 14 days , Date ).
-meetup ( Year , Month , fourth , WeekDay , Date ) :-
-meetup ( Year , Month , first , WeekDay , Date0 ),
-date_add ( Date0 , 21 days , Date ).
-meetup ( Year , Month , last , WeekDay , Date ) :-
-date_create ( Year , Month , 1 , FirstDateThisMonth ),
-date_add ( FirstDateThisMonth , 1 months , FirstDateNextMonth ),
-date_add ( FirstDateNextMonth , - 1 days , LastDate ),
-week_day ( LastDate , WeekDay0 ),
-week_day_diff ( WeekDay0 , WeekDay , Diff ),
-NDiff is - Diff ,
-date_add ( LastDate , NDiff days , Date ).
-meetup ( Year , Month , teenth , WeekDay , Date ) :-
-date_create ( Year , Month , 13 , FirstTeenth ),
-week_day ( FirstTeenth , WeekDay0 ),
-week_day_diff ( WeekDay , WeekDay0 , Diff ),
-date_add ( FirstTeenth , Diff days , Date ).
-first_week_day ( Year , Month , WeekDay ) :-
-date_create ( Year , Month , 1 , Date ),
-week_day ( Date , WeekDay ).
-last_week_day ( Year , Month , WeekDay ) :-
-date_create ( Year , Month , 1 , Date ),
-date_add ( Date , 1 months , FirstDateNextMonth ),
-date_add ( FirstDateNextMonth , - 1 days , LastDate ),
-week_day ( LastDate , WeekDay ).
-week_day_diff ( WD1 , WD2 , Diff ) :-
-week_day_num ( WD1 , N1 ),
-week_day_num ( WD2 , N2 ),
-Diff #= ( N1 - N2 ) mod 7 .
-week_day_num ( 'Monday' , 0 ).
-week_day_num ( 'Tuesday' , 1 ).
-week_day_num ( 'Wednesday' , 2 ).
-week_day_num ( 'Thursday' , 3 ).
-week_day_num ( 'Friday' , 4 ).
-week_day_num ( 'Saturday' , 5 ).
-week_day_num ( 'Sunday' , 6 ).
+(source_file
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) first
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation (atom PLACEHOLDER_6)
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3)
+            (variable PLACEHOLDER_7))) ,
+        (operator_notation
+          (functional_notation (atom PLACEHOLDER_8)
+            (arg_list
+              (variable PLACEHOLDER_4)
+              (variable PLACEHOLDER_7)
+              (variable PLACEHOLDER_9))) ,
+          (operator_notation
+            (functional_notation date_create
+              (arg_list
+                (variable PLACEHOLDER_2)
+                (variable PLACEHOLDER_3) 1
+                (variable PLACEHOLDER_10))) ,
+            (functional_notation date_add
+              (arg_list
+                (variable PLACEHOLDER_10)
+                (operator_notation
+                  (variable PLACEHOLDER_9) days)
+                (variable PLACEHOLDER_5))))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) second
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation (atom PLACEHOLDER_1)
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) first
+            (variable PLACEHOLDER_4)
+            (variable PLACEHOLDER_10))) ,
+        (functional_notation date_add
+          (arg_list
+            (variable PLACEHOLDER_10)
+            (operator_notation 7 days)
+            (variable PLACEHOLDER_5))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) third
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation (atom PLACEHOLDER_1)
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) first
+            (variable PLACEHOLDER_4)
+            (variable PLACEHOLDER_10))) ,
+        (functional_notation date_add
+          (arg_list
+            (variable PLACEHOLDER_10)
+            (operator_notation 14 days)
+            (variable PLACEHOLDER_5))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) fourth
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation (atom PLACEHOLDER_1)
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) first
+            (variable PLACEHOLDER_4)
+            (variable PLACEHOLDER_10))) ,
+        (functional_notation date_add
+          (arg_list
+            (variable PLACEHOLDER_10)
+            (operator_notation 21 days)
+            (variable PLACEHOLDER_5))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) last
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation date_create
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) 1
+            (variable PLACEHOLDER_11))) ,
+        (operator_notation
+          (functional_notation date_add
+            (arg_list
+              (variable PLACEHOLDER_11)
+              (operator_notation 1 months)
+              (variable PLACEHOLDER_12))) ,
+          (operator_notation
+            (functional_notation date_add
+              (arg_list
+                (variable PLACEHOLDER_12)
+                (operator_notation -1 days)
+                (variable PLACEHOLDER_13))) ,
+            (operator_notation
+              (functional_notation week_day
+                (arg_list
+                  (variable PLACEHOLDER_13)
+                  (variable PLACEHOLDER_7))) ,
+              (operator_notation
+                (functional_notation (atom PLACEHOLDER_8)
+                  (arg_list
+                    (variable PLACEHOLDER_7)
+                    (variable PLACEHOLDER_4)
+                    (variable PLACEHOLDER_9))) ,
+                (operator_notation
+                  (operator_notation
+                    (variable PLACEHOLDER_14) is
+                    (operator_notation -
+                      (variable PLACEHOLDER_9))) ,
+                  (functional_notation date_add
+                    (arg_list
+                      (variable PLACEHOLDER_13)
+                      (operator_notation
+                        (variable PLACEHOLDER_14) days)
+                      (variable PLACEHOLDER_5)))))))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_1)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3) teenth
+          (variable PLACEHOLDER_4)
+          (variable PLACEHOLDER_5))) :-
+      (operator_notation
+        (functional_notation date_create
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) 13
+            (variable PLACEHOLDER_15))) ,
+        (operator_notation
+          (functional_notation week_day
+            (arg_list
+              (variable PLACEHOLDER_15)
+              (variable PLACEHOLDER_7))) ,
+          (operator_notation
+            (functional_notation (atom PLACEHOLDER_8)
+              (arg_list
+                (variable PLACEHOLDER_4)
+                (variable PLACEHOLDER_7)
+                (variable PLACEHOLDER_9))) ,
+            (functional_notation date_add
+              (arg_list
+                (variable PLACEHOLDER_15)
+                (operator_notation
+                  (variable PLACEHOLDER_9) days)
+                (variable PLACEHOLDER_5))))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_6)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3)
+          (variable PLACEHOLDER_4))) :-
+      (operator_notation
+        (functional_notation date_create
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) 1
+            (variable PLACEHOLDER_5))) ,
+        (functional_notation week_day
+          (arg_list
+            (variable PLACEHOLDER_5)
+            (variable PLACEHOLDER_4))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_16)
+        (arg_list
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3)
+          (variable PLACEHOLDER_4))) :-
+      (operator_notation
+        (functional_notation date_create
+          (arg_list
+            (variable PLACEHOLDER_2)
+            (variable PLACEHOLDER_3) 1
+            (variable PLACEHOLDER_5))) ,
+        (operator_notation
+          (functional_notation date_add
+            (arg_list
+              (variable PLACEHOLDER_5)
+              (operator_notation 1 months)
+              (variable PLACEHOLDER_12))) ,
+          (operator_notation
+            (functional_notation date_add
+              (arg_list
+                (variable PLACEHOLDER_12)
+                (operator_notation -1 days)
+                (variable PLACEHOLDER_13))) ,
+            (functional_notation week_day
+              (arg_list
+                (variable PLACEHOLDER_13)
+                (variable PLACEHOLDER_4))))))))
+  (clause_term
+    (operator_notation
+      (head (atom PLACEHOLDER_8)
+        (arg_list
+          (variable PLACEHOLDER_17)
+          (variable PLACEHOLDER_18)
+          (variable PLACEHOLDER_9))) :-
+      (operator_notation
+        (functional_notation (atom PLACEHOLDER_19)
+          (arg_list
+            (variable PLACEHOLDER_17)
+            (variable PLACEHOLDER_20))) ,
+        (operator_notation
+          (functional_notation (atom PLACEHOLDER_19)
+            (arg_list
+              (variable PLACEHOLDER_18)
+              (variable PLACEHOLDER_21))) ,
+          (operator_notation
+            (variable PLACEHOLDER_9) #=
+            (operator_notation
+              (operator_notation
+                (variable PLACEHOLDER_20) -
+                (variable PLACEHOLDER_21)) mod 7))))))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Monday' 0)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Tuesday' 1)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Wednesday' 2)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Thursday' 3)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Friday' 4)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Saturday' 5)))
+  (clause_term
+    (head (atom PLACEHOLDER_19)
+      (arg_list 'Sunday' 6))))

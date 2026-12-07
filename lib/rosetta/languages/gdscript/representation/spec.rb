@@ -1,6 +1,6 @@
 module Rosetta::Languages::GDScript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers, and the names given in definitions.
     names_are :identifier, # «count»

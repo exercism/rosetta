@@ -1,33 +1,87 @@
-basic
-( import ( rnrs ))
-( define ( plants diagram student )
-( let* (( lines ( string-split diagram #\newline ))
-( l1 ( list-ref lines 0 ))
-( l2 ( list-ref lines 1 ))
-( idx ( index-of *students* student )))
-( if ( number? idx )
-( let (( c1 ( string-ref l1 ( * 2 idx )))
-( c2 ( string-ref l1 ( 1+ ( * 2 idx ))))
-( c3 ( string-ref l2 ( * 2 idx )))
-( c4 ( string-ref l2 ( 1+ ( * 2 idx )))))
-( list ( plant-name c1 )
-( plant-name c2 )
-( plant-name c3 )
-( plant-name c4 )))
-' ())))
-( define *students*
-( list "\"Alice\"" "\"Bob\"" "\"Charlie\"" "\"David\""
-"\"Eve\"" "\"Fred\"" "\"Ginny\"" "\"Harriet\""
-"\"Ileana\"" "\"Joseph\"" "\"Kincaid\"" "\"Larry\"" ))
-( define ( plant-name c )
-( case c
-(( #\G ) "\"grass\"" )
-(( #\C ) "\"clover\"" )
-(( #\R ) "\"radishes\"" )
-(( #\V ) "\"violets\"" )))
-( define ( index-of lst x )
-( let loop (( lst lst ) ( idx 0 ))
-( cond
-(( null? lst ) # nil )
-(( equal? x ( car lst )) idx )
-( else ( loop ( cdr lst ) ( 1+ idx ))))))
+(program
+  (list define
+    (list
+      (definition PLACEHOLDER_1)
+      (definition PLACEHOLDER_2)
+      (definition PLACEHOLDER_3))
+    (list let*
+      (list
+        (list
+          (definition PLACEHOLDER_4)
+          (list string-split PLACEHOLDER_2 "#\\newline"))
+        (list
+          (definition PLACEHOLDER_5)
+          (list list-ref PLACEHOLDER_4 0))
+        (list
+          (definition PLACEHOLDER_6)
+          (list list-ref PLACEHOLDER_4 1))
+        (list
+          (definition PLACEHOLDER_7)
+          (list PLACEHOLDER_8 PLACEHOLDER_9 PLACEHOLDER_3)))
+      (list if
+        (list number? PLACEHOLDER_7)
+        (list let
+          (list
+            (list
+              (definition PLACEHOLDER_10)
+              (list string-ref PLACEHOLDER_5
+                (list * 2 PLACEHOLDER_7)))
+            (list
+              (definition PLACEHOLDER_11)
+              (list string-ref PLACEHOLDER_5
+                (list 1 +
+                  (list * 2 PLACEHOLDER_7))))
+            (list
+              (definition PLACEHOLDER_12)
+              (list string-ref PLACEHOLDER_6
+                (list * 2 PLACEHOLDER_7)))
+            (list
+              (definition PLACEHOLDER_13)
+              (list string-ref PLACEHOLDER_6
+                (list 1 +
+                  (list * 2 PLACEHOLDER_7)))))
+          (list list
+            (list PLACEHOLDER_14 PLACEHOLDER_10)
+            (list PLACEHOLDER_14 PLACEHOLDER_11)
+            (list PLACEHOLDER_14 PLACEHOLDER_12)
+            (list PLACEHOLDER_14 PLACEHOLDER_13)))
+        (list quote
+          (list)))))
+  (list define
+    (definition PLACEHOLDER_9)
+    (list list "Alice" "Bob" "Charlie" "David" "Eve" "Fred" "Ginny" "Harriet" "Ileana" "Joseph" "Kincaid" "Larry"))
+  (list define
+    (list
+      (definition PLACEHOLDER_14)
+      (definition PLACEHOLDER_15))
+    (list case PLACEHOLDER_15
+      (list
+        (list "#\\G") "grass")
+      (list
+        (list "#\\C") "clover")
+      (list
+        (list "#\\R") "radishes")
+      (list
+        (list "#\\V") "violets")))
+  (list define
+    (list
+      (definition PLACEHOLDER_8)
+      (definition PLACEHOLDER_16)
+      (definition PLACEHOLDER_17))
+    (list let
+      (definition PLACEHOLDER_18)
+      (list
+        (list
+          (definition PLACEHOLDER_16) PLACEHOLDER_16)
+        (list
+          (definition PLACEHOLDER_7) 0))
+      (list cond
+        (list
+          (list null? PLACEHOLDER_16) #nil)
+        (list
+          (list equal? PLACEHOLDER_17
+            (list car PLACEHOLDER_16)) PLACEHOLDER_7)
+        (list else
+          (list PLACEHOLDER_18
+            (list cdr PLACEHOLDER_16)
+            (list 1 + PLACEHOLDER_7)))))))

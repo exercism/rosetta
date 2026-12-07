@@ -20,7 +20,3 @@ None of them is made, because a change to PureScript's own behaviour needs the m
 9. **Treat `where` and `let ... in` the same.** `f x = y * 2 where y = x + 1` and `f x = let y = x + 1 in y * 2` do the same. Mentors do sometimes comment on the choice.
 10. **Treat `otherwise` and `true` in a guard the same.** Prelude defines `otherwise` as `true`, so `| otherwise = 0` and `| true = 0` do the same.
 11. **Reorder the top-level declarations.** The order of the top-level declarations makes no difference in PureScript. A Reorder stage could attach each signature to its function and sort the declarations, so that `helper` defined before or after `isLeapYear` gives the same representation.
-
-## The grammar
-
-12. **Read as-patterns.** The pinned grammar rejects `xs@[a, b]` and `m@(Just x)`, so a solution that uses an as-pattern gets Basic's representation. One golden solution (meetup) has one.

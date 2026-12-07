@@ -23,6 +23,8 @@ class AbapGenerateASTTest < Minitest::Test
     assert_same in_method("DATA: a TYPE i, b TYPE string."), in_method("DATA a TYPE i.\nDATA b TYPE string.")
     assert_same in_method("DATA: a TYPE i."), in_method("DATA a TYPE i.")
     assert_same in_method("CLEAR: a, b."), in_method("CLEAR a. CLEAR b.")
+    assert_same in_method("WRITE: / 'Steps', n."), in_method("WRITE / 'Steps'. WRITE n.")
+    refute_same in_method("WRITE / n."), in_method("WRITE n.")
     assert_same "TYPES: BEGIN OF ty, a TYPE i, END OF ty.\n", "TYPES BEGIN OF ty.\nTYPES a TYPE i.\nTYPES END OF ty.\n"
     refute_same in_method("DATA: a TYPE i, b TYPE i."), in_method("DATA a TYPE i.")
   end

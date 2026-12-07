@@ -1,6 +1,6 @@
 module Rosetta::Languages::Jq::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename the names of functions and variables. A variable keeps its `$`,
     # so it stays apart from a function with the same name.

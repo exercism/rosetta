@@ -23,6 +23,16 @@ class DelphiTest < RosettaTest
       unit("function F: Integer; begin var N := 0; var T: Integer := 1; Result := N + T end;")
   end
 
+  def test_digit_separators_are_ignored
+    assert_same_representation unit("function F: Integer; begin Result := 1_000_000 + $FF_FF end;"),
+      unit("function F: Integer; begin Result := 1000000 + $FFFF end;")
+  end
+
+  def test_the_variable_of_a_for_in_loop_is_renamed
+    assert_same_representation unit("procedure P(S: string); begin for var C: Char in S do Write(C) end;"),
+      unit("procedure P(T: string); begin for var X: Char in T do Write(X) end;")
+  end
+
   def test_the_case_of_keywords_and_names_is_ignored
     assert_same_representation unit("FUNCTION F: INTEGER; BEGIN RESULT := Length('Ab') END;"),
       unit("function f: integer; begin result := length('Ab') end;")

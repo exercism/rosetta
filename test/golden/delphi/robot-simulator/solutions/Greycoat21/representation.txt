@@ -1,63 +1,183 @@
-basic
-unit uRobotSimulator ;
-interface
-type
-TDirection = ( North , East , South , West );
-TCoordinate = record
-x , y : Integer ;
-constructor Create ( x , y : Integer );
-class operator Implicit ( Coordinate : TCoordinate ): string ;
-end ;
-TRobotSimulator = class
-Coordinate : TCoordinate ;
-Direction : TDirection ;
-constructor Create ( Direction : TDirection ; Coordinate : TCoordinate );
-procedure Move ( CommandCodes : string );
-end ;
-implementation
-uses
-SysUtils ;
-constructor TCoordinate . Create ( x , y : Integer );
-begin
-Self . x := x ;
-Self . y := y ;
-end ;
-class operator TCoordinate . Implicit ( Coordinate : TCoordinate ): string ;
-begin
-Result := IntToStr ( Coordinate . x ) + IntToStr ( Coordinate . y );
-end ;
-constructor TRobotSimulator . Create (
-Direction : TDirection ;
-Coordinate : TCoordinate );
-begin
-Self . Coordinate := Coordinate ;
-Self . Direction := Direction ;
-end ;
-type
-Command = class
-const
-Advance : Char = 'A' ;
-TurnLeft : Char = 'L' ;
-TurnRight : Char = 'R' ;
-end ;
-procedure TRobotSimulator . Move ( CommandCodes : string );
-procedure Move ( CommandCode : Char );
-begin
-if CommandCode = Command . Advance then begin
-case Direction of
-North : Coordinate . y := Coordinate . y + 1 ;
-East : Coordinate . x := Coordinate . x + 1 ;
-South : Coordinate . y := Coordinate . y - 1 ;
-West : Coordinate . x := Coordinate . x - 1 ;
-end ;
-end else if CommandCode = Command . TurnLeft then begin
-Direction := TDirection (( Ord ( Direction ) + 3 ) mod 4 );
-end else if CommandCode = Command . TurnRight then begin
-Direction := TDirection (( Ord ( Direction ) + 1 ) mod 4 );
-end ;
-end ;
-begin
-for var CommandCode in CommandCodes do
-Move ( CommandCode );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6))))
+        (declType PLACEHOLDER_7
+          (declClass record
+            (declField PLACEHOLDER_8 PLACEHOLDER_9
+              (type
+                (typeref integer)))
+            (declProc constructor PLACEHOLDER_10
+              (declArgs
+                (declArg PLACEHOLDER_8 PLACEHOLDER_9
+                  (type
+                    (typeref integer)))))
+            (declProc class operator PLACEHOLDER_11
+              (declArgs
+                (declArg PLACEHOLDER_12
+                  (type
+                    (typeref PLACEHOLDER_7))))
+              (type
+                (declString string)))))
+        (declType PLACEHOLDER_13
+          (declClass class
+            (declField PLACEHOLDER_12
+              (type
+                (typeref PLACEHOLDER_7)))
+            (declField PLACEHOLDER_14
+              (type
+                (typeref PLACEHOLDER_2)))
+            (declProc constructor PLACEHOLDER_10
+              (declArgs
+                (declArg PLACEHOLDER_14
+                  (type
+                    (typeref PLACEHOLDER_2)))
+                (declArg PLACEHOLDER_12
+                  (type
+                    (typeref PLACEHOLDER_7)))))
+            (declProc procedure PLACEHOLDER_15
+              (declArgs
+                (declArg PLACEHOLDER_16
+                  (type
+                    (declString string)))))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_8 PLACEHOLDER_9
+              (type
+                (typeref integer)))))
+        (block
+          (assignment
+            (exprDot self PLACEHOLDER_8) PLACEHOLDER_8)
+          (assignment
+            (exprDot self PLACEHOLDER_9) PLACEHOLDER_9)))
+      (defProc
+        (declProc class operator
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_11)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref PLACEHOLDER_7))))
+          (type
+            (declString string)))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall inttostr
+                (exprArgs
+                  (exprDot PLACEHOLDER_12 PLACEHOLDER_8))) +
+              (exprCall inttostr
+                (exprArgs
+                  (exprDot PLACEHOLDER_12 PLACEHOLDER_9)))))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_14
+              (type
+                (typeref PLACEHOLDER_2)))
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref PLACEHOLDER_7)))))
+        (block
+          (assignment
+            (exprDot self PLACEHOLDER_12) PLACEHOLDER_12)
+          (assignment
+            (exprDot self PLACEHOLDER_14) PLACEHOLDER_14)))
+      (declTypes
+        (declType PLACEHOLDER_17
+          (declClass class
+            (declConsts
+              (declConst PLACEHOLDER_18
+                (type
+                  (typeref char))
+                (defaultValue "A"))
+              (declConst PLACEHOLDER_19
+                (type
+                  (typeref char))
+                (defaultValue "L"))
+              (declConst PLACEHOLDER_20
+                (type
+                  (typeref char))
+                (defaultValue "R"))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_15)
+          (declArgs
+            (declArg PLACEHOLDER_16
+              (type
+                (declString string)))))
+        (defProc
+          (declProc procedure PLACEHOLDER_15
+            (declArgs
+              (declArg PLACEHOLDER_21
+                (type
+                  (typeref char)))))
+          (block
+            (ifElse
+              (exprBinary PLACEHOLDER_21 =
+                (exprDot PLACEHOLDER_17 PLACEHOLDER_18))
+              (block
+                (case PLACEHOLDER_14
+                  (caseCase
+                    (caseLabel PLACEHOLDER_3)
+                    (assignment
+                      (exprDot PLACEHOLDER_12 PLACEHOLDER_9)
+                      (exprBinary
+                        (exprDot PLACEHOLDER_12 PLACEHOLDER_9) + 1)))
+                  (caseCase
+                    (caseLabel PLACEHOLDER_4)
+                    (assignment
+                      (exprDot PLACEHOLDER_12 PLACEHOLDER_8)
+                      (exprBinary
+                        (exprDot PLACEHOLDER_12 PLACEHOLDER_8) + 1)))
+                  (caseCase
+                    (caseLabel PLACEHOLDER_5)
+                    (assignment
+                      (exprDot PLACEHOLDER_12 PLACEHOLDER_9)
+                      (exprBinary
+                        (exprDot PLACEHOLDER_12 PLACEHOLDER_9) - 1)))
+                  (caseCase
+                    (caseLabel PLACEHOLDER_6)
+                    (assignment
+                      (exprDot PLACEHOLDER_12 PLACEHOLDER_8)
+                      (exprBinary
+                        (exprDot PLACEHOLDER_12 PLACEHOLDER_8) - 1)))))
+              (ifElse
+                (exprBinary PLACEHOLDER_21 =
+                  (exprDot PLACEHOLDER_17 PLACEHOLDER_19))
+                (block
+                  (assignment PLACEHOLDER_14
+                    (exprCall PLACEHOLDER_2
+                      (exprArgs
+                        (exprBinary
+                          (exprBinary
+                            (exprCall ord
+                              (exprArgs PLACEHOLDER_14)) + 3) mod 4)))))
+                (if
+                  (exprBinary PLACEHOLDER_21 =
+                    (exprDot PLACEHOLDER_17 PLACEHOLDER_20))
+                  (block
+                    (assignment PLACEHOLDER_14
+                      (exprCall PLACEHOLDER_2
+                        (exprArgs
+                          (exprBinary
+                            (exprBinary
+                              (exprCall ord
+                                (exprArgs PLACEHOLDER_14)) + 1) mod 4))))))))))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_21) PLACEHOLDER_16
+            (statement
+              (exprCall PLACEHOLDER_15
+                (exprArgs PLACEHOLDER_21)))))))))

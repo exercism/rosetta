@@ -10,7 +10,7 @@
       "PLACEHOLDER_6": "isAsking",
       "PLACEHOLDER_7": "letters"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "responseFor :: String -> String\nresponseFor input\n    | null text = \"Fine. Be that way!\"\n    | isShouting && isAsking = \"Calm down, I know what I'm doing!\"\n    | isShouting = \"Whoa, chill out!\"\n    | isAsking = \"Sure.\"\n    | otherwise = \"Whatever.\"\n  where\n    text = filter (not . isSpace) input\n    letters = filter isLetter text\n    isShouting = all isUpper letters && any isUpper letters\n    isAsking = last text == '?'",

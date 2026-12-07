@@ -1,27 +1,152 @@
-basic
-module Garden
-  ( Plant ( .. )
-  , garden
-  , lookupPlants
-  ) where
-data Plant = Clover
-  | Grass
-  | Radishes
-  | Violets
-  deriving ( Eq , Show )
-data Garden = Garden { students :: [ String ], plants :: [ Plant ]}
-garden :: [ String ] -> String -> Garden
-garden students plants = Garden { students = students , plants = plantsList }
-  where plantsList = [ matchPlant p | p <- plants , p ` elem ` [ 'G' , 'C' , 'R' , 'V' ]]
-matchPlant x
-  | x == 'G' = Grass
-  | x == 'C' = Clover
-  | x == 'R' = Radishes
-  | x == 'V' = Violets
-lookupPlants :: String -> Garden -> [ Plant ]
-lookupPlants student garden = result
-  where
-    Garden { students = sds , plants = pls } = garden
-    studentId = [ idx | idx<-[0..length sds - 1], (sds!!idx) == student]!!0
-    nextLineId = (length pls) `div` 2
-    result = [pls!!(2*studentId),pls!!(2*studentId+1),pls!!(2*studentId+nextLineId),pls!!(2*studentId+nextLineId+1)]
+(haskell
+  (header
+    (module_name (module_id PLACEHOLDER_1))
+    (exports
+      (export (name PLACEHOLDER_2)
+        (children ..))
+      (export PLACEHOLDER_3)
+      (export PLACEHOLDER_4)))
+  (declarations
+    (data_type (name PLACEHOLDER_2)
+      (data_constructors
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_5)))
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_6)))
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_7)))
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_8))))
+      (deriving
+        (tuple Eq , Show)))
+    (data_type (name PLACEHOLDER_1)
+      (data_constructors
+        (data_constructor
+          (record (constructor PLACEHOLDER_1)
+            (fields
+              (field
+                (field_name PLACEHOLDER_9)
+                (list String))
+              (field
+                (field_name PLACEHOLDER_10)
+                (list (name PLACEHOLDER_2))))))))
+    (signature PLACEHOLDER_3
+      (function
+        (list String)
+        (function String (name PLACEHOLDER_1))))
+    (function PLACEHOLDER_3
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (record (constructor PLACEHOLDER_1)
+          (field_update
+            (field_name PLACEHOLDER_9) PLACEHOLDER_9)
+          (field_update
+            (field_name PLACEHOLDER_10) PLACEHOLDER_11)))
+      (local_binds
+        (bind PLACEHOLDER_11
+          (match
+            (list_comprehension
+              (apply PLACEHOLDER_12 PLACEHOLDER_13)
+              (qualifiers
+                (generator
+                  (variable_pattern PLACEHOLDER_13) PLACEHOLDER_10)
+                (boolean
+                  (infix PLACEHOLDER_13
+                    (infix_id elem)
+                    (list
+                      (literal 'G')
+                      (literal 'C')
+                      (literal 'R')
+                      (literal 'V'))))))))))
+    (function PLACEHOLDER_12
+      (patterns
+        (variable_pattern PLACEHOLDER_14))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_14 ==
+              (literal 'G')))) (constructor PLACEHOLDER_6))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_14 ==
+              (literal 'C')))) (constructor PLACEHOLDER_5))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_14 ==
+              (literal 'R')))) (constructor PLACEHOLDER_7))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_14 ==
+              (literal 'V')))) (constructor PLACEHOLDER_8)))
+    (signature PLACEHOLDER_4
+      (function String
+        (function (name PLACEHOLDER_1)
+          (list (name PLACEHOLDER_2)))))
+    (function PLACEHOLDER_4
+      (patterns
+        (variable_pattern PLACEHOLDER_15)
+        (variable_pattern PLACEHOLDER_3))
+      (match PLACEHOLDER_16)
+      (local_binds
+        (bind
+          (record (constructor PLACEHOLDER_1)
+            (field_pattern
+              (field_name PLACEHOLDER_9)
+              (variable_pattern PLACEHOLDER_17))
+            (field_pattern
+              (field_name PLACEHOLDER_10)
+              (variable_pattern PLACEHOLDER_18)))
+          (match PLACEHOLDER_3))
+        (bind PLACEHOLDER_19
+          (match
+            (infix
+              (list_comprehension PLACEHOLDER_20
+                (qualifiers
+                  (generator
+                    (variable_pattern PLACEHOLDER_20)
+                    (arithmetic_sequence
+                      (literal 0)
+                      (infix
+                        (apply length PLACEHOLDER_17) -
+                        (literal 1))))
+                  (boolean
+                    (infix
+                      (parens
+                        (infix PLACEHOLDER_17 !! PLACEHOLDER_20)) == PLACEHOLDER_15)))) !!
+              (literal 0))))
+        (bind PLACEHOLDER_21
+          (match
+            (infix
+              (apply length PLACEHOLDER_18)
+              (infix_id div)
+              (literal 2))))
+        (bind PLACEHOLDER_16
+          (match
+            (list
+              (infix PLACEHOLDER_18 !!
+                (parens
+                  (infix
+                    (literal 2) * PLACEHOLDER_19)))
+              (infix PLACEHOLDER_18 !!
+                (parens
+                  (infix
+                    (literal 2) *
+                    (infix PLACEHOLDER_19 +
+                      (literal 1)))))
+              (infix PLACEHOLDER_18 !!
+                (parens
+                  (infix
+                    (literal 2) *
+                    (infix PLACEHOLDER_19 + PLACEHOLDER_21))))
+              (infix PLACEHOLDER_18 !!
+                (parens
+                  (infix
+                    (literal 2) *
+                    (infix PLACEHOLDER_19 +
+                      (infix PLACEHOLDER_21 +
+                        (literal 1)))))))))))))

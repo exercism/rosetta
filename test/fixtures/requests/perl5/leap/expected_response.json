@@ -6,7 +6,7 @@
       "PLACEHOLDER_2": "is_leap_year",
       "PLACEHOLDER_3": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "sub is_leap_year ($year) {\n    return $year % 4 == 0 && ($year % 100 != 0 || $year % 400 == 0);\n}\n\n1;\n",

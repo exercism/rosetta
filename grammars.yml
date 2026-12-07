@@ -106,8 +106,8 @@ nim:
   commit: ac72ba30d16edf0be021588a9301ede4accd6cf4
 
 gdscript:
-  repo: https://github.com/PrestonKnopp/tree-sitter-gdscript
-  commit: 872e2e96905892c954da4101c74b884d0155f4d8
+  repo: https://github.com/exercism/tree-sitter-gdscript
+  commit: e531274af680c713d8b3aa30dc3862a0221439f8
 
 raku:
   repo: https://github.com/exercism/tree-sitter-raku
@@ -143,8 +143,8 @@ kotlin:
   commit: d6af96d2e23ef0a8ff5ab512864378cf08fba311
 
 haskell:
-  repo: https://github.com/tree-sitter/tree-sitter-haskell
-  commit: 97288e585b0bd44199720280d067fa35bacd81ff
+  repo: https://github.com/exercism/tree-sitter-haskell
+  commit: a44b413909c6dd18a4af6de97260653f30a503ad
 
 swift:
   repo: https://github.com/alex-pinkus/tree-sitter-swift
@@ -185,8 +185,8 @@ d:
   commit: 64f27931b4e6fdd75af1102c79bacbca68a8dacc
 
 scheme:
-  repo: https://github.com/6cdh/tree-sitter-scheme
-  commit: 45c72463ac4260ef6e07d1c0642ed43d4e9957b4
+  repo: https://github.com/exercism/tree-sitter-scheme
+  commit: c64e101255d0987402cb2cd8afc3a389becdc38c
 
 racket:
   repo: https://github.com/6cdh/tree-sitter-racket
@@ -197,12 +197,12 @@ fortran:
   commit: d05165a6f0bd044ba1f89865927a752dd5168e66
 
 purescript:
-  repo: https://github.com/postsolar/tree-sitter-purescript
-  commit: f541f95ffd6852fbbe88636317c613285bc105af
+  repo: https://github.com/exercism/tree-sitter-purescript
+  commit: d14e40f2646b088b130cd88da7b38ef486a25a29
 
 idris:
-  repo: https://github.com/kayhide/tree-sitter-idris
-  commit: 5104c80fda9cb767f8d8000452c38ddf09ecb382
+  repo: https://github.com/exercism/tree-sitter-idris
+  commit: 33e0b2a26e3f8d03e662b805a06c07d29dd45c17
 
 rescript:
   repo: https://github.com/rescript-lang/tree-sitter-rescript
@@ -213,8 +213,8 @@ sml:
   commit: fd4b4955bb998262840ab8119885b3edf20ea75a
 
 roc:
-  repo: https://github.com/faldor20/tree-sitter-roc
-  commit: 19cc6243c82b2f706810ea71fb8d89000b68b335
+  repo: https://github.com/exercism/tree-sitter-roc
+  commit: 89dff5ddaa5f9d26bde6bf0634b653fad3a29ba6
 
 mips:
   repo: https://github.com/omeyenburg/tree-sitter-mips
@@ -225,13 +225,13 @@ odin:
   commit: 91ecbcc509a171b5f77cf41630a60918bb0ca1e5
 
 v:
-  repo: https://github.com/vlang/v-analyzer
-  commit: 7801a67d0583371265c2b50258ee3641c14dfdaf
+  repo: https://github.com/exercism/tree-sitter-v
+  commit: effee6c86b2021b9cf50243c216261fc9124ac59
   src: tree_sitter_v/src
 
 jq:
-  repo: https://github.com/nverno/tree-sitter-jq
-  commit: 1e139eba1fd3a9c34a36f0f0f47ed8b73c9b4636
+  repo: https://github.com/exercism/tree-sitter-jq
+  commit: cd60921e24ab810dfe5fd549c7fa7aa8b7773234
 
 awk:
   repo: https://github.com/konomanoasa/tree-sitter-awk
@@ -243,13 +243,13 @@ cfscript:
   src: cfscript/src
 
 abap:
-  repo: https://github.com/kennyhml/tree-sitter-abap
-  commit: 360e0c13383c4ea4c3f624cb7f4f6d8af58de8ed
+  repo: https://github.com/exercism/tree-sitter-abap
+  commit: da477b07a1a43f584c79bb4139f1dec0f1ca60ad
   generate: true
 
 perl:
-  repo: https://github.com/tree-sitter-perl/tree-sitter-perl
-  commit: b5093852a9403eefd1ff87ea932bae141737d57c
+  repo: https://github.com/exercism/tree-sitter-perl
+  commit: 08c35611ea62736369c8e9af57219b15c17c1df9
   generate: true
 
 groovy:
@@ -275,7 +275,7 @@ bash:
 
 prolog:
   repo: https://github.com/exercism/tree-sitter-prolog
-  commit: 2bce045d33d73a8235ddc64d711222b08f38973c
+  commit: 6980017ac3af3a123375832e6510e93c1c861722
   src: grammars/prolog/src
   symbol: prolog
 
@@ -293,11 +293,11 @@ lfe:
 
 tcl:
   repo: https://github.com/exercism/tree-sitter-tcl
-  commit: d383c5f8a63c02744d2dfc68bc6feead7a4e2e04
+  commit: 5ecd11787179886359de508b2ca1753a8937e23f
 
 pascal:
   repo: https://github.com/exercism/tree-sitter-pascal
-  commit: f32cfad6c630fb6b4b43b58d174cb231df5c8e96
+  commit: 7fb802b168b43da9a7b7db838c26e110a0676a4a
 
 vim:
   repo: https://github.com/exercism/tree-sitter-vim
@@ -309,7 +309,7 @@ pharo_smalltalk:
 
 unison:
   repo: https://github.com/exercism/tree-sitter-unison
-  commit: 6663e840ede60c103039b7c44efd8be319e865ae
+  commit: 705558036e6d5d7ebe9fd8d2cee1c077f02347a3
 
 arm64_assembly:
   repo: https://github.com/exercism/tree-sitter-arm64-assembly

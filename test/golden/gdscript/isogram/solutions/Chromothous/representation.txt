@@ -14,5 +14,5 @@
                     (arguments PLACEHOLDER_3))) > 1) and
               (binary_operator PLACEHOLDER_3 in "abcdefghijklmnopqrstuvwxyz")) :
             (body
-              (return_statement false)))))))
-  (return_statement true))
+              (return_statement false)))))
+      (return_statement true))))

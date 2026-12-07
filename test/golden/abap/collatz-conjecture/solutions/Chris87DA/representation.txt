@@ -1,47 +1,90 @@
-basic
-CLASS zcl_collatz_conjecture DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS ret_steps IMPORTING num TYPE i
-RETURNING VALUE ( steps ) TYPE i
-RAISING cx_parameter_invalid .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_collatz_conjecture IMPLEMENTATION .
-METHOD ret_steps .
-DATA : new_num TYPE i ,
-count TYPE i ,
-count_2 TYPE i .
-IF num < 1 .
-RAISE EXCEPTION TYPE cx_parameter_invalid .
-ELSEIF num = 1 .
-count = 0 .
-ELSEIF num MOD 2 = 0 .
-new_num = num / 2 .
-count = 1 .
-ELSE .
-new_num = ( num * 3 ) + 1 .
-count = 1 .
-ENDIF .
-WRITE : / new_num .
-IF new_num = 1 .
-count_2 = 0 .
-ELSE .
-WHILE new_num > 1 .
-IF new_num MOD 2 = 0 .
-new_num = new_num / 2 .
-count_2 = sy-index .
-ELSE .
-new_num = ( new_num * 3 ) + 1 .
-count_2 = sy-index .
-ENDIF .
-WRITE : / new_num .
-ENDWHILE .
-ENDIF .
-steps = count + count_2 .
-WRITE : / "'Steps till 1: '" , steps .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type i)) raising
+            (raising_list
+              (non_resumable_exception_spec cx_parameter_invalid)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (data_declaration data
+          (data_spec PLACEHOLDER_5
+            (referred_type type i)))
+        (data_declaration data
+          (data_spec PLACEHOLDER_6
+            (referred_type type i)))
+        (data_declaration data
+          (data_spec PLACEHOLDER_7
+            (referred_type type i)))
+        (if_statement
+          (comparison_expression PLACEHOLDER_3 < 1)
+          (statement_block
+            (raise_exception_statement
+              (new_exception_spec type cx_parameter_invalid)))
+          (elseif_clause
+            (comparison_expression PLACEHOLDER_3 = 1)
+            (statement_block
+              (assignment PLACEHOLDER_6 = 0)))
+          (elseif_clause
+            (comparison_expression
+              (arithmetic_expression PLACEHOLDER_3 mod 2) = 0)
+            (statement_block
+              (assignment PLACEHOLDER_5 =
+                (arithmetic_expression PLACEHOLDER_3 / 2))
+              (assignment PLACEHOLDER_6 = 1)))
+          (else_clause
+            (statement_block
+              (assignment PLACEHOLDER_5 =
+                (arithmetic_expression
+                  (arithmetic_expression PLACEHOLDER_3 * 3) + 1))
+              (assignment PLACEHOLDER_6 = 1))))
+        (write_statement
+          (write_spec / PLACEHOLDER_5))
+        (if_statement
+          (comparison_expression PLACEHOLDER_5 = 1)
+          (statement_block
+            (assignment PLACEHOLDER_7 = 0))
+          (else_clause
+            (statement_block
+              (while_statement
+                (comparison_expression PLACEHOLDER_5 > 1)
+                (statement_block
+                  (if_statement
+                    (comparison_expression
+                      (arithmetic_expression PLACEHOLDER_5 mod 2) = 0)
+                    (statement_block
+                      (assignment PLACEHOLDER_5 =
+                        (arithmetic_expression PLACEHOLDER_5 / 2))
+                      (assignment PLACEHOLDER_7 =
+                        (component_selection sy - index)))
+                    (else_clause
+                      (statement_block
+                        (assignment PLACEHOLDER_5 =
+                          (arithmetic_expression
+                            (arithmetic_expression PLACEHOLDER_5 * 3) + 1))
+                        (assignment PLACEHOLDER_7 =
+                          (component_selection sy - index)))))
+                  (write_statement
+                    (write_spec / PLACEHOLDER_5)))))))
+        (assignment PLACEHOLDER_4 =
+          (arithmetic_expression PLACEHOLDER_6 + PLACEHOLDER_7))
+        (write_statement
+          (write_spec /
+            (text_literal "Steps till 1: ")))
+        (write_statement
+          (write_spec PLACEHOLDER_4))))))

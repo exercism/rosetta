@@ -1,55 +1,256 @@
-basic
-module main
-const (
-side_none = 0
-side_opposite = 1
-side_top = 2
-side_bottom = 3
-side_left = 4
-side_right = 5
-)
-struct Cell {
-row int
-column int
-side int = side_none
-}
-// Representing deltas for each direction: left, right, up, down, up-right, down-left.
-const deltas = [
-Cell{row: 0, column: -1, side: side_none},
-Cell{row: 0, column: 1, side: side_none},
-Cell{row: -1, column: 0, side: side_none},
-Cell{row: 1, column: 0, side: side_none},
-Cell{row: -1, column: 1, side: side_none},
-Cell{row: 1, column: -1, side: side_none},
-]
-fn init_pending(row_count int, column_count int) []Cell {
-mut pending := []Cell{cap: (row_count + 2) * (column_count + 2)}
-for i in 0 .. column_count + row_count {
-pending << Cell{ if i < column_count { -1 } else { i - column_count }, if i < column_count { i } else { -1 }, if i < column_count { side_top } else { side_left } }
-pending << Cell{ if i < column_count { row_count } else { i - column_count }, if i < column_count { i } else { column_count }, if i < column_count { side_bottom } else { side_right } }
-}
-return pending
-}
-fn winner(board []string) ?rune {
-row_count := board.len
-column_count := (board[0].len + 1) >> 1
-mut pending := init_pending(row_count, column_count)
-mut reached := [][]int{len: row_count, init: []int{len: column_count, init: side_none}}
-for pending.len > 0 {
-current := pending.pop()
-player := if current.side <= side_bottom { `O` } else { `X` }
-for delta in deltas {
-row, column := current.row + delta.row, current.column + delta.column
-if row < 0 || row >= row_count || column < 0 || column >= column_count || board[row][row + 2 * column] != player {
-continue
-}
-if reached[row][column] == side_none {
-reached[row][column] = current.side
-pending << Cell{row, column, current.side}
-} else if reached[row][column] == current.side ^ side_opposite {
-return player
-}
-}
-}
-return none
-}
+(source_file
+  (module_clause main)
+  (const_declaration
+    (const_definition PLACEHOLDER_1 = 0)
+    (const_definition PLACEHOLDER_2 = 1)
+    (const_definition PLACEHOLDER_3 = 2)
+    (const_definition PLACEHOLDER_4 = 3)
+    (const_definition PLACEHOLDER_5 = 4)
+    (const_definition PLACEHOLDER_6 = 5))
+  (struct_declaration PLACEHOLDER_7
+    (struct_field_declaration PLACEHOLDER_8 int)
+    (struct_field_declaration PLACEHOLDER_9 int)
+    (struct_field_declaration PLACEHOLDER_10 int = PLACEHOLDER_1))
+  (const_declaration
+    (const_definition PLACEHOLDER_11 =
+      (array_creation
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8 0)
+              (keyed_element PLACEHOLDER_9
+                (unary_expression - 1))
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1))))
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8 0)
+              (keyed_element PLACEHOLDER_9 1)
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1))))
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8
+                (unary_expression - 1))
+              (keyed_element PLACEHOLDER_9 0)
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1))))
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8 1)
+              (keyed_element PLACEHOLDER_9 0)
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1))))
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8
+                (unary_expression - 1))
+              (keyed_element PLACEHOLDER_9 1)
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1))))
+        (type_initializer PLACEHOLDER_7
+          (type_initializer_body
+            (element_list
+              (keyed_element PLACEHOLDER_8 1)
+              (keyed_element PLACEHOLDER_9
+                (unary_expression - 1))
+              (keyed_element PLACEHOLDER_10 PLACEHOLDER_1)))))))
+  (function_declaration PLACEHOLDER_12
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_13 int)
+        (parameter_declaration PLACEHOLDER_14 int))
+      (array_type PLACEHOLDER_7))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_15))
+        (expression_list
+          (type_initializer
+            (array_type PLACEHOLDER_7)
+            (type_initializer_body
+              (element_list
+                (keyed_element cap
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_13 + 2) *
+                    (binary_expression PLACEHOLDER_14 + 2))))))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_16))
+          (range 0 ..
+            (binary_expression PLACEHOLDER_14 + PLACEHOLDER_13)))
+        (block
+          (append_statement PLACEHOLDER_15 <<
+            (type_initializer PLACEHOLDER_7
+              (type_initializer_body
+                (short_element_list
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block
+                        (unary_expression - 1))
+                      (else_branch
+                        (block
+                          (binary_expression PLACEHOLDER_16 - PLACEHOLDER_14)))))
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block PLACEHOLDER_16)
+                      (else_branch
+                        (block
+                          (unary_expression - 1)))))
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block PLACEHOLDER_3)
+                      (else_branch
+                        (block PLACEHOLDER_5))))))))
+          (append_statement PLACEHOLDER_15 <<
+            (type_initializer PLACEHOLDER_7
+              (type_initializer_body
+                (short_element_list
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block PLACEHOLDER_13)
+                      (else_branch
+                        (block
+                          (binary_expression PLACEHOLDER_16 - PLACEHOLDER_14)))))
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block PLACEHOLDER_16)
+                      (else_branch
+                        (block PLACEHOLDER_14))))
+                  (element
+                    (if_expression
+                      (binary_expression PLACEHOLDER_16 < PLACEHOLDER_14)
+                      (block PLACEHOLDER_4)
+                      (else_branch
+                        (block PLACEHOLDER_6))))))))))
+      (return_statement
+        (expression_list PLACEHOLDER_15))))
+  (function_declaration PLACEHOLDER_17
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_18
+          (array_type string)))
+      (option_type ? rune))
+    (block
+      (var_declaration
+        (identifier_list PLACEHOLDER_13)
+        (expression_list
+          (selector_expression PLACEHOLDER_18 len)))
+      (var_declaration
+        (identifier_list PLACEHOLDER_14)
+        (expression_list
+          (binary_expression
+            (binary_expression
+              (selector_expression
+                (index_expression PLACEHOLDER_18 0) len) + 1) >> 1)))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_15))
+        (expression_list
+          (call_expression PLACEHOLDER_12
+            (argument_list PLACEHOLDER_13 PLACEHOLDER_14))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_19))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body
+              (element_list
+                (keyed_element len PLACEHOLDER_13)
+                (keyed_element init
+                  (type_initializer
+                    (array_type int)
+                    (type_initializer_body
+                      (element_list
+                        (keyed_element len PLACEHOLDER_14)
+                        (keyed_element init PLACEHOLDER_1))))))))))
+      (for_statement
+        (binary_expression
+          (selector_expression PLACEHOLDER_15 len) > 0)
+        (block
+          (var_declaration
+            (identifier_list PLACEHOLDER_20)
+            (expression_list
+              (call_expression
+                (selector_expression PLACEHOLDER_15 pop)
+                (argument_list))))
+          (var_declaration
+            (identifier_list PLACEHOLDER_21)
+            (expression_list
+              (if_expression
+                (binary_expression
+                  (selector_expression PLACEHOLDER_20 PLACEHOLDER_10) <= PLACEHOLDER_4)
+                (block `O`)
+                (else_branch
+                  (block `X`)))))
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_22)) PLACEHOLDER_11)
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_8 PLACEHOLDER_9)
+                (expression_list
+                  (binary_expression
+                    (selector_expression PLACEHOLDER_20 PLACEHOLDER_8) +
+                    (selector_expression PLACEHOLDER_22 PLACEHOLDER_8))
+                  (binary_expression
+                    (selector_expression PLACEHOLDER_20 PLACEHOLDER_9) +
+                    (selector_expression PLACEHOLDER_22 PLACEHOLDER_9))))
+              (if_expression
+                (binary_expression
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_8 < 0) ||
+                        (binary_expression PLACEHOLDER_8 >= PLACEHOLDER_13)) ||
+                      (binary_expression PLACEHOLDER_9 < 0)) ||
+                    (binary_expression PLACEHOLDER_9 >= PLACEHOLDER_14)) ||
+                  (binary_expression
+                    (index_expression
+                      (index_expression PLACEHOLDER_18 PLACEHOLDER_8)
+                      (binary_expression PLACEHOLDER_8 +
+                        (binary_expression 2 * PLACEHOLDER_9))) != PLACEHOLDER_21))
+                (block
+                  (continue_statement)))
+              (if_expression
+                (binary_expression
+                  (index_expression
+                    (index_expression PLACEHOLDER_19 PLACEHOLDER_8) PLACEHOLDER_9) == PLACEHOLDER_1)
+                (block
+                  (assignment_statement
+                    (expression_list
+                      (index_expression
+                        (index_expression PLACEHOLDER_19 PLACEHOLDER_8) PLACEHOLDER_9)) =
+                    (expression_list
+                      (selector_expression PLACEHOLDER_20 PLACEHOLDER_10)))
+                  (append_statement PLACEHOLDER_15 <<
+                    (type_initializer PLACEHOLDER_7
+                      (type_initializer_body
+                        (short_element_list
+                          (element PLACEHOLDER_8)
+                          (element PLACEHOLDER_9)
+                          (element
+                            (selector_expression PLACEHOLDER_20 PLACEHOLDER_10)))))))
+                (else_branch
+                  (if_expression
+                    (binary_expression
+                      (index_expression
+                        (index_expression PLACEHOLDER_19 PLACEHOLDER_8) PLACEHOLDER_9) ==
+                      (binary_expression
+                        (selector_expression PLACEHOLDER_20 PLACEHOLDER_10) ^ PLACEHOLDER_2))
+                    (block
+                      (return_statement
+                        (expression_list PLACEHOLDER_21))))))))))
+      (return_statement
+        (expression_list none)))))

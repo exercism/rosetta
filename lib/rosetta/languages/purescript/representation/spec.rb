@@ -1,6 +1,6 @@
 module Rosetta::Languages::PureScript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names that start with a lower case letter or a capital, and
     # operators, record labels and instance names.
@@ -16,6 +16,7 @@ module Rosetta::Languages::PureScript::Representation
     # Rename the name of the module, and the names of functions, values
     # and operators, their parameters, and the variables in patterns.
     names_are_defined_by :pat_name,                       # area «width» «height» = ...
+                         pat_as: :var,                    # f «list»@(Cons x xs) = ...
                          purescript: :name,               # module «Leap» where
                          function: :name,                 # «area» width height = ...
                          signature: :name,                # «area» :: Int -> Int -> Int

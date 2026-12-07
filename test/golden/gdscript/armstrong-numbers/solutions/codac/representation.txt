@@ -3,32 +3,32 @@
     (parameters PLACEHOLDER_2) :
     (body
       (variable_statement (name PLACEHOLDER_3) =
-        (array))))
-  (for_statement PLACEHOLDER_4 in
-    (call str
-      (arguments PLACEHOLDER_2)) :
-    (body
-      (expression_statement
+        (array))
+      (for_statement PLACEHOLDER_4 in
+        (call str
+          (arguments PLACEHOLDER_2)) :
+        (body
+          (expression_statement
+            (attribute PLACEHOLDER_3 .
+              (attribute_call append
+                (arguments
+                  (call int
+                    (arguments PLACEHOLDER_4))))))))
+      (variable_statement (name PLACEHOLDER_5) =
         (attribute PLACEHOLDER_3 .
-          (attribute_call append
-            (arguments
-              (call int
-                (arguments PLACEHOLDER_4))))))))
-  (variable_statement (name PLACEHOLDER_5) =
-    (attribute PLACEHOLDER_3 .
-      (attribute_call size
-        (arguments))))
-  (variable_statement (name PLACEHOLDER_6) = 0)
-  (for_statement PLACEHOLDER_7 in PLACEHOLDER_3 :
-    (body
-      (expression_statement
-        (augmented_assignment PLACEHOLDER_6 +=
-          (call pow
-            (arguments PLACEHOLDER_7 PLACEHOLDER_5))))))
-  (if_statement
-    (binary_operator PLACEHOLDER_6 == PLACEHOLDER_2) :
-    (body
-      (return_statement true))
-    (else_clause :
-      (body
-        (return_statement false)))))
+          (attribute_call size
+            (arguments))))
+      (variable_statement (name PLACEHOLDER_6) = 0)
+      (for_statement PLACEHOLDER_7 in PLACEHOLDER_3 :
+        (body
+          (expression_statement
+            (augmented_assignment PLACEHOLDER_6 +=
+              (call pow
+                (arguments PLACEHOLDER_7 PLACEHOLDER_5))))))
+      (if_statement
+        (binary_operator PLACEHOLDER_6 == PLACEHOLDER_2) :
+        (body
+          (return_statement true))
+        (else_clause :
+          (body
+            (return_statement false)))))))

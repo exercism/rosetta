@@ -17,6 +17,10 @@ class PureScriptNamesTest < Minitest::Test
     assert_equal %w[Leap a b c f h line n p y z], renamed(source)
   end
 
+  def test_renames_the_names_of_as_patterns
+    assert_equal %w[Leap all f x], renamed(in_module("f all@(Just x) = all"))
+  end
+
   def test_renames_operators_the_solution_defines
     source = in_module("infixl 6 add as +++\nf a b = a +++ b")
     assert_equal %w[+++ Leap a b f], renamed(source)

@@ -1,77 +1,183 @@
-basic
-CLASS zcl_flower_field DEFINITION PUBLIC FINAL CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS annotate
-IMPORTING
-! input TYPE string_table
-RETURNING
-VALUE ( result ) TYPE string_table .
-ENDCLASS .
-CLASS zcl_flower_field IMPLEMENTATION .
-METHOD annotate .
-CONCATENATE LINES OF input INTO DATA ( field ) RESPECTING BLANKS .
-DATA ( count ) = strlen ( field ).
-DATA ( rows ) = lines ( input ).
-DATA ( cols ) = count DIV rows .
-DATA n TYPE n LENGTH 1 .
-DATA res TYPE string .
-DO rows TIMES .
-DATA ( row ) = sy-index - 1 .
-DO cols TIMES .
-DATA ( col ) = sy-index - 1 .
-n = 0 .
-DO 9 TIMES .
-CASE sy-index .
-WHEN 1 .
-DATA ( r ) = row .
-DATA ( c ) = col .
-WHEN 2 .
-r = row .
-c = col + 1 .
-WHEN 3 .
-r = row .
-c = col - 1 .
-WHEN 4 .
-r = row + 1 .
-c = col .
-WHEN 5 .
-r = row + 1 .
-c = col + 1 .
-WHEN 6 .
-r = row + 1 .
-c = col - 1 .
-WHEN 7 .
-r = row - 1 .
-c = col .
-WHEN 8 .
-r = row - 1 .
-c = col + 1 .
-WHEN 9 .
-r = row - 1 .
-c = col - 1 .
-ENDCASE .
-IF r BETWEEN 0 AND rows - 1 AND c BETWEEN 0 AND cols - 1 .
-IF substring ( val = field off = r * cols + c len = 1 ) = `*` .
-IF r = row AND c = col .
-n = 9 .
-EXIT .
-ELSE .
-n = n + 1 .
-ENDIF .
-ENDIF .
-ENDIF .
-ENDDO .
-IF n = 0 .
-res = res && "` `" .
-ELSEIF n = 9 .
-res = res && `*` .
-ELSE .
-res = res && n .
-ENDIF .
-ENDDO .
-ENDDO .
-DO rows TIMES .
-INSERT substring ( val = res off = ( sy-index - 1 ) * cols len = cols ) INTO TABLE result .
-ENDDO .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type string_table))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type string_table)))))))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (concatenate_statement
+          (lines_of_spec of PLACEHOLDER_3)
+          (into_spec into
+            (declaration_expression data PLACEHOLDER_5))
+          (respecting_blanks))
+        (assignment
+          (declaration_expression data PLACEHOLDER_6) =
+          (function_call strlen
+            (call_argument_list
+              (positional_argument PLACEHOLDER_5))))
+        (assignment
+          (declaration_expression data PLACEHOLDER_7) =
+          (function_call lines
+            (call_argument_list
+              (positional_argument PLACEHOLDER_3))))
+        (assignment
+          (declaration_expression data PLACEHOLDER_8) =
+          (arithmetic_expression PLACEHOLDER_6 div PLACEHOLDER_7))
+        (data_declaration data
+          (data_spec PLACEHOLDER_9
+            (builtin_type_spec type PLACEHOLDER_9
+              (type_length_spec 1))))
+        (data_declaration data
+          (data_spec PLACEHOLDER_10
+            (referred_type type string)))
+        (do_statement
+          (times_spec PLACEHOLDER_7)
+          (statement_block
+            (assignment
+              (declaration_expression data PLACEHOLDER_11) =
+              (arithmetic_expression
+                (component_selection sy - index) - 1))
+            (do_statement
+              (times_spec PLACEHOLDER_8)
+              (statement_block
+                (assignment
+                  (declaration_expression data PLACEHOLDER_12) =
+                  (arithmetic_expression
+                    (component_selection sy - index) - 1))
+                (assignment PLACEHOLDER_9 = 0)
+                (do_statement
+                  (times_spec 9)
+                  (statement_block
+                    (case_statement
+                      (component_selection sy - index)
+                      (case_clause
+                        (case_operand_list 1)
+                        (statement_block
+                          (assignment
+                            (declaration_expression data PLACEHOLDER_13) = PLACEHOLDER_11)
+                          (assignment
+                            (declaration_expression data PLACEHOLDER_14) = PLACEHOLDER_12)))
+                      (case_clause
+                        (case_operand_list 2)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 = PLACEHOLDER_11)
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 + 1))))
+                      (case_clause
+                        (case_operand_list 3)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 = PLACEHOLDER_11)
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 - 1))))
+                      (case_clause
+                        (case_operand_list 4)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 + 1))
+                          (assignment PLACEHOLDER_14 = PLACEHOLDER_12)))
+                      (case_clause
+                        (case_operand_list 5)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 + 1))
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 + 1))))
+                      (case_clause
+                        (case_operand_list 6)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 + 1))
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 - 1))))
+                      (case_clause
+                        (case_operand_list 7)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 - 1))
+                          (assignment PLACEHOLDER_14 = PLACEHOLDER_12)))
+                      (case_clause
+                        (case_operand_list 8)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 - 1))
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 + 1))))
+                      (case_clause
+                        (case_operand_list 9)
+                        (statement_block
+                          (assignment PLACEHOLDER_13 =
+                            (arithmetic_expression PLACEHOLDER_11 - 1))
+                          (assignment PLACEHOLDER_14 =
+                            (arithmetic_expression PLACEHOLDER_12 - 1)))))
+                    (if_statement
+                      (logical_expression
+                        (comparison_expression PLACEHOLDER_13
+                          (between_spec between 0 and
+                            (arithmetic_expression PLACEHOLDER_7 - 1))) and
+                        (comparison_expression PLACEHOLDER_14
+                          (between_spec between 0 and
+                            (arithmetic_expression PLACEHOLDER_8 - 1))))
+                      (statement_block
+                        (if_statement
+                          (comparison_expression
+                            (function_call substring
+                              (call_argument_list
+                                (argument_list
+                                  (named_argument val = PLACEHOLDER_5)
+                                  (named_argument off =
+                                    (arithmetic_expression
+                                      (arithmetic_expression PLACEHOLDER_13 * PLACEHOLDER_8) + PLACEHOLDER_14))
+                                  (named_argument len = 1)))) = "*")
+                          (statement_block
+                            (if_statement
+                              (logical_expression
+                                (comparison_expression PLACEHOLDER_13 = PLACEHOLDER_11) and
+                                (comparison_expression PLACEHOLDER_14 = PLACEHOLDER_12))
+                              (statement_block
+                                (assignment PLACEHOLDER_9 = 9)
+                                (exit_statement))
+                              (else_clause
+                                (statement_block
+                                  (assignment PLACEHOLDER_9 =
+                                    (arithmetic_expression PLACEHOLDER_9 + 1)))))))))))
+                (if_statement
+                  (comparison_expression PLACEHOLDER_9 = 0)
+                  (statement_block
+                    (assignment PLACEHOLDER_10 =
+                      (string_concatenation PLACEHOLDER_10 && " ")))
+                  (elseif_clause
+                    (comparison_expression PLACEHOLDER_9 = 9)
+                    (statement_block
+                      (assignment PLACEHOLDER_10 =
+                        (string_concatenation PLACEHOLDER_10 && "*"))))
+                  (else_clause
+                    (statement_block
+                      (assignment PLACEHOLDER_10 =
+                        (string_concatenation PLACEHOLDER_10 && PLACEHOLDER_9)))))))))
+        (do_statement
+          (times_spec PLACEHOLDER_7)
+          (statement_block
+            (insert_statement
+              (function_call substring
+                (call_argument_list
+                  (argument_list
+                    (named_argument val = PLACEHOLDER_10)
+                    (named_argument off =
+                      (arithmetic_expression
+                        (arithmetic_expression
+                          (component_selection sy - index) - 1) * PLACEHOLDER_8))
+                    (named_argument len = PLACEHOLDER_8)))) into
+              (into_table_spec table PLACEHOLDER_4))))))))

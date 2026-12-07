@@ -1,102 +1,310 @@
-basic
-unit uBookStore ;
-interface
-type
-IBasket = interface
-function Total : integer ;
-end ;
-TBasket = class ( TInterfacedObject , IBasket )
-const
-max = 10 ;
-private
-FBasket : TArray < integer >;
-FGroups : array [ 0 .. max ] of TArray < integer >;
-function calc ( id : integer ): integer ;
-function Input ( data : integer ; var group : TArray < integer >): Boolean ;
-function countGroups : TArray < integer >;
-function cheeper ( cnt : TArray < integer >; index : integer ): Boolean ;
-procedure move ( var list : TArray < integer >);
-public
-constructor Create ( Basket : TArray < integer >);
-function Total : integer ;
-end ;
-function NewBasket ( New : TArray < integer >): IBasket ;
-implementation
-uses System . SysUtils , System . Generics . Collections ;
-function NewBasket ( New : TArray < integer >): IBasket ;
-begin
-result := TBasket . Create ( New );
-end ;
-function TBasket . calc ( id : integer ): integer ;
-begin
-result := 0 ;
-case id of
-1 :
-result := 800 ;
-2 :
-result := 2 * 95 * 8 ;
-3 :
-result := 3 * 90 * 8 ;
-4 :
-result := 4 * 80 * 8 ;
-5 :
-result := 5 * 75 * 8 ;
-end ;
-end ;
-function TBasket . cheeper ( cnt : TArray < integer >; index : integer ): Boolean ;
-begin
-for var i in cnt do
-if i = index then
-Exit ( true );
-result := false ;
-end ;
-function TBasket . countGroups : TArray < integer >;
-begin
-result := [];
-for var i := 0 to max do
-if Length ( FGroups [ i ]) > 0 then
-result := result + [ Length ( FGroups [ i ])];
-end ;
-constructor TBasket . Create ( Basket : TArray < integer >);
-begin
-inherited Create ;
-FBasket := Basket ;
-end ;
-function TBasket . Input ( data : integer ; var group : TArray < integer >): Boolean ;
-begin
-for var i in group do
-if data = i then
-Exit ( false );
-group := group + [ data ];
-result := true ;
-end ;
-procedure TBasket . move ( var list : TArray < integer >);
-begin
-TArray . Sort < integer >( list );
-list [ High ( list )] := 4 ;
-for var i := 0 to High ( list ) do
-if list [ i ] = 3 then
-begin
-list [ i ] := 4 ;
-break ;
-end ;
-end ;
-function TBasket . Total : integer ;
-var
-cnt : TArray < integer >;
-begin
-for var i := 0 to max do
-for var j := 0 to High ( FGroups [ i ]) do
-FGroups [ i ][ j ] := 0 ;
-for var i in FBasket do
-for var j := 0 to max do
-if Input ( i , FGroups [ j ]) then
-break ;
-cnt := countGroups ;
-while cheeper ( cnt , 5 ) and cheeper ( cnt , 3 ) do
-move ( cnt );
-result := 0 ;
-for var i in cnt do
-inc ( result , calc ( i ));
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (declProc function PLACEHOLDER_3
+              (typeref integer))))
+        (declType PLACEHOLDER_4
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declConsts
+              (declConst PLACEHOLDER_5
+                (defaultValue 10)))
+            (declSection private
+              (declField PLACEHOLDER_6
+                (type
+                  (typeref
+                    (typerefTpl tarray
+                      (typerefArgs integer)))))
+              (declField PLACEHOLDER_7
+                (type
+                  (declArray array
+                    (range 0 PLACEHOLDER_5)
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer)))))))
+              (declProc function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref integer))))
+                (typeref integer))
+              (declProc function PLACEHOLDER_10
+                (declArgs
+                  (declArg PLACEHOLDER_11
+                    (type
+                      (typeref integer)))
+                  (declArg var PLACEHOLDER_12
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer))))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_13
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer))))
+              (declProc function PLACEHOLDER_14
+                (declArgs
+                  (declArg PLACEHOLDER_15
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer)))))
+                  (declArg PLACEHOLDER_16
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc procedure PLACEHOLDER_17
+                (declArgs
+                  (declArg var PLACEHOLDER_18
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer))))))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_19
+                (declArgs
+                  (declArg PLACEHOLDER_20
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer)))))))
+              (declProc function PLACEHOLDER_3
+                (typeref integer))))))
+      (declProc function PLACEHOLDER_21
+        (declArgs
+          (declArg PLACEHOLDER_22
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs integer))))))
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_21
+          (declArgs
+            (declArg PLACEHOLDER_22
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer))))))
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_4 PLACEHOLDER_19)
+              (exprArgs PLACEHOLDER_22)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result 0)
+          (case PLACEHOLDER_9
+            (caseCase
+              (caseLabel 1)
+              (assignment result 800))
+            (caseCase
+              (caseLabel 2)
+              (assignment result
+                (exprBinary
+                  (exprBinary 2 * 95) * 8)))
+            (caseCase
+              (caseLabel 3)
+              (assignment result
+                (exprBinary
+                  (exprBinary 3 * 90) * 8)))
+            (caseCase
+              (caseLabel 4)
+              (assignment result
+                (exprBinary
+                  (exprBinary 4 * 80) * 8)))
+            (caseCase
+              (caseLabel 5)
+              (assignment result
+                (exprBinary
+                  (exprBinary 5 * 75) * 8))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_14)
+          (declArgs
+            (declArg PLACEHOLDER_15
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))
+            (declArg PLACEHOLDER_16
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_15
+            (if
+              (exprBinary PLACEHOLDER_23 = PLACEHOLDER_16)
+              (statement
+                (exprCall exit
+                  (exprArgs true)))))
+          (assignment result false)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_13)
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_23) 0) to PLACEHOLDER_5
+            (if
+              (exprBinary
+                (exprCall length
+                  (exprArgs
+                    (exprSubscript PLACEHOLDER_7
+                      (exprArgs PLACEHOLDER_23)))) > 0)
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets
+                    (exprCall length
+                      (exprArgs
+                        (exprSubscript PLACEHOLDER_7
+                          (exprArgs PLACEHOLDER_23)))))))))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_19)
+          (declArgs
+            (declArg PLACEHOLDER_20
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_19))
+          (assignment PLACEHOLDER_6 PLACEHOLDER_20)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_11
+              (type
+                (typeref integer)))
+            (declArg var PLACEHOLDER_12
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer))))))
+          (typeref boolean))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_12
+            (if
+              (exprBinary PLACEHOLDER_11 = PLACEHOLDER_23)
+              (statement
+                (exprCall exit
+                  (exprArgs false)))))
+          (assignment PLACEHOLDER_12
+            (exprBinary PLACEHOLDER_12 +
+              (exprBrackets PLACEHOLDER_11)))
+          (assignment result true)))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_17)
+          (declArgs
+            (declArg var PLACEHOLDER_18
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))))
+        (block
+          (statement
+            (exprCall
+              (exprTpl
+                (exprDot tarray sort) integer)
+              (exprArgs PLACEHOLDER_18)))
+          (assignment
+            (exprSubscript PLACEHOLDER_18
+              (exprArgs
+                (exprCall high
+                  (exprArgs PLACEHOLDER_18)))) 4)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_23) 0) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_18))
+            (if
+              (exprBinary
+                (exprSubscript PLACEHOLDER_18
+                  (exprArgs PLACEHOLDER_23)) = 3)
+              (block
+                (assignment
+                  (exprSubscript PLACEHOLDER_18
+                    (exprArgs PLACEHOLDER_23)) 4)
+                (statement break))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_3)
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_15
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs integer))))))
+        (block
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_23) 0) to PLACEHOLDER_5
+            (for
+              (assignment
+                (varAssignDef var PLACEHOLDER_24) 0) to
+              (exprCall high
+                (exprArgs
+                  (exprSubscript PLACEHOLDER_7
+                    (exprArgs PLACEHOLDER_23))))
+              (assignment
+                (exprSubscript
+                  (exprSubscript PLACEHOLDER_7
+                    (exprArgs PLACEHOLDER_23))
+                  (exprArgs PLACEHOLDER_24)) 0)))
+          (foreach
+            (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_6
+            (for
+              (assignment
+                (varAssignDef var PLACEHOLDER_24) 0) to PLACEHOLDER_5
+              (if
+                (exprCall PLACEHOLDER_10
+                  (exprArgs PLACEHOLDER_23
+                    (exprSubscript PLACEHOLDER_7
+                      (exprArgs PLACEHOLDER_24))))
+                (statement break))))
+          (assignment PLACEHOLDER_15 PLACEHOLDER_13)
+          (while
+            (exprBinary
+              (exprCall PLACEHOLDER_14
+                (exprArgs PLACEHOLDER_15 5)) and
+              (exprCall PLACEHOLDER_14
+                (exprArgs PLACEHOLDER_15 3)))
+            (statement
+              (exprCall PLACEHOLDER_17
+                (exprArgs PLACEHOLDER_15))))
+          (assignment result 0)
+          (foreach
+            (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_15
+            (statement
+              (exprCall inc
+                (exprArgs result
+                  (exprCall PLACEHOLDER_8
+                    (exprArgs PLACEHOLDER_23)))))))))))

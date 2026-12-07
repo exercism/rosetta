@@ -15,6 +15,11 @@ class PrologGenerateASTTest < Minitest::Test
     refute_same "f(X, Y) :- Y is X - (1 - 2).", "f(X, Y) :- Y is X - 1 - 2."
   end
 
+  def test_postfix_operators_stay_apart_from_atoms
+    refute_same "f(D) :- date_add(D, 7 days, E).", "f(D) :- date_add(D, 7, E)."
+    refute_same "f(D) :- date_add(D, 7 days, E).", "f(D) :- date_add(D, 7 months, E)."
+  end
+
   def test_a_conjunction_in_brackets_stays_one_argument
     refute_same "f :- g((a, b)).", "f :- g(a, b)."
   end

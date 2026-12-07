@@ -30,7 +30,3 @@ The counts come from a text search of the 400 golden solutions.
 ABAP has no Reorder stage yet:
 
 15. **Sort the methods in a class's DEFINITION, and the method implementations in its IMPLEMENTATION.** Their order makes no difference to the class. 146 golden solutions implement more than one method. The components of a structure must stay in order, because their order sets the structure's layout.
-
-## The grammar
-
-16. **Read a doubled quote inside a literal as one quote.** The grammar reads `'it''s'` as the literal `'it'` followed by the literal `'s'`, so the tree for such a statement has the wrong shape. No golden solution uses a doubled quote, so it makes no difference to the golden groups today. The same happens to a doubled backquote inside a string literal.

@@ -1,20 +1,63 @@
-basic
-module Meetup
-  ( meetup
-  , Week ( .. )
-  ) where
-data Week = First | Second | Third | Fourth | Last | Teenth
-meetup :: Year -> Month -> Week -> Weekday -> Maybe Date
-meetup y m w d = f $ canonicalDate y m <$> toEnum l
-  where
-    l = case w of
-      First -> 7
-      Second -> 14
-      Third -> 21
-      Fourth -> 28
-      Last -> fromEnum $ lastDayOfMonth y m
-      Teenth -> 19
-    f c @ ( Just d' )
-      | weekday d' == d = c
-      | otherwise = f $ ( adjust $ Days ( - 1.0 )) d'
-    f _ = unsafeCrashWith "\"Impossible\""
+(purescript (qualified_module PLACEHOLDER_1)
+  (exports
+    (export PLACEHOLDER_2)
+    (export (type PLACEHOLDER_3)
+      (export_names ..)))
+  (data (type PLACEHOLDER_3) (constructor PLACEHOLDER_4) (constructor PLACEHOLDER_5) (constructor PLACEHOLDER_6) (constructor PLACEHOLDER_7) (constructor PLACEHOLDER_8) (constructor PLACEHOLDER_9))
+  (signature PLACEHOLDER_2
+    (type_infix
+      (type_name Year) ->
+      (type_infix
+        (type_name Month) ->
+        (type_infix
+          (type_name (type PLACEHOLDER_3)) ->
+          (type_infix
+            (type_name Weekday) ->
+            (type_apply
+              (type_name Maybe)
+              (type_name Date)))))))
+  (function PLACEHOLDER_2
+    (patterns
+      (pat_name PLACEHOLDER_10)
+      (pat_name PLACEHOLDER_11)
+      (pat_name PLACEHOLDER_12)
+      (pat_name PLACEHOLDER_13))
+    (exp_infix
+      (exp_infix PLACEHOLDER_14 $
+        (exp_apply canonicalDate PLACEHOLDER_10 PLACEHOLDER_11)) <$>
+      (exp_apply toEnum PLACEHOLDER_15))
+    (declarations
+      (function PLACEHOLDER_15
+        (exp_case PLACEHOLDER_12
+          (alts
+            (alt (constructor PLACEHOLDER_4) 7)
+            (alt (constructor PLACEHOLDER_5) 14)
+            (alt (constructor PLACEHOLDER_6) 21)
+            (alt (constructor PLACEHOLDER_7) 28)
+            (alt (constructor PLACEHOLDER_8)
+              (exp_infix fromEnum $
+                (exp_apply lastDayOfMonth PLACEHOLDER_10 PLACEHOLDER_11)))
+            (alt (constructor PLACEHOLDER_9) 19))))
+      (function PLACEHOLDER_14
+        (patterns
+          (pat_as PLACEHOLDER_16
+            (pat_apply Just
+              (pat_name PLACEHOLDER_17))))
+        (guard_equation
+          (guards
+            (guard
+              (exp_infix
+                (exp_apply weekday PLACEHOLDER_17) == PLACEHOLDER_13))) PLACEHOLDER_16)
+        (guard_equation
+          (guards
+            (guard otherwise))
+          (exp_infix PLACEHOLDER_14 $
+            (exp_apply
+              (exp_infix adjust $
+                (exp_apply Days
+                  (exp_negation 1.0))) PLACEHOLDER_17))))
+      (function PLACEHOLDER_14
+        (patterns
+          (pat_wildcard
+            (pat_wildcard)))
+        (exp_apply unsafeCrashWith "Impossible")))))

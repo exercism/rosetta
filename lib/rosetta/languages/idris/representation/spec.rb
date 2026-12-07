@@ -1,6 +1,6 @@
 module Rosetta::Languages::Idris::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names that start with a lower case letter or a capital, the
     # names of data types, and the fields in record updates.

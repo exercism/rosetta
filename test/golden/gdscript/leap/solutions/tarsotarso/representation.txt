@@ -1,13 +1,36 @@
-basic
-func leap ( year ):
-  var is_leap : bool
-  if year % 4 == 0 and year % 100 != 0 :
-    is_leap = true
-  elif year % 4 == 0 and year % 100 == 0 :
-    if year % 400 == 0 :
-      is_leap = true
-    else :
-      is_leap = false
-  else :
-    is_leap = false
-  return is_leap
+(source
+  (function_definition (name PLACEHOLDER_1)
+    (parameters PLACEHOLDER_2) :
+    (body
+      (variable_statement (name PLACEHOLDER_3))
+      (if_statement
+        (binary_operator
+          (binary_operator
+            (binary_operator PLACEHOLDER_2 % 4) == 0) and
+          (binary_operator
+            (binary_operator PLACEHOLDER_2 % 100) != 0)) :
+        (body
+          (expression_statement
+            (assignment PLACEHOLDER_3 = true)))
+        (elif_clause
+          (binary_operator
+            (binary_operator
+              (binary_operator PLACEHOLDER_2 % 4) == 0) and
+            (binary_operator
+              (binary_operator PLACEHOLDER_2 % 100) == 0)) :
+          (body
+            (if_statement
+              (binary_operator
+                (binary_operator PLACEHOLDER_2 % 400) == 0) :
+              (body
+                (expression_statement
+                  (assignment PLACEHOLDER_3 = true)))
+              (else_clause :
+                (body
+                  (expression_statement
+                    (assignment PLACEHOLDER_3 = false)))))))
+        (else_clause :
+          (body
+            (expression_statement
+              (assignment PLACEHOLDER_3 = false)))))
+      (return_statement PLACEHOLDER_3))))

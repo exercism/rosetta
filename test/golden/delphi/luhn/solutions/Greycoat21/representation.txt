@@ -1,47 +1,114 @@
-basic
-unit uLuhn ;
-interface
-type
-TLuhn = class
-class function Valid ( Str : string ): Boolean ;
-end ;
-implementation
-uses
-Character , SysUtils ;
-function StripWhiteSpace ( Str : string ): string ;
-begin
-for var Chr in Str do
-if not Chr . IsWhiteSpace then
-Result := Result + Chr ;
-end ;
-function HasNonDigits ( Str : string ): Boolean ;
-begin
-Result := False ;
-for var Chr in Str do
-if not Chr . IsDigit then
-Exit ( True );
-end ;
-class function TLuhn . Valid ( Str : string ): Boolean ;
-begin
-var ClnStr := StripWhiteSpace ( Str );
-if ( ClnStr . Length < 2 )
-or HasNonDigits ( ClnStr ) then
-Exit ( False );
-var NewStr := ClnStr ;
-for var i := 1 to ClnStr . Length do begin
-if (( ClnStr . Length - i ) mod 2 ) = 1 then begin
-var Digit := 0 ;
-TryStrToInt ( ClnStr [ i ], Digit );
-var NewDigit := ( Digit * 2 );
-if NewDigit > 9 then
-NewDigit := NewDigit - 9 ;
-NewStr [ i ] := NewDigit . ToString [ 1 ];
-end ;
-end ;
-var DigitSum := 0 ;
-for var Chr in NewStr do begin
-DigitSum := DigitSum + string ( Chr ). ToInteger ;
-end ;
-Result := ( DigitSum mod 10 = 0 );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_6) PLACEHOLDER_4
+            (if
+              (exprUnary not
+                (exprDot PLACEHOLDER_6 iswhitespace))
+              (assignment result
+                (exprBinary result + PLACEHOLDER_6))))))
+      (defProc
+        (declProc function PLACEHOLDER_7
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (block
+          (assignment result false)
+          (foreach
+            (varAssignDef var PLACEHOLDER_6) PLACEHOLDER_4
+            (if
+              (exprUnary not
+                (exprDot PLACEHOLDER_6 isdigit))
+              (statement
+                (exprCall exit
+                  (exprArgs true)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_8)
+            (exprCall PLACEHOLDER_5
+              (exprArgs PLACEHOLDER_4)))
+          (if
+            (exprBinary
+              (exprBinary
+                (exprDot PLACEHOLDER_8 length) < 2) or
+              (exprCall PLACEHOLDER_7
+                (exprArgs PLACEHOLDER_8)))
+            (statement
+              (exprCall exit
+                (exprArgs false))))
+          (assignment
+            (varAssignDef var PLACEHOLDER_9) PLACEHOLDER_8)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_10) 1) to
+            (exprDot PLACEHOLDER_8 length)
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprBinary
+                      (exprDot PLACEHOLDER_8 length) - PLACEHOLDER_10) mod 2) = 1)
+                (block
+                  (assignment
+                    (varAssignDef var PLACEHOLDER_11) 0)
+                  (statement
+                    (exprCall trystrtoint
+                      (exprArgs
+                        (exprSubscript PLACEHOLDER_8
+                          (exprArgs PLACEHOLDER_10)) PLACEHOLDER_11)))
+                  (assignment
+                    (varAssignDef var PLACEHOLDER_12)
+                    (exprBinary PLACEHOLDER_11 * 2))
+                  (if
+                    (exprBinary PLACEHOLDER_12 > 9)
+                    (assignment PLACEHOLDER_12
+                      (exprBinary PLACEHOLDER_12 - 9)))
+                  (assignment
+                    (exprSubscript PLACEHOLDER_9
+                      (exprArgs PLACEHOLDER_10))
+                    (exprSubscript
+                      (exprDot PLACEHOLDER_12 tostring)
+                      (exprArgs 1)))))))
+          (assignment
+            (varAssignDef var PLACEHOLDER_13) 0)
+          (foreach
+            (varAssignDef var PLACEHOLDER_6) PLACEHOLDER_9
+            (block
+              (assignment PLACEHOLDER_13
+                (exprBinary PLACEHOLDER_13 +
+                  (exprDot
+                    (exprCall string
+                      (exprArgs PLACEHOLDER_6)) tointeger)))))
+          (assignment result
+            (exprBinary
+              (exprBinary PLACEHOLDER_13 mod 10) = 0)))))))

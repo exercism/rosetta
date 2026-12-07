@@ -1,52 +1,336 @@
-basic
-TicTacToe :: {
-  board : Board,
-  turn: Player,
-  state: State
-}.{
-  Player : [O, X]
-    Cell : [O, X, Empty]
-    Row : (Cell, Cell, Cell)
-    Board : (Row, Row, Row)
-    State : [Win, Draw, Ongoing]
-    create : Board -> Try(TicTacToe, [PlayerDidNotRespectTurn(Player), GameContinuedAfterWin])
-    create = |((a1, a2, a3), (b1, b2, b3), (c1, c2, c3)) as board| {
-    {o, x, empty} =
-      [
-        a1, a2, a3,
-        b1, b2, b3,
-        c1, c2, c3,
-      ].fold({o: 0.U8, x: 0.U8, empty: 0.U8}, |count, cell| match cell {
-        O => {..count, o: count.o + 1}
-        X => {..count, x: count.x + 1}
-        Empty => {..count, empty: count.empty + 1}
-      })
-    diff = x.minus_try(o) ? |_| PlayerDidNotRespectTurn(O)
-    turn = match diff {
-      0 => X
-      1 => O
-      _ => return Err(PlayerDidNotRespectTurn(X))
-    }
-    is_x_winning = is_winning(board, X)
-    is_o_winning = is_winning(board, O)
-    is_draw = !is_x_winning and !is_o_winning and empty == 0
-    if is_x_winning and is_o_winning
-    or is_x_winning and turn == X
-    or is_o_winning and turn == O
-      return Err(GameContinuedAfterWin)
-    state =
-      if (is_x_winning or is_o_winning) Win
-      else if is_draw Draw
-      else Ongoing
-    Ok({board, turn, state})
-    }
-    state : TicTacToe -> State
-    state = |tic_tac_toe| tic_tac_toe.state
-}
-is_winning = |((a1, a2, a3), (b1, b2, b3), (c1, c2, c3)), player|
-  [
-    [a1, a2, a3], [b1, b2, b3], [c1, c2, c3],
-    [a1, b1, c1], [a2, b2, c2], [a3, b3, c3],
-    [a1, b2, c3], [a3, b2, c1]
-  ]
-  .any(|line| line.all(|cell| cell == player))
+(file
+  (opaque_type_def
+    (type_name (concrete_type PLACEHOLDER_1)) ::
+    (record_type
+      (record_field_type (field_name PLACEHOLDER_2)
+        (apply_type (concrete_type PLACEHOLDER_3)))
+      (record_field_type (field_name PLACEHOLDER_4)
+        (apply_type (concrete_type PLACEHOLDER_5)))
+      (record_field_type (field_name PLACEHOLDER_6)
+        (apply_type (concrete_type PLACEHOLDER_7))))
+    (nominal_methods
+      (alias_type_def
+        (type_name (concrete_type PLACEHOLDER_5))
+        (tags_type
+          (tag_type (tag_name PLACEHOLDER_8))
+          (tag_type (tag_name PLACEHOLDER_9))))
+      (alias_type_def
+        (type_name (concrete_type PLACEHOLDER_10))
+        (tags_type
+          (tag_type (tag_name PLACEHOLDER_8))
+          (tag_type (tag_name PLACEHOLDER_9))
+          (tag_type (tag_name PLACEHOLDER_11))))
+      (alias_type_def
+        (type_name (concrete_type PLACEHOLDER_12))
+        (tuple_type
+          (apply_type (concrete_type PLACEHOLDER_10))
+          (apply_type (concrete_type PLACEHOLDER_10))
+          (apply_type (concrete_type PLACEHOLDER_10))))
+      (alias_type_def
+        (type_name (concrete_type PLACEHOLDER_3))
+        (tuple_type
+          (apply_type (concrete_type PLACEHOLDER_12))
+          (apply_type (concrete_type PLACEHOLDER_12))
+          (apply_type (concrete_type PLACEHOLDER_12))))
+      (alias_type_def
+        (type_name (concrete_type PLACEHOLDER_7))
+        (tags_type
+          (tag_type (tag_name PLACEHOLDER_13))
+          (tag_type (tag_name PLACEHOLDER_14))
+          (tag_type (tag_name PLACEHOLDER_15))))
+      (annotation_type_def
+        (annotation_pre_colon PLACEHOLDER_16)
+        (function_type
+          (apply_type (concrete_type PLACEHOLDER_3))
+          (arrow)
+          (apply_type Try
+            (apply_type_arg
+              (apply_type (concrete_type PLACEHOLDER_1)))
+            (apply_type_arg
+              (tags_type
+                (tag_type (tag_name PLACEHOLDER_17)
+                  (apply_type_arg
+                    (apply_type (concrete_type PLACEHOLDER_5))))
+                (tag_type (tag_name PLACEHOLDER_18)))))))
+      (value_declaration
+        (decl_left
+          (identifier_pattern PLACEHOLDER_16))
+        (anon_fun_expr
+          (argument_patterns
+            (as_pattern
+              (tuple_pattern
+                (tuple_pattern
+                  (identifier_pattern PLACEHOLDER_19)
+                  (identifier_pattern PLACEHOLDER_20)
+                  (identifier_pattern PLACEHOLDER_21))
+                (tuple_pattern
+                  (identifier_pattern PLACEHOLDER_22)
+                  (identifier_pattern PLACEHOLDER_23)
+                  (identifier_pattern PLACEHOLDER_24))
+                (tuple_pattern
+                  (identifier_pattern PLACEHOLDER_25)
+                  (identifier_pattern PLACEHOLDER_26)
+                  (identifier_pattern PLACEHOLDER_27))) PLACEHOLDER_2))
+          (body_expression
+            (value_declaration
+              (decl_left
+                (record_pattern
+                  (record_field_pattern (field_name PLACEHOLDER_28))
+                  (record_field_pattern (field_name PLACEHOLDER_29))
+                  (record_field_pattern (field_name PLACEHOLDER_30))))
+              (function_call_pnc_expr
+                (field_access_expr
+                  (list_expr
+                    (variable_expr PLACEHOLDER_19)
+                    (variable_expr PLACEHOLDER_20)
+                    (variable_expr PLACEHOLDER_21)
+                    (variable_expr PLACEHOLDER_22)
+                    (variable_expr PLACEHOLDER_23)
+                    (variable_expr PLACEHOLDER_24)
+                    (variable_expr PLACEHOLDER_25)
+                    (variable_expr PLACEHOLDER_26)
+                    (variable_expr PLACEHOLDER_27)) fold)
+                (record_expr
+                  (record_field_expr (field_name PLACEHOLDER_28) 0.U8)
+                  (record_field_expr (field_name PLACEHOLDER_29) 0.U8)
+                  (record_field_expr (field_name PLACEHOLDER_30) 0.U8))
+                (anon_fun_expr
+                  (argument_patterns
+                    (identifier_pattern PLACEHOLDER_31)
+                    (identifier_pattern PLACEHOLDER_32))
+                  (match_expr match
+                    (variable_expr PLACEHOLDER_32)
+                    (match_branch
+                      (tag_pattern
+                        (tag PLACEHOLDER_8)) =>
+                      (record_expr
+                        (spread_expr
+                          (variable_expr PLACEHOLDER_31))
+                        (record_field_expr (field_name PLACEHOLDER_28)
+                          (bin_op_expr
+                            (field_access_expr
+                              (variable_expr PLACEHOLDER_31) PLACEHOLDER_28)
+                            (operator +) 1))))
+                    (match_branch
+                      (tag_pattern
+                        (tag PLACEHOLDER_9)) =>
+                      (record_expr
+                        (spread_expr
+                          (variable_expr PLACEHOLDER_31))
+                        (record_field_expr (field_name PLACEHOLDER_29)
+                          (bin_op_expr
+                            (field_access_expr
+                              (variable_expr PLACEHOLDER_31) PLACEHOLDER_29)
+                            (operator +) 1))))
+                    (match_branch
+                      (tag_pattern
+                        (tag PLACEHOLDER_11)) =>
+                      (record_expr
+                        (spread_expr
+                          (variable_expr PLACEHOLDER_31))
+                        (record_field_expr (field_name PLACEHOLDER_30)
+                          (bin_op_expr
+                            (field_access_expr
+                              (variable_expr PLACEHOLDER_31) PLACEHOLDER_30)
+                            (operator +) 1))))))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_33))
+              (bin_op_expr
+                (function_call_pnc_expr
+                  (field_access_expr
+                    (variable_expr PLACEHOLDER_29) minus_try)
+                  (variable_expr PLACEHOLDER_28))
+                (operator ?)
+                (anon_fun_expr
+                  (argument_patterns _)
+                  (function_call_pnc_expr
+                    (tag_expr
+                      (tag PLACEHOLDER_17))
+                    (tag_expr
+                      (tag PLACEHOLDER_8))))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_4))
+              (match_expr match
+                (variable_expr PLACEHOLDER_33)
+                (match_branch
+                  (const_pattern 0) =>
+                  (tag_expr
+                    (tag PLACEHOLDER_9)))
+                (match_branch
+                  (const_pattern 1) =>
+                  (tag_expr
+                    (tag PLACEHOLDER_8)))
+                (match_branch _ =>
+                  (early_return_expr
+                    (function_call_pnc_expr
+                      (tag_expr
+                        (tag Err))
+                      (function_call_pnc_expr
+                        (tag_expr
+                          (tag PLACEHOLDER_17))
+                        (tag_expr
+                          (tag PLACEHOLDER_9))))))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_34))
+              (function_call_pnc_expr
+                (variable_expr PLACEHOLDER_35)
+                (variable_expr PLACEHOLDER_2)
+                (tag_expr
+                  (tag PLACEHOLDER_9))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_36))
+              (function_call_pnc_expr
+                (variable_expr PLACEHOLDER_35)
+                (variable_expr PLACEHOLDER_2)
+                (tag_expr
+                  (tag PLACEHOLDER_8))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_37))
+              (bin_op_expr
+                (prefixed_expression !
+                  (variable_expr PLACEHOLDER_34))
+                (operator and)
+                (prefixed_expression !
+                  (variable_expr PLACEHOLDER_36))
+                (operator and)
+                (variable_expr PLACEHOLDER_30)
+                (operator ==) 0))
+            (if_expr
+              (bin_op_expr
+                (variable_expr PLACEHOLDER_34)
+                (operator and)
+                (variable_expr PLACEHOLDER_36)
+                (operator or)
+                (variable_expr PLACEHOLDER_34)
+                (operator and)
+                (variable_expr PLACEHOLDER_4)
+                (operator ==)
+                (tag_expr
+                  (tag PLACEHOLDER_9))
+                (operator or)
+                (variable_expr PLACEHOLDER_36)
+                (operator and)
+                (variable_expr PLACEHOLDER_4)
+                (operator ==)
+                (tag_expr
+                  (tag PLACEHOLDER_8)))
+              (then
+                (early_return_expr
+                  (function_call_pnc_expr
+                    (tag_expr
+                      (tag Err))
+                    (tag_expr
+                      (tag PLACEHOLDER_18))))))
+            (value_declaration
+              (decl_left
+                (identifier_pattern PLACEHOLDER_6))
+              (if_expr
+                (bin_op_expr
+                  (variable_expr PLACEHOLDER_34)
+                  (operator or)
+                  (variable_expr PLACEHOLDER_36))
+                (then
+                  (tag_expr
+                    (tag PLACEHOLDER_13)))
+                (else
+                  (if_expr
+                    (variable_expr PLACEHOLDER_37)
+                    (then
+                      (tag_expr
+                        (tag PLACEHOLDER_14)))
+                    (else
+                      (tag_expr
+                        (tag PLACEHOLDER_15)))))))
+            (function_call_pnc_expr
+              (tag_expr
+                (tag Ok))
+              (record_expr
+                (record_field_expr (field_name PLACEHOLDER_2))
+                (record_field_expr (field_name PLACEHOLDER_4))
+                (record_field_expr (field_name PLACEHOLDER_6)))))))
+      (annotation_type_def
+        (annotation_pre_colon PLACEHOLDER_6)
+        (function_type
+          (apply_type (concrete_type PLACEHOLDER_1))
+          (arrow)
+          (apply_type (concrete_type PLACEHOLDER_7))))
+      (value_declaration
+        (decl_left
+          (identifier_pattern PLACEHOLDER_6))
+        (anon_fun_expr
+          (argument_patterns
+            (identifier_pattern PLACEHOLDER_38))
+          (field_access_expr
+            (variable_expr PLACEHOLDER_38) PLACEHOLDER_6)))))
+  (value_declaration
+    (decl_left
+      (identifier_pattern PLACEHOLDER_35))
+    (anon_fun_expr
+      (argument_patterns
+        (tuple_pattern
+          (tuple_pattern
+            (identifier_pattern PLACEHOLDER_19)
+            (identifier_pattern PLACEHOLDER_20)
+            (identifier_pattern PLACEHOLDER_21))
+          (tuple_pattern
+            (identifier_pattern PLACEHOLDER_22)
+            (identifier_pattern PLACEHOLDER_23)
+            (identifier_pattern PLACEHOLDER_24))
+          (tuple_pattern
+            (identifier_pattern PLACEHOLDER_25)
+            (identifier_pattern PLACEHOLDER_26)
+            (identifier_pattern PLACEHOLDER_27)))
+        (identifier_pattern PLACEHOLDER_39))
+      (function_call_pnc_expr
+        (field_access_expr
+          (list_expr
+            (list_expr
+              (variable_expr PLACEHOLDER_19)
+              (variable_expr PLACEHOLDER_20)
+              (variable_expr PLACEHOLDER_21))
+            (list_expr
+              (variable_expr PLACEHOLDER_22)
+              (variable_expr PLACEHOLDER_23)
+              (variable_expr PLACEHOLDER_24))
+            (list_expr
+              (variable_expr PLACEHOLDER_25)
+              (variable_expr PLACEHOLDER_26)
+              (variable_expr PLACEHOLDER_27))
+            (list_expr
+              (variable_expr PLACEHOLDER_19)
+              (variable_expr PLACEHOLDER_22)
+              (variable_expr PLACEHOLDER_25))
+            (list_expr
+              (variable_expr PLACEHOLDER_20)
+              (variable_expr PLACEHOLDER_23)
+              (variable_expr PLACEHOLDER_26))
+            (list_expr
+              (variable_expr PLACEHOLDER_21)
+              (variable_expr PLACEHOLDER_24)
+              (variable_expr PLACEHOLDER_27))
+            (list_expr
+              (variable_expr PLACEHOLDER_19)
+              (variable_expr PLACEHOLDER_23)
+              (variable_expr PLACEHOLDER_27))
+            (list_expr
+              (variable_expr PLACEHOLDER_21)
+              (variable_expr PLACEHOLDER_23)
+              (variable_expr PLACEHOLDER_25))) any)
+        (anon_fun_expr
+          (argument_patterns
+            (identifier_pattern PLACEHOLDER_40))
+          (function_call_pnc_expr
+            (field_access_expr
+              (variable_expr PLACEHOLDER_40) all)
+            (anon_fun_expr
+              (argument_patterns
+                (identifier_pattern PLACEHOLDER_32))
+              (bin_op_expr
+                (variable_expr PLACEHOLDER_32)
+                (operator ==)
+                (variable_expr PLACEHOLDER_39)))))))))

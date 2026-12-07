@@ -1,38 +1,62 @@
-basic
-unit uScrabbleScore ;
-interface
-type
-TScrabble = class
-class function Score ( aWord : String ): Integer ;
-end ;
-implementation
-uses
-System . Character ;
-class function TScrabble . Score ( aWord : String ): Integer ;
-function CheckSymbol ( Symbol : Char ): Integer ;
-begin
-case Symbol . ToUpper of
-'A' , 'E' , 'I' , 'O' , 'U' , 'L' , 'N' , 'R' , 'S' , 'T' :
-Result := 1 ;
-'D' , 'G' :
-Result := 2 ;
-'B' , 'C' , 'M' , 'P' :
-Result := 3 ;
-'F' , 'H' , 'V' , 'W' , 'Y' :
-Result := 4 ;
-'K' :
-Result := 5 ;
-'J' , 'X' :
-Result := 8 ;
-'Q' , 'Z' :
-Result := 10 ;
-else
-Result := 0 ;
-end ;
-end ;
-begin
-Result := 0 ;
-for var Letter in aWord do
-Result := Result + CheckSymbol ( Letter );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref integer))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref integer))
+        (defProc
+          (declProc function PLACEHOLDER_5
+            (declArgs
+              (declArg PLACEHOLDER_6
+                (type
+                  (typeref char))))
+            (typeref integer))
+          (block
+            (case
+              (exprDot PLACEHOLDER_6 toupper)
+              (caseCase
+                (caseLabel "A" "E" "I" "O" "U" "L" "N" "R" "S" "T")
+                (assignment result 1))
+              (caseCase
+                (caseLabel "D" "G")
+                (assignment result 2))
+              (caseCase
+                (caseLabel "B" "C" "M" "P")
+                (assignment result 3))
+              (caseCase
+                (caseLabel "F" "H" "V" "W" "Y")
+                (assignment result 4))
+              (caseCase
+                (caseLabel "K")
+                (assignment result 5))
+              (caseCase
+                (caseLabel "J" "X")
+                (assignment result 8))
+              (caseCase
+                (caseLabel "Q" "Z")
+                (assignment result 10)) else
+              (assignment result 0))))
+        (block
+          (assignment result 0)
+          (foreach
+            (varAssignDef var PLACEHOLDER_7) PLACEHOLDER_4
+            (assignment result
+              (exprBinary result +
+                (exprCall PLACEHOLDER_5
+                  (exprArgs PLACEHOLDER_7))))))))))

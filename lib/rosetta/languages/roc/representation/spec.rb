@@ -1,6 +1,6 @@
 module Rosetta::Languages::Roc::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names that start with a lower case letter, and names that
     # start with a capital.

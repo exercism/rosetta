@@ -1,25 +1,59 @@
-basic
-unit uMatchingBrackets ;
-interface
-type
-TMatchingBrackets = class
-class function IsPaired ( aInput : string ): boolean ;
-end ;
-implementation
-uses SysUtils ;
-class function TMatchingBrackets . IsPaired ( aInput : string ): boolean ;
-begin
-var fBrackets := '' ;
-var fPreviousLength := - 1 ;
-for var aChar in aInput do
-if CharInSet ( aChar , [ '[' , ']' , '{' , '}' , '(' , ')' ]) then
-fBrackets := fBrackets + aChar ;
-repeat
-if fBrackets . Length = fPreviousLength then
-exit ( false );
-fPreviousLength := fBrackets . Length ;
-fBrackets := fBrackets . Replace ( '[]' , '' ). Replace ( '{}' , '' ). Replace ( '()' , '' );
-until fBrackets . Length = 0 ;
-result := true ;
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_5) "")
+          (assignment
+            (varAssignDef var PLACEHOLDER_6)
+            (exprUnary - 1))
+          (foreach
+            (varAssignDef var PLACEHOLDER_7) PLACEHOLDER_4
+            (if
+              (exprCall charinset
+                (exprArgs PLACEHOLDER_7
+                  (exprBrackets "[" "]" "{" "}" "(" ")")))
+              (assignment PLACEHOLDER_5
+                (exprBinary PLACEHOLDER_5 + PLACEHOLDER_7))))
+          (repeat
+            (statements
+              (if
+                (exprBinary
+                  (exprDot PLACEHOLDER_5 length) = PLACEHOLDER_6)
+                (statement
+                  (exprCall exit
+                    (exprArgs false))))
+              (assignment PLACEHOLDER_6
+                (exprDot PLACEHOLDER_5 length))
+              (assignment PLACEHOLDER_5
+                (exprCall
+                  (exprDot
+                    (exprCall
+                      (exprDot
+                        (exprCall
+                          (exprDot PLACEHOLDER_5 replace)
+                          (exprArgs "[]" "")) replace)
+                      (exprArgs "{}" "")) replace)
+                  (exprArgs "()" ""))))
+            (exprBinary
+              (exprDot PLACEHOLDER_5 length) = 0))
+          (assignment result true))))))
