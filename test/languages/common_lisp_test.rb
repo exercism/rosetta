@@ -73,6 +73,21 @@ class CommonLispTest < RosettaTest
     refute_same_representation "(defun f (x) (list 1 :use x))", "(defun f (x))"
   end
 
+  def test_imports_are_dropped_at_the_top_level_and_in_forms_that_keep_it
+    assert_same_representation "(defpackage #:a (:use #:cl) (:import-from :uiop :split-string))\n(defun f () 1)",
+      "(defpackage #:a)\n(defun f () 1)"
+    assert_same_representation "(require :asdf)\n(eval-when (:compile-toplevel) (require :uiop))\n(defun f () 1)",
+      "(eval-when (:compile-toplevel))\n(defun f () 1)"
+    assert_same_representation "(progn (use-package :uiop) (defun f () 1))", "(progn (defun f () 1))"
+  end
+
+  def test_code_that_looks_like_an_import_is_kept_elsewhere
+    refute_same_representation "(defun f () '(import a))", "(defun f () '(import b))"
+    refute_same_representation "(defmacro m (x) `(export ,x))", "(defmacro m (x) `(export ,x ,x))"
+    refute_same_representation "(defun f (x) (getf x (list (:use 1))))", "(defun f (x) (getf x (list (:use 2))))"
+    refute_same_representation "(defun f (exports) (export exports))", "(defun f (exports) (export (list exports)))"
+  end
+
   def test_a_syntax_error_gets_a_basic_representation
     assert_basic_representation "(defun f (x) (+ x 1)"
   end

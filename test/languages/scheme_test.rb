@@ -27,6 +27,20 @@ class SchemeTest < RosettaTest
     assert_same_representation "(define-module (leap) #:export (leap-year?))\n(define x 1)", "(define x 1)"
   end
 
+  def test_imports_are_dropped_at_the_top_level_and_in_libraries
+    assert_same_representation "(library (leap) (export leap?) (import (rnrs)) (define (leap? y) y))",
+      "(library (leap) (define (leap? y) y))"
+    assert_same_representation "(define-library (leap) (export leap?) (import (scheme base)) (begin (define (leap? y) y)))",
+      "(define-library (leap) (begin (define (leap? y) y)))"
+    assert_same_representation "(begin (import (rnrs)) (define x 1))", "(begin (define x 1))"
+  end
+
+  def test_code_that_looks_like_an_import_is_kept_elsewhere
+    refute_same_representation "(define (f) '(import (rnrs)))", "(define (f) '(import (srfi)))"
+    refute_same_representation "(define (f x) `(export ,x))", "(define (f x) `(export ,x ,x))"
+    refute_same_representation "(define (f) (list (import 1)))", "(define (f) (list (import 2)))"
+  end
+
   def test_a_form_is_only_an_import_if_it_starts_with_the_import
     refute_same_representation "(define (f x) (list 1 import x))", "(define (f x))"
     refute_same_representation "(define (f x) (list 1 export x))", "(define (f x))"

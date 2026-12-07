@@ -12,8 +12,8 @@ module Rosetta::Engine
 
     STAGE_FILES = { Normalise: "normalise", Reorder: "reorder" }.freeze
 
-    declarations_in :@version, :@names, :@definitions, :@imports, :@pattern_contexts, :@placeholder_suffix,
-                    :@keywords_used_as_names
+    declarations_in :@version, :@names, :@definitions, :@imports, :@imports_appear_in, :@pattern_contexts,
+                    :@placeholder_suffix, :@keywords_used_as_names
 
     class << self
       # Ruby calls this when a language defines its Representation::Spec.
@@ -79,6 +79,16 @@ module Rosetta::Engine
         (@imports ||= []).concat(codes)
       end
 
+      # The forms that can hold imports, as code patterns or node types (see
+      # docs/representation.md). If a language lists any, the engine drops
+      # imports only at the top level of each file and inside these forms.
+      # With no arguments, it returns the compiled patterns.
+      def imports_appear_in(*forms)
+        return @imports_appear_in_patterns ||= (@imports_appear_in || []).map { |form| form_pattern(form) } if forms.empty?
+
+        (@imports_appear_in ||= []).concat(forms)
+      end
+
       # The code to put a code pattern in when the pattern doesn't parse on
       # its own (see docs/code-patterns.md).
       def pattern_contexts(*contexts) = (@pattern_contexts ||= []).concat(contexts)
@@ -98,6 +108,13 @@ module Rosetta::Engine
       # Runs the representation's stage with this name on the tree, and
       # returns the new tree (see Engine.run_stage).
       def run_stage(name, tree) = Rosetta::Engine.run_stage(Rosetta::Engine.output_module(self), name, tree)
+
+      private
+      def form_pattern(form)
+        return Pattern.parse("(#{form})") if form.is_a?(Symbol)
+
+        CodePattern[language, form, unwrap: true]
+      end
     end
   end
 end

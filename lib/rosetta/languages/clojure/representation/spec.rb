@@ -1,6 +1,6 @@
 module Rosetta::Languages::Clojure::Representation
   class Spec < Rosetta::Engine::Representation
-    version 10
+    version 11
 
     # Rename symbols.
     names_are :sym # «count»
@@ -21,5 +21,12 @@ module Rosetta::Languages::Clojure::Representation
             "(require {{...}})",   # «(require '[clojure.string :as str])»
             "(use {{...}})",       # «(use 'clojure.set)»
             "(import {{...}})"     # «(import java.util.Date)»
+
+    # Drop imports only at the top level and inside these forms, because
+    # `ns` holds the namespace's references, and a top-level `do` keeps its
+    # body at the top level. Elsewhere, a list that looks like an import is
+    # data or ordinary code, such as the keyword lookup `(:require m)`.
+    imports_appear_in "(ns {{...}})", # «(ns app (:require [clojure.string :as str]))»
+                      "(do {{...}})"  # «(do (require '[clojure.string :as str]))»
   end
 end

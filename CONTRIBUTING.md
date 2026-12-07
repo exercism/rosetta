@@ -157,7 +157,7 @@ languages/ruby/
 ```
 
 - `common/spec.rb` says what the language is and how its files are read: its `tracks`, `extensions` and `grammar`, which code is a comment (`comments_are`) and which code is a docstring (`docstrings_are`). A grammar that needs `text_nodes` or `text_between_children` declares them here too.
-- `representation/spec.rb` declares the representation's settings: its `version`, `names_are`, `names_are_defined_by`, `imports` and `pattern_contexts`.
+- `representation/spec.rb` declares the representation's settings: its `version`, `names_are`, `names_are_defined_by`, `imports`, `imports_appear_in` and `pattern_contexts`.
 - `analysis/spec.rb` declares the analysis's `version`. Bump it whenever the comments on any solution could change.
 - `snippet/spec.rb` declares the snippet's `version` and what to leave out of it (see step 5).
 - `common/` also holds the stages that every output needs, which are the representation and the analysis.
