@@ -1,0 +1,84 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref boolean))))
+        (defProc
+          (declProc function PLACEHOLDER_6
+            (declArgs
+              (declArg PLACEHOLDER_7
+                (type
+                  (typeref char))))
+            (typeref byte))
+          (block
+            (assignment
+              (varAssignDef var PLACEHOLDER_8)
+              (exprCall strtoint
+                (exprArgs PLACEHOLDER_7)))
+            (if
+              (exprUnary not PLACEHOLDER_5)
+              (block
+                (assignment PLACEHOLDER_5 true)
+                (statement
+                  (exprCall exit
+                    (exprArgs PLACEHOLDER_8)))))
+            (assignment PLACEHOLDER_5 false)
+            (ifElse
+              (exprBinary PLACEHOLDER_8 < 5)
+              (assignment result
+                (exprBinary PLACEHOLDER_8 + PLACEHOLDER_8))
+              (assignment result
+                (exprBinary
+                  (exprBinary PLACEHOLDER_8 + PLACEHOLDER_8) - 9)))))
+        (block
+          (assignment PLACEHOLDER_4
+            (exprCall
+              (exprDot PLACEHOLDER_4 replace)
+              (exprArgs " " "")))
+          (if
+            (exprCall
+              (exprDot tregex ismatch)
+              (exprArgs PLACEHOLDER_4 "[^\\d]|^0$"))
+            (statement
+              (exprCall exit
+                (exprArgs false))))
+          (assignment
+            (varAssignDef var PLACEHOLDER_9) 0)
+          (assignment PLACEHOLDER_5 false)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_10)
+              (exprCall high
+                (exprArgs PLACEHOLDER_4))) downto
+            (exprCall low
+              (exprArgs PLACEHOLDER_4))
+            (assignment PLACEHOLDER_9
+              (exprBinary PLACEHOLDER_9 +
+                (exprCall PLACEHOLDER_6
+                  (exprArgs
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_10)))))))
+          (assignment result
+            (exprBinary
+              (exprBinary PLACEHOLDER_9 mod 10) = 0)))))))

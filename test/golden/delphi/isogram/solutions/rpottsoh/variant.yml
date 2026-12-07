@@ -1,0 +1,5 @@
+---
+mutation: boolean
+file: uIsogram.pas
+line: 21
+change: Changes the boolean `false` to `True` on line 21 of uIsogram.pas.

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uOcrNumbers.pas
+line: 173
+change: Changes the operator `*` to `+` on line 173 of uOcrNumbers.pas.

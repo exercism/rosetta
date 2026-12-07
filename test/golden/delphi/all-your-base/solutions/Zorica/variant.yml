@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uAllYourBase.pas
+line: 46
+change: Changes the operator `div` to `mod` on line 46 of uAllYourBase.pas.

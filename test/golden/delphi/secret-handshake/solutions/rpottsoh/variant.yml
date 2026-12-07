@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uSecretHandshake.pas
+line: 42
+change: Changes the operator `and` to `or` on line 42 of uSecretHandshake.pas.

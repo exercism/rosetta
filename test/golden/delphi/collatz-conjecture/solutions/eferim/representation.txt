@@ -1,0 +1,49 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception))))
+      (declProc function PLACEHOLDER_3
+        (declArgs
+          (declArg PLACEHOLDER_4
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_3
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_4 < 1)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "error: Only positive numbers are allowed"))))
+          (ifElse
+            (exprBinary PLACEHOLDER_4 = 1)
+            (assignment result 0)
+            (block
+              (assignment result 1)
+              (ifElse
+                (exprUnary not
+                  (exprCall odd
+                    (exprArgs PLACEHOLDER_4)))
+                (assignment result
+                  (exprBinary result +
+                    (exprCall PLACEHOLDER_3
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_4 div 2)))))
+                (assignment result
+                  (exprBinary result +
+                    (exprCall PLACEHOLDER_3
+                      (exprArgs
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_4 * 3) + 1)))))))))))))

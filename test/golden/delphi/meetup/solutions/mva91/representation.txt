@@ -1,0 +1,118 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3
+                (defaultValue 0))
+              (declEnumValue PLACEHOLDER_4
+                (defaultValue 7))
+              (declEnumValue PLACEHOLDER_5
+                (defaultValue 14))
+              (declEnumValue PLACEHOLDER_6
+                (defaultValue 21))
+              (declEnumValue PLACEHOLDER_7
+                (defaultValue 28))
+              (declEnumValue PLACEHOLDER_8
+                (defaultValue 100)))))
+        (declType PLACEHOLDER_9
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_10
+                (defaultValue 1))
+              (declEnumValue PLACEHOLDER_11
+                (defaultValue 2))
+              (declEnumValue PLACEHOLDER_12
+                (defaultValue 3))
+              (declEnumValue PLACEHOLDER_13
+                (defaultValue 4))
+              (declEnumValue PLACEHOLDER_14
+                (defaultValue 5))
+              (declEnumValue PLACEHOLDER_15
+                (defaultValue 6))
+              (declEnumValue PLACEHOLDER_16
+                (defaultValue 7)))))
+        (declType PLACEHOLDER_17
+          (declClass class
+            (declProc class function PLACEHOLDER_18
+              (declArgs
+                (declArg PLACEHOLDER_19 PLACEHOLDER_20
+                  (type
+                    (typeref integer)))
+                (declArg PLACEHOLDER_21
+                  (type
+                    (typeref PLACEHOLDER_2)))
+                (declArg PLACEHOLDER_22
+                  (type
+                    (typeref PLACEHOLDER_9))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_17 PLACEHOLDER_18)
+          (declArgs
+            (declArg PLACEHOLDER_19 PLACEHOLDER_20
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_21
+              (type
+                (typeref PLACEHOLDER_2)))
+            (declArg PLACEHOLDER_22
+              (type
+                (typeref PLACEHOLDER_9))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_23
+            (type
+              (typeref tdatetime)))
+          (declVar PLACEHOLDER_24
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_23
+            (exprCall startofamonth
+              (exprArgs PLACEHOLDER_19 PLACEHOLDER_20)))
+          (assignment PLACEHOLDER_24
+            (exprBinary
+              (exprCall ord
+                (exprArgs PLACEHOLDER_22)) -
+              (exprCall dayoftheweek
+                (exprArgs PLACEHOLDER_23))))
+          (if
+            (exprBinary PLACEHOLDER_24 < 0)
+            (assignment PLACEHOLDER_24
+              (exprBinary 7 + PLACEHOLDER_24)))
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_21 =
+                (exprDot PLACEHOLDER_2 PLACEHOLDER_7)) and
+              (exprBinary
+                (exprBinary PLACEHOLDER_24 + 28) >=
+                (exprCall daysinmonth
+                  (exprArgs PLACEHOLDER_23))))
+            (assignment PLACEHOLDER_21
+              (exprDot PLACEHOLDER_2 PLACEHOLDER_6)))
+          (if
+            (exprBinary PLACEHOLDER_21 =
+              (exprDot PLACEHOLDER_2 PLACEHOLDER_8))
+            (ifElse
+              (exprBinary PLACEHOLDER_24 > 4)
+              (assignment PLACEHOLDER_21
+                (exprDot PLACEHOLDER_2 PLACEHOLDER_4))
+              (assignment PLACEHOLDER_21
+                (exprDot PLACEHOLDER_2 PLACEHOLDER_5))))
+          (assignment PLACEHOLDER_23
+            (exprCall incday
+              (exprArgs PLACEHOLDER_23
+                (exprBinary PLACEHOLDER_24 +
+                  (exprCall ord
+                    (exprArgs PLACEHOLDER_21))))))
+          (assignment result
+            (exprCall
+              (exprDot
+                (exprCall datetoiso8601
+                  (exprArgs PLACEHOLDER_23)) substring)
+              (exprArgs 0 10))))))))

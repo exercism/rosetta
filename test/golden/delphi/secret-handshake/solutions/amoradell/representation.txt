@@ -1,0 +1,82 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref tobject)
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_5
+          (type
+            (declArray array
+              (range 0 3)
+              (type
+                (typeref tidentmapentry))))
+          (defaultValue
+            (arrInitializer
+              (recInitializer
+                (recInitializerField value 1)
+                (recInitializerField name "wink"))
+              (recInitializer
+                (recInitializerField value 2)
+                (recInitializerField name "double blink"))
+              (recInitializer
+                (recInitializerField value 4)
+                (recInitializerField name "close your eyes"))
+              (recInitializer
+                (recInitializerField value 8)
+                (recInitializerField name "jump"))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref boolean)))
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref tidentmapentry)))
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs string))))))
+        (block
+          (assignment PLACEHOLDER_6
+            (exprBinary PLACEHOLDER_4 > 16))
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tlist string) create))
+          (foreach PLACEHOLDER_7 PLACEHOLDER_5
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_7 value) and PLACEHOLDER_4) <> 0)
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_8 add)
+                    (exprArgs
+                      (exprDot PLACEHOLDER_7 name)))))))
+          (if PLACEHOLDER_6
+            (statement
+              (exprDot PLACEHOLDER_8 reverse)))
+          (assignment result
+            (exprDot PLACEHOLDER_8 toarray)))))))

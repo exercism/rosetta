@@ -1,0 +1,442 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (typeref iinvokable)
+            (guid "{D4A292B6-BC15-48ED-AE04-2D34759017CB}")
+            (declProc function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref boolean))
+            (declProc function PLACEHOLDER_5
+              (typeref integer)))))
+      (declProc function PLACEHOLDER_6
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_7
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declVars
+                (declVar PLACEHOLDER_8
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs integer))))))
+              (declConsts
+                (declConst PLACEHOLDER_9
+                  (defaultValue 10))
+                (declConst PLACEHOLDER_10
+                  (defaultValue 10)))
+              (declProc function PLACEHOLDER_11
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_13
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_14
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref integer))
+              (declProc function PLACEHOLDER_15
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref integer))
+              (declProc function PLACEHOLDER_16
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref integer))
+              (declProc function PLACEHOLDER_17
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_18
+                (declArgs
+                  (declArg PLACEHOLDER_19
+                    (type
+                      (typeref integer))))
+                (typeref boolean)))
+            (declSection public
+              (declProc constructor PLACEHOLDER_20)
+              (declProc function PLACEHOLDER_5
+                (typeref integer))
+              (declProc function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref boolean))))))
+      (defProc
+        (declProc function PLACEHOLDER_6
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprDot PLACEHOLDER_7 PLACEHOLDER_20))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_20))
+        (block
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tlist integer) PLACEHOLDER_20))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (if
+            (exprUnary not
+              (exprCall PLACEHOLDER_18
+                (exprArgs PLACEHOLDER_4)))
+            (statement
+              (exprCall exit
+                (exprArgs false))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs PLACEHOLDER_4)))
+          (assignment result true)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_5)
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_21
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_22
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_23
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_24
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_25
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_23 0)
+          (assignment PLACEHOLDER_21 0)
+          (try
+            (statements
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_8 count) < 12) or
+                  (exprBinary
+                    (exprDot PLACEHOLDER_8 count) > 21))
+                (raise
+                  (exprCall
+                    (exprDot eargumentexception PLACEHOLDER_20)
+                    (exprArgs "Not a proper game"))))
+              (for
+                (assignment PLACEHOLDER_22 1) to PLACEHOLDER_9
+                (block
+                  (if
+                    (exprBinary
+                      (exprDot PLACEHOLDER_8 count) <= PLACEHOLDER_21)
+                    (raise
+                      (exprCall
+                        (exprDot eargumentexception PLACEHOLDER_20)
+                        (exprArgs "Not a proper game"))))
+                  (ifElse
+                    (exprCall PLACEHOLDER_11
+                      (exprArgs PLACEHOLDER_21))
+                    (block
+                      (if
+                        (exprBinary
+                          (exprDot PLACEHOLDER_8 count) <=
+                          (exprBinary PLACEHOLDER_21 + 2))
+                        (raise
+                          (exprCall
+                            (exprDot eargumentexception PLACEHOLDER_20)
+                            (exprArgs "Not a proper game"))))
+                      (assignment PLACEHOLDER_24
+                        (exprCall PLACEHOLDER_14
+                          (exprArgs PLACEHOLDER_21)))
+                      (if
+                        (exprBinary
+                          (exprBinary
+                            (exprBinary PLACEHOLDER_24 > PLACEHOLDER_10) and
+                            (exprUnary not
+                              (exprCall PLACEHOLDER_11
+                                (exprArgs
+                                  (exprBinary PLACEHOLDER_21 + 1))))) or
+                          (exprBinary PLACEHOLDER_24 > 20))
+                        (raise
+                          (exprCall
+                            (exprDot eargumentexception PLACEHOLDER_20)
+                            (exprArgs "Not a proper game"))))
+                      (assignment PLACEHOLDER_23
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_23 + 10) + PLACEHOLDER_24))
+                      (statement
+                        (exprCall inc
+                          (exprArgs PLACEHOLDER_21
+                            (exprCall ifthen
+                              (exprArgs
+                                (exprBinary PLACEHOLDER_22 = PLACEHOLDER_9) 3 1))))))
+                    (ifElse
+                      (exprCall PLACEHOLDER_13
+                        (exprArgs PLACEHOLDER_21))
+                      (block
+                        (if
+                          (exprBinary
+                            (exprDot PLACEHOLDER_8 count) <=
+                            (exprBinary PLACEHOLDER_21 + 2))
+                          (raise
+                            (exprCall
+                              (exprDot eargumentexception PLACEHOLDER_20)
+                              (exprArgs "Not a proper game"))))
+                        (assignment PLACEHOLDER_23
+                          (exprBinary
+                            (exprBinary PLACEHOLDER_23 + 10) +
+                            (exprCall PLACEHOLDER_15
+                              (exprArgs PLACEHOLDER_21))))
+                        (statement
+                          (exprCall inc
+                            (exprArgs PLACEHOLDER_21
+                              (exprCall ifthen
+                                (exprArgs
+                                  (exprBinary PLACEHOLDER_22 = PLACEHOLDER_9) 3 2))))))
+                      (block
+                        (assignment PLACEHOLDER_25
+                          (exprCall PLACEHOLDER_16
+                            (exprArgs PLACEHOLDER_21)))
+                        (if
+                          (exprBinary
+                            (exprBinary PLACEHOLDER_25 < 0) or
+                            (exprBinary PLACEHOLDER_25 > 10))
+                          (raise
+                            (exprCall
+                              (exprDot eargumentexception PLACEHOLDER_20)
+                              (exprArgs "Not a proper game"))))
+                        (assignment PLACEHOLDER_23
+                          (exprBinary PLACEHOLDER_23 + PLACEHOLDER_25))
+                        (statement
+                          (exprCall inc
+                            (exprArgs PLACEHOLDER_21 2))))))))
+              (assignment result
+                (exprCall ifthen
+                  (exprArgs
+                    (exprCall PLACEHOLDER_17
+                      (exprArgs PLACEHOLDER_21)) PLACEHOLDER_23
+                    (exprUnary - 1))))) except
+            (statements
+              (assignment result
+                (exprUnary - 1))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_11)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprSubscript PLACEHOLDER_8
+                (exprArgs PLACEHOLDER_12)) = PLACEHOLDER_10))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_13)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprSubscript PLACEHOLDER_8
+                  (exprArgs PLACEHOLDER_12)) +
+                (exprSubscript PLACEHOLDER_8
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_12 + 1)))) = PLACEHOLDER_10))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_14)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprBinary
+              (exprSubscript PLACEHOLDER_8
+                (exprArgs
+                  (exprBinary PLACEHOLDER_12 + 1))) +
+              (exprSubscript PLACEHOLDER_8
+                (exprArgs
+                  (exprBinary PLACEHOLDER_12 + 2)))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_15)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprSubscript PLACEHOLDER_8
+              (exprArgs
+                (exprBinary PLACEHOLDER_12 + 2))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_16)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprBinary
+              (exprSubscript PLACEHOLDER_8
+                (exprArgs PLACEHOLDER_12)) +
+              (exprSubscript PLACEHOLDER_8
+                (exprArgs
+                  (exprBinary PLACEHOLDER_12 + 1)))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_18)
+          (declArgs
+            (declArg PLACEHOLDER_19
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result true)
+          (if
+            (exprBinary
+              (exprBinary
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_8 count) >= 21) or
+                  (exprBinary PLACEHOLDER_19 < 0)) or
+                (exprBinary PLACEHOLDER_19 > 10)) or
+              (exprBinary
+                (exprBinary
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprDot PLACEHOLDER_8 count) + 1) mod 2) = 0) and
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_8
+                      (exprArgs
+                        (exprBinary
+                          (exprDot PLACEHOLDER_8 count) - 1))) <> 10)) and
+                (exprBinary
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_8
+                      (exprArgs
+                        (exprBinary
+                          (exprDot PLACEHOLDER_8 count) - 1))) + PLACEHOLDER_19) > 10)))
+            (statement
+              (exprCall exit
+                (exprArgs false))))
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_8 count) = 20)
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_8
+                      (exprArgs 18)) <> 10) and
+                  (exprBinary
+                    (exprBinary
+                      (exprSubscript PLACEHOLDER_8
+                        (exprArgs 18)) +
+                      (exprSubscript PLACEHOLDER_8
+                        (exprArgs 19))) <> 10))
+                (statement
+                  (exprCall exit
+                    (exprArgs false))))
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprBinary PLACEHOLDER_19 = 10) and
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprSubscript PLACEHOLDER_8
+                            (exprArgs 18)) <> 10) or
+                        (exprBinary
+                          (exprSubscript PLACEHOLDER_8
+                            (exprArgs 19)) <> 10)) or
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary
+                            (exprSubscript PLACEHOLDER_8
+                              (exprArgs 19)) + PLACEHOLDER_19) > 10) and
+                        (exprBinary
+                          (exprBinary
+                            (exprSubscript PLACEHOLDER_8
+                              (exprArgs 19)) + PLACEHOLDER_19) <> 20)))) and
+                  (exprBinary
+                    (exprBinary
+                      (exprSubscript PLACEHOLDER_8
+                        (exprArgs 18)) +
+                      (exprSubscript PLACEHOLDER_8
+                        (exprArgs 19))) <> 10))
+                (statement
+                  (exprCall exit
+                    (exprArgs false))))
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprBinary PLACEHOLDER_19 <> 10) and
+                    (exprBinary
+                      (exprBinary
+                        (exprSubscript PLACEHOLDER_8
+                          (exprArgs 19)) + PLACEHOLDER_19) > 10)) and
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_8
+                      (exprArgs 19)) <> 10))
+                (statement
+                  (exprCall exit
+                    (exprArgs false))))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_17)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary PLACEHOLDER_12 =
+              (exprDot PLACEHOLDER_8 count))))))))

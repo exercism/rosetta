@@ -1,0 +1,151 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6)
+              (declEnumValue PLACEHOLDER_7)
+              (declEnumValue PLACEHOLDER_8)
+              (declEnumValue PLACEHOLDER_9))))
+        (declType PLACEHOLDER_10
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_11)
+              (declEnumValue PLACEHOLDER_12)
+              (declEnumValue PLACEHOLDER_13)
+              (declEnumValue PLACEHOLDER_14)
+              (declEnumValue PLACEHOLDER_15)
+              (declEnumValue PLACEHOLDER_16))))
+        (declType PLACEHOLDER_17
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_18
+                (declArgs
+                  (declArg PLACEHOLDER_19 PLACEHOLDER_20
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_21
+                    (type
+                      (typeref PLACEHOLDER_10)))
+                  (declArg PLACEHOLDER_22
+                    (type
+                      (typeref PLACEHOLDER_2))))
+                (typeref string)))
+            (declSection public
+              (declProc class function PLACEHOLDER_23
+                (declArgs
+                  (declArg PLACEHOLDER_19 PLACEHOLDER_20
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_21
+                    (type
+                      (typeref PLACEHOLDER_10)))
+                  (declArg PLACEHOLDER_22
+                    (type
+                      (typeref PLACEHOLDER_2))))
+                (typeref string)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_17 PLACEHOLDER_18)
+          (declArgs
+            (declArg PLACEHOLDER_19 PLACEHOLDER_20
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_21
+              (type
+                (typeref PLACEHOLDER_10)))
+            (declArg PLACEHOLDER_22
+              (type
+                (typeref PLACEHOLDER_2))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_24 PLACEHOLDER_25
+            (type
+              (typeref tdatetime)))
+          (declVar PLACEHOLDER_26
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_26 0)
+          (assignment PLACEHOLDER_24
+            (exprCall encodedate
+              (exprArgs PLACEHOLDER_19 PLACEHOLDER_20 1)))
+          (assignment PLACEHOLDER_25
+            (exprCall incmonth
+              (exprArgs PLACEHOLDER_24)))
+          (while
+            (exprBinary PLACEHOLDER_24 < PLACEHOLDER_25)
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprCall trunc
+                      (exprArgs PLACEHOLDER_24)) mod 7) =
+                  (exprCall ord
+                    (exprArgs PLACEHOLDER_22)))
+                (block
+                  (statement
+                    (exprCall inc
+                      (exprArgs PLACEHOLDER_26)))
+                  (if
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_21 = PLACEHOLDER_11) and
+                          (exprBinary
+                            (exprCall dayof
+                              (exprArgs PLACEHOLDER_24)) > 12)) or
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_21 <> PLACEHOLDER_11) and
+                          (exprBinary PLACEHOLDER_26 =
+                            (exprCall ord
+                              (exprArgs PLACEHOLDER_21))))) or
+                      (exprBinary
+                        (exprCall daysbetween
+                          (exprArgs PLACEHOLDER_24 PLACEHOLDER_25)) <= 7))
+                    (statement
+                      (exprCall exit
+                        (exprArgs
+                          (exprDot
+                            (exprCall dayof
+                              (exprArgs PLACEHOLDER_24)) tostring)))))))
+              (assignment PLACEHOLDER_24
+                (exprCall incday
+                  (exprArgs PLACEHOLDER_24)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_17 PLACEHOLDER_23)
+          (declArgs
+            (declArg PLACEHOLDER_19 PLACEHOLDER_20
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_21
+              (type
+                (typeref PLACEHOLDER_10)))
+            (declArg PLACEHOLDER_22
+              (type
+                (typeref PLACEHOLDER_2))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_19 tostring) + "-") +
+                  (exprCall
+                    (exprDot
+                      (exprDot PLACEHOLDER_20 tostring) padleft)
+                    (exprArgs 2 "0"))) + "-") +
+              (exprCall
+                (exprDot
+                  (exprCall PLACEHOLDER_18
+                    (exprArgs PLACEHOLDER_19 PLACEHOLDER_20 PLACEHOLDER_21 PLACEHOLDER_22)) padleft)
+                (exprArgs 2 "0")))))))))

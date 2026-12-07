@@ -1,0 +1,313 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6))))
+        (declType PLACEHOLDER_7
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_8)
+              (declEnumValue PLACEHOLDER_9)
+              (declEnumValue PLACEHOLDER_10))))
+        (declType PLACEHOLDER_11
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_12
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs string))))))
+              (declProc class function PLACEHOLDER_13
+                (declArgs
+                  (declArg PLACEHOLDER_14
+                    (type
+                      (declString string))))
+                (typeref PLACEHOLDER_3))
+              (declProc class function PLACEHOLDER_15
+                (declArgs
+                  (declArg PLACEHOLDER_14
+                    (type
+                      (declString string))))
+                (typeref integer))
+              (declProc class function PLACEHOLDER_16
+                (declArgs
+                  (declArg PLACEHOLDER_17
+                    (type
+                      (declString string)))
+                  (declArg PLACEHOLDER_18
+                    (type
+                      (typeref
+                        (typerefTpl tstack
+                          (typerefArgs integer))))))
+                (typeref integer)))
+            (declSection public
+              (declProc class function PLACEHOLDER_19
+                (declArgs
+                  (declArg PLACEHOLDER_20
+                    (type
+                      (declString string))))
+                (typeref integer)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_19)
+          (declArgs
+            (declArg PLACEHOLDER_20
+              (type
+                (declString string))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_21
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_22
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_23
+            (type
+              (typeref
+                (typerefTpl tstack
+                  (typerefArgs integer)))))
+          (declVar PLACEHOLDER_24
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_25
+            (type
+              (typeref PLACEHOLDER_7)))
+          (declVar PLACEHOLDER_26
+            (type
+              (typeref PLACEHOLDER_3))))
+        (block
+          (assignment PLACEHOLDER_23
+            (exprDot
+              (exprTpl tstack integer) create))
+          (assignment PLACEHOLDER_21
+            (exprCall
+              (exprDot PLACEHOLDER_20 split)
+              (exprArgs
+                (exprBrackets " " "?" "power") excludeempty)))
+          (assignment PLACEHOLDER_25 PLACEHOLDER_8)
+          (assignment result
+            (exprUnary - 1))
+          (foreach PLACEHOLDER_22 PLACEHOLDER_21
+            (block
+              (assignment PLACEHOLDER_26
+                (exprCall PLACEHOLDER_13
+                  (exprArgs PLACEHOLDER_22)))
+              (case PLACEHOLDER_25
+                (caseCase
+                  (caseLabel PLACEHOLDER_8)
+                  (case PLACEHOLDER_26
+                    (caseCase
+                      (caseLabel PLACEHOLDER_5)
+                      (block
+                        (statement
+                          (exprCall
+                            (exprDot PLACEHOLDER_23 push)
+                            (exprArgs
+                              (exprCall PLACEHOLDER_15
+                                (exprArgs PLACEHOLDER_22)))))
+                        (assignment PLACEHOLDER_25 PLACEHOLDER_9)))
+                    (caseCase
+                      (caseLabel PLACEHOLDER_6)
+                      (raise
+                        (exprCall
+                          (exprDot PLACEHOLDER_2 create)
+                          (exprArgs
+                            (exprBinary "Missing operand before " + PLACEHOLDER_22)))))))
+                (caseCase
+                  (caseLabel PLACEHOLDER_9)
+                  (case PLACEHOLDER_26
+                    (caseCase
+                      (caseLabel PLACEHOLDER_4)
+                      (raise
+                        (exprCall
+                          (exprDot PLACEHOLDER_2 create)
+                          (exprArgs "Invalid Problem"))))
+                    (caseCase
+                      (caseLabel PLACEHOLDER_5)
+                      (raise
+                        (exprCall
+                          (exprDot PLACEHOLDER_2 create)
+                          (exprArgs
+                            (exprBinary
+                              (exprBinary "Operator expected, but " + PLACEHOLDER_22) + " found")))))
+                    (caseCase
+                      (caseLabel PLACEHOLDER_6)
+                      (block
+                        (assignment PLACEHOLDER_24 PLACEHOLDER_22)
+                        (assignment PLACEHOLDER_25 PLACEHOLDER_10)))))
+                (caseCase
+                  (caseLabel PLACEHOLDER_10)
+                  (case PLACEHOLDER_26
+                    (caseCase
+                      (caseLabel PLACEHOLDER_5)
+                      (block
+                        (statement
+                          (exprCall
+                            (exprDot PLACEHOLDER_23 push)
+                            (exprArgs
+                              (exprCall PLACEHOLDER_15
+                                (exprArgs PLACEHOLDER_22)))))
+                        (assignment result
+                          (exprCall PLACEHOLDER_16
+                            (exprArgs PLACEHOLDER_24 PLACEHOLDER_23)))
+                        (assignment PLACEHOLDER_25 PLACEHOLDER_9)))
+                    (caseCase
+                      (caseLabel PLACEHOLDER_6)
+                      (raise
+                        (exprCall
+                          (exprDot PLACEHOLDER_2 create)
+                          (exprArgs
+                            (exprBinary "Missing operand before " + PLACEHOLDER_22))))))))))
+          (if
+            (exprBinary PLACEHOLDER_25 <> PLACEHOLDER_9)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "Invalid Problem"))))
+          (statement
+            (exprDot PLACEHOLDER_23 free))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_16)
+          (declArgs
+            (declArg PLACEHOLDER_17
+              (type
+                (declString string)))
+            (declArg PLACEHOLDER_18
+              (type
+                (typeref
+                  (typerefTpl tstack
+                    (typerefArgs integer))))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_27 PLACEHOLDER_28
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_27
+            (exprDot PLACEHOLDER_18 extract))
+          (assignment PLACEHOLDER_28
+            (exprDot PLACEHOLDER_18 extract))
+          (assignment result
+            (exprUnary - 1))
+          (case
+            (exprCall
+              (exprDot
+                (exprDot PLACEHOLDER_11 PLACEHOLDER_12) indexof)
+              (exprArgs PLACEHOLDER_17))
+            (caseCase
+              (caseLabel 0)
+              (assignment result
+                (exprBinary PLACEHOLDER_28 + PLACEHOLDER_27)))
+            (caseCase
+              (caseLabel 1)
+              (assignment result
+                (exprBinary PLACEHOLDER_28 - PLACEHOLDER_27)))
+            (caseCase
+              (caseLabel 2)
+              (assignment result
+                (exprBinary PLACEHOLDER_28 * PLACEHOLDER_27)))
+            (caseCase
+              (caseLabel 3)
+              (assignment result
+                (exprBinary PLACEHOLDER_28 div PLACEHOLDER_27)))
+            (caseCase
+              (caseLabel 4)
+              (assignment result
+                (exprCall trunc
+                  (exprArgs
+                    (exprCall power
+                      (exprArgs PLACEHOLDER_28 PLACEHOLDER_27)))))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_18 push)
+              (exprArgs result)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_13)
+          (declArgs
+            (declArg PLACEHOLDER_14
+              (type
+                (declString string))))
+          (typeref PLACEHOLDER_3))
+        (block
+          (assignment result PLACEHOLDER_4)
+          (if
+            (exprCall
+              (exprDot tregex ismatch)
+              (exprArgs PLACEHOLDER_14 "(\\d+)|(-\\d+)|(\\d+st$)|(\\d+nd$)|(\\d+rd$)|(\\d+th$)"))
+            (assignment result PLACEHOLDER_5))
+          (if
+            (exprCall
+              (exprDot
+                (exprDot PLACEHOLDER_11 PLACEHOLDER_12) contains)
+              (exprArgs PLACEHOLDER_14))
+            (assignment result PLACEHOLDER_6))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_15)
+          (declArgs
+            (declArg PLACEHOLDER_14
+              (type
+                (declString string))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprDot
+              (exprCall
+                (exprDot tregex replace)
+                (exprArgs PLACEHOLDER_14 "[^-\\d]" ""
+                  (exprBrackets))) tointeger)))))
+    (initialization
+      (assignment
+        (exprDot PLACEHOLDER_11 PLACEHOLDER_12)
+        (exprDot
+          (exprTpl tlist string) create))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "plus")))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "minus")))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "multiplied")))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "divided")))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "raised")))
+      (statement
+        (exprCall
+          (exprDot
+            (exprDot PLACEHOLDER_11 PLACEHOLDER_12) add)
+          (exprArgs "power"))))
+    (finalization
+      (statement
+        (exprDot
+          (exprDot PLACEHOLDER_11 PLACEHOLDER_12) free)))))

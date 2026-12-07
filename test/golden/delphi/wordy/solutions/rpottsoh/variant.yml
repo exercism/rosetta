@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uWordy.pas
+line: 109
+change: Changes the operator `-` to `+` on line 109 of uWordy.pas.

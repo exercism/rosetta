@@ -1,0 +1,131 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_3
+                  (type
+                    (typeref
+                      (typerefTpl tarray
+                        (typerefArgs string))))))
+              (declVars class
+                (declVar PLACEHOLDER_4
+                  (type
+                    (typeref
+                      (typerefTpl tarray
+                        (typerefArgs string))))))
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref integer))))
+                (typeref string)))
+            (declSection public
+              (declProc class function PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref integer))
+                    (defaultValue 0)))
+                (typeref string))
+              (declProc constructor PLACEHOLDER_10))))))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_11
+          (defaultValue "On the %s day of Christmas my true love gave to me: "))
+        (declConst PLACEHOLDER_12
+          (defaultValue "\\n")))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_10))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprCall
+              (exprDot
+                (exprTpl tarray string) PLACEHOLDER_10)
+              (exprArgs "first" "second" "third" "fourth" "fifth" "sixth" "seventh" "eighth" "ninth" "tenth" "eleventh" "twelfth")))
+          (assignment PLACEHOLDER_4
+            (exprCall
+              (exprDot
+                (exprTpl tarray string) PLACEHOLDER_10)
+              (exprArgs "a Partridge in a Pear Tree." "two Turtle Doves, and " "three French Hens, " "four Calling Birds, " "five Gold Rings, " "six Geese-a-Laying, " "seven Swans-a-Swimming, " "eight Maids-a-Milking, " "nine Ladies Dancing, " "ten Lords-a-Leaping, " "eleven Pipers Piping, " "twelve Drummers Drumming, ")))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref integer))
+              (defaultValue 0)))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_9 = 0)
+            (assignment result
+              (exprBinary
+                (exprCall format
+                  (exprArgs PLACEHOLDER_11
+                    (exprBrackets
+                      (exprSubscript PLACEHOLDER_3
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_8 - 1)))))) +
+                (exprCall PLACEHOLDER_5
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_8 - 1)))))
+            (for
+              (assignment PLACEHOLDER_6
+                (exprBinary PLACEHOLDER_8 - 1)) to
+              (exprBinary PLACEHOLDER_9 - 1)
+              (block
+                (assignment result
+                  (exprBinary
+                    (exprBinary result +
+                      (exprCall format
+                        (exprArgs PLACEHOLDER_11
+                          (exprBrackets
+                            (exprSubscript PLACEHOLDER_3
+                              (exprArgs PLACEHOLDER_6)))))) +
+                    (exprCall PLACEHOLDER_5
+                      (exprArgs PLACEHOLDER_6))))
+                (if
+                  (exprBinary PLACEHOLDER_6 <>
+                    (exprBinary PLACEHOLDER_9 - 1))
+                  (assignment result
+                    (exprBinary result + PLACEHOLDER_12))))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_13
+            (type
+              (typeref integer))))
+        (block
+          (assignment result "")
+          (for
+            (assignment PLACEHOLDER_13 PLACEHOLDER_6) downto 0
+            (assignment result
+              (exprBinary result +
+                (exprSubscript PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_13))))))))
+    (initialization
+      (statement
+        (exprDot PLACEHOLDER_2 PLACEHOLDER_10)))))

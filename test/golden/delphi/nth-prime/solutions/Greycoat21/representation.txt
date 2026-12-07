@@ -1,0 +1,68 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result true)
+          (for
+            (assignment PLACEHOLDER_6 2) to
+            (exprBinary PLACEHOLDER_5 - 1)
+            (block
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_5 mod PLACEHOLDER_6) = 0)
+                (block
+                  (statement
+                    (exprCall exit
+                      (exprArgs false)))))))))
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_3 < 1)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception create)
+                (exprArgs "there is no zeroth prime"))))
+          (assignment PLACEHOLDER_6 1)
+          (assignment PLACEHOLDER_7 0)
+          (repeat
+            (statements
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_6)))
+              (if
+                (exprCall PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_6))
+                (statement
+                  (exprCall inc
+                    (exprArgs PLACEHOLDER_7)))))
+            (exprBinary PLACEHOLDER_7 = PLACEHOLDER_3))
+          (assignment result PLACEHOLDER_6))))))

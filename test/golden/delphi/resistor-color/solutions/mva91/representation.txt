@@ -1,0 +1,68 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_3
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs string))))))
+              (declProc class constructor PLACEHOLDER_4)
+              (declProc class destructor PLACEHOLDER_5))
+            (declSection public
+              (declProc class function PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (declString string))))
+                (typeref integer))
+              (declProc class function PLACEHOLDER_8
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc class constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_4))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprDot
+              (exprTpl tlist string) PLACEHOLDER_4))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_3 addrange)
+              (exprArgs
+                (exprBrackets "black" "brown" "red" "orange" "yellow" "green" "blue" "violet" "grey" "white"))))))
+      (defProc
+        (declProc class destructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_3 free))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (declString string))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_3 indexof)
+              (exprArgs PLACEHOLDER_7)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8)
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (block
+          (assignment result
+            (exprDot PLACEHOLDER_3 toarray)))))))

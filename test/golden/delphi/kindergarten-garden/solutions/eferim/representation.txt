@@ -1,0 +1,143 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (typeref
+                    (typerefTpl tarray
+                      (typerefArgs string)))))
+              (declField PLACEHOLDER_4
+                (type
+                  (typeref
+                    (typerefTpl tlist
+                      (typerefArgs string)))))
+              (declField PLACEHOLDER_5
+                (type
+                  (typeref
+                    (typerefTpl tdictionary
+                      (typerefArgs char string))))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (declString string)))))
+              (declProc destructor PLACEHOLDER_8
+                (procAttribute override))
+              (declProc function PLACEHOLDER_9
+                (declArgs
+                  (declArg PLACEHOLDER_10
+                    (type
+                      (declString string))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (declString string)))))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprCall
+              (exprDot PLACEHOLDER_7 split)
+              (exprArgs
+                (exprBrackets "\\n"))))
+          (assignment PLACEHOLDER_4
+            (exprDot
+              (exprTpl tlist string) PLACEHOLDER_6))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_4 addrange)
+              (exprArgs
+                (exprBrackets "Alice" "Bob" "Charlie" "David" "Eve" "Fred" "Ginny" "Harriet" "Ileana" "Joseph" "Kincaid" "Larry"))))
+          (assignment PLACEHOLDER_5
+            (exprDot
+              (exprTpl tdictionary char string) PLACEHOLDER_6))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "G" "grass")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "C" "clover")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "R" "radishes")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "V" "violets")))))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_4 disposeof))
+          (statement
+            (exprDot PLACEHOLDER_5 disposeof))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_9)
+          (declArgs
+            (declArg PLACEHOLDER_10
+              (type
+                (declString string))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_12 PLACEHOLDER_13
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_11
+            (exprDot
+              (exprTpl tlist string) PLACEHOLDER_6))
+          (assignment PLACEHOLDER_12
+            (exprCall
+              (exprDot PLACEHOLDER_4 indexof)
+              (exprArgs PLACEHOLDER_10)))
+          (if
+            (exprBinary PLACEHOLDER_12 >
+              (exprUnary - 1))
+            (for
+              (assignment PLACEHOLDER_13 0) to 1
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_11 addrange)
+                  (exprArgs
+                    (exprBrackets
+                      (exprSubscript
+                        (exprDot PLACEHOLDER_5 items)
+                        (exprArgs
+                          (exprSubscript PLACEHOLDER_3
+                            (exprArgs PLACEHOLDER_13
+                              (exprBinary
+                                (exprBinary PLACEHOLDER_12 * 2) + 1)))))
+                      (exprSubscript
+                        (exprDot PLACEHOLDER_5 items)
+                        (exprArgs
+                          (exprSubscript PLACEHOLDER_3
+                            (exprArgs PLACEHOLDER_13
+                              (exprBinary
+                                (exprBinary PLACEHOLDER_12 * 2) + 2)))))))))))
+          (assignment result
+            (exprDot PLACEHOLDER_11 toarray))
+          (statement
+            (exprDot PLACEHOLDER_11 disposeof)))))))

@@ -1,0 +1,398 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (typeref integer))))
+                (typeref string)))))
+        (declType PLACEHOLDER_6
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_7
+                (type
+                  (typeref PLACEHOLDER_6))))
+            (declSection protected
+              (declProc class function PLACEHOLDER_8
+                (declArgs)
+                (typeref string))
+              (declProc class function PLACEHOLDER_9
+                (declArgs)
+                (typeref string))
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute virtual))
+              (declProc function PLACEHOLDER_11
+                (declArgs)
+                (typeref string)
+                (procAttribute virtual)))
+            (declSection public
+              (declProc constructor PLACEHOLDER_12
+                (declArgs
+                  (declArg PLACEHOLDER_13
+                    (type
+                      (typeref PLACEHOLDER_6))
+                    (defaultValue nil))))
+              (declProc destructor PLACEHOLDER_14
+                (declArgs)
+                (procAttribute override))
+              (declProc function PLACEHOLDER_15
+                (declArgs)
+                (typeref string)))))
+        (declType PLACEHOLDER_16
+          (type
+            (declMetaClass class
+              (typeref PLACEHOLDER_6))))
+        (declType PLACEHOLDER_17
+          (declClass class
+            (typeref PLACEHOLDER_6)))
+        (declType PLACEHOLDER_18
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_19
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override))
+              (declProc function PLACEHOLDER_11
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_20
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_21
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_22
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_23
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))
+        (declType PLACEHOLDER_24
+          (declClass class
+            (typeref PLACEHOLDER_6)
+            (declSection protected
+              (declProc function PLACEHOLDER_10
+                (declArgs)
+                (typeref string)
+                (procAttribute override))
+              (declProc function PLACEHOLDER_11
+                (declArgs)
+                (typeref string)
+                (procAttribute override)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declConsts
+          (declConst PLACEHOLDER_25
+            (type
+              (declArray array
+                (type
+                  (typeref PLACEHOLDER_16))))
+            (defaultValue
+              (exprBrackets PLACEHOLDER_17 PLACEHOLDER_18 PLACEHOLDER_19 PLACEHOLDER_20 PLACEHOLDER_21 PLACEHOLDER_22 PLACEHOLDER_23 PLACEHOLDER_24))))
+        (declVars
+          (declVar PLACEHOLDER_26
+            (type
+              (typeref PLACEHOLDER_6)))
+          (declVar PLACEHOLDER_27
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_28
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))
+        (block
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 -
+                (exprBinary 1 < 0)) or
+              (exprBinary PLACEHOLDER_5 >
+                (exprCall length
+                  (exprArgs PLACEHOLDER_25))))
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_12)
+                (exprArgs "Verse out of range"))))
+          (assignment PLACEHOLDER_26 nil)
+          (for
+            (assignment PLACEHOLDER_27
+              (exprCall low
+                (exprArgs PLACEHOLDER_25))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_25))
+            (block
+              (assignment PLACEHOLDER_26
+                (exprCall
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_25
+                      (exprArgs PLACEHOLDER_27)) PLACEHOLDER_12)
+                  (exprArgs PLACEHOLDER_26)))
+              (assignment PLACEHOLDER_28
+                (exprBinary PLACEHOLDER_28 +
+                  (exprBrackets
+                    (exprCall
+                      (exprDot PLACEHOLDER_26 PLACEHOLDER_15)))))))
+          (assignment result
+            (exprCall
+              (exprDot string join)
+              (exprArgs "\\n\\n"
+                (exprCall copy
+                  (exprArgs PLACEHOLDER_28
+                    (exprBinary PLACEHOLDER_4 - 1)
+                    (exprBinary
+                      (exprBinary PLACEHOLDER_5 - PLACEHOLDER_4) + 1))))))
+          (statement
+            (exprCall freeandnil
+              (exprArgs PLACEHOLDER_26)))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_12)
+          (declArgs
+            (declArg PLACEHOLDER_13
+              (type
+                (typeref PLACEHOLDER_6)))))
+        (block
+          (statement
+            (exprCall
+              (inherited PLACEHOLDER_12)))
+          (assignment PLACEHOLDER_7 PLACEHOLDER_13)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_14))
+        (block
+          (if
+            (exprCall assigned
+              (exprArgs PLACEHOLDER_7))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_7 free))))
+          (statement
+            (inherited))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "")))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_9)
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_29
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_29
+            (exprCall PLACEHOLDER_8))
+          (assignment result
+            (exprCall format
+              (exprArgs "I know an old lady who swallowed a %s."
+                (exprBrackets PLACEHOLDER_29))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_8)
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_30
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_30
+            (exprCall classname))
+          (assignment result
+            (exprCall
+              (exprDot
+                (exprCall copy
+                  (exprArgs PLACEHOLDER_30 2
+                    (exprBinary
+                      (exprDot PLACEHOLDER_30 length) - 1))) tolower)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_11)
+          (typeref string))
+        (block
+          (ifElse
+            (exprCall assigned
+              (exprArgs PLACEHOLDER_7))
+            (block
+              (assignment result
+                (exprCall format
+                  (exprArgs "She swallowed the %s to catch the %s.\\n"
+                    (exprBrackets
+                      (exprCall PLACEHOLDER_8)
+                      (exprCall
+                        (exprDot PLACEHOLDER_7 PLACEHOLDER_8))))))
+              (assignment result
+                (exprBinary result +
+                  (exprCall
+                    (exprDot PLACEHOLDER_7 PLACEHOLDER_11)))))
+            (assignment result
+              (exprCall format
+                (exprArgs "I don't know why she swallowed the %s. Perhaps she'll die."
+                  (exprBrackets
+                    (exprCall PLACEHOLDER_8))))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_15)
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_31
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_28
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))
+        (block
+          (assignment PLACEHOLDER_28
+            (exprBrackets
+              (exprCall PLACEHOLDER_9)))
+          (assignment PLACEHOLDER_31
+            (exprCall PLACEHOLDER_10))
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_31 length) > 0)
+            (assignment PLACEHOLDER_28
+              (exprBinary PLACEHOLDER_28 +
+                (exprBrackets PLACEHOLDER_31))))
+          (assignment PLACEHOLDER_31
+            (exprCall PLACEHOLDER_11))
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_31 length) > 0)
+            (assignment PLACEHOLDER_28
+              (exprBinary PLACEHOLDER_28 +
+                (exprBrackets PLACEHOLDER_31))))
+          (assignment result
+            (exprCall
+              (exprDot string join)
+              (exprArgs "\\n" PLACEHOLDER_28)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_18 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "It wriggled and jiggled and tickled inside her.")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_19 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "How absurd to swallow a bird!")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_19 PLACEHOLDER_11)
+          (typeref string))
+        (block
+          (ifElse
+            (exprCall assigned
+              (exprArgs PLACEHOLDER_7))
+            (block
+              (assignment result
+                (exprCall format
+                  (exprArgs "She swallowed the %s to catch the %s %s\\n"
+                    (exprBrackets
+                      (exprCall PLACEHOLDER_8)
+                      (exprCall
+                        (exprDot PLACEHOLDER_7 PLACEHOLDER_8))
+                      (exprCall
+                        (exprDot PLACEHOLDER_7 PLACEHOLDER_10))))))
+              (assignment result
+                (exprCall
+                  (exprDot result replace)
+                  (exprArgs " It " " that ")))
+              (assignment result
+                (exprBinary result +
+                  (exprCall
+                    (exprDot PLACEHOLDER_7 PLACEHOLDER_11)))))
+            (assignment result
+              (exprCall format
+                (exprArgs "I don't know why she swallowed the %s. Perhaps she'll die."
+                  (exprBrackets
+                    (exprCall PLACEHOLDER_8))))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_24 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_24 PLACEHOLDER_11)
+          (typeref string))
+        (block
+          (assignment result "She's dead, of course!")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_20 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "Imagine that, to swallow a cat!")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_21 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "What a hog, to swallow a dog!")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "Just opened her throat and swallowed a goat!")))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_23 PLACEHOLDER_10)
+          (typeref string))
+        (block
+          (assignment result "I don't know how she swallowed a cow!"))))))

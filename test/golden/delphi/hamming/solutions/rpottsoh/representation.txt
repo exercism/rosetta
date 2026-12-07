@@ -1,0 +1,53 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4 PLACEHOLDER_5
+                    (type
+                      (declString string))))
+                (typeref integer)
+                (procAttribute static)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_4 length) <>
+              (exprDot PLACEHOLDER_5 length))
+            (raise
+              (exprCall
+                (exprDot eargumentexception create)
+                (exprArgs "error: left and right strands must be of equal length"))))
+          (assignment result 0)
+          (for
+            (assignment PLACEHOLDER_6
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (assignment result
+              (exprBinary result +
+                (exprCall ord
+                  (exprArgs
+                    (exprBinary
+                      (exprSubscript PLACEHOLDER_4
+                        (exprArgs PLACEHOLDER_6)) <>
+                      (exprSubscript PLACEHOLDER_5
+                        (exprArgs PLACEHOLDER_6)))))))))))))

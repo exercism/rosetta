@@ -1,0 +1,36 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (declConsts
+          (declConst PLACEHOLDER_5
+            (defaultValue
+              (exprBinary 1000000000 / secsperday))))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot
+                (exprCall datetoiso8601
+                  (exprArgs
+                    (exprBinary
+                      (exprCall iso8601todate
+                        (exprArgs PLACEHOLDER_4)) + PLACEHOLDER_5))) remove)
+              (exprArgs 19))))))))

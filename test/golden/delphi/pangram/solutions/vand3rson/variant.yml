@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPangram.pas
+line: 17
+change: Changes the operator `=` to `<>` on line 17 of uPangram.pas.

@@ -1,0 +1,180 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref integer)))
+        (declType PLACEHOLDER_3
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs PLACEHOLDER_2)))))
+        (declType PLACEHOLDER_4
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs PLACEHOLDER_3)))))
+        (declType PLACEHOLDER_5
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_6
+                (type
+                  (typeref PLACEHOLDER_4)))
+              (declProc function PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (declString string))))
+                (typeref PLACEHOLDER_4)))
+            (declSection public
+              (declProc function PLACEHOLDER_9
+                (declArgs
+                  (declArg PLACEHOLDER_10
+                    (type
+                      (typeref integer))))
+                (typeref PLACEHOLDER_3))
+              (declProc function PLACEHOLDER_11
+                (declArgs
+                  (declArg PLACEHOLDER_10
+                    (type
+                      (typeref integer))))
+                (typeref PLACEHOLDER_3))
+              (declProc constructor PLACEHOLDER_12
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (declString string))))
+                (procAttribute overload)))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_5 PLACEHOLDER_9)
+          (declArgs
+            (declArg PLACEHOLDER_10
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_3))
+        (declVars
+          (declVar PLACEHOLDER_13
+            (type
+              (typeref integer))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (for
+            (assignment PLACEHOLDER_13
+              (exprCall low
+                (exprArgs PLACEHOLDER_6))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_6))
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets
+                    (exprSubscript
+                      (exprSubscript PLACEHOLDER_6
+                        (exprArgs PLACEHOLDER_13))
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_10 - 1))))))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_5 PLACEHOLDER_11)
+          (declArgs
+            (declArg PLACEHOLDER_10
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_3))
+        (block
+          (assignment result
+            (exprSubscript PLACEHOLDER_6
+              (exprArgs
+                (exprBinary PLACEHOLDER_10 - 1))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_5 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (declString string))))
+          (typeref PLACEHOLDER_4))
+        (defProc
+          (declProc function PLACEHOLDER_14
+            (declArgs
+              (declArg PLACEHOLDER_15
+                (type
+                  (typeref char))))
+            (typeref boolean))
+          (declConsts
+            (declConst PLACEHOLDER_16
+              (defaultValue "\\")))
+          (block
+            (assignment result
+              (exprBinary PLACEHOLDER_15 = PLACEHOLDER_16))))
+        (declVars
+          (declVar PLACEHOLDER_15
+            (type
+              (typeref char)))
+          (declVar PLACEHOLDER_17
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_18
+            (type
+              (typeref PLACEHOLDER_3))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (assignment PLACEHOLDER_18
+            (exprBrackets))
+          (assignment PLACEHOLDER_17 "")
+          (foreach PLACEHOLDER_15 PLACEHOLDER_8
+            (block
+              (ifElse
+                (exprDot PLACEHOLDER_15 isdigit)
+                (block
+                  (assignment PLACEHOLDER_17
+                    (exprBinary PLACEHOLDER_17 + PLACEHOLDER_15)))
+                (ifElse
+                  (exprDot PLACEHOLDER_15 iswhitespace)
+                  (block
+                    (assignment PLACEHOLDER_18
+                      (exprBinary PLACEHOLDER_18 +
+                        (exprBrackets
+                          (exprCall strtoint
+                            (exprArgs PLACEHOLDER_17)))))
+                    (assignment PLACEHOLDER_17 ""))
+                  (if
+                    (exprCall PLACEHOLDER_14
+                      (exprArgs PLACEHOLDER_15))
+                    (block
+                      (assignment PLACEHOLDER_18
+                        (exprBinary PLACEHOLDER_18 +
+                          (exprBrackets
+                            (exprCall strtoint
+                              (exprArgs PLACEHOLDER_17)))))
+                      (assignment result
+                        (exprBinary result +
+                          (exprBrackets PLACEHOLDER_18)))
+                      (assignment PLACEHOLDER_18
+                        (exprBrackets))
+                      (assignment PLACEHOLDER_17 "")))))))
+          (assignment PLACEHOLDER_18
+            (exprBinary PLACEHOLDER_18 +
+              (exprBrackets
+                (exprCall strtoint
+                  (exprArgs PLACEHOLDER_17)))))
+          (assignment result
+            (exprBinary result +
+              (exprBrackets PLACEHOLDER_18)))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_5 PLACEHOLDER_12)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (declString string)))))
+        (block
+          (assignment PLACEHOLDER_6
+            (exprCall PLACEHOLDER_7
+              (exprArgs PLACEHOLDER_8))))))))

@@ -1,0 +1,69 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer)))
+                (declArg PLACEHOLDER_5
+                  (type
+                    (typeref
+                      (typerefTpl tarray
+                        (typerefArgs integer))))))
+              (typeref integer))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer))))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7 PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs integer))))))
+        (block
+          (assignment result 0)
+          (assignment PLACEHOLDER_9
+            (exprDot
+              (exprTpl tlist integer) create))
+          (foreach PLACEHOLDER_6 PLACEHOLDER_5
+            (block
+              (for
+                (assignment PLACEHOLDER_7 1) to
+                (exprBinary
+                  (exprBinary PLACEHOLDER_4 - 1) div PLACEHOLDER_6)
+                (block
+                  (assignment PLACEHOLDER_8
+                    (exprBinary PLACEHOLDER_7 * PLACEHOLDER_6))
+                  (if
+                    (exprUnary not
+                      (exprCall
+                        (exprDot PLACEHOLDER_9 contains)
+                        (exprArgs PLACEHOLDER_8)))
+                    (block
+                      (assignment result
+                        (exprBinary result + PLACEHOLDER_8))
+                      (statement
+                        (exprCall
+                          (exprDot PLACEHOLDER_9 add)
+                          (exprArgs PLACEHOLDER_8)))))))))
+          (statement
+            (exprDot PLACEHOLDER_9 disposeof)))))))

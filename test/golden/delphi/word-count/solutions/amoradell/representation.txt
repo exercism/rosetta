@@ -1,0 +1,130 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (guid "{955DF34E-254D-44E1-B4F3-91F0DCF8B764}")
+            (declProc function PLACEHOLDER_3
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer)))))))
+      (declProc function PLACEHOLDER_4
+        (declArgs
+          (declArg PLACEHOLDER_5
+            (type
+              (declString string))))
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_6
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declField PLACEHOLDER_7
+                (type
+                  (declString string)))
+              (declField PLACEHOLDER_8
+                (type
+                  (typeref
+                    (typerefTpl tdictionary
+                      (typerefArgs string integer))))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_9
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (declString string)))))
+              (declProc function PLACEHOLDER_3
+                (typeref
+                  (typerefTpl tdictionary
+                    (typerefArgs string integer))))))))
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_6 PLACEHOLDER_9)
+              (exprArgs PLACEHOLDER_5)))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_9)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_9))
+          (assignment PLACEHOLDER_7 PLACEHOLDER_5)
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tdictionary string integer) PLACEHOLDER_9))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_3)
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs string integer))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_10
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_7
+            (exprCall trim
+              (exprArgs
+                (exprCall lowercase
+                  (exprArgs PLACEHOLDER_7)))))
+          (assignment PLACEHOLDER_7
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs PLACEHOLDER_7 "(,|\\\\n|' | '|:)" " "
+                (exprBrackets ronone))))
+          (assignment PLACEHOLDER_7
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs PLACEHOLDER_7 "[^0-9a-z ']" ""
+                (exprBrackets ronone))))
+          (assignment PLACEHOLDER_7
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs PLACEHOLDER_7 "\\s+" " "
+                (exprBrackets ronone))))
+          (assignment PLACEHOLDER_5
+            (exprCall
+              (exprDot PLACEHOLDER_7 split)
+              (exprArgs
+                (exprBrackets " "))))
+          (foreach PLACEHOLDER_10 PLACEHOLDER_5
+            (block
+              (if
+                (exprUnary not
+                  (exprCall
+                    (exprDot PLACEHOLDER_8 containskey)
+                    (exprArgs PLACEHOLDER_10)))
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_8 add)
+                    (exprArgs PLACEHOLDER_10 0))))
+              (assignment
+                (exprSubscript
+                  (exprDot PLACEHOLDER_8 items)
+                  (exprArgs PLACEHOLDER_10))
+                (exprBinary
+                  (exprSubscript
+                    (exprDot PLACEHOLDER_8 items)
+                    (exprArgs PLACEHOLDER_10)) + 1))))
+          (assignment result PLACEHOLDER_8))))))

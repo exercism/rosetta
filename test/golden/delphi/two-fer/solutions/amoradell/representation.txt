@@ -1,0 +1,25 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))
+            (defaultValue "you")))
+        (typeref string)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))
+              (defaultValue "you")))
+          (typeref string))
+        (block
+          (assignment result
+            (exprCall format
+              (exprArgs "One for %s, one for me."
+                (exprBrackets PLACEHOLDER_3)))))))))

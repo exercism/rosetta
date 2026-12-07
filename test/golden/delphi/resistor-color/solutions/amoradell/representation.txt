@@ -1,0 +1,62 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs string))))))
+      (declTypes
+        (declType PLACEHOLDER_3
+          (declClass class
+            (typeref tobject)
+            (declConsts
+              (declConst PLACEHOLDER_4
+                (type
+                  (typeref PLACEHOLDER_2))
+                (defaultValue
+                  (exprBrackets "black" "brown" "red" "orange" "yellow" "green" "blue" "violet" "grey" "white"))))
+            (declProc class function PLACEHOLDER_5
+              (declArgs
+                (declArg PLACEHOLDER_6
+                  (type
+                    (declString string))))
+              (typeref integer))
+            (declProc class function PLACEHOLDER_7
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (declString string))))
+          (typeref integer))
+        (block
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_8)
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (if
+              (exprBinary
+                (exprSubscript PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_8)) = PLACEHOLDER_6)
+              (statement
+                (exprCall exit
+                  (exprArgs PLACEHOLDER_8)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_7)
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (block
+          (assignment result PLACEHOLDER_4))))))

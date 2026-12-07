@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uParallelLetterFrequency.pas
+line: 42
+change: Changes the operator `+` to `-` on line 42 of uParallelLetterFrequency.pas.

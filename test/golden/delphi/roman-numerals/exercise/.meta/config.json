@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "rpottsoh"
+  ],
+  "contributors": [
+    "kotp"
+  ],
+  "files": {
+    "solution": [
+      "uRomanNumerals.pas"
+    ],
+    "test": [
+      "uRomanNumeralsTests.pas"
+    ],
+    "example": [
+      ".meta/uRomanNumeralsExample.pas"
+    ]
+  },
+  "blurb": "Convert modern Arabic numbers into Roman numerals.",
+  "source": "The Roman Numeral Kata",
+  "source_url": "https://codingdojo.org/kata/RomanNumerals/"
+}

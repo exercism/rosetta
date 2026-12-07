@@ -1,0 +1,117 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_5 PLACEHOLDER_6
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))
+        (defProc
+          (declProc function PLACEHOLDER_8
+            (declArgs
+              (declArg PLACEHOLDER_9 PLACEHOLDER_10
+                (type
+                  (typeref integer))))
+            (typeref char))
+          (declVars
+            (declVar PLACEHOLDER_11 PLACEHOLDER_12 PLACEHOLDER_13
+              (type
+                (typeref integer))))
+          (block
+            (assignment result " ")
+            (assignment PLACEHOLDER_13 0)
+            (for
+              (assignment PLACEHOLDER_11
+                (exprBinary PLACEHOLDER_9 - 1)) to
+              (exprBinary PLACEHOLDER_9 + 1)
+              (for
+                (assignment PLACEHOLDER_12
+                  (exprBinary PLACEHOLDER_10 - 1)) to
+                (exprBinary PLACEHOLDER_10 + 1)
+                (if
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary PLACEHOLDER_11 >= 0) and
+                        (exprBinary PLACEHOLDER_12 >= 0)) and
+                      (exprBinary PLACEHOLDER_12 <=
+                        (exprCall high
+                          (exprArgs
+                            (exprSubscript PLACEHOLDER_7
+                              (exprArgs 0)))))) and
+                    (exprBinary PLACEHOLDER_11 <=
+                      (exprCall high
+                        (exprArgs PLACEHOLDER_7))))
+                  (if
+                    (exprBinary
+                      (exprSubscript PLACEHOLDER_7
+                        (exprArgs PLACEHOLDER_11 PLACEHOLDER_12)) = "*")
+                    (statement
+                      (exprCall inc
+                        (exprArgs PLACEHOLDER_13)))))))
+            (if
+              (exprBinary PLACEHOLDER_13 > 0)
+              (assignment result
+                (exprSubscript
+                  (exprCall inttostr
+                    (exprArgs PLACEHOLDER_13))
+                  (exprArgs 1))))))
+        (block
+          (assignment result "")
+          (assignment PLACEHOLDER_7
+            (exprCall
+              (exprDot PLACEHOLDER_4 split)
+              (exprArgs
+                (exprBrackets "\\n"))))
+          (for
+            (assignment PLACEHOLDER_5
+              (exprCall low
+                (exprArgs PLACEHOLDER_7))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_7))
+            (for
+              (assignment PLACEHOLDER_6
+                (exprCall low
+                  (exprArgs
+                    (exprSubscript PLACEHOLDER_7
+                      (exprArgs PLACEHOLDER_5))))) to
+              (exprCall high
+                (exprArgs
+                  (exprSubscript PLACEHOLDER_7
+                    (exprArgs PLACEHOLDER_5))))
+              (if
+                (exprBinary
+                  (exprSubscript PLACEHOLDER_7
+                    (exprArgs PLACEHOLDER_5 PLACEHOLDER_6)) = " ")
+                (assignment
+                  (exprSubscript PLACEHOLDER_7
+                    (exprArgs PLACEHOLDER_5 PLACEHOLDER_6))
+                  (exprCall PLACEHOLDER_8
+                    (exprArgs PLACEHOLDER_5 PLACEHOLDER_6))))))
+          (assignment result
+            (exprCall
+              (exprDot result join)
+              (exprArgs "\\n" PLACEHOLDER_7))))))))

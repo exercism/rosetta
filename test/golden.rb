@@ -287,18 +287,20 @@ module Golden
       first, second = difference["solutions"].first(2).map do |names|
         files = Solution.new(track:, exercise: difference["exercise"], name: names.first).files
 
-        # Rosetta ignores files in other formats, such as a HELP.md.
-        language.respond_to?(:source_file?) ? files.select { |name, _| language.source_file?(name) } : files
+        # Rosetta ignores files in other formats, such as a HELP.md, and the
+        # names of the files.
+        files = files.select { |name, _| language.source_file?(name) } if language.respond_to?(:source_file?)
+        files.values.sort
       end
       return "The solutions have the same files." if first == second
 
-      squash = ->(files) { files.transform_values { |source| source.gsub(/\s/, "") } }
+      squash = ->(sources) { sources.map { |source| source.gsub(/\s/, "") }.sort }
       return "The solutions differ only in whitespace." if squash.(first) == squash.(second)
 
-      decommented = [first, second].map { |files| files.transform_values { |source| strip_comments(track, source) } }
+      decommented = [first, second].map { |sources| sources.map { |source| strip_comments(track, source) } }
       return "The solutions differ only in comments and whitespace." if decommented.map(&squash).uniq.size == 1
 
-      a, b = first_difference(*[first, second].map { |files| files.values.join("\n").lines.map(&:strip).reject(&:empty?) })
+      a, b = first_difference(*[first, second].map { |sources| sources.join("\n").lines.map(&:strip).reject(&:empty?) })
       "The code first differs at #{quote(a)} and #{quote(b)}."
     end
 

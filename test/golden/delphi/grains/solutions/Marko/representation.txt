@@ -1,0 +1,52 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref uint64))
+            (declProc class function PLACEHOLDER_5
+              (typeref uint64))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref uint64))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 > 64) or
+              (exprBinary PLACEHOLDER_4 < 1))
+            (raise
+              (exprCall
+                (exprDot erangeerror create)
+                (exprArgs "Argument not in range 1 .. 64"))))
+          (assignment result 1)
+          (for
+            (assignment PLACEHOLDER_6 2) to PLACEHOLDER_4
+            (assignment result
+              (exprBinary result * 2)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (typeref uint64))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprCall PLACEHOLDER_3
+                  (exprArgs 64)) * 2) - 1)))))))

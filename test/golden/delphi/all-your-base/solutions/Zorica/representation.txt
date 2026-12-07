@@ -1,0 +1,131 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_4
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs integer)))))
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref integer))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_4)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (declVars
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs integer))))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_7 < 2)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "output base must be >= 2"))))
+          (if
+            (exprUnary not
+              (exprBinary PLACEHOLDER_5 >= 2))
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "input base must be >= 2"))))
+          (assignment PLACEHOLDER_9 0)
+          (for
+            (assignment PLACEHOLDER_8
+              (exprCall low
+                (exprArgs PLACEHOLDER_6))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_6))
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs PLACEHOLDER_8)) < 0) or
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs PLACEHOLDER_8)) >= PLACEHOLDER_5))
+                (raise
+                  (exprCall
+                    (exprDot PLACEHOLDER_2 create)
+                    (exprArgs "all digits must satisfy 0 <= d < input base"))))
+              (assignment PLACEHOLDER_9
+                (exprCall round
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_9 +
+                      (exprBinary
+                        (exprSubscript PLACEHOLDER_6
+                          (exprArgs PLACEHOLDER_8)) *
+                        (exprCall power
+                          (exprArgs PLACEHOLDER_5
+                            (exprBinary
+                              (exprCall high
+                                (exprArgs PLACEHOLDER_6)) - PLACEHOLDER_8))))))))))
+          (if
+            (exprBinary
+              (exprBinary
+                (exprCall length
+                  (exprArgs PLACEHOLDER_6)) = 0) or
+              (exprBinary PLACEHOLDER_9 = 0))
+            (block
+              (assignment result
+                (exprBrackets 0))
+              (statement exit)))
+          (assignment PLACEHOLDER_10
+            (exprDot
+              (exprTpl tlist integer) create))
+          (while
+            (exprBinary PLACEHOLDER_9 > 0)
+            (block
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_10 add)
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_9 mod PLACEHOLDER_7))))
+              (assignment PLACEHOLDER_9
+                (exprBinary PLACEHOLDER_9 div PLACEHOLDER_7))))
+          (statement
+            (exprDot PLACEHOLDER_10 reverse))
+          (assignment result
+            (exprDot PLACEHOLDER_10 toarray)))))))

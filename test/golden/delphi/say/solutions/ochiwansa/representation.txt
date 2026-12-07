@@ -1,0 +1,180 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg const PLACEHOLDER_3
+            (type
+              (typeref int64))))
+        (typeref string)))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_4
+          (type
+            (declArray array
+              (range 0 9)
+              (type
+                (declString string))))
+          (defaultValue
+            (arrInitializer "zero" "one" "two" "three" "four" "five" "six" "seven" "eight" "nine")))
+        (declConst PLACEHOLDER_5
+          (type
+            (declArray array
+              (range 0 4)
+              (type
+                (declString string))))
+          (defaultValue
+            (arrInitializer "" "thousand" "million" "billion" "trillion"))))
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg const PLACEHOLDER_3
+              (type
+                (typeref int64))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (declArray array
+                (range 0 9)
+                (type
+                  (declString string)))))
+          (declVar PLACEHOLDER_7 PLACEHOLDER_8 PLACEHOLDER_9
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_10 PLACEHOLDER_11
+            (type
+              (typeref int64))))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_3 < 0)
+            (assignment result
+              (exprBinary "negatif " +
+                (exprCall PLACEHOLDER_2
+                  (exprArgs PLACEHOLDER_3))))
+            (ifElse
+              (exprBinary PLACEHOLDER_3 < 10)
+              (assignment result
+                (exprSubscript PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_3)))
+              (ifElse
+                (exprBinary PLACEHOLDER_3 < 100)
+                (block
+                  (assignment PLACEHOLDER_7
+                    (exprCall trunc
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_3 / 10))))
+                  (assignment PLACEHOLDER_10
+                    (exprBinary PLACEHOLDER_3 mod 10))
+                  (for
+                    (assignment PLACEHOLDER_9 0) to 9
+                    (assignment
+                      (exprSubscript PLACEHOLDER_6
+                        (exprArgs PLACEHOLDER_9))
+                      (exprSubscript PLACEHOLDER_4
+                        (exprArgs PLACEHOLDER_9))))
+                  (assignment
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs 3)) "thir")
+                  (assignment
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs 5)) "fif")
+                  (assignment
+                    (exprSubscript PLACEHOLDER_6
+                      (exprArgs 8)) "eigh")
+                  (ifElse
+                    (exprBinary PLACEHOLDER_7 = 1)
+                    (block
+                      (case PLACEHOLDER_10
+                        (caseCase
+                          (caseLabel 0)
+                          (assignment result "ten"))
+                        (caseCase
+                          (caseLabel 1)
+                          (assignment result "eleven"))
+                        (caseCase
+                          (caseLabel 2)
+                          (assignment result "twelve")) else
+                        (assignment result
+                          (exprBinary
+                            (exprSubscript PLACEHOLDER_6
+                              (exprArgs PLACEHOLDER_10)) + "teen"))))
+                    (block
+                      (assignment
+                        (exprSubscript PLACEHOLDER_6
+                          (exprArgs 2)) "twen")
+                      (assignment
+                        (exprSubscript PLACEHOLDER_6
+                          (exprArgs 4)) "for")
+                      (assignment result
+                        (exprBinary
+                          (exprSubscript PLACEHOLDER_6
+                            (exprArgs PLACEHOLDER_7)) + "ty"))
+                      (if
+                        (exprBinary PLACEHOLDER_10 > 0)
+                        (assignment result
+                          (exprBinary
+                            (exprBinary result + "-") +
+                            (exprSubscript PLACEHOLDER_4
+                              (exprArgs PLACEHOLDER_10))))))))
+                (ifElse
+                  (exprBinary PLACEHOLDER_3 < 1000)
+                  (block
+                    (assignment PLACEHOLDER_7
+                      (exprCall trunc
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_3 / 100))))
+                    (assignment PLACEHOLDER_10
+                      (exprBinary PLACEHOLDER_3 mod 100))
+                    (assignment result
+                      (exprBinary
+                        (exprSubscript PLACEHOLDER_4
+                          (exprArgs PLACEHOLDER_7)) + " hundred"))
+                    (if
+                      (exprBinary PLACEHOLDER_10 > 0)
+                      (assignment result
+                        (exprBinary
+                          (exprBinary result + " ") +
+                          (exprCall PLACEHOLDER_2
+                            (exprArgs PLACEHOLDER_10))))))
+                  (block
+                    (assignment PLACEHOLDER_8
+                      (exprCall trunc
+                        (exprArgs
+                          (exprBinary
+                            (exprCall log10
+                              (exprArgs PLACEHOLDER_3)) / 3))))
+                    (if
+                      (exprBinary PLACEHOLDER_8 >
+                        (exprCall high
+                          (exprArgs PLACEHOLDER_5)))
+                      (raise
+                        (exprCall
+                          (exprDot erangeerror create)
+                          (exprArgs "Number is beyond scope"))))
+                    (assignment PLACEHOLDER_11
+                      (exprCall trunc
+                        (exprArgs
+                          (exprCall power
+                            (exprArgs 1000 PLACEHOLDER_8)))))
+                    (assignment PLACEHOLDER_7
+                      (exprCall trunc
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_3 / PLACEHOLDER_11))))
+                    (assignment PLACEHOLDER_10
+                      (exprBinary PLACEHOLDER_3 mod PLACEHOLDER_11))
+                    (assignment result
+                      (exprBinary
+                        (exprBinary
+                          (exprCall PLACEHOLDER_2
+                            (exprArgs PLACEHOLDER_7)) + " ") +
+                        (exprSubscript PLACEHOLDER_5
+                          (exprArgs PLACEHOLDER_8))))
+                    (if
+                      (exprBinary PLACEHOLDER_10 > 0)
+                      (assignment result
+                        (exprBinary
+                          (exprBinary result + " ") +
+                          (exprCall PLACEHOLDER_2
+                            (exprArgs PLACEHOLDER_10)))))))))))))))

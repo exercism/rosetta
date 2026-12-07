@@ -1,0 +1,157 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4 PLACEHOLDER_5
+                  (type
+                    (typeref integer))))
+              (typeref string)
+              (procAttribute overload))
+            (declSection strict private
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref integer))))
+                (typeref string)
+                (procAttribute overload)))))))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_7
+          (declClass record
+            (declField PLACEHOLDER_8 PLACEHOLDER_9 PLACEHOLDER_10
+              (type
+                (declString string)))
+            (declField PLACEHOLDER_11
+              (type
+                (typeref boolean)))))
+        (declType PLACEHOLDER_12
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_13)
+              (declEnumValue PLACEHOLDER_14)
+              (declEnumValue PLACEHOLDER_15)
+              (declEnumValue PLACEHOLDER_16)
+              (declEnumValue PLACEHOLDER_17)
+              (declEnumValue PLACEHOLDER_18)
+              (declEnumValue PLACEHOLDER_19)
+              (declEnumValue PLACEHOLDER_20)))))
+      (declConsts
+        (declConst PLACEHOLDER_21
+          (type
+            (declArray array PLACEHOLDER_12
+              (type
+                (typeref PLACEHOLDER_7))))
+          (defaultValue
+            (arrInitializer
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "fly")
+                (recInitializerField PLACEHOLDER_9 "I don't know why she swallowed the fly. Perhaps she'll die.")
+                (recInitializerField PLACEHOLDER_10 ".\\nI don't know why she swallowed the fly. Perhaps she'll die"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "spider")
+                (recInitializerField PLACEHOLDER_9 "It wriggled and jiggled and tickled inside her.")
+                (recInitializerField PLACEHOLDER_10 " that wriggled and jiggled and tickled inside her"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "bird")
+                (recInitializerField PLACEHOLDER_9 "How absurd to swallow a bird!"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "cat")
+                (recInitializerField PLACEHOLDER_9 "Imagine that, to swallow a cat!"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "dog")
+                (recInitializerField PLACEHOLDER_9 "What a hog, to swallow a dog!"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "goat")
+                (recInitializerField PLACEHOLDER_9 "Just opened her throat and swallowed a goat!"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "cow")
+                (recInitializerField PLACEHOLDER_9 "I don't know how she swallowed a cow!"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "horse")
+                (recInitializerField PLACEHOLDER_9 "She's dead, of course!")
+                (recInitializerField PLACEHOLDER_11 true))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_22)
+            (exprSubscript PLACEHOLDER_21
+              (exprArgs
+                (exprCall PLACEHOLDER_12
+                  (exprArgs PLACEHOLDER_6)))))
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary
+                  (exprBinary "I know an old lady who swallowed a " +
+                    (exprDot PLACEHOLDER_22 PLACEHOLDER_8)) + ".") + "\\n") +
+              (exprDot PLACEHOLDER_22 PLACEHOLDER_9)))
+          (if
+            (exprDot PLACEHOLDER_22 PLACEHOLDER_11)
+            (statement exit))
+          (if
+            (exprBinary PLACEHOLDER_6 > 0)
+            (for
+              (assignment
+                (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_6) downto 1
+              (block
+                (assignment PLACEHOLDER_22
+                  (exprSubscript PLACEHOLDER_21
+                    (exprArgs
+                      (exprCall PLACEHOLDER_12
+                        (exprArgs PLACEHOLDER_23)))))
+                (assignment
+                  (varAssignDef var PLACEHOLDER_24)
+                  (exprSubscript PLACEHOLDER_21
+                    (exprArgs
+                      (exprCall PLACEHOLDER_12
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_23 - 1))))))
+                (assignment result
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary
+                            (exprBinary
+                              (exprBinary result + "\\n") + "She swallowed the ") +
+                            (exprDot PLACEHOLDER_22 PLACEHOLDER_8)) + " to catch the ") +
+                        (exprDot PLACEHOLDER_24 PLACEHOLDER_8)) +
+                      (exprDot PLACEHOLDER_24 PLACEHOLDER_10)) + ".")))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declConsts
+          (declConst PLACEHOLDER_25
+            (defaultValue "\\n\\n")))
+        (block
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_23) PLACEHOLDER_4) to PLACEHOLDER_5
+            (block
+              (if
+                (exprBinary PLACEHOLDER_23 <> PLACEHOLDER_4)
+                (assignment result
+                  (exprBinary result + PLACEHOLDER_25)))
+              (assignment result
+                (exprBinary result +
+                  (exprCall PLACEHOLDER_3
+                    (exprArgs
+                      (exprBinary PLACEHOLDER_23 - 1))))))))))))

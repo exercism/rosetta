@@ -1,0 +1,157 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string)
+              (procAttribute static))
+            (declProc class function PLACEHOLDER_5
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string)
+              (procAttribute static))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result "")
+          (assignment PLACEHOLDER_6 0)
+          (assignment PLACEHOLDER_4
+            (exprDot PLACEHOLDER_4 tolower))
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_7)
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (block
+              (if
+                (exprBinary
+                  (exprBinary "a" <=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))) and
+                  (exprBinary "z" >=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))))
+                (block
+                  (assignment result
+                    (exprBinary result +
+                      (exprCall chr
+                        (exprArgs
+                          (exprBinary
+                            (exprBinary
+                              (exprCall ord
+                                (exprArgs "z")) -
+                              (exprCall ord
+                                (exprArgs
+                                  (exprSubscript PLACEHOLDER_4
+                                    (exprArgs PLACEHOLDER_7))))) +
+                            (exprCall ord
+                              (exprArgs "a")))))))
+                  (statement
+                    (exprCall inc
+                      (exprArgs PLACEHOLDER_6)))
+                  (if
+                    (exprBinary 0 =
+                      (exprBinary PLACEHOLDER_6 mod 5))
+                    (assignment result
+                      (exprBinary result + " ")))))
+              (if
+                (exprBinary
+                  (exprBinary "0" <=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))) and
+                  (exprBinary "9" >=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))))
+                (block
+                  (assignment result
+                    (exprBinary result +
+                      (exprSubscript PLACEHOLDER_4
+                        (exprArgs PLACEHOLDER_7))))
+                  (statement
+                    (exprCall inc
+                      (exprArgs PLACEHOLDER_6)))
+                  (if
+                    (exprBinary 0 =
+                      (exprBinary PLACEHOLDER_6 mod 5))
+                    (assignment result
+                      (exprBinary result + " ")))))))
+          (assignment result
+            (exprCall trim
+              (exprArgs result)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment PLACEHOLDER_4
+            (exprDot PLACEHOLDER_4 tolower))
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_7)
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (block
+              (if
+                (exprBinary
+                  (exprBinary "a" <=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))) and
+                  (exprBinary "z" >=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))))
+                (block
+                  (assignment result
+                    (exprBinary result +
+                      (exprCall chr
+                        (exprArgs
+                          (exprBinary
+                            (exprBinary
+                              (exprCall ord
+                                (exprArgs "z")) -
+                              (exprCall ord
+                                (exprArgs
+                                  (exprSubscript PLACEHOLDER_4
+                                    (exprArgs PLACEHOLDER_7))))) +
+                            (exprCall ord
+                              (exprArgs "a")))))))))
+              (if
+                (exprBinary
+                  (exprBinary "0" <=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))) and
+                  (exprBinary "9" >=
+                    (exprSubscript PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_7))))
+                (block
+                  (assignment result
+                    (exprBinary result +
+                      (exprSubscript PLACEHOLDER_4
+                        (exprArgs PLACEHOLDER_7)))))))))))))

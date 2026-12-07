@@ -1,0 +1,94 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception))))
+      (declProc function PLACEHOLDER_3
+        (declArgs
+          (declArg PLACEHOLDER_4
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (assignment result false)
+          (if
+            (exprBinary PLACEHOLDER_6 < 2)
+            (statement exit))
+          (if
+            (exprBinary PLACEHOLDER_6 = 2)
+            (block
+              (assignment result true)
+              (statement exit)))
+          (assignment PLACEHOLDER_7 3)
+          (while
+            (exprBinary PLACEHOLDER_7 <=
+              (exprCall trunc
+                (exprArgs
+                  (exprCall sqrt
+                    (exprArgs
+                      (exprBinary PLACEHOLDER_6 * 1.0))))))
+            (block
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_6 mod PLACEHOLDER_7) = 0)
+                (statement exit))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_7 2)))))
+          (assignment result true)))
+      (defProc
+        (declProc function PLACEHOLDER_3
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_4 < 1)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "there is no zeroth prime"))))
+          (if
+            (exprBinary PLACEHOLDER_4 = 1)
+            (block
+              (assignment result 2)
+              (statement exit)))
+          (assignment PLACEHOLDER_8 1)
+          (assignment PLACEHOLDER_9 1)
+          (while
+            (exprBinary PLACEHOLDER_8 < PLACEHOLDER_4)
+            (block
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_9 2)))
+              (if
+                (exprCall PLACEHOLDER_5
+                  (exprArgs PLACEHOLDER_9))
+                (statement
+                  (exprCall inc
+                    (exprArgs PLACEHOLDER_8))))))
+          (assignment result PLACEHOLDER_9))))))

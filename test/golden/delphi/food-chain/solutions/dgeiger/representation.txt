@@ -1,0 +1,256 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6)
+              (declEnumValue PLACEHOLDER_7)
+              (declEnumValue PLACEHOLDER_8)
+              (declEnumValue PLACEHOLDER_9)
+              (declEnumValue PLACEHOLDER_10))))
+        (declType PLACEHOLDER_11
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_12
+                (declArgs
+                  (declArg PLACEHOLDER_13
+                    (type
+                      (typeref PLACEHOLDER_2))))
+                (typeref string))
+              (declVars class
+                (declVar PLACEHOLDER_14
+                  (type
+                    (typeref
+                      (typerefTpl tdictionary
+                        (typerefArgs PLACEHOLDER_2 string))))))
+              (declVars class
+                (declVar PLACEHOLDER_15
+                  (type
+                    (typeref
+                      (typerefTpl tdictionary
+                        (typerefArgs PLACEHOLDER_2 string))))))
+              (declVars class
+                (declVar PLACEHOLDER_16
+                  (type
+                    (declString string)))))
+            (declSection public
+              (declProc class function PLACEHOLDER_17
+                (declArgs
+                  (declArg PLACEHOLDER_18 PLACEHOLDER_19
+                    (type
+                      (typeref integer))))
+                (typeref string)))))))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_20
+          (defaultValue "\\n"))
+        (declConst PLACEHOLDER_21
+          (defaultValue
+            (exprBinary "I know an old lady who swallowed a %s." + PLACEHOLDER_20)))
+        (declConst PLACEHOLDER_22
+          (defaultValue "I don't know why she swallowed the fly. Perhaps she'll die."))
+        (declConst PLACEHOLDER_23
+          (defaultValue "She swallowed the %s to catch the %s.\\n"))
+        (declConst PLACEHOLDER_24
+          (defaultValue "She swallowed the %s to catch the %s.\\n"))
+        (declConst PLACEHOLDER_25
+          (defaultValue "She swallowed the %s to catch the %s that wriggled and jiggled and tickled inside her.\\n"))
+        (declConst PLACEHOLDER_26
+          (defaultValue "She's dead, of course!")))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_12)
+          (declArgs
+            (declArg PLACEHOLDER_13
+              (type
+                (typeref PLACEHOLDER_2))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_27
+            (type
+              (typeref PLACEHOLDER_2)))
+          (declVar PLACEHOLDER_28
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_29
+            (type
+              (declString string))))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall format
+                (exprArgs PLACEHOLDER_21
+                  (exprBrackets
+                    (exprSubscript PLACEHOLDER_14
+                      (exprArgs PLACEHOLDER_13))))) +
+              (exprSubscript PLACEHOLDER_15
+                (exprArgs PLACEHOLDER_13))))
+          (if
+            (exprBinary PLACEHOLDER_13 = PLACEHOLDER_10)
+            (block
+              (assignment result
+                (exprBinary result + PLACEHOLDER_26))
+              (statement exit)))
+          (if
+            (exprBinary PLACEHOLDER_13 <> PLACEHOLDER_3)
+            (for
+              (assignment PLACEHOLDER_27 PLACEHOLDER_13) downto
+              (exprCall succ
+                (exprArgs PLACEHOLDER_3))
+              (block
+                (assignment PLACEHOLDER_28
+                  (exprSubscript PLACEHOLDER_14
+                    (exprArgs PLACEHOLDER_27)))
+                (assignment PLACEHOLDER_29
+                  (exprSubscript PLACEHOLDER_14
+                    (exprArgs
+                      (exprCall pred
+                        (exprArgs PLACEHOLDER_27)))))
+                (ifElse
+                  (exprBinary PLACEHOLDER_13 = PLACEHOLDER_4)
+                  (assignment result
+                    (exprBinary result +
+                      (exprCall format
+                        (exprArgs PLACEHOLDER_24
+                          (exprBrackets PLACEHOLDER_28 PLACEHOLDER_29)))))
+                  (ifElse
+                    (exprBinary PLACEHOLDER_27 = PLACEHOLDER_5)
+                    (assignment result
+                      (exprBinary result +
+                        (exprCall format
+                          (exprArgs PLACEHOLDER_25
+                            (exprBrackets PLACEHOLDER_28 PLACEHOLDER_29)))))
+                    (assignment result
+                      (exprBinary result +
+                        (exprCall format
+                          (exprArgs PLACEHOLDER_23
+                            (exprBrackets PLACEHOLDER_28 PLACEHOLDER_29))))))))))
+          (assignment result
+            (exprBinary result + PLACEHOLDER_22))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_17)
+          (declArgs
+            (declArg PLACEHOLDER_18 PLACEHOLDER_19
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_27
+            (type
+              (typeref PLACEHOLDER_2)))
+          (declVar PLACEHOLDER_30
+            (type
+              (typeref PLACEHOLDER_2)))
+          (declVar PLACEHOLDER_31
+            (type
+              (typeref PLACEHOLDER_2))))
+        (block
+          (assignment PLACEHOLDER_14
+            (exprDot
+              (exprTpl tdictionary PLACEHOLDER_2 string) create))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_3 "fly")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_4 "spider")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_5 "bird")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_6 "cat")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_7 "dog")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_8 "goat")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_9 "cow")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_14 add)
+              (exprArgs PLACEHOLDER_10 "horse")))
+          (assignment PLACEHOLDER_15
+            (exprDot
+              (exprTpl tdictionary PLACEHOLDER_2 string) create))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_3 "")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_4
+                (exprBinary "It wriggled and jiggled and tickled inside her." + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_5
+                (exprBinary "How absurd to swallow a bird!" + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_6
+                (exprBinary "Imagine that, to swallow a cat!" + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_7
+                (exprBinary "What a hog, to swallow a dog!" + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_8
+                (exprBinary "Just opened her throat and swallowed a goat!" + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_9
+                (exprBinary "I don't know how she swallowed a cow!" + PLACEHOLDER_20))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_15 add)
+              (exprArgs PLACEHOLDER_10 "")))
+          (assignment PLACEHOLDER_16 "")
+          (statement
+            (exprCall dec
+              (exprArgs PLACEHOLDER_18)))
+          (assignment PLACEHOLDER_30
+            (exprCall PLACEHOLDER_2
+              (exprArgs PLACEHOLDER_18)))
+          (statement
+            (exprCall dec
+              (exprArgs PLACEHOLDER_19)))
+          (assignment PLACEHOLDER_31
+            (exprCall PLACEHOLDER_2
+              (exprArgs PLACEHOLDER_19)))
+          (for
+            (assignment PLACEHOLDER_27 PLACEHOLDER_30) to PLACEHOLDER_31
+            (block
+              (assignment PLACEHOLDER_16
+                (exprBinary PLACEHOLDER_16 +
+                  (exprCall PLACEHOLDER_12
+                    (exprArgs PLACEHOLDER_27))))
+              (if
+                (exprBinary PLACEHOLDER_27 < PLACEHOLDER_31)
+                (assignment PLACEHOLDER_16
+                  (exprBinary
+                    (exprBinary PLACEHOLDER_16 + PLACEHOLDER_20) + PLACEHOLDER_20)))))
+          (assignment result PLACEHOLDER_16))))))

@@ -1,0 +1,267 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass record
+            (declField PLACEHOLDER_3
+              (type
+                (declString string)))
+            (declField PLACEHOLDER_4
+              (type
+                (declString string)))
+            (declField PLACEHOLDER_5
+              (type
+                (declString string)))))
+        (declType PLACEHOLDER_6
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs integer PLACEHOLDER_2)))))
+        (declType PLACEHOLDER_7
+          (declClass class
+            (declProc class procedure PLACEHOLDER_8)
+            (declProc class function PLACEHOLDER_9
+              (declArgs
+                (declArg PLACEHOLDER_10
+                  (type
+                    (typeref integer))))
+              (typeref string)
+              (procAttribute overload))
+            (declProc class function PLACEHOLDER_9
+              (declArgs
+                (declArg PLACEHOLDER_11
+                  (type
+                    (typeref integer)))
+                (declArg PLACEHOLDER_12
+                  (type
+                    (typeref integer))))
+              (typeref string)
+              (procAttribute overload))))))
+    (implementation
+      (declVars
+        (declVar PLACEHOLDER_13
+          (type
+            (typeref PLACEHOLDER_6))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_9)
+          (declArgs
+            (declArg PLACEHOLDER_10
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declConsts
+          (declConst PLACEHOLDER_14
+            (defaultValue "On the %s day of Christmas my true love gave to me: ")))
+        (declVars
+          (declVar PLACEHOLDER_15
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_16 PLACEHOLDER_17
+            (type
+              (declString string))))
+        (block
+          (statement PLACEHOLDER_8)
+          (assignment result
+            (exprCall format
+              (exprArgs PLACEHOLDER_14
+                (exprBrackets
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_13
+                      (exprArgs PLACEHOLDER_10)) PLACEHOLDER_3)))))
+          (if
+            (exprBinary PLACEHOLDER_10 > 1)
+            (block
+              (assignment PLACEHOLDER_16 ", ")
+              (assignment PLACEHOLDER_17 "and ")))
+          (for
+            (assignment PLACEHOLDER_15 PLACEHOLDER_10) downto 1
+            (block
+              (ifElse
+                (exprBinary PLACEHOLDER_15 > 1)
+                (assignment result
+                  (exprBinary result +
+                    (exprCall format
+                      (exprArgs
+                        (exprBinary "%s %s" + PLACEHOLDER_16)
+                        (exprBrackets
+                          (exprDot
+                            (exprSubscript PLACEHOLDER_13
+                              (exprArgs PLACEHOLDER_15)) PLACEHOLDER_4)
+                          (exprDot
+                            (exprSubscript PLACEHOLDER_13
+                              (exprArgs PLACEHOLDER_15)) PLACEHOLDER_5))))))
+                (assignment result
+                  (exprBinary result +
+                    (exprCall format
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_17 + "%s %s")
+                        (exprBrackets
+                          (exprDot
+                            (exprSubscript PLACEHOLDER_13
+                              (exprArgs PLACEHOLDER_15)) PLACEHOLDER_4)
+                          (exprDot
+                            (exprSubscript PLACEHOLDER_13
+                              (exprArgs PLACEHOLDER_15)) PLACEHOLDER_5)))))))))
+          (assignment result
+            (exprBinary result + "."))))
+      (defProc
+        (declProc class procedure
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_8))
+        (declVars
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref PLACEHOLDER_2))))
+        (block
+          (assignment PLACEHOLDER_13
+            (exprDot PLACEHOLDER_6 create))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "first")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "a")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Partridge in a Pear Tree")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 1 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "second")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "two")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Turtle Doves")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 2 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "third")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "three")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "French Hens")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 3 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "fourth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "four")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Calling Birds")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 4 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "fifth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "five")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Gold Rings")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 5 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "sixth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "six")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Geese-a-Laying")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 6 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "seventh")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "seven")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Swans-a-Swimming")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 7 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "eighth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "eight")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Maids-a-Milking")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 8 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "ninth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "nine")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Ladies Dancing")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 9 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "tenth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "ten")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Lords-a-Leaping")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 10 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "eleventh")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "eleven")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Pipers Piping")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 11 PLACEHOLDER_10)))
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_3) "twelfth")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_4) "twelve")
+          (assignment
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_5) "Drummers Drumming")
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_13 add)
+              (exprArgs 12 PLACEHOLDER_10)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_9)
+          (declArgs
+            (declArg PLACEHOLDER_11 PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_15
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_18
+            (type
+              (declString string))))
+        (block
+          (for
+            (assignment PLACEHOLDER_15 PLACEHOLDER_11) to PLACEHOLDER_12
+            (block
+              (ifElse
+                (exprBinary PLACEHOLDER_15 < PLACEHOLDER_12)
+                (assignment PLACEHOLDER_18 "\\n")
+                (assignment PLACEHOLDER_18 ""))
+              (assignment result
+                (exprBinary
+                  (exprBinary result +
+                    (exprCall PLACEHOLDER_9
+                      (exprArgs PLACEHOLDER_15))) + PLACEHOLDER_18)))))))))

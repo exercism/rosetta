@@ -1,0 +1,137 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declHelper record helper
+            (typeref integer)
+            (declProc function PLACEHOLDER_3
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (typeref string))
+        (defProc
+          (declProc function PLACEHOLDER_4
+            (declArgs
+              (declArg PLACEHOLDER_5
+                (type
+                  (typeref integer))))
+            (typeref string))
+          (block
+            (case PLACEHOLDER_5
+              (caseCase
+                (caseLabel
+                  (range 1000 3999))
+                (assignment result
+                  (exprBinary "M" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 1000))))))
+              (caseCase
+                (caseLabel
+                  (range 900 999))
+                (assignment result
+                  (exprBinary "CM" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 900))))))
+              (caseCase
+                (caseLabel
+                  (range 500 899))
+                (assignment result
+                  (exprBinary "D" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 500))))))
+              (caseCase
+                (caseLabel
+                  (range 400 499))
+                (assignment result
+                  (exprBinary "CD" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 400))))))
+              (caseCase
+                (caseLabel
+                  (range 100 399))
+                (assignment result
+                  (exprBinary "C" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 100))))))
+              (caseCase
+                (caseLabel
+                  (range 90 99))
+                (assignment result
+                  (exprBinary "XC" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 90))))))
+              (caseCase
+                (caseLabel
+                  (range 50 89))
+                (assignment result
+                  (exprBinary "L" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 50))))))
+              (caseCase
+                (caseLabel
+                  (range 40 49))
+                (assignment result
+                  (exprBinary "XL" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 40))))))
+              (caseCase
+                (caseLabel
+                  (range 10 39))
+                (assignment result
+                  (exprBinary "X" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 10))))))
+              (caseCase
+                (caseLabel 9)
+                (assignment result
+                  (exprBinary "IX" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 9))))))
+              (caseCase
+                (caseLabel
+                  (range 5 8))
+                (assignment result
+                  (exprBinary "V" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 5))))))
+              (caseCase
+                (caseLabel 4)
+                (assignment result
+                  (exprBinary "IV" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 4))))))
+              (caseCase
+                (caseLabel
+                  (range 1 3))
+                (assignment result
+                  (exprBinary "I" +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprBinary PLACEHOLDER_5 - 1)))))))))
+        (block
+          (if
+            (exprBinary
+              (exprBinary self > 3999) or
+              (exprBinary self < 1))
+            (statement
+              (exprCall exit
+                (exprArgs ""))))
+          (assignment result
+            (exprCall PLACEHOLDER_4
+              (exprArgs self))))))))

@@ -1,0 +1,77 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs integer
+                  (typerefTpl tlist
+                    (typerefArgs string)))))))
+        (declType PLACEHOLDER_3
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs string integer)))))
+        (declType PLACEHOLDER_4
+          (declClass class
+            (declProc class function PLACEHOLDER_5
+              (declArgs
+                (declArg PLACEHOLDER_6
+                  (type
+                    (typeref PLACEHOLDER_2))))
+              (typeref PLACEHOLDER_3))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref PLACEHOLDER_2))))
+          (typeref PLACEHOLDER_3))
+        (declConsts
+          (declConst PLACEHOLDER_7
+            (type
+              (typeref integer))
+            (defaultValue 26)))
+        (declVars
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref PLACEHOLDER_3)))
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref
+                (typerefTpl tpair
+                  (typerefArgs integer
+                    (typerefTpl tlist
+                      (typerefArgs string)))))))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_11
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_8
+            (exprCall
+              (exprDot PLACEHOLDER_3 create)
+              (exprArgs PLACEHOLDER_7)))
+          (try
+            (statements
+              (foreach PLACEHOLDER_9 PLACEHOLDER_6
+                (block
+                  (assignment PLACEHOLDER_10
+                    (exprDot PLACEHOLDER_9 key))
+                  (foreach PLACEHOLDER_11
+                    (exprDot PLACEHOLDER_9 value)
+                    (statement
+                      (exprCall
+                        (exprDot PLACEHOLDER_8 add)
+                        (exprArgs
+                          (exprCall lowercase
+                            (exprArgs PLACEHOLDER_11)) PLACEHOLDER_10))))))) finally
+            (statements
+              (assignment result PLACEHOLDER_8))))))))

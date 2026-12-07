@@ -1,0 +1,5 @@
+---
+mutation: string
+file: uResistorColor.pas
+line: 38
+change: Changes the string `'green'` to `'hreen'` on line 38 of uResistorColor.pas.

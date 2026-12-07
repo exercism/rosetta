@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPascalsTriangle.pas
+line: 28
+change: Changes the operator `=` to `<>` on line 28 of uPascalsTriangle.pas.

@@ -1,0 +1,91 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (declIntf
+            (declProc function PLACEHOLDER_4
+              (declArgs)
+              (typeref double))
+            (declProc procedure PLACEHOLDER_5
+              (declArgs))
+            (declProc procedure PLACEHOLDER_6
+              (declArgs))
+            (declProc procedure PLACEHOLDER_7
+              (declArgs
+                (declArg PLACEHOLDER_8
+                  (type
+                    (typeref double)))))
+            (declProp PLACEHOLDER_8
+              (type
+                (typeref double)) read PLACEHOLDER_4)))
+        (declType PLACEHOLDER_9
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_3)
+            (declSection strict private
+              (declField PLACEHOLDER_10
+                (type
+                  (typeref boolean)))
+              (declField PLACEHOLDER_11
+                (type
+                  (typeref double))))
+            (declSection protected
+              (declProc function PLACEHOLDER_4
+                (declArgs)
+                (typeref double))
+              (declProc procedure PLACEHOLDER_5
+                (declArgs))
+              (declProc procedure PLACEHOLDER_6
+                (declArgs))
+              (declProc procedure PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (typeref double))))))))))
+    (implementation
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_5))
+        (block
+          (assignment PLACEHOLDER_10 true)))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_6))
+        (block
+          (assignment PLACEHOLDER_10 false)))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref double)))))
+        (block
+          (if
+            (exprUnary not PLACEHOLDER_10)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "todo"))))
+          (statement
+            (exprCall
+              (exprDot tinterlocked exchange)
+              (exprArgs PLACEHOLDER_11
+                (exprBinary PLACEHOLDER_11 + PLACEHOLDER_8))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_4)
+          (typeref double))
+        (block
+          (if
+            (exprUnary not PLACEHOLDER_10)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "todo"))))
+          (assignment result PLACEHOLDER_11))))))

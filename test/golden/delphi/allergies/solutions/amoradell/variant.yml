@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uAllergies.pas
+line: 53
+change: Changes the operator `and` to `or` on line 53 of uAllergies.pas.

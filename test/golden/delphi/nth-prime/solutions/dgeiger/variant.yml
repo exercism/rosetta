@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uNthPrime.pas
+line: 44
+change: Changes the operator `mod` to `div` on line 44 of uNthPrime.pas.

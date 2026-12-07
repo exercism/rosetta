@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uRobotSimulator.pas
+line: 77
+change: Changes the operator `-` to `+` on line 77 of uRobotSimulator.pas.

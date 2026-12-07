@@ -1,0 +1,20 @@
+{
+  "representation": {
+    "representation": "(root\n  (unit\n    (moduleName PLACEHOLDER_1)\n    (interface\n      (declTypes\n        (declType PLACEHOLDER_2\n          (declClass class\n            (declSection public\n              (declProc class function PLACEHOLDER_3\n                (declArgs\n                  (declArg PLACEHOLDER_4\n                    (type\n                      (typeref integer))))\n                (typeref boolean)\n                (procAttribute static)))))))\n    (implementation\n      (defProc\n        (declProc class function\n          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)\n          (declArgs\n            (declArg PLACEHOLDER_4\n              (type\n                (typeref integer))))\n          (typeref boolean))\n        (block\n          (assignment result\n            (exprBinary\n              (exprBinary\n                (exprBinary PLACEHOLDER_4 mod 400) = 0) or\n              (exprBinary\n                (exprBinary\n                  (exprBinary PLACEHOLDER_4 mod 4) = 0) and\n                (exprBinary\n                  (exprBinary PLACEHOLDER_4 mod 100) <> 0)))))))))",
+    "mapping": {
+      "PLACEHOLDER_1": "uleap",
+      "PLACEHOLDER_2": "tyear",
+      "PLACEHOLDER_3": "isleap",
+      "PLACEHOLDER_4": "ayear"
+    },
+    "version": 2
+  },
+  "snippet": {
+    "snippet": "unit uLeap;\n\ninterface\n\ntype\n  TYear = class\n  public\n    class function IsLeap(aYear: integer): Boolean; static;\n  end;\nimplementation\n\nclass function TYear.IsLeap(aYear: integer): Boolean;\nbegin\n  result := ((aYear mod 400) = 0) or (((aYear mod 4) = 0) and ((aYear mod 100) <> 0));\nend;\n",
+    "version": 1
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The delphi track has no analysis rules yet"
+  }
+}

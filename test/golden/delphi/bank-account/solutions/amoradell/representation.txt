@@ -1,0 +1,112 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (typeref iinvokable)
+            (guid "{B412CB96-F6DC-4380-919B-826B1D6A2471}")
+            (declProc procedure PLACEHOLDER_3)
+            (declProc procedure PLACEHOLDER_4)
+            (declProc function PLACEHOLDER_5
+              (typeref double))
+            (declProc procedure PLACEHOLDER_6
+              (declArgs
+                (declArg PLACEHOLDER_7
+                  (type
+                    (typeref double)))))
+            (declProp PLACEHOLDER_8
+              (type
+                (typeref double)) read PLACEHOLDER_5)))
+        (declType PLACEHOLDER_9
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declField PLACEHOLDER_10
+                (type
+                  (typeref double)))
+              (declField PLACEHOLDER_11
+                (type
+                  (typeref boolean)))
+              (declField PLACEHOLDER_12
+                (type
+                  (typeref tcriticalsection)))
+              (declProc function PLACEHOLDER_5
+                (typeref double))
+              (declProc procedure PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref double))))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_13)
+              (declProc destructor PLACEHOLDER_14
+                (procAttribute override))
+              (declProc procedure PLACEHOLDER_3)
+              (declProc procedure PLACEHOLDER_4)
+              (declProp PLACEHOLDER_8
+                (type
+                  (typeref double)) read PLACEHOLDER_5))))
+        (declType PLACEHOLDER_15
+          (declClass class
+            (typeref exception)))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_13))
+        (block
+          (statement
+            (inherited PLACEHOLDER_13))
+          (assignment PLACEHOLDER_11 false)
+          (assignment PLACEHOLDER_10 0)
+          (assignment PLACEHOLDER_12
+            (exprDot tcriticalsection PLACEHOLDER_13))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_5)
+          (typeref double))
+        (block
+          (ifElse PLACEHOLDER_11
+            (assignment result PLACEHOLDER_10)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_15 PLACEHOLDER_13)
+                (exprArgs "Account is closed"))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref double)))))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_12 enter))
+          (try
+            (statements
+              (assignment PLACEHOLDER_10
+                (exprBinary PLACEHOLDER_10 + PLACEHOLDER_7))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_12 leave))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_3))
+        (block
+          (assignment PLACEHOLDER_10 0)
+          (assignment PLACEHOLDER_11 true)))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_4))
+        (block
+          (assignment PLACEHOLDER_11 false)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_9 PLACEHOLDER_14))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_12 free))
+          (statement
+            (inherited PLACEHOLDER_14)))))))

@@ -1,0 +1,66 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref int64))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs int64))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref int64))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs int64))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref int64)))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref int64))))
+        (defProc
+          (declProc function PLACEHOLDER_7
+            (declArgs
+              (declArg PLACEHOLDER_8 PLACEHOLDER_9
+                (type
+                  (typeref int64))))
+            (typeref boolean))
+          (block
+            (assignment result
+              (exprBinary
+                (exprBinary PLACEHOLDER_8 mod PLACEHOLDER_9) = 0))))
+        (block
+          (assignment PLACEHOLDER_6 PLACEHOLDER_4)
+          (if
+            (exprBinary PLACEHOLDER_6 = 1)
+            (statement exit))
+          (for
+            (assignment PLACEHOLDER_5 2) to PLACEHOLDER_6
+            (block
+              (if
+                (exprCall PLACEHOLDER_7
+                  (exprArgs PLACEHOLDER_6 PLACEHOLDER_5))
+                (block
+                  (assignment result
+                    (exprBinary result +
+                      (exprBrackets PLACEHOLDER_5)))
+                  (assignment PLACEHOLDER_6
+                    (exprBinary PLACEHOLDER_6 div PLACEHOLDER_5))
+                  (assignment result
+                    (exprBinary result +
+                      (exprCall PLACEHOLDER_3
+                        (exprArgs PLACEHOLDER_6))))
+                  (statement exit))))))))))

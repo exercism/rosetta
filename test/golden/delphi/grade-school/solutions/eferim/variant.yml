@@ -1,0 +1,6 @@
+---
+mutation: string
+file: uGradeSchool.pas
+line: 12
+change: Changes the string `'{6AEB5F9D-A004-4DBB-BC33-E217441A0CDC}'` to `'{6BEB5F9D-A004-4DBB-BC33-E217441A0CDC}'`
+  on line 12 of uGradeSchool.pas.

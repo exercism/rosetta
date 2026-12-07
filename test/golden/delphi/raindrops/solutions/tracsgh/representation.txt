@@ -1,0 +1,75 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (declProc function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref string)))))
+      (declProc function PLACEHOLDER_5
+        (declArgs)
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_6
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection protected
+              (declProc function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref string))))))
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs)
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_6 create)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (foreach PLACEHOLDER_7
+            (exprBrackets 3 5 7)
+            (block
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_4 mod PLACEHOLDER_7) = 0)
+                (case PLACEHOLDER_7
+                  (caseCase
+                    (caseLabel 3)
+                    (assignment result
+                      (exprBinary result + "Pling")))
+                  (caseCase
+                    (caseLabel 5)
+                    (assignment result
+                      (exprBinary result + "Plang")))
+                  (caseCase
+                    (caseLabel 7)
+                    (assignment result
+                      (exprBinary result + "Plong")))))))
+          (if
+            (exprCall
+              (exprDot result isempty))
+            (assignment result
+              (exprCall
+                (exprDot PLACEHOLDER_4 tostring)))))))))

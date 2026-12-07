@@ -1,0 +1,121 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_3
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs string)))))
+                (declVar PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (declProc procedure PLACEHOLDER_5)
+              (declProc function PLACEHOLDER_6
+                (typeref boolean))
+              (declProc class constructor PLACEHOLDER_7)
+              (declProc class destructor PLACEHOLDER_8))
+            (declSection public
+              (declProc function PLACEHOLDER_9
+                (typeref string))
+              (declProc procedure PLACEHOLDER_10)
+              (declProc constructor PLACEHOLDER_7)
+              (declProc destructor PLACEHOLDER_8
+                (procAttribute override))
+              (declConsts
+                (declConst PLACEHOLDER_11
+                  (defaultValue 675999))))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprUnary not
+              (exprCall
+                (exprDot PLACEHOLDER_3 contains)
+                (exprArgs PLACEHOLDER_4))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_9)
+          (typeref string))
+        (block
+          (assignment result PLACEHOLDER_4)))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7))
+        (block
+          (statement PLACEHOLDER_5)
+          (while
+            (exprUnary not PLACEHOLDER_6)
+            (statement PLACEHOLDER_5))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_3 add)
+              (exprArgs PLACEHOLDER_4)))))
+      (defProc
+        (declProc class destructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_3 disposeof))))
+      (defProc
+        (declProc class constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprDot
+              (exprTpl tlist string) PLACEHOLDER_7))))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8))
+        (block
+          (statement
+            (inherited))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5))
+        (declVars
+          (declVar PLACEHOLDER_12 PLACEHOLDER_13
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_12
+            (exprCall random
+              (exprArgs
+                (exprBinary PLACEHOLDER_11 + 1))))
+          (assignment PLACEHOLDER_13
+            (exprBinary PLACEHOLDER_12 div 1000))
+          (assignment PLACEHOLDER_4
+            (exprCall format
+              (exprArgs "%s%s%.3d"
+                (exprBrackets
+                  (exprCall char
+                    (exprArgs
+                      (exprBinary
+                        (exprBinary PLACEHOLDER_13 div 26) + 65)))
+                  (exprCall char
+                    (exprArgs
+                      (exprBinary
+                        (exprBinary PLACEHOLDER_13 mod 26) + 65)))
+                  (exprBinary PLACEHOLDER_12 mod 1000)))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_10))
+        (block
+          (while
+            (exprUnary not PLACEHOLDER_6)
+            (statement PLACEHOLDER_5))
+          (if PLACEHOLDER_6
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_3 add)
+                (exprArgs PLACEHOLDER_4)))))))
+    (initialization
+      (statement randomize))))

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPoker.pas
+line: 446
+change: Changes the operator `and` to `or` on line 446 of uPoker.pas.

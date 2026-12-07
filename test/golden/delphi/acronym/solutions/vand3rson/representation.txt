@@ -1,0 +1,59 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref string)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref tstringlist)))
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_6
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprCall stringreplace
+              (exprArgs PLACEHOLDER_3 "-" " "
+                (exprBrackets rfreplaceall))))
+          (assignment PLACEHOLDER_3
+            (exprCall stringreplace
+              (exprArgs PLACEHOLDER_3 "_" " "
+                (exprBrackets rfreplaceall))))
+          (assignment PLACEHOLDER_4
+            (exprDot tstringlist create))
+          (try
+            (statements
+              (assignment
+                (exprDot PLACEHOLDER_4 delimiter) " ")
+              (assignment
+                (exprDot PLACEHOLDER_4 delimitedtext) PLACEHOLDER_3)
+              (for
+                (assignment PLACEHOLDER_5 0) to
+                (exprCall pred
+                  (exprArgs
+                    (exprDot PLACEHOLDER_4 count)))
+                (assignment result
+                  (exprBinary result +
+                    (exprCall copy
+                      (exprArgs
+                        (exprSubscript PLACEHOLDER_4
+                          (exprArgs PLACEHOLDER_5)) 1 1)))))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_4 free)))))))))

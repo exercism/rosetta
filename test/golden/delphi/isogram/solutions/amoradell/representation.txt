@@ -1,0 +1,78 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref boolean)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs char)))))
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref char)))
+          (declVar PLACEHOLDER_7
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_3
+            (exprCall lowercase
+              (exprArgs PLACEHOLDER_3)))
+          (assignment PLACEHOLDER_4
+            (exprCall
+              (exprDot
+                (exprTpl tlist char) create)))
+          (try
+            (statements
+              (assignment PLACEHOLDER_7 "")
+              (for
+                (assignment PLACEHOLDER_5
+                  (exprCall low
+                    (exprArgs PLACEHOLDER_3))) to
+                (exprCall high
+                  (exprArgs PLACEHOLDER_3))
+                (block
+                  (assignment PLACEHOLDER_6
+                    (exprSubscript PLACEHOLDER_3
+                      (exprArgs PLACEHOLDER_5)))
+                  (if
+                    (exprDot PLACEHOLDER_6 isletter)
+                    (block
+                      (assignment PLACEHOLDER_7
+                        (exprBinary PLACEHOLDER_7 + PLACEHOLDER_6))
+                      (if
+                        (exprCall
+                          (exprDot PLACEHOLDER_4 contains)
+                          (exprArgs PLACEHOLDER_6))
+                        (statement
+                          (exprCall exit
+                            (exprArgs false))))
+                      (statement
+                        (exprCall
+                          (exprDot PLACEHOLDER_4 add)
+                          (exprArgs PLACEHOLDER_6)))))))
+              (assignment result
+                (exprBinary
+                  (exprCall length
+                    (exprArgs PLACEHOLDER_7)) =
+                  (exprDot PLACEHOLDER_4 count)))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_4 free)))))))))

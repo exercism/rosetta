@@ -1,0 +1,64 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref
+                      (typerefTpl tdictionary
+                        (typerefArgs integer
+                          (typerefTpl tlist
+                            (typerefArgs string))))))))
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref
+                  (typerefTpl tdictionary
+                    (typerefArgs integer
+                      (typerefTpl tlist
+                        (typerefArgs string))))))))
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs string integer))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer)))))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref
+                (typerefTpl tpair
+                  (typerefArgs integer
+                    (typerefTpl tlist
+                      (typerefArgs string)))))))
+          (declVar PLACEHOLDER_7
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_5
+            (exprDot
+              (exprTpl tdictionary string integer) create))
+          (foreach PLACEHOLDER_6 PLACEHOLDER_4
+            (foreach PLACEHOLDER_7
+              (exprDot PLACEHOLDER_6 value)
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_5 add)
+                  (exprArgs
+                    (exprDot PLACEHOLDER_7 tolowerinvariant)
+                    (exprDot PLACEHOLDER_6 key))))))
+          (assignment result PLACEHOLDER_5))))))

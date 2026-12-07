@@ -1,0 +1,81 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_5
+          (type
+            (declArray array
+              (type
+                (declString string))))
+          (defaultValue
+            (exprBrackets "wink" "double blink" "close your eyes" "jump"))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref boolean)))
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs string))))))
+        (block
+          (assignment PLACEHOLDER_6 0)
+          (assignment PLACEHOLDER_7
+            (exprCall odd
+              (exprArgs
+                (exprBinary PLACEHOLDER_4 div 16))))
+          (assignment PLACEHOLDER_4
+            (exprBinary PLACEHOLDER_4 and 15))
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tlist string) create))
+          (while
+            (exprBinary PLACEHOLDER_4 > 0)
+            (block
+              (if
+                (exprCall odd
+                  (exprArgs PLACEHOLDER_4))
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_8 add)
+                    (exprArgs
+                      (exprSubscript PLACEHOLDER_5
+                        (exprArgs PLACEHOLDER_6))))))
+              (assignment PLACEHOLDER_4
+                (exprBinary PLACEHOLDER_4 shr 1))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_6)))))
+          (if PLACEHOLDER_7
+            (statement
+              (exprDot PLACEHOLDER_8 reverse)))
+          (assignment result
+            (exprDot PLACEHOLDER_8 toarray))
+          (statement
+            (exprDot PLACEHOLDER_8 free)))))))

@@ -1,0 +1,139 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (guid "{E2FF7DA9-FB79-4DD5-AAEF-83EB39249EEF}")
+            (declProc procedure PLACEHOLDER_3
+              (declArgs))
+            (declProc procedure PLACEHOLDER_4
+              (declArgs))
+            (declProc procedure PLACEHOLDER_5
+              (declArgs
+                (declArg const PLACEHOLDER_6
+                  (type
+                    (typeref currency)))))
+            (declProc function PLACEHOLDER_7
+              (declArgs)
+              (typeref currency))))
+        (declType PLACEHOLDER_8
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declField PLACEHOLDER_9
+                (type
+                  (typeref currency)))
+              (declField PLACEHOLDER_10
+                (type
+                  (typeref boolean)))
+              (declField PLACEHOLDER_11
+                (type
+                  (typeref tcriticalsection))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_12
+                (declArgs))
+              (declProc destructor PLACEHOLDER_13
+                (procAttribute override))
+              (declProc procedure PLACEHOLDER_5
+                (declArgs
+                  (declArg const PLACEHOLDER_6
+                    (type
+                      (typeref currency)))))
+              (declProc procedure PLACEHOLDER_3
+                (declArgs))
+              (declProc procedure PLACEHOLDER_4
+                (declArgs))
+              (declProc function PLACEHOLDER_7
+                (declArgs)
+                (typeref currency)))))
+        (declType PLACEHOLDER_14
+          (declClass class
+            (typeref exception)))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_12))
+        (block
+          (assignment PLACEHOLDER_10 false)
+          (assignment PLACEHOLDER_11
+            (exprDot tcriticalsection PLACEHOLDER_12))))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_13))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 free))
+          (statement
+            (inherited))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_3))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 enter))
+          (try
+            (statements
+              (assignment PLACEHOLDER_10 true)
+              (assignment PLACEHOLDER_9 0)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 leave))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_4))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 enter))
+          (try
+            (statements
+              (assignment PLACEHOLDER_10 false)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 leave))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_7)
+          (typeref currency))
+        (block
+          (if
+            (exprUnary not PLACEHOLDER_10)
+            (block
+              (raise
+                (exprCall
+                  (exprDot PLACEHOLDER_14 PLACEHOLDER_12)
+                  (exprArgs "Error")))))
+          (statement
+            (exprDot PLACEHOLDER_11 enter))
+          (try
+            (statements
+              (assignment result PLACEHOLDER_9)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 leave))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_8 PLACEHOLDER_5)
+          (declArgs
+            (declArg const PLACEHOLDER_6
+              (type
+                (typeref currency)))))
+        (block
+          (if
+            (exprUnary not PLACEHOLDER_10)
+            (block
+              (raise
+                (exprCall
+                  (exprDot PLACEHOLDER_14 PLACEHOLDER_12)
+                  (exprArgs "Error")))))
+          (statement
+            (exprDot PLACEHOLDER_11 enter))
+          (try
+            (statements
+              (assignment PLACEHOLDER_9
+                (exprBinary PLACEHOLDER_9 + PLACEHOLDER_6))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 leave)))))))))

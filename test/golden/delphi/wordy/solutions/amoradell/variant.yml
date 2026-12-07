@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uWordy.pas
+line: 65
+change: Changes the operator `<>` to `=` on line 65 of uWordy.pas.

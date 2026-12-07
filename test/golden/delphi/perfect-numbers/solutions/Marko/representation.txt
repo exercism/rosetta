@@ -1,0 +1,74 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5))))
+        (declType PLACEHOLDER_6
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_7
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref integer))))
+                (typeref PLACEHOLDER_2)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_2))
+        (declVars
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref integer))))
+        (defProc
+          (declProc function PLACEHOLDER_11
+            (declArgs
+              (declArg PLACEHOLDER_12
+                (type
+                  (typeref integer))))
+            (typeref integer))
+          (declVars
+            (declVar PLACEHOLDER_13
+              (type
+                (typeref integer))))
+          (block
+            (assignment result 0)
+            (for
+              (assignment PLACEHOLDER_13 1) to
+              (exprBinary PLACEHOLDER_12 div 2)
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_12 mod PLACEHOLDER_13) = 0)
+                (assignment result
+                  (exprBinary result + PLACEHOLDER_13))))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_9 <= 0)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_6 create)
+                (exprArgs "Classification is only possible for natural numbers."))))
+          (assignment PLACEHOLDER_10
+            (exprCall PLACEHOLDER_11
+              (exprArgs PLACEHOLDER_9)))
+          (ifElse
+            (exprBinary PLACEHOLDER_10 = PLACEHOLDER_9)
+            (assignment result PLACEHOLDER_3)
+            (ifElse
+              (exprBinary PLACEHOLDER_10 > PLACEHOLDER_9)
+              (assignment result PLACEHOLDER_5)
+              (assignment result PLACEHOLDER_4))))))))

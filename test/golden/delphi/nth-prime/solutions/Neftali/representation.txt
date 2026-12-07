@@ -1,0 +1,106 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref integer))
+            (declProc class function PLACEHOLDER_5
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref boolean)))))
+      (declProc function PLACEHOLDER_6
+        (declArgs
+          (declArg PLACEHOLDER_4
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_6
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_4 = 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception create)
+                (exprArgs "there is no zeroth prime"))))
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_2 PLACEHOLDER_3)
+              (exprArgs PLACEHOLDER_4)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_7 PLACEHOLDER_8
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_7 0)
+          (assignment PLACEHOLDER_8 1)
+          (assignment result 0)
+          (while
+            (exprBinary PLACEHOLDER_7 < PLACEHOLDER_4)
+            (block
+              (if
+                (exprCall
+                  (exprDot PLACEHOLDER_2 PLACEHOLDER_5)
+                  (exprArgs PLACEHOLDER_8))
+                (block
+                  (assignment result PLACEHOLDER_8)
+                  (statement
+                    (exprCall inc
+                      (exprArgs PLACEHOLDER_7)))))
+              (if
+                (exprBinary PLACEHOLDER_4 = PLACEHOLDER_7)
+                (statement break))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_8)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_9
+              (typeref integer)) 0)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_10
+                (typeref integer)) 1) to PLACEHOLDER_4
+            (block
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_4 mod PLACEHOLDER_10) = 0)
+                (statement
+                  (exprCall inc
+                    (exprArgs PLACEHOLDER_9))))
+              (if
+                (exprBinary PLACEHOLDER_9 > 2)
+                (statement break))))
+          (assignment result
+            (exprBinary PLACEHOLDER_9 = 2)))))))

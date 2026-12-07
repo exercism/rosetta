@@ -1,0 +1,134 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_3
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs
+                          (typerefTpl tpair
+                            (typerefArgs integer string))))))))
+              (declProc class procedure PLACEHOLDER_4)
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref integer))))
+                (typeref boolean)))
+            (declSection public
+              (declProc class function PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (typeref integer))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc class procedure
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_4))
+        (block
+          (if
+            (exprUnary not
+              (exprCall assigned
+                (exprArgs PLACEHOLDER_3)))
+            (block
+              (assignment PLACEHOLDER_3
+                (exprDot
+                  (exprTpl tlist
+                    (exprTpl tpair integer string)) create))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_3 add)
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 1 "wink")))))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_3 add)
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 2 "double blink")))))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_3 add)
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 4 "close your eyes")))))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_3 add)
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 8 "jump")))))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref
+                (typerefTpl tpair
+                  (typerefArgs integer string))))))
+        (block
+          (statement PLACEHOLDER_4)
+          (assignment PLACEHOLDER_9
+            (exprDot
+              (exprTpl tlist string) create))
+          (foreach PLACEHOLDER_10 PLACEHOLDER_3
+            (block
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_8 and
+                    (exprDot PLACEHOLDER_10 key)) <> 0)
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_9 add)
+                    (exprArgs
+                      (exprDot PLACEHOLDER_10 value)))))))
+          (if
+            (exprCall PLACEHOLDER_5
+              (exprArgs PLACEHOLDER_8))
+            (statement
+              (exprDot PLACEHOLDER_9 reverse)))
+          (assignment result
+            (exprDot PLACEHOLDER_9 toarray))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary PLACEHOLDER_6 and 16) <> 0)))))))

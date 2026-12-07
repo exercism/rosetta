@@ -1,0 +1,145 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declHelper record helper
+            (typeref integer)
+            (declSection public
+              (declProc function PLACEHOLDER_3
+                (typeref string)))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs
+                    (typerefTpl tpair
+                      (typerefArgs integer string)))))))
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tpair
+                  (typerefArgs integer string)))))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result "")
+          (assignment PLACEHOLDER_6 self)
+          (assignment PLACEHOLDER_4
+            (exprDot
+              (exprTpl tlist
+                (exprTpl tpair integer string)) create))
+          (with PLACEHOLDER_4
+            (block
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 1000 "M")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 900 "CM")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 500 "D")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 400 "CD")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 100 "C")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 90 "XC")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 50 "L")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 40 "XL")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 10 "X")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 9 "IX")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 5 "V")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 4 "IV")))))
+              (statement
+                (exprCall add
+                  (exprArgs
+                    (exprCall
+                      (exprDot
+                        (exprTpl tpair integer string) create)
+                      (exprArgs 1 "I")))))))
+          (foreach PLACEHOLDER_5 PLACEHOLDER_4
+            (block
+              (while
+                (exprBinary
+                  (exprBinary PLACEHOLDER_6 div
+                    (exprDot PLACEHOLDER_5 key)) > 0)
+                (block
+                  (assignment PLACEHOLDER_6
+                    (exprBinary PLACEHOLDER_6 -
+                      (exprDot PLACEHOLDER_5 key)))
+                  (assignment result
+                    (exprBinary result +
+                      (exprDot PLACEHOLDER_5 value))))))))))))

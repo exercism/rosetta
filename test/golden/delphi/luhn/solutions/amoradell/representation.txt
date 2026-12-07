@@ -1,0 +1,100 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref tobject)
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref char)))
+          (declVar PLACEHOLDER_7 PLACEHOLDER_8 PLACEHOLDER_9
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_10
+            (type
+              (declSet set
+                (type
+                  (typeref ansichar))))))
+        (block
+          (assignment PLACEHOLDER_10
+            (exprBrackets
+              (range "0" "9") " "))
+          (assignment PLACEHOLDER_5 "")
+          (foreach PLACEHOLDER_6 PLACEHOLDER_4
+            (block
+              (if
+                (exprCall charinset
+                  (exprArgs PLACEHOLDER_6 PLACEHOLDER_10))
+                (assignment PLACEHOLDER_5
+                  (exprBinary PLACEHOLDER_5 + PLACEHOLDER_6)))))
+          (ifElse
+            (exprUnary not
+              (exprBinary PLACEHOLDER_5 = PLACEHOLDER_4))
+            (statement
+              (exprCall exit
+                (exprArgs false)))
+            (block
+              (assignment PLACEHOLDER_5
+                (exprCall stringreplace
+                  (exprArgs
+                    (exprCall reversestring
+                      (exprArgs PLACEHOLDER_5)) " " ""
+                    (exprBrackets rfreplaceall))))
+              (if
+                (exprBinary
+                  (exprCall length
+                    (exprArgs PLACEHOLDER_5)) = 1)
+                (statement
+                  (exprCall exit
+                    (exprArgs false))))
+              (assignment PLACEHOLDER_8 0)
+              (for
+                (assignment PLACEHOLDER_7 1) to
+                (exprCall length
+                  (exprArgs PLACEHOLDER_5))
+                (block
+                  (assignment PLACEHOLDER_9
+                    (exprCall strtoint
+                      (exprArgs
+                        (exprSubscript PLACEHOLDER_5
+                          (exprArgs PLACEHOLDER_7)))))
+                  (if
+                    (exprUnary not
+                      (exprCall odd
+                        (exprArgs PLACEHOLDER_7)))
+                    (assignment PLACEHOLDER_9
+                      (exprBinary
+                        (exprCall strtoint
+                          (exprArgs
+                            (exprSubscript PLACEHOLDER_5
+                              (exprArgs PLACEHOLDER_7)))) * 2)))
+                  (if
+                    (exprBinary PLACEHOLDER_9 > 9)
+                    (assignment PLACEHOLDER_9
+                      (exprBinary PLACEHOLDER_9 - 9)))
+                  (assignment PLACEHOLDER_8
+                    (exprBinary PLACEHOLDER_8 + PLACEHOLDER_9))))))
+          (assignment result
+            (exprBinary
+              (exprBinary PLACEHOLDER_8 mod 10) = 0)))))))

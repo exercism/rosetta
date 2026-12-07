@@ -1,0 +1,69 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs integer))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (declVars
+          (declVar PLACEHOLDER_5 PLACEHOLDER_6
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_7 PLACEHOLDER_8
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs integer))))))
+        (block
+          (assignment PLACEHOLDER_7
+            (exprDot
+              (exprTpl tlist integer) create))
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tlist integer) create))
+          (for
+            (assignment PLACEHOLDER_5 2) to
+            (exprCall round
+              (exprArgs
+                (exprCall sqrt
+                  (exprArgs PLACEHOLDER_4))))
+            (for
+              (assignment PLACEHOLDER_6 2) to
+              (exprBinary PLACEHOLDER_4 div PLACEHOLDER_5)
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_8 add)
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_5 * PLACEHOLDER_6))))))
+          (for
+            (assignment PLACEHOLDER_5 2) to PLACEHOLDER_4
+            (if
+              (exprUnary not
+                (exprCall
+                  (exprDot PLACEHOLDER_8 contains)
+                  (exprArgs PLACEHOLDER_5)))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_7 add)
+                  (exprArgs PLACEHOLDER_5)))))
+          (assignment result
+            (exprDot PLACEHOLDER_7 toarray)))))))

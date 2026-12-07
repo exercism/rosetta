@@ -1,0 +1,138 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (declIntf
+            (typeref iinvokable)
+            (guid "{5DA23C52-A1D1-4FBE-8601-1CF194B2C372}")
+            (declProc function PLACEHOLDER_4
+              (typeref double))
+            (declProc procedure PLACEHOLDER_5
+              (declArgs
+                (declArg PLACEHOLDER_6
+                  (type
+                    (typeref double)))))
+            (declProc procedure PLACEHOLDER_7)
+            (declProc procedure PLACEHOLDER_8)
+            (declProp PLACEHOLDER_9
+              (type
+                (typeref double)) read PLACEHOLDER_4)))
+        (declType PLACEHOLDER_10
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_3)
+            (declSection private
+              (declField PLACEHOLDER_11
+                (type
+                  (typeref tmrewsync)))
+              (declField PLACEHOLDER_12
+                (type
+                  (typeref double)))
+              (declField PLACEHOLDER_13
+                (type
+                  (typeref boolean)))
+              (declProc function PLACEHOLDER_4
+                (typeref double)))
+            (declSection public
+              (declProc constructor PLACEHOLDER_14)
+              (declProc destructor PLACEHOLDER_15
+                (procAttribute override))
+              (declProc procedure PLACEHOLDER_7)
+              (declProc procedure PLACEHOLDER_8)
+              (declProc procedure PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref double)))))
+              (declProp PLACEHOLDER_9
+                (type
+                  (typeref double)) read PLACEHOLDER_4))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_14))
+        (block
+          (statement
+            (inherited PLACEHOLDER_14))
+          (assignment PLACEHOLDER_11
+            (exprDot tmrewsync PLACEHOLDER_14))
+          (assignment PLACEHOLDER_12 0)
+          (assignment PLACEHOLDER_13 false)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_15))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 free))
+          (statement
+            (inherited PLACEHOLDER_15))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_7))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 beginwrite))
+          (try
+            (statements
+              (assignment PLACEHOLDER_13 true)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 endwrite))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_8))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 beginwrite))
+          (try
+            (statements
+              (assignment PLACEHOLDER_13 false)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 endwrite))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_4))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 beginread))
+          (try
+            (statements
+              (if
+                (exprUnary not PLACEHOLDER_13)
+                (raise
+                  (exprCall
+                    (exprDot PLACEHOLDER_2 PLACEHOLDER_14)
+                    (exprArgs "Cannot get balance on an account that isn't open"))))
+              (assignment result PLACEHOLDER_12)) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 endread))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_10 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref double)))))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_11 beginwrite))
+          (try
+            (statements
+              (if
+                (exprUnary not PLACEHOLDER_13)
+                (raise
+                  (exprCall
+                    (exprDot PLACEHOLDER_2 PLACEHOLDER_14)
+                    (exprArgs "Cannot update balance on an account that isn't open"))))
+              (assignment PLACEHOLDER_12
+                (exprBinary PLACEHOLDER_12 + PLACEHOLDER_6))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_11 endwrite)))))))))

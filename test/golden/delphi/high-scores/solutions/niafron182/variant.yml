@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uHighScores.pas
+line: 122
+change: Changes the operator `-` to `+` on line 122 of uHighScores.pas.

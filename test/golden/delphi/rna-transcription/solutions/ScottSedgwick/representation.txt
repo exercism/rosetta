@@ -1,0 +1,107 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (declProc function PLACEHOLDER_3
+              (declArgs
+                (declArg const PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string)))))
+      (declProc function PLACEHOLDER_5
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_6
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declProc function PLACEHOLDER_7
+                (declArgs
+                  (declArg const PLACEHOLDER_4
+                    (type
+                      (typeref char))))
+                (typeref char)))
+            (declSection public
+              (declProc function PLACEHOLDER_3
+                (declArgs
+                  (declArg const PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref string))))))
+      (declVars
+        (declVar PLACEHOLDER_8
+          (type
+            (typeref PLACEHOLDER_2))))
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (typeref PLACEHOLDER_2))
+        (block
+          (if
+            (exprUnary not
+              (exprCall assigned
+                (exprArgs PLACEHOLDER_8)))
+            (assignment PLACEHOLDER_8
+              (exprDot PLACEHOLDER_6 create)))
+          (assignment result PLACEHOLDER_8)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_7)
+          (declArgs
+            (declArg const PLACEHOLDER_4
+              (type
+                (typeref char))))
+          (typeref char))
+        (block
+          (case PLACEHOLDER_4
+            (caseCase
+              (caseLabel "G")
+              (assignment result "C"))
+            (caseCase
+              (caseLabel "C")
+              (assignment result "G"))
+            (caseCase
+              (caseLabel "T")
+              (assignment result "A"))
+            (caseCase
+              (caseLabel "A")
+              (assignment result "U")) else
+            (assignment result "X"))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_3)
+          (declArgs
+            (declArg const PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref integer))))
+        (block
+          (statement
+            (exprCall setlength
+              (exprArgs result
+                (exprCall length
+                  (exprArgs PLACEHOLDER_4)))))
+          (for
+            (assignment PLACEHOLDER_9 1) to
+            (exprCall length
+              (exprArgs PLACEHOLDER_4))
+            (assignment
+              (exprSubscript result
+                (exprArgs PLACEHOLDER_9))
+              (exprCall PLACEHOLDER_7
+                (exprArgs
+                  (exprSubscript PLACEHOLDER_4
+                    (exprArgs PLACEHOLDER_9))))))
+          (if
+            (exprCall
+              (exprDot tregex ismatch)
+              (exprArgs result "[X]"))
+            (assignment result "")))))))

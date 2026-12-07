@@ -1,0 +1,147 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref integer))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer)))))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref char))))
+        (block
+          (assignment result 0)
+          (assignment PLACEHOLDER_5
+            (exprDot
+              (exprTpl tdictionary string integer) create))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "a" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "b" 3)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "c" 3)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "d" 2)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "e" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "f" 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "g" 2)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "h" 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "i" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "j" 8)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "k" 5)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "l" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "m" 3)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "n" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "o" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "p" 3)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "q" 10)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "r" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "s" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "t" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "u" 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "v" 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "w" 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "x" 8)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "y" 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "z" 10)))
+          (foreach PLACEHOLDER_6 PLACEHOLDER_4
+            (assignment result
+              (exprBinary result +
+                (exprSubscript PLACEHOLDER_5
+                  (exprArgs
+                    (exprCall lowercase
+                      (exprArgs PLACEHOLDER_6))))))))))))

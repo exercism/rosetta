@@ -1,0 +1,76 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_5 "")
+          (for
+            (assignment PLACEHOLDER_6
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (case
+              (exprSubscript PLACEHOLDER_4
+                (exprArgs PLACEHOLDER_6))
+              (caseCase
+                (caseLabel "(")
+                (assignment PLACEHOLDER_5
+                  (exprBinary PLACEHOLDER_5 + ")")))
+              (caseCase
+                (caseLabel "[")
+                (assignment PLACEHOLDER_5
+                  (exprBinary PLACEHOLDER_5 + "]")))
+              (caseCase
+                (caseLabel "{")
+                (assignment PLACEHOLDER_5
+                  (exprBinary PLACEHOLDER_5 + "}")))
+              (caseCase
+                (caseLabel ")" "]" "}")
+                (block
+                  (if
+                    (exprBinary PLACEHOLDER_5 > "")
+                    (ifElse
+                      (exprBinary
+                        (exprSubscript PLACEHOLDER_4
+                          (exprArgs PLACEHOLDER_6)) =
+                        (exprSubscript PLACEHOLDER_5
+                          (exprArgs
+                            (exprCall length
+                              (exprArgs PLACEHOLDER_5)))))
+                      (statement
+                        (exprCall delete
+                          (exprArgs PLACEHOLDER_5
+                            (exprCall length
+                              (exprArgs PLACEHOLDER_5)) 1)))
+                      (statement
+                        (exprCall exit
+                          (exprArgs false)))))))))
+          (assignment result
+            (exprUnary not
+              (exprBinary PLACEHOLDER_5 > ""))))))))

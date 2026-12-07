@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uSumsOfMultiples.pas
+line: 25
+change: Changes the operator `div` to `mod` on line 25 of uSumsOfMultiples.pas.

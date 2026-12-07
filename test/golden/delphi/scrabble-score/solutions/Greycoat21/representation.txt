@@ -1,0 +1,94 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref integer))))))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref char))))
+          (typeref integer))
+        (declConsts
+          (declConst PLACEHOLDER_7
+            (defaultValue
+              (exprBrackets "a" "e" "i" "o" "u" "l" "n" "r" "s" "t")))
+          (declConst PLACEHOLDER_8
+            (defaultValue
+              (exprBrackets "d" "g")))
+          (declConst PLACEHOLDER_9
+            (defaultValue
+              (exprBrackets "b" "c" "m" "p")))
+          (declConst PLACEHOLDER_10
+            (defaultValue
+              (exprBrackets "f" "h" "v" "w" "y")))
+          (declConst PLACEHOLDER_11
+            (defaultValue
+              (exprBrackets "k")))
+          (declConst PLACEHOLDER_12
+            (defaultValue
+              (exprBrackets "j" "x")))
+          (declConst PLACEHOLDER_13
+            (defaultValue
+              (exprBrackets "q" "z"))))
+        (block
+          (ifElse
+            (exprCall charinset
+              (exprArgs PLACEHOLDER_6 PLACEHOLDER_7))
+            (assignment result 1)
+            (ifElse
+              (exprCall charinset
+                (exprArgs PLACEHOLDER_6 PLACEHOLDER_8))
+              (assignment result 2)
+              (ifElse
+                (exprCall charinset
+                  (exprArgs PLACEHOLDER_6 PLACEHOLDER_9))
+                (assignment result 3)
+                (ifElse
+                  (exprCall charinset
+                    (exprArgs PLACEHOLDER_6 PLACEHOLDER_10))
+                  (assignment result 4)
+                  (ifElse
+                    (exprCall charinset
+                      (exprArgs PLACEHOLDER_6 PLACEHOLDER_11))
+                    (assignment result 5)
+                    (ifElse
+                      (exprCall charinset
+                        (exprArgs PLACEHOLDER_6 PLACEHOLDER_12))
+                      (assignment result 8)
+                      (ifElse
+                        (exprCall charinset
+                          (exprArgs PLACEHOLDER_6 PLACEHOLDER_13))
+                        (assignment result 10)
+                        (assignment result 0))))))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref char))))
+        (block
+          (assignment result 0)
+          (foreach PLACEHOLDER_6
+            (exprCall lowercase
+              (exprArgs PLACEHOLDER_4))
+            (assignment result
+              (exprBinary result +
+                (exprCall PLACEHOLDER_5
+                  (exprArgs PLACEHOLDER_6))))))))))

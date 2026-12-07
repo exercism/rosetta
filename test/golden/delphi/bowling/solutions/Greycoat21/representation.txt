@@ -1,0 +1,338 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (declProc function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref boolean))
+            (declProc function PLACEHOLDER_5
+              (typeref integer)))))
+      (declProc function PLACEHOLDER_6
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_7
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_8)
+              (declEnumValue PLACEHOLDER_9)
+              (declEnumValue PLACEHOLDER_10))))
+        (declType PLACEHOLDER_11
+          (declClass class
+            (declSection private
+              (declConsts
+                (declConst PLACEHOLDER_12
+                  (defaultValue 10))
+                (declConst PLACEHOLDER_13
+                  (defaultValue 2))))
+            (declSection private
+              (declVars
+                (declVar PLACEHOLDER_14 PLACEHOLDER_15 PLACEHOLDER_16 PLACEHOLDER_17
+                  (type
+                    (typeref integer)))
+                (declVar PLACEHOLDER_18
+                  (type
+                    (typeref PLACEHOLDER_7)))))
+            (declSection public
+              (declProc function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_19
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc constructor PLACEHOLDER_20
+                (declArgs
+                  (declArg PLACEHOLDER_21
+                    (type
+                      (typeref PLACEHOLDER_7))
+                    (defaultValue PLACEHOLDER_9)))))))
+        (declType PLACEHOLDER_22
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection public
+              (declProc function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_5
+                (typeref integer))
+              (declProc constructor PLACEHOLDER_20))
+            (declSection private
+              (declConsts
+                (declConst PLACEHOLDER_23
+                  (defaultValue 10)))
+              (declVars
+                (declVar PLACEHOLDER_24
+                  (type
+                    (typeref integer)))
+                (declVar PLACEHOLDER_25
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs PLACEHOLDER_11)))))
+                (declVar PLACEHOLDER_26
+                  (type
+                    (typeref
+                      (typerefTpl tlist
+                        (typerefArgs PLACEHOLDER_11)))))))
+            (declSection private
+              (declProc function PLACEHOLDER_27
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref boolean))
+              (declProc function PLACEHOLDER_28
+                (typeref PLACEHOLDER_11))
+              (declProc procedure PLACEHOLDER_29)))))
+      (defProc
+        (declProc function PLACEHOLDER_6
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprDot PLACEHOLDER_22 PLACEHOLDER_20))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_29))
+        (block
+          (ifElse
+            (exprBinary
+              (exprDot PLACEHOLDER_26 count) < PLACEHOLDER_23)
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_26 add)
+                (exprArgs
+                  (exprDot PLACEHOLDER_11 PLACEHOLDER_20))))
+            (if
+              (exprBinary
+                (exprDot PLACEHOLDER_28 PLACEHOLDER_15) = 0)
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_26 add)
+                  (exprArgs
+                    (exprCall
+                      (exprDot PLACEHOLDER_11 PLACEHOLDER_20)
+                      (exprArgs PLACEHOLDER_8)))))))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_20))
+        (block
+          (assignment PLACEHOLDER_24 PLACEHOLDER_23)
+          (assignment PLACEHOLDER_25
+            (exprDot
+              (exprTpl tlist PLACEHOLDER_11) PLACEHOLDER_20))
+          (assignment PLACEHOLDER_26
+            (exprDot
+              (exprTpl tlist PLACEHOLDER_11) PLACEHOLDER_20))
+          (statement PLACEHOLDER_29)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_27)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_30
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_31
+            (type
+              (typeref PLACEHOLDER_11))))
+        (block
+          (assignment result false)
+          (for
+            (assignment PLACEHOLDER_30 0) to
+            (exprBinary
+              (exprDot PLACEHOLDER_25 count) - 1)
+            (block
+              (assignment PLACEHOLDER_31
+                (exprSubscript PLACEHOLDER_25
+                  (exprArgs PLACEHOLDER_30)))
+              (assignment result
+                (exprCall
+                  (exprDot PLACEHOLDER_31 PLACEHOLDER_19)
+                  (exprArgs PLACEHOLDER_4)))
+              (if
+                (exprBinary
+                  (exprDot PLACEHOLDER_31 PLACEHOLDER_17) = 0)
+                (assignment PLACEHOLDER_31 nil))))
+          (statement
+            (exprDot PLACEHOLDER_25 pack))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_28)
+          (typeref PLACEHOLDER_11))
+        (block
+          (assignment result
+            (exprDot PLACEHOLDER_26 last))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall
+                (exprDot PLACEHOLDER_28 PLACEHOLDER_3)
+                (exprArgs PLACEHOLDER_4)) and
+              (exprCall PLACEHOLDER_27
+                (exprArgs PLACEHOLDER_4))))
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_28 PLACEHOLDER_16) = 0)
+            (block
+              (if
+                (exprBinary
+                  (exprDot PLACEHOLDER_28 PLACEHOLDER_17) > 0)
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_25 add)
+                    (exprArgs PLACEHOLDER_28))))
+              (statement PLACEHOLDER_29)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_22 PLACEHOLDER_5)
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_31
+            (type
+              (typeref PLACEHOLDER_11)))
+          (declVar PLACEHOLDER_32
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 0)
+          (assignment PLACEHOLDER_32 0)
+          (foreach PLACEHOLDER_31 PLACEHOLDER_26
+            (block
+              (ifElse
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_31 PLACEHOLDER_18) = PLACEHOLDER_10) or
+                  (exprBinary
+                    (exprDot PLACEHOLDER_31 PLACEHOLDER_17) > 0))
+                (statement
+                  (exprCall exit
+                    (exprArgs
+                      (exprUnary - 1))))
+                (if
+                  (exprBinary
+                    (exprDot PLACEHOLDER_31 PLACEHOLDER_18) = PLACEHOLDER_9)
+                  (block
+                    (statement
+                      (exprCall inc
+                        (exprArgs result
+                          (exprDot PLACEHOLDER_31 PLACEHOLDER_14))))
+                    (statement
+                      (exprCall inc
+                        (exprArgs PLACEHOLDER_32))))))))
+          (if
+            (exprBinary PLACEHOLDER_32 <> PLACEHOLDER_23)
+            (statement
+              (exprCall exit
+                (exprArgs
+                  (exprUnary - 1)))))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_20)
+          (declArgs
+            (declArg PLACEHOLDER_21
+              (type
+                (typeref PLACEHOLDER_7))
+              (defaultValue PLACEHOLDER_9))))
+        (block
+          (assignment PLACEHOLDER_18 PLACEHOLDER_21)
+          (assignment PLACEHOLDER_14 0)
+          (assignment PLACEHOLDER_17 0)
+          (assignment PLACEHOLDER_16 PLACEHOLDER_13)
+          (assignment PLACEHOLDER_15 PLACEHOLDER_12)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_19)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary PLACEHOLDER_17 > 0))
+          (if result
+            (block
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_14 PLACEHOLDER_4)))
+              (statement
+                (exprCall dec
+                  (exprArgs PLACEHOLDER_17)))))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_11 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary PLACEHOLDER_16 > 0) and
+                (exprBinary PLACEHOLDER_15 >= PLACEHOLDER_4)) and
+              (exprBinary PLACEHOLDER_4 >= 0)))
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_15 < PLACEHOLDER_4) or
+              (exprBinary PLACEHOLDER_4 < 0))
+            (assignment PLACEHOLDER_18 PLACEHOLDER_10))
+          (if result
+            (block
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_14 PLACEHOLDER_4)))
+              (statement
+                (exprCall dec
+                  (exprArgs PLACEHOLDER_16)))
+              (statement
+                (exprCall dec
+                  (exprArgs PLACEHOLDER_15 PLACEHOLDER_4)))
+              (if
+                (exprBinary PLACEHOLDER_15 = 0)
+                (block
+                  (assignment PLACEHOLDER_16 0)))
+              (if
+                (exprBinary PLACEHOLDER_18 <> PLACEHOLDER_8)
+                (block
+                  (if
+                    (exprBinary PLACEHOLDER_15 = 0)
+                    (block
+                      (statement
+                        (exprCall inc
+                          (exprArgs PLACEHOLDER_17)))))
+                  (if
+                    (exprBinary PLACEHOLDER_4 = PLACEHOLDER_12)
+                    (block
+                      (statement
+                        (exprCall inc
+                          (exprArgs PLACEHOLDER_17))))))))))))))
