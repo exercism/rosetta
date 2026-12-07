@@ -61,10 +61,12 @@
         (structure_instance
           (field_assignment PLACEHOLDER_2
             (anonymous_constructor PLACEHOLDER_14
-              (by_tactic grind)))
+              (by_tactic
+                (tactic grind))))
           (field_assignment PLACEHOLDER_3
             (anonymous_constructor PLACEHOLDER_13
-              (by_tactic grind)))))))
+              (by_tactic
+                (tactic grind))))))))
   (declaration
     (definition def PLACEHOLDER_15
       (explicit_binder PLACEHOLDER_10 PLACEHOLDER_1)

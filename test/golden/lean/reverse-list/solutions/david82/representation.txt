@@ -10,4 +10,8 @@
         (explicit
           (dotted_name List reverse)))
       (by_tactic
-        (tactic_block "funext \u03B1 l" "induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [Extra.custom_reverse, ih, List.reverse_cons]")))))
+        (tactic_block
+          (tactic funext α l)
+          (tactic induction l with "\n" | nil = > rfl "\n" | cons x xs ih = > "\n  " simp only [
+            (dotted_name Extra custom_reverse) , ih ,
+            (dotted_name List reverse_cons) ]))))))

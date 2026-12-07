@@ -74,4 +74,5 @@
           (field_assignment toArray
             (array PLACEHOLDER_17 PLACEHOLDER_18 PLACEHOLDER_19 PLACEHOLDER_20))
           (field_assignment size_toArray
-            (by_tactic simp)))))))
+            (by_tactic
+              (tactic simp))))))))

@@ -2,30 +2,40 @@
   (syntax_command "register_colors " "[" "(" ident ":=" num ")" ,* "]" command)
   (macro_rules
     (match_alternatives
-      (match_alternative | "`(register_colors [ $[$names := $vals],* ])"
+      (match_alternative |
+        (syntax_quotation ` "(" register_colors [ $ [
+          (antiquotation
+            (variable_pattern PLACEHOLDER_1)) : =
+          (antiquotation
+            (variable_pattern PLACEHOLDER_2)) ] , * ] ")")
         (do_expression
           (block
-            (let_statement mut PLACEHOLDER_1 :=
+            (let_statement mut PLACEHOLDER_3 :=
               (array))
             (for_statement
               (tuple
-                (variable_pattern PLACEHOLDER_2)
-                (variable_pattern PLACEHOLDER_3))
+                (variable_pattern PLACEHOLDER_4)
+                (variable_pattern PLACEHOLDER_5))
               (application
-                (dotted_name names zip) vals)
+                (dotted_name PLACEHOLDER_1 zip) PLACEHOLDER_2)
               (block
-                (let_statement PLACEHOLDER_4 ← "`(macro_rules | `(c*$id) => `(($val : Fin 10)))")
-                (assignment PLACEHOLDER_1 :=
+                (let_statement PLACEHOLDER_6 ←
+                  (syntax_quotation ` "(" macro_rules | ` "(" c *
+                    (antiquotation PLACEHOLDER_4) ")" = > ` "(" "("
+                    (antiquotation PLACEHOLDER_5) : Fin 10 ")" ")" ")"))
+                (assignment PLACEHOLDER_3 :=
                   (application
-                    (dotted_name PLACEHOLDER_1 push) PLACEHOLDER_4))))
-            (let_statement PLACEHOLDER_5 ← "`(macro_rules | `(c*all) => `(#[$[c*$names],*]))")
-            (assignment PLACEHOLDER_1 :=
+                    (dotted_name PLACEHOLDER_3 push) PLACEHOLDER_6))))
+            (let_statement PLACEHOLDER_7 ←
+              (syntax_quotation ` "(" macro_rules | ` "(" c * all ")" = > ` "(" # [ $ [ c *
+                (antiquotation PLACEHOLDER_1) ] , * ] ")" ")"))
+            (assignment PLACEHOLDER_3 :=
               (application
-                (dotted_name PLACEHOLDER_1 push) PLACEHOLDER_5))
+                (dotted_name PLACEHOLDER_3 push) PLACEHOLDER_7))
             (binary_expression pure $
               (application
                 (dotted_name Lean Syntax node)
-                (dotted_name Lean SourceInfo none) `null PLACEHOLDER_1)))))))
+                (dotted_name Lean SourceInfo none) `null PLACEHOLDER_3)))))))
   (user_command register_colors
     (list
       (field_assignment black 0)

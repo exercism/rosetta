@@ -83,6 +83,7 @@ module Rosetta::Languages::Lean::Common
 
     def call
       tree.tap do
+        split_tactics_and_quotations_into_tokens!
         drop_the_ends_at_the_end_of_the_file!
         read_the_other_ends_as_nodes!
         write_strings_as_their_values!
@@ -94,6 +95,56 @@ module Rosetta::Languages::Lean::Common
     end
 
     private
+    ### Tactics and quotations ###
+
+    NAME = /(?:«[^»]*»|[\p{L}_][\p{L}\p{N}_'!?]*)(?:\.(?:«[^»]*»|[\p{L}_][\p{L}\p{N}_'!?]*))*/
+
+    # A character such as `'a'`, a quoted name such as `` `foo `` and a number
+    # each stay as one symbol, as written.
+    TACTIC_TOKEN = /
+      (?<string>"(?:\\.|[^"\\])*") |
+      '(?:\\.|[^'\\])' | `{1,2}[\p{L}_][\p{L}\p{N}_'!?.]* | \d[\d_.]* |
+      \$(?<antiquotation>#{NAME}) |
+      (?<name>#{NAME}) |
+      \n(?<indentation>[ \t]*) |
+      (?<space>[ \t]+) |
+      .
+    /mx
+
+    # Split each tactic and each syntax quotation into names, strings and
+    # symbols, so that the engine renames the names in them like any other
+    # name. The grammar reads each one as a single token. Drop the spaces, and keep
+    # each line break with its indentation, counted from the least indented
+    # of the later lines, because the layout of a tactic can change its
+    # meaning.
+    # Write each `$x` in a quotation as an antiquotation of `x`.
+    # simp [helper]  ->  (tactic simp [ helper ])
+    # `(f $x)  ->  (syntax_quotation ` "(" f (antiquotation x) ")")
+    def split_tactics_and_quotations_into_tokens!
+      transform(tree, "[(tactic) (syntax_quotation)] @node") do |match|
+        text = match.node.text
+        next nil unless text
+
+        indentation = text.scan(/\n([ \t]*)/).map { |(spaces)| spaces.size }.min
+        tokens = text.to_enum(:scan, TACTIC_TOKEN).filter_map { tactic_token(Regexp.last_match, indentation) }
+        build(match.node.type, *tokens)
+      end
+    end
+
+    def tactic_token(match, indentation)
+      if match[:string]
+        string(match[:string][1..-2].scan(/\\.|[^\\]+/m))
+      elsif match[:antiquotation]
+        build(:antiquotation, leaf(:identifier, match[:antiquotation]))
+      elsif match[:name]
+        leaf(:identifier, match[:name])
+      elsif match[:indentation]
+        leaf(:symbol, "\n#{' ' * (match[:indentation].size - indentation)}")
+      elsif !match[:space]
+        leaf(:symbol, match[0])
+      end
+    end
+
     ### Layout ###
 
     # Drop the `end` lines at the end of the file, because Lean closes every
@@ -270,6 +321,7 @@ module Rosetta::Languages::Lean::Common
       when "application" then arguments_of(node).each { |argument| bind(node, argument) }
       when "type_ascription", "field_assignment" then bind(node, node["value"])
       when "named_pattern" then bind(node, node["pattern"])
+      when "syntax_quotation" then node.named_children.each { |child| bind(node, child) if child.type == "antiquotation" }
       when "dotted_name", "explicit_binder", "implicit_binder", "instance_binder", "strict_implicit_binder" then nil
       else node.named_children.each { |child| bind(node, child) }
       end

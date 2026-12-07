@@ -22,7 +22,7 @@ The counts come from the 121 golden solutions.
 
 ## Names
 
-10. **Rename the names inside tactic proofs.** The grammar reads each tactic as one token, so `simp [helper]` keeps the name `helper` when the solution defines it. Parsing tactics would let Rosetta rename them, and would let it ignore the spaces inside a tactic. 13 golden solutions use `by`.
+10. **Parse tactic proofs.** Rosetta splits each tactic into names, strings and symbols, so it renames a name defined by the solution outside the tactic, such as `helper` in `simp [helper]`. A name defined inside a tactic, such as `h` in `intro h` or `have h : a < b`, keeps its name, and each line break inside a tactic counts. Parsing tactics as Lean does would let Rosetta rename those names and ignore that layout, as it does in the rest of the code. 3 golden solutions define a name inside a tactic.
 11. **Rename auto-bound type variables.** Lean binds a name such as `α` in `def f (xs : List α)` as an implicit argument, but Rosetta only renames type variables that a binder such as `{α : Type}` declares. 5 golden solutions use `α` with a `List` or `Array`.
 12. **Keep the names of library methods that a solution implements.** If a solution writes `instance : ToString Clock where toString c := ...`, Rosetta renames `toString` everywhere, including the calls to `toString` on library types.
 13. **Know the constructors opened with `open`.** After `open Nat`, a pattern `| zero => ...` names the constructor `Nat.zero`, but Rosetta reads `zero` as a variable and renames it. Only `none`, `true` and `false` are read as constructors today. 1 golden solution matches on `zero` or `succ`.

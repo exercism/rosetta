@@ -10,7 +10,9 @@
           (application PLACEHOLDER_2
             (binary_expression PLACEHOLDER_3 / 2)) + 1))
       (termination_by PLACEHOLDER_3)
-      (decreasing_by "exact Nat.div_lt_self (by omega) (by omega)")))
+      (decreasing_by
+        (tactic exact
+          (dotted_name Nat div_lt_self) "(" by omega ")" "(" by omega ")"))))
   (declaration
     (modifier private)
     (modifier partial)

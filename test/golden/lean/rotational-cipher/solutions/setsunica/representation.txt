@@ -15,7 +15,8 @@
           (anonymous_constructor
             (binary_expression
               (dotted_name PLACEHOLDER_3 toNat) % 26)
-            (by_tactic grind)))
+            (by_tactic
+              (tactic grind))))
         (where_declaration PLACEHOLDER_5
           (explicit_binder PLACEHOLDER_9 Char) Char
           (if_expression

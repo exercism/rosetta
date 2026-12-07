@@ -2,17 +2,27 @@
   (syntax_command "*[[" term ,* "]]" term)
   (macro_rules
     (match_alternatives
-      (match_alternative | "`(*[[ $[$cs],* ]])"
+      (match_alternative |
+        (syntax_quotation ` "(" * [ [ $ [
+          (antiquotation
+            (variable_pattern PLACEHOLDER_1)) ] , * ] ] ")")
         (match_expression
           (match_discriminant
-            (dotted_name cs toList))
+            (dotted_name PLACEHOLDER_1 toList))
           (match_alternatives
             (match_alternative |
               (binary_expression
-                (variable_pattern PLACEHOLDER_1) ::
+                (variable_pattern PLACEHOLDER_2) ::
                 (binary_expression
-                  (variable_pattern PLACEHOLDER_2) :: _)) "`(Nat.mul 10 $c1 + $c2)")
+                  (variable_pattern PLACEHOLDER_3) :: _))
+              (syntax_quotation ` "("
+                (dotted_name Nat mul) 10
+                (antiquotation PLACEHOLDER_2) +
+                (antiquotation PLACEHOLDER_3) ")"))
             (match_alternative |
               (list
-                (variable_pattern PLACEHOLDER_1)) "`($c1)")
-            (match_alternative | _ "`(0)")))))))
+                (variable_pattern PLACEHOLDER_2))
+              (syntax_quotation ` "("
+                (antiquotation PLACEHOLDER_2) ")"))
+            (match_alternative | _
+              (syntax_quotation ` "(" 0 ")"))))))))
