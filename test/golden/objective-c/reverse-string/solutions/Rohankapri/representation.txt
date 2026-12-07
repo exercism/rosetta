@@ -1,0 +1,28 @@
+(translation_unit
+  (class_implementation NSString "(" PLACEHOLDER_1 ")"
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_3) =
+              (message_expression NSMutableString string)))
+          (declaration NSInteger
+            (init_declarator PLACEHOLDER_4 =
+              (message_expression self length)))
+          (while_statement
+            (binary_expression PLACEHOLDER_4 > 0)
+            (compound_statement
+              (expression_statement
+                (update_expression PLACEHOLDER_4 --))
+              (declaration NSRange
+                (init_declarator PLACEHOLDER_5 =
+                  (call_expression NSMakeRange
+                    (argument_list PLACEHOLDER_4 1))))
+              (expression_statement
+                (message_expression PLACEHOLDER_3 appendString :
+                  (message_expression self substringWithRange : PLACEHOLDER_5)))))
+          (return_statement PLACEHOLDER_3))))))

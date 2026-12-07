@@ -1,0 +1,98 @@
+(translation_unit
+  (class_implementation NSArray "(" PLACEHOLDER_1 ")"
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name
+              (typedefed_specifier BOOL))) PLACEHOLDER_2) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name
+              (typedefed_specifier BOOL)
+              (abstract_function_declarator
+                (abstract_parenthesized_declarator
+                  (abstract_block_pointer_declarator))
+                (parameter_list
+                  (parameter_declaration
+                    (typedefed_specifier id)))))) PLACEHOLDER_4)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableArray array)))
+          (for_statement NSObject
+            (pointer_declarator * PLACEHOLDER_6) in self
+            (if_statement
+              (call_expression PLACEHOLDER_4
+                (argument_list PLACEHOLDER_6))
+              (expression_statement
+                (message_expression PLACEHOLDER_5 addObject : PLACEHOLDER_6))))
+          (return_statement
+            (message_expression NSArray arrayWithArray : PLACEHOLDER_5)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name
+              (typedefed_specifier BOOL)
+              (abstract_function_declarator
+                (abstract_parenthesized_declarator
+                  (abstract_block_pointer_declarator))
+                (parameter_list
+                  (parameter_declaration
+                    (typedefed_specifier id)))))) PLACEHOLDER_4)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableArray array)))
+          (for_statement NSObject
+            (pointer_declarator * PLACEHOLDER_6) in self
+            (if_statement
+              (unary_expression !
+                (call_expression PLACEHOLDER_4
+                  (argument_list PLACEHOLDER_6)))
+              (expression_statement
+                (message_expression PLACEHOLDER_5 addObject : PLACEHOLDER_6))))
+          (return_statement
+            (message_expression NSArray arrayWithArray : PLACEHOLDER_5))))))
+  (class_interface NSArray "(" PLACEHOLDER_1 ")"
+    (method_declaration -
+      (method_type
+        (type_name NSArray
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL)
+            (abstract_function_declarator
+              (abstract_parenthesized_declarator
+                (abstract_block_pointer_declarator))
+              (parameter_list
+                (parameter_declaration
+                  (typedefed_specifier id)))))) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name NSArray
+          (abstract_pointer_declarator *))) PLACEHOLDER_7
+      (method_parameter
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL)
+            (abstract_function_declarator
+              (abstract_parenthesized_declarator
+                (abstract_block_pointer_declarator))
+              (parameter_list
+                (parameter_declaration
+                  (typedefed_specifier id)))))) PLACEHOLDER_4))))

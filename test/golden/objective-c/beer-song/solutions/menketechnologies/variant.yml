@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: bs/Tests/BeerSong.m
+line: 21
+change: Changes the operator `==` to `!=` on line 21 of bs/Tests/BeerSong.m.

@@ -1,0 +1,46 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression
+                (message_expression
+                  (message_expression PLACEHOLDER_3 lowercaseString) stringByReplacingOccurrencesOfString :
+                  (at_expression " ") withString :
+                  (at_expression "")) stringByReplacingOccurrencesOfString :
+                (at_expression "-") withString :
+                (at_expression ""))))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_6 = 0))
+            (binary_expression PLACEHOLDER_6 <
+              (field_expression PLACEHOLDER_4 . length)) ;
+            (update_expression ++ PLACEHOLDER_6)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_7) =
+                  (message_expression PLACEHOLDER_4 substringWithRange :
+                    (call_expression NSMakeRange
+                      (argument_list PLACEHOLDER_6 1)))))
+              (if_statement
+                (message_expression PLACEHOLDER_5 containsObject : PLACEHOLDER_7)
+                (compound_statement
+                  (return_statement NO)))
+              (expression_statement
+                (message_expression PLACEHOLDER_5 addObject : PLACEHOLDER_7))))
+          (return_statement YES))))))

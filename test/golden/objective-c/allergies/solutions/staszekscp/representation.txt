@@ -1,0 +1,124 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (message_expression self setScore : PLACEHOLDER_3))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_5))) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (array_literal
+                (at_expression 128)
+                (at_expression 64)
+                (at_expression 32)
+                (at_expression 16)
+                (at_expression 8)
+                (at_expression 4)
+                (at_expression 2)
+                (at_expression 1))))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression
+                (message_expression NSMutableDictionary alloc) initWithDictionary :
+                (dictionary_literal
+                  (dictionary_pair
+                    (at_expression 128)
+                    (at_expression PLACEHOLDER_9))
+                  (dictionary_pair
+                    (at_expression 64)
+                    (at_expression PLACEHOLDER_10))
+                  (dictionary_pair
+                    (at_expression 32)
+                    (at_expression PLACEHOLDER_11))
+                  (dictionary_pair
+                    (at_expression 16)
+                    (at_expression PLACEHOLDER_12))
+                  (dictionary_pair
+                    (at_expression 8)
+                    (at_expression PLACEHOLDER_13))
+                  (dictionary_pair
+                    (at_expression 4)
+                    (at_expression PLACEHOLDER_14))
+                  (dictionary_pair
+                    (at_expression 2)
+                    (at_expression PLACEHOLDER_15))
+                  (dictionary_pair
+                    (at_expression 1)
+                    (at_expression PLACEHOLDER_16))))))
+          (declaration int
+            (init_declarator PLACEHOLDER_17 =
+              (message_expression self PLACEHOLDER_3)))
+          (if_statement
+            (binary_expression PLACEHOLDER_17 > 255)
+            (compound_statement
+              (return_statement NO)))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_18) in PLACEHOLDER_7
+            (compound_statement
+              (declaration (type_identifier PLACEHOLDER_5)
+                (init_declarator PLACEHOLDER_19 =
+                  (message_expression
+                    (message_expression PLACEHOLDER_8 objectForKey : PLACEHOLDER_18) intValue)))
+              (if_statement
+                (binary_expression
+                  (message_expression PLACEHOLDER_18 intValue) <= PLACEHOLDER_17)
+                (compound_statement
+                  (if_statement
+                    (binary_expression PLACEHOLDER_19 == PLACEHOLDER_6)
+                    (compound_statement
+                      (return_statement YES)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_17 -=
+                      (message_expression PLACEHOLDER_18 intValue)))))))
+          (return_statement NO)))))
+  (type_definition
+    (enum_specifier
+      (enumerator_list
+        (enumerator PLACEHOLDER_16)
+        (enumerator PLACEHOLDER_15)
+        (enumerator PLACEHOLDER_14)
+        (enumerator PLACEHOLDER_13)
+        (enumerator PLACEHOLDER_12)
+        (enumerator PLACEHOLDER_11)
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_9))) (type_identifier PLACEHOLDER_5))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration int
+        (struct_declarator PLACEHOLDER_3)))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name int)) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_5))) PLACEHOLDER_6))))

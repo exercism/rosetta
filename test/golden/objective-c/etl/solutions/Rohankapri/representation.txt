@@ -1,0 +1,42 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name
+              (generic_specifier NSDictionary <
+                (type_name NSNumber
+                  (abstract_pointer_declarator *))
+                (type_name
+                  (generic_specifier NSArray <
+                    (type_name NSString
+                      (abstract_pointer_declarator *)) >)
+                  (abstract_pointer_declarator *)) >)
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression
+                (message_expression NSMutableDictionary alloc) init)))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_5) in PLACEHOLDER_3
+            (compound_statement
+              (declaration
+                (generic_specifier NSArray <
+                  (type_name NSString
+                    (abstract_pointer_declarator *)) >)
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression PLACEHOLDER_3 objectForKey : PLACEHOLDER_5)))
+              (for_statement NSString
+                (pointer_declarator * PLACEHOLDER_7) in PLACEHOLDER_6
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 setObject : PLACEHOLDER_5 forKey :
+                      (message_expression PLACEHOLDER_7 lowercaseString)))))))
+          (return_statement PLACEHOLDER_4))))))

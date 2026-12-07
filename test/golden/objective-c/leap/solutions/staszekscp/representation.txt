@@ -1,0 +1,60 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration
+                (typedefed_specifier BOOL)
+                (init_declarator PLACEHOLDER_4 =
+                  (binary_expression
+                    (binary_expression
+                      (message_expression PLACEHOLDER_3 intValue) % 4) == 0)))
+              (declaration
+                (typedefed_specifier BOOL)
+                (init_declarator PLACEHOLDER_5 =
+                  (binary_expression
+                    (binary_expression
+                      (message_expression PLACEHOLDER_3 intValue) % 100) == 0)))
+              (declaration
+                (typedefed_specifier BOOL)
+                (init_declarator PLACEHOLDER_6 =
+                  (binary_expression
+                    (binary_expression
+                      (message_expression PLACEHOLDER_3 intValue) % 400) == 0)))
+              (if_statement
+                (binary_expression PLACEHOLDER_6 ||
+                  (binary_expression PLACEHOLDER_4 &&
+                    (unary_expression ! PLACEHOLDER_5)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_7)) = YES)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_7)) = NO))))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration
+        (typedefed_specifier BOOL)
+        (struct_declarator PLACEHOLDER_7)))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

@@ -1,0 +1,113 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (compound_statement
+          (declaration NSRange
+            (init_declarator PLACEHOLDER_6 =
+              (message_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) rangeOfString :
+                (field_expression self . (field_identifier PLACEHOLDER_2)))))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (cast_expression
+                (type_descriptor NSMutableString
+                  (abstract_pointer_declarator *))
+                (message_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) stringByReplacingOccurrencesOfString :
+                  (at_expression "\\D") withString :
+                  (at_expression "") options : NSRegularExpressionSearch range : PLACEHOLDER_6))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression PLACEHOLDER_7 substringToIndex : 1)))
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (field_expression PLACEHOLDER_7 . length) == 11) &&
+              (message_expression PLACEHOLDER_8 isEqualToString :
+                (at_expression "1")))
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 =
+                  (cast_expression
+                    (type_descriptor NSMutableString
+                      (abstract_pointer_declarator *))
+                    (message_expression PLACEHOLDER_7 substringFromIndex : 1))))))
+          (if_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_7 . length) == 10)
+            (compound_statement
+              (return_statement PLACEHOLDER_7)))
+          (return_statement
+            (at_expression "0000000000")))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_9
+        (compound_statement
+          (if_statement
+            (unary_expression !
+              (message_expression
+                (message_expression self PLACEHOLDER_5) isEqualToString :
+                (at_expression "0000000000")))
+            (compound_statement
+              (return_statement
+                (message_expression
+                  (message_expression self PLACEHOLDER_5) substringToIndex : 3))))
+          (return_statement
+            (at_expression "000")))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_11) =
+              (cast_expression
+                (type_descriptor NSMutableString
+                  (abstract_pointer_declarator *))
+                (message_expression
+                  (message_expression self PLACEHOLDER_5) substringFromIndex : 3))))
+          (return_statement
+            (message_expression NSString stringWithFormat :
+              (at_expression "%@-%@")
+              (message_expression PLACEHOLDER_11 substringToIndex : 3)
+              (message_expression PLACEHOLDER_11 substringFromIndex : 3))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_12
+        (compound_statement
+          (return_statement
+            (message_expression NSString stringWithFormat :
+              (at_expression "(%@) %@")
+              (message_expression self PLACEHOLDER_9)
+              (message_expression self PLACEHOLDER_10))))))))

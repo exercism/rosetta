@@ -1,0 +1,36 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression
+                (message_expression NSMutableArray alloc) init)))
+          (for_statement
+            (typedefed_specifier id) PLACEHOLDER_5 in PLACEHOLDER_3
+            (compound_statement
+              (if_statement
+                (message_expression PLACEHOLDER_5 isKindOfClass :
+                  (message_expression NSArray class))
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 addObjectsFromArray :
+                      (message_expression self PLACEHOLDER_2 : PLACEHOLDER_5))))
+                (if_statement
+                  (binary_expression
+                    (message_expression PLACEHOLDER_5 isKindOfClass :
+                      (message_expression NSNull class)) == NO)
+                  (compound_statement
+                    (expression_statement
+                      (message_expression PLACEHOLDER_4 addObject : PLACEHOLDER_5)))))))
+          (return_statement
+            (message_expression NSArray arrayWithArray : PLACEHOLDER_4)))))))

@@ -1,0 +1,130 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_2)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_3)
+        (struct_declarator PLACEHOLDER_4)
+        (struct_declarator PLACEHOLDER_5)
+        (struct_declarator PLACEHOLDER_6)
+        (struct_declarator PLACEHOLDER_7)
+        (struct_declarator PLACEHOLDER_8)
+        (struct_declarator PLACEHOLDER_9)
+        (struct_declarator PLACEHOLDER_10))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name NSTimeInterval)) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (declaration NSTimeInterval
+            (init_declarator PLACEHOLDER_12 =
+              (binary_expression PLACEHOLDER_2 / 31557600)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_12))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_4)) =
+              (binary_expression PLACEHOLDER_12 / 0.2408467)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_5)) =
+              (binary_expression PLACEHOLDER_12 / 0.61519726)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_6)) =
+              (binary_expression PLACEHOLDER_12 / 1.8808158)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_7)) =
+              (binary_expression PLACEHOLDER_12 / 11.862615)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_8)) =
+              (binary_expression PLACEHOLDER_12 / 29.447498)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_9)) =
+              (binary_expression PLACEHOLDER_12 / 84.016846)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_10)) =
+              (binary_expression PLACEHOLDER_12 / 164.79132)))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_11
+      (method_parameter
+        (method_type
+          (type_name NSTimeInterval)) PLACEHOLDER_2))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_2)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_3)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_4)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_5)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_6)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_7)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_8)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_9)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute readonly))
+      (struct_declaration NSTimeInterval
+        (struct_declarator PLACEHOLDER_10)))))

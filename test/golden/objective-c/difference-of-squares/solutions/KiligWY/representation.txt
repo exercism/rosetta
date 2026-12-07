@@ -1,0 +1,68 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_4)) =
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_3 *
+                        (binary_expression 1 + PLACEHOLDER_3)) / 2) *
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_3 *
+                        (binary_expression 1 + PLACEHOLDER_3)) / 2))))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_5)) =
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_3 *
+                        (binary_expression PLACEHOLDER_3 + 1)) *
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_3 * 2) + 1)) / 6)))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_6)) =
+                  (binary_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_4)) -
+                    (field_expression self . (field_identifier PLACEHOLDER_5)))))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration
+        (sized_type_specifier long)
+        (struct_declarator PLACEHOLDER_6)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration
+        (sized_type_specifier long)
+        (struct_declarator PLACEHOLDER_4)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration
+        (sized_type_specifier long)
+        (struct_declarator PLACEHOLDER_5)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

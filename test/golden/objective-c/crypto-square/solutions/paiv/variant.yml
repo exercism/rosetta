@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: CryptoSquare.m
+line: 57
+change: Changes the operator `<` to `<=` on line 57 of CryptoSquare.m.

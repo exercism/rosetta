@@ -1,0 +1,35 @@
+basic
+#import "\"Sublist.h\""
+@implementation Sublist
++ ( SublistKind ) classifierForFirstList :( NSArray * ) firstList andSecondList :( NSArray * ) secondList {
+if ( firstList . count == secondList . count )
+return [ firstList isEqualToArray : secondList ] ? SublistKindEqual : SublistKindUnequal ;
+BOOL swapped = false ;
+if ( firstList . count > secondList . count ) {
+NSArray * s = firstList ;
+firstList = secondList ;
+secondList = s ;
+swapped = true ;
+}
+BOOL isSublist = false ;
+for ( NSUInteger i = 0 ; i + firstList . count <= secondList . count ; i ++ )
+if ([[ secondList subarrayWithRange : NSMakeRange ( i , firstList . count )]
+isEqualToArray: firstList ]) {
+isSublist = true ;
+break ;
+}
+if ( ! swapped && isSublist )
+return SublistKindSublist ;
+else if ( swapped && isSublist )
+return SublistKindSuperlist ;
+else
+return SublistKindUnequal ;
+}
+@end
+#import <Foundation/Foundation.h>
+@interface Sublist : NSObject
+typedef NS_CLOSED_ENUM ( NSUInteger , SublistKind ) {
+SublistKindSuperlist , SublistKindEqual , SublistKindUnequal , SublistKindSublist
+};
++ ( SublistKind ) classifierForFirstList :( NSArray * ) firstList andSecondList :( NSArray * ) secondList ;
+@end

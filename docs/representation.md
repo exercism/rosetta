@@ -87,6 +87,7 @@ In the inline examples, «» marks the captured name: the part of the code that 
 
 A language lists the leaf types that hold names, as they are after `GenerateAST`.
 If a type's text starts with something that isn't part of the name, the language gives that text as `without_prefix:`.
+A leaf of that type written without the prefix is the same name, so Objective-C's `_year` and `year` get the same placeholder. Each placeholder keeps the prefix only where the name was written with it, so they stay apart as `_PLACEHOLDER_1` and `PLACEHOLDER_1`.
 A language can call `names_are` more than once.
 
 ```ruby

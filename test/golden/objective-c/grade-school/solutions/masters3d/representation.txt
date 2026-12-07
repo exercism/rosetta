@@ -1,0 +1,163 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (struct_declaration
+        (generic_specifier NSMutableDictionary <
+          (type_name NSString
+            (abstract_pointer_declarator *))
+          (type_name NSNumber
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_3
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression NSMutableDictionary dictionary)))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration
+            (generic_specifier NSMutableDictionary <
+              (type_name NSNumber
+                (abstract_pointer_declarator *))
+              (type_name
+                (generic_specifier NSMutableArray <
+                  (type_name NSString
+                    (abstract_pointer_declarator *)) >)
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_6) in
+            (field_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) . allKeys)
+            (compound_statement
+              (declaration NSNumber
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_7) =
+                  (message_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) objectForKey : PLACEHOLDER_6)))
+              (declaration
+                (generic_specifier NSMutableArray <
+                  (type_name NSString
+                    (abstract_pointer_declarator *)) >)
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression PLACEHOLDER_5 objectForKey : PLACEHOLDER_7)))
+              (if_statement
+                (binary_expression PLACEHOLDER_8 != nil)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_8 addObject : PLACEHOLDER_6)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_8 =
+                      (message_expression
+                        (generic_specifier NSMutableArray <
+                          (type_name NSString
+                            (abstract_pointer_declarator *)) >) array)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_8 addObject : PLACEHOLDER_6))))
+              (expression_statement
+                (message_expression PLACEHOLDER_5 setObject : PLACEHOLDER_8 forKey : PLACEHOLDER_7))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_9
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_10) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_7)
+        (compound_statement
+          (expression_statement
+            (message_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) setObject : PLACEHOLDER_7 forKey : PLACEHOLDER_10)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_12
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_13)
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression
+                (message_expression self PLACEHOLDER_4) objectForKey : PLACEHOLDER_13)))
+          (if_statement
+            (binary_expression PLACEHOLDER_5 == nil)
+            (compound_statement
+              (return_statement
+                (array_literal))))
+          (return_statement
+            (message_expression
+              (message_expression
+                (message_expression PLACEHOLDER_5 sortedArrayUsingSelector :
+                  (selector_expression localizedCaseInsensitiveCompare:)) reverseObjectEnumerator) allObjects)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_14
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_15) =
+              (message_expression
+                (message_expression
+                  (message_expression self PLACEHOLDER_4) allKeys) sortedArrayUsingSelector :
+                (selector_expression compare:))))
+          (declaration
+            (generic_specifier NSMutableDictionary <
+              (type_name NSNumber
+                (abstract_pointer_declarator *))
+              (type_name
+                (generic_specifier NSMutableArray <
+                  (type_name NSString
+                    (abstract_pointer_declarator *)) >)
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_16) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_17) in PLACEHOLDER_15
+            (compound_statement
+              (declaration
+                (generic_specifier NSMutableArray <
+                  (type_name NSString
+                    (abstract_pointer_declarator *)) >)
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_18) =
+                  (cast_expression
+                    (type_descriptor
+                      (generic_specifier NSMutableArray <
+                        (type_name NSString
+                          (abstract_pointer_declarator *)) >)
+                      (abstract_pointer_declarator *))
+                    (message_expression
+                      (message_expression
+                        (message_expression self PLACEHOLDER_4) objectForKey : PLACEHOLDER_17) sortedArrayUsingSelector :
+                      (selector_expression localizedCaseInsensitiveCompare:)))))
+              (expression_statement
+                (message_expression PLACEHOLDER_16 setObject : PLACEHOLDER_18 forKey : PLACEHOLDER_17))))
+          (return_statement PLACEHOLDER_16))))))

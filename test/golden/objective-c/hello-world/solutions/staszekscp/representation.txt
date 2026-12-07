@@ -1,0 +1,15 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (compound_statement
+          (return_statement
+            (at_expression "Hello, World!"))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2)))

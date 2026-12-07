@@ -1,0 +1,59 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (function_definition
+        (storage_class_specifier static) bool
+        (function_declarator PLACEHOLDER_2
+          (parameter_list
+            (parameter_declaration int PLACEHOLDER_3)))
+        (compound_statement
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_4 = 2))
+            (binary_expression PLACEHOLDER_4 <=
+              (call_expression sqrt
+                (argument_list PLACEHOLDER_3))) ;
+            (update_expression PLACEHOLDER_4 ++)
+            (if_statement
+              (binary_expression
+                (binary_expression PLACEHOLDER_3 % PLACEHOLDER_4) == 0)
+              (return_statement false)))
+          (return_statement true))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name int)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (binary_expression PLACEHOLDER_5 < 1)
+            (return_statement 0)
+            (if_statement
+              (binary_expression PLACEHOLDER_5 == 1)
+              (return_statement 2)
+              (if_statement
+                (binary_expression PLACEHOLDER_5 == 2)
+                (return_statement 3))))
+          (declaration int
+            (init_declarator PLACEHOLDER_6 = 2))
+          (declaration int
+            (init_declarator PLACEHOLDER_7 = 3))
+          (while_statement
+            (binary_expression PLACEHOLDER_6 < PLACEHOLDER_5)
+            (compound_statement
+              (declaration int PLACEHOLDER_3)
+              (for_statement
+                (assignment_expression PLACEHOLDER_3 =
+                  (binary_expression PLACEHOLDER_7 + 2)) ;
+                (unary_expression !
+                  (call_expression PLACEHOLDER_2
+                    (argument_list PLACEHOLDER_3))) ;
+                (assignment_expression PLACEHOLDER_3 += 2)
+                (expression_statement))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 = PLACEHOLDER_3))
+              (expression_statement
+                (update_expression PLACEHOLDER_6 ++))))
+          (return_statement PLACEHOLDER_7))))))

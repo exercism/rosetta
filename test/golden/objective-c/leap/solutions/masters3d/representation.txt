@@ -1,0 +1,46 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (struct_declaration NSNumber
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_5
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (field_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) . integerValue) % 400) == 0)
+            (compound_statement
+              (return_statement true)))
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (field_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) . integerValue) % 100) &&
+              (binary_expression
+                (binary_expression
+                  (field_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) . integerValue) % 4) == 0))
+            (compound_statement
+              (return_statement true)))
+          (return_statement false))))))

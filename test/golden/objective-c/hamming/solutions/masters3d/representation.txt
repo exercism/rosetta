@@ -1,0 +1,36 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (message_expression PLACEHOLDER_3 isEqualToString : PLACEHOLDER_5)
+            (compound_statement
+              (return_statement 0)))
+          (declaration int
+            (init_declarator PLACEHOLDER_6 = 0))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression PLACEHOLDER_3 . length)) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (message_expression PLACEHOLDER_3 characterAtIndex : PLACEHOLDER_7) !=
+                  (message_expression PLACEHOLDER_5 characterAtIndex : PLACEHOLDER_7))
+                (compound_statement
+                  (expression_statement
+                    (update_expression ++ PLACEHOLDER_6))))))
+          (return_statement PLACEHOLDER_6))))))

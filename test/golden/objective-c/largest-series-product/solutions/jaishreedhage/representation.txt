@@ -1,0 +1,142 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong)
+        (property_attribute readwrite))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_6)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (field_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) . length) < PLACEHOLDER_6)
+            (throw_statement
+              (message_expression NSException exceptionWithName :
+                (at_expression "Invalid String") reason :
+                (at_expression "Invalid string 1") userInfo :
+                (dictionary_literal))))
+          (if_statement
+            (binary_expression PLACEHOLDER_6 < 0)
+            (throw_statement
+              (message_expression NSException exceptionWithName :
+                (at_expression "Invalid value") reason :
+                (at_expression "Invalid") userInfo :
+                (dictionary_literal))))
+          (declaration NSMutableCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression NSMutableCharacterSet letterCharacterSet)))
+          (expression_statement
+            (message_expression PLACEHOLDER_7 formIntersectionWithCharacterSet :
+              (message_expression NSMutableCharacterSet alphanumericCharacterSet)))
+          (if_statement
+            (binary_expression
+              (field_expression
+                (message_expression PLACEHOLDER_2 rangeOfCharacterFromSet : PLACEHOLDER_7) . location) != NSNotFound)
+            (throw_statement
+              (message_expression NSException exceptionWithName :
+                (at_expression "Invalid string contents") reason :
+                (at_expression "Invalid string 2") userInfo :
+                (dictionary_literal)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_8
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_6)
+        (compound_statement
+          (expression_statement
+            (message_expression self PLACEHOLDER_4 :
+              (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_5 : PLACEHOLDER_6))
+          (if_statement
+            (binary_expression PLACEHOLDER_6 == 0)
+            (return_statement 1))
+          (declaration NSInteger
+            (init_declarator PLACEHOLDER_9 = -1)
+            (init_declarator PLACEHOLDER_10 = 1))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_11 = 0))
+            (binary_expression PLACEHOLDER_11 <
+              (binary_expression
+                (binary_expression
+                  (field_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) . length) - PLACEHOLDER_6) + 1)) ;
+            (update_expression PLACEHOLDER_11 ++)
+            (compound_statement
+              (for_statement
+                (declaration int
+                  (init_declarator PLACEHOLDER_12 = PLACEHOLDER_11))
+                (binary_expression PLACEHOLDER_12 <
+                  (binary_expression PLACEHOLDER_11 + PLACEHOLDER_6)) ;
+                (update_expression PLACEHOLDER_12 ++)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_10 *=
+                      (binary_expression
+                        (message_expression
+                          (field_expression self . (field_identifier PLACEHOLDER_2)) characterAtIndex : PLACEHOLDER_12) -
+                        (char_literal ' 0 '))))))
+              (if_statement
+                (binary_expression PLACEHOLDER_10 > PLACEHOLDER_9)
+                (expression_statement
+                  (assignment_expression PLACEHOLDER_9 = PLACEHOLDER_10)))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_10 = 1))))
+          (return_statement PLACEHOLDER_9)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong)
+        (property_attribute readonly))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2))
+    (method_declaration -
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_8
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_6))))

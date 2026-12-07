@@ -1,0 +1,29 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSDate
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (assignment_expression startDate = PLACEHOLDER_3))
+              (expression_statement
+                (assignment_expression gigasecond = 1000000000))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (return_statement
+            (message_expression startDate dateByAddingTimeInterval : gigasecond)))))))

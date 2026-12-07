@@ -1,0 +1,22 @@
+{
+  "authors": [],
+  "contributors": [
+    "masters3d",
+    "robtimp"
+  ],
+  "files": {
+    "solution": [
+      "RunLengthEncoding.m",
+      "RunLengthEncoding.h"
+    ],
+    "test": [
+      "RunLengthEncodingTest.m"
+    ],
+    "example": [
+      ".meta/RunLengthEncodingExample.m"
+    ]
+  },
+  "blurb": "Implement run-length encoding and decoding.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Run-length_encoding"
+}

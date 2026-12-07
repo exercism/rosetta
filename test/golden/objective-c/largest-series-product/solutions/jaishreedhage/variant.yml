@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: LargestSeriesProduct/LargestSeriesProductTest/LargestSeriesProduct.m
+line: 49
+change: Changes the operator `<` to `<=` on line 49 of LargestSeriesProduct/LargestSeriesProductTest/LargestSeriesProduct.m.

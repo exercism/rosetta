@@ -1,0 +1,53 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (instance_variables
+      (instance_variable
+        (struct_declaration
+          (typedefed_specifier BOOL)
+          (struct_declarator _PLACEHOLDER_2))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (declaration int
+                (init_declarator PLACEHOLDER_5 =
+                  (message_expression PLACEHOLDER_4 intValue)))
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 % 400) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression _PLACEHOLDER_2 = true)))
+                (if_statement
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_5 % 100) == 0)
+                  (compound_statement
+                    (expression_statement
+                      (assignment_expression _PLACEHOLDER_2 = false)))
+                  (if_statement
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_5 % 4) == 0)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression _PLACEHOLDER_2 = true)))
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression _PLACEHOLDER_2 = false))))))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (compound_statement
+          (return_statement _PLACEHOLDER_2))))))

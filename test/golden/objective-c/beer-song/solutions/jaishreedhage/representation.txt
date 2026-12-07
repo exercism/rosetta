@@ -1,0 +1,98 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readwrite))
+      (struct_declaration NSUInteger
+        (struct_declarator PLACEHOLDER_2))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_4))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSString
+            (pointer_declarator * PLACEHOLDER_7))
+          (if_statement
+            (binary_expression PLACEHOLDER_6 == 0)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 =
+                  (at_expression "No more bottles of beer on the wall, no more bottles of beer.\nGo to the store and buy some more, 99 bottles of beer on the wall.")))
+              (return_statement PLACEHOLDER_7))
+            (if_statement
+              (binary_expression PLACEHOLDER_6 == 1)
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 =
+                  (message_expression NSString stringWithFormat :
+                    (at_expression "%lu %@ %lu %@") PLACEHOLDER_6
+                    (at_expression "bottle of beer on the wall,") PLACEHOLDER_6
+                    (at_expression "bottle of beer.\nTake one down and pass it around, no more bottles of beer on the wall.\n\n"))))
+              (if_statement
+                (binary_expression PLACEHOLDER_6 == 2)
+                (expression_statement
+                  (assignment_expression PLACEHOLDER_7 =
+                    (message_expression NSString stringWithFormat :
+                      (at_expression "%lu %@ %lu %@") PLACEHOLDER_6
+                      (at_expression "bottles of beer on the wall,") PLACEHOLDER_6
+                      (at_expression "bottles of beer.\nTake one down and pass it around, 1 bottle of beer on the wall.\n\n"))))
+                (expression_statement
+                  (assignment_expression PLACEHOLDER_7 =
+                    (message_expression NSString stringWithFormat :
+                      (at_expression "%lu %@ %lu %@ %lu %@") PLACEHOLDER_6
+                      (at_expression "bottles of beer on the wall,") PLACEHOLDER_6
+                      (at_expression "bottles of beer.\nTake one down and pass it around,")
+                      (binary_expression PLACEHOLDER_6 - 1)
+                      (at_expression "bottles of beer on the wall.\n\n")))))))
+          (return_statement
+            (message_expression PLACEHOLDER_7 stringByAppendingString :
+              (message_expression self PLACEHOLDER_5 :
+                (binary_expression PLACEHOLDER_6 - 1)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_8
+        (compound_statement
+          (return_statement
+            (message_expression self PLACEHOLDER_5 :
+              (field_expression self . (field_identifier PLACEHOLDER_2))))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration NSUInteger
+        (struct_declarator PLACEHOLDER_2)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_8)))

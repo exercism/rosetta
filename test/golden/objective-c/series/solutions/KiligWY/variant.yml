@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Series.m
+line: 20
+change: Changes the operator `<` to `<=` on line 20 of Series.m.

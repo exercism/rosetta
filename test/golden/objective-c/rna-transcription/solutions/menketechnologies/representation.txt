@@ -1,0 +1,70 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3)))
+  (declaration
+    (storage_class_specifier static) NSDictionary
+    (pointer_declarator * PLACEHOLDER_4))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (unary_expression ! PLACEHOLDER_4)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_4 =
+                  (dictionary_literal
+                    (dictionary_pair
+                      (at_expression "A")
+                      (at_expression "U"))
+                    (dictionary_pair
+                      (at_expression "C")
+                      (at_expression "G"))
+                    (dictionary_pair
+                      (at_expression "T")
+                      (at_expression "A"))
+                    (dictionary_pair
+                      (at_expression "G")
+                      (at_expression "C")))))))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableString string)))
+          (for_statement
+            (declaration NSUInteger
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression PLACEHOLDER_5 . length)) ;
+            (update_expression ++ PLACEHOLDER_7)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression NSString stringWithFormat :
+                    (at_expression "%c")
+                    (message_expression PLACEHOLDER_5 characterAtIndex : PLACEHOLDER_7))))
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_9) =
+                  (subscript_expression PLACEHOLDER_4 PLACEHOLDER_8)))
+              (if_statement
+                (unary_expression ! PLACEHOLDER_9)
+                (compound_statement
+                  (return_statement nil)))
+              (expression_statement
+                (message_expression PLACEHOLDER_6 appendString : PLACEHOLDER_9))))
+          (return_statement PLACEHOLDER_6))))))

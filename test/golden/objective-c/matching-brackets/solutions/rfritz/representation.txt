@@ -1,0 +1,83 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (dictionary_literal
+                (dictionary_pair
+                  (at_expression "[")
+                  (at_expression "]"))
+                (dictionary_pair
+                  (at_expression "{")
+                  (at_expression "}"))
+                (dictionary_pair
+                  (at_expression "(")
+                  (at_expression ")")))))
+          (declaration NSSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSSet setWithArray :
+                (array_literal
+                  (at_expression "]")
+                  (at_expression "}")
+                  (at_expression ")")))))
+          (declaration
+            (generic_specifier NSMutableArray <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression PLACEHOLDER_3 . length)) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression PLACEHOLDER_3 substringWithRange :
+                    (call_expression NSMakeRange
+                      (argument_list PLACEHOLDER_7 1)))))
+              (if_statement
+                (subscript_expression PLACEHOLDER_4 PLACEHOLDER_8)
+                (expression_statement
+                  (message_expression PLACEHOLDER_6 addObject :
+                    (subscript_expression PLACEHOLDER_4 PLACEHOLDER_8)))
+                (if_statement
+                  (message_expression PLACEHOLDER_5 member : PLACEHOLDER_8)
+                  (compound_statement
+                    (if_statement
+                      (binary_expression
+                        (field_expression PLACEHOLDER_6 . count) == 0)
+                      (return_statement false)
+                      (if_statement
+                        (message_expression
+                          (message_expression PLACEHOLDER_6 lastObject) isEqualToString : PLACEHOLDER_8)
+                        (expression_statement
+                          (message_expression PLACEHOLDER_6 removeLastObject))
+                        (return_statement false))))))))
+          (return_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_6 . count) == 0))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

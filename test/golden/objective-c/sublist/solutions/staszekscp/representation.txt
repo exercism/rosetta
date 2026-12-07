@@ -1,0 +1,125 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_4) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_4 PLACEHOLDER_7) ==
+              (message_expression PLACEHOLDER_6 PLACEHOLDER_7))
+            (compound_statement
+              (declaration int
+                (init_declarator PLACEHOLDER_7 =
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_4 PLACEHOLDER_7))))
+              (for_statement
+                (declaration int
+                  (init_declarator PLACEHOLDER_8 = 0))
+                (binary_expression PLACEHOLDER_8 < PLACEHOLDER_7) ;
+                (update_expression PLACEHOLDER_8 ++)
+                (compound_statement
+                  (if_statement
+                    (message_expression
+                      (message_expression PLACEHOLDER_4 objectAtIndex : PLACEHOLDER_8) isNotEqualTo :
+                      (message_expression PLACEHOLDER_6 objectAtIndex : PLACEHOLDER_8))
+                    (compound_statement
+                      (return_statement PLACEHOLDER_9)))))
+              (return_statement PLACEHOLDER_10)))
+          (declaration
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_11 =
+              (binary_expression
+                (message_expression PLACEHOLDER_4 PLACEHOLDER_7) >
+                (message_expression PLACEHOLDER_6 PLACEHOLDER_7))))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_12) =
+              (conditional_expression PLACEHOLDER_11 ? PLACEHOLDER_4 : PLACEHOLDER_6)))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_13) =
+              (conditional_expression PLACEHOLDER_11 ? PLACEHOLDER_6 : PLACEHOLDER_4)))
+          (declaration int
+            (init_declarator PLACEHOLDER_14 =
+              (binary_expression
+                (binary_expression
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_12 PLACEHOLDER_7)) -
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_13 PLACEHOLDER_7))) + 1)))
+          (if_statement
+            (binary_expression
+              (cast_expression
+                (type_descriptor int)
+                (message_expression PLACEHOLDER_13 PLACEHOLDER_7)) == 0)
+            (compound_statement
+              (return_statement
+                (conditional_expression PLACEHOLDER_11 ? PLACEHOLDER_15 : PLACEHOLDER_16))))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 < PLACEHOLDER_14) ;
+            (update_expression PLACEHOLDER_8 ++)
+            (compound_statement
+              (if_statement
+                (message_expression
+                  (message_expression PLACEHOLDER_12 objectAtIndex : PLACEHOLDER_8) isEqualTo :
+                  (message_expression PLACEHOLDER_13 objectAtIndex : 0))
+                (compound_statement
+                  (for_statement
+                    (declaration int
+                      (init_declarator PLACEHOLDER_17 = 1))
+                    (binary_expression PLACEHOLDER_17 <=
+                      (cast_expression
+                        (type_descriptor int)
+                        (message_expression PLACEHOLDER_13 PLACEHOLDER_7))) ;
+                    (update_expression PLACEHOLDER_17 ++)
+                    (compound_statement
+                      (if_statement
+                        (binary_expression PLACEHOLDER_17 ==
+                          (cast_expression
+                            (type_descriptor int)
+                            (message_expression PLACEHOLDER_13 PLACEHOLDER_7)))
+                        (compound_statement
+                          (return_statement
+                            (conditional_expression PLACEHOLDER_11 ? PLACEHOLDER_15 : PLACEHOLDER_16))))
+                      (if_statement
+                        (message_expression
+                          (message_expression PLACEHOLDER_12 objectAtIndex :
+                            (binary_expression PLACEHOLDER_8 + PLACEHOLDER_17)) isNotEqualTo :
+                          (message_expression PLACEHOLDER_13 objectAtIndex : PLACEHOLDER_17))
+                        (compound_statement
+                          (break_statement)))))))))
+          (return_statement PLACEHOLDER_9)))))
+  (type_definition
+    (enum_specifier
+      (enumerator_list
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_16)
+        (enumerator PLACEHOLDER_15)
+        (enumerator PLACEHOLDER_9))) (type_identifier PLACEHOLDER_2))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_4) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_6))))

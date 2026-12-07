@@ -1,0 +1,58 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (sized_type_specifier unsigned long long))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_3 < 1) ||
+              (binary_expression PLACEHOLDER_3 > 64))
+            (compound_statement
+              (return_statement
+                (cast_expression
+                  (type_descriptor
+                    (sized_type_specifier unsigned long long int)) -1))))
+          (return_statement
+            (cast_expression
+              (type_descriptor
+                (sized_type_specifier unsigned long long int))
+              (call_expression pow
+                (argument_list 2
+                  (binary_expression PLACEHOLDER_3 - 1))))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (sized_type_specifier unsigned long long))) PLACEHOLDER_4
+        (compound_statement
+          (declaration
+            (sized_type_specifier unsigned long long)
+            (init_declarator PLACEHOLDER_5 = 0))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_6 = 1))
+            (binary_expression PLACEHOLDER_6 <= 64) ;
+            (update_expression ++ PLACEHOLDER_6)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 +=
+                  (message_expression self PLACEHOLDER_2 : PLACEHOLDER_6)))))
+          (return_statement PLACEHOLDER_5)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name
+          (sized_type_specifier unsigned long long))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name
+          (sized_type_specifier unsigned long long))) PLACEHOLDER_4)))

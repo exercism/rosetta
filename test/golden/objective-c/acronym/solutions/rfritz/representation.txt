@@ -1,0 +1,75 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSError
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (null NULL)))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "[^\\s\\w\\p{Pd}]") options : 0 error :
+                (pointer_expression & PLACEHOLDER_4))))
+          (if_statement PLACEHOLDER_4
+            (expression_statement
+              (message_expression NSException raise :
+                (at_expression "regexError") format :
+                (at_expression "Programmer error: bad regex"))))
+          (declaration NSMutableCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableCharacterSet punctuationCharacterSet)))
+          (expression_statement
+            (message_expression PLACEHOLDER_6 formUnionWithCharacterSet :
+              (message_expression NSMutableCharacterSet whitespaceCharacterSet)))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression PLACEHOLDER_5 stringByReplacingMatchesInString : PLACEHOLDER_3 options : 0 range :
+                (call_expression NSMakeRange
+                  (argument_list 0
+                    (field_expression PLACEHOLDER_3 . length))) withTemplate :
+                (at_expression ""))))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression PLACEHOLDER_7 componentsSeparatedByCharactersInSet : PLACEHOLDER_6)))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (message_expression NSMutableString stringWithCapacity :
+                (field_expression PLACEHOLDER_8 . count))))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_10) in PLACEHOLDER_8
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (field_expression PLACEHOLDER_10 . length) > 0)
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_11) =
+                      (message_expression
+                        (message_expression PLACEHOLDER_10 substringToIndex : 1) uppercaseString)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_9 appendString : PLACEHOLDER_11))))))
+          (return_statement PLACEHOLDER_9)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

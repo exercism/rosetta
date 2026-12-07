@@ -1,0 +1,114 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement
+            (unary_expression ! self)
+            (return_statement self))
+          (declaration NSError
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (null NULL)))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "\\s") options : 0 error :
+                (pointer_expression & PLACEHOLDER_4))))
+          (if_statement PLACEHOLDER_4
+            (expression_statement
+              (message_expression NSException raise :
+                (at_expression "regexError") format :
+                (at_expression "Programmer error: bad regex"))))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "^\\d\\d+$") options : 0 error :
+                (pointer_expression & PLACEHOLDER_4))))
+          (if_statement PLACEHOLDER_4
+            (expression_statement
+              (message_expression NSException raise :
+                (at_expression "regexError") format :
+                (at_expression "Programmer error: bad regex"))))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_7)) = false))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression PLACEHOLDER_5 stringByReplacingMatchesInString : PLACEHOLDER_3 options : 0 range :
+                (call_expression NSMakeRange
+                  (argument_list 0
+                    (field_expression PLACEHOLDER_3 . length))) withTemplate :
+                (at_expression ""))))
+          (if_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_6 numberOfMatchesInString : PLACEHOLDER_8 options : 0 range :
+                (call_expression NSMakeRange
+                  (argument_list 0
+                    (field_expression PLACEHOLDER_8 . length)))) != 1)
+            (return_statement self))
+          (declaration bool
+            (init_declarator PLACEHOLDER_9 = false))
+          (declaration int
+            (init_declarator PLACEHOLDER_10 = 0))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_11 =
+                (binary_expression
+                  (field_expression PLACEHOLDER_8 . length) - 1)))
+            (binary_expression PLACEHOLDER_11 >= 0) ;
+            (update_expression PLACEHOLDER_11 --)
+            (compound_statement
+              (declaration int
+                (init_declarator PLACEHOLDER_12 =
+                  (field_expression
+                    (message_expression PLACEHOLDER_8 substringWithRange :
+                      (call_expression NSMakeRange
+                        (argument_list PLACEHOLDER_11 1))) . intValue)))
+              (if_statement PLACEHOLDER_9
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_9 = false))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_12 *= 2))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_12 =
+                      (conditional_expression
+                        (binary_expression PLACEHOLDER_12 > 9) ?
+                        (binary_expression PLACEHOLDER_12 - 9) : PLACEHOLDER_12))))
+                (expression_statement
+                  (assignment_expression PLACEHOLDER_9 = true)))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_10 += PLACEHOLDER_12))))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_7)) =
+              (binary_expression
+                (binary_expression PLACEHOLDER_10 % 10) == 0)))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration
+        (typedefed_specifier BOOL)
+        (struct_declarator PLACEHOLDER_7)))
+    (method_declaration -
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_1)
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

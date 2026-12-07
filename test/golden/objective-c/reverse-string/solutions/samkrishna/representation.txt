@@ -1,0 +1,38 @@
+(translation_unit
+  (class_implementation NSString "(" PLACEHOLDER_1 ")"
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_3) =
+              (message_expression NSMutableString stringWithCapacity :
+                (message_expression self length))))
+          (expression_statement
+            (message_expression self enumerateSubstringsInRange :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression self . length))) options :
+              (binary_expression NSStringEnumerationReverse | NSStringEnumerationByComposedCharacterSequences) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSString
+                    (pointer_declarator * PLACEHOLDER_4))
+                  (parameter_declaration NSRange PLACEHOLDER_5)
+                  (parameter_declaration NSRange PLACEHOLDER_6)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_7)))
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_3 appendString : PLACEHOLDER_4))))))
+          (return_statement
+            (message_expression PLACEHOLDER_3 copy))))))
+  (class_interface NSString "(" PLACEHOLDER_1 ")"
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2)))

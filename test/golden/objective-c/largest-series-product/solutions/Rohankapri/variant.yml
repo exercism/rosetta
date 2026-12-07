@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: LargestSeriesProduct.m
+line: 15
+change: Changes the operator `-` to `+` on line 15 of LargestSeriesProduct.m.

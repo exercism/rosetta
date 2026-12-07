@@ -1,0 +1,133 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration NSMutableDictionary
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression NSMutableDictionary dictionaryWithObjects :
+                (array_literal
+                  (at_expression 0)
+                  (at_expression 0)
+                  (at_expression 0)
+                  (at_expression 0)) forKeys :
+                (array_literal
+                  (at_expression "A")
+                  (at_expression "C")
+                  (at_expression "G")
+                  (at_expression "T")))))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "([ACGT])|\\S") options : 0 error : nil)))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 enumerateMatchesInString : PLACEHOLDER_4 options : 0 PLACEHOLDER_6 :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_4 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_7))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (declaration NSRange
+                    (init_declarator PLACEHOLDER_6 =
+                      (message_expression PLACEHOLDER_7 rangeAtIndex : 1)))
+                  (if_statement
+                    (binary_expression
+                      (field_expression PLACEHOLDER_6 . location) == NSNotFound)
+                    (compound_statement
+                      (throw_statement
+                        (message_expression NSException exceptionWithName : NSInvalidArgumentException reason : nil userInfo : nil)))
+                    (compound_statement
+                      (declaration NSString
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_10) =
+                          (message_expression PLACEHOLDER_4 substringWithRange : PLACEHOLDER_6)))
+                      (declaration NSNumber
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_11) =
+                          (subscript_expression
+                            (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_10)))
+                      (expression_statement
+                        (assignment_expression
+                          (subscript_expression
+                            (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_10) =
+                          (at_expression
+                            (binary_expression
+                              (field_expression PLACEHOLDER_11 . integerValue) + 1))))))))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_12
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_13)
+        (compound_statement
+          (return_statement
+            (message_expression
+              (subscript_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_13) integerValue)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (generic_specifier NSDictionary <
+              (type_name NSString
+                (abstract_pointer_declarator *))
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_14
+        (compound_statement
+          (return_statement
+            (message_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) copy))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_12
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_13))
+    (method_declaration -
+      (method_type
+        (type_name
+          (generic_specifier NSDictionary <
+            (type_name NSString
+              (abstract_pointer_declarator *))
+            (type_name NSNumber
+              (abstract_pointer_declarator *)) >)
+          (abstract_pointer_declarator *))) PLACEHOLDER_14)))

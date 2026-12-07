@@ -1,0 +1,114 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration NSMutableArray
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (message_expression NSMutableArray PLACEHOLDER_4)))
+              (declaration NSMutableArray
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_5) =
+                  (message_expression NSMutableArray PLACEHOLDER_4)))
+              (do_statement
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 addObject :
+                      (message_expression
+                        (at_expression
+                          (binary_expression PLACEHOLDER_3 % 2)) stringValue)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_3 =
+                      (binary_expression PLACEHOLDER_3 / 2))))
+                (binary_expression PLACEHOLDER_3 > 0))
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression
+                    (message_expression
+                      (message_expression PLACEHOLDER_4 reverseObjectEnumerator) allObjects) componentsJoinedByString :
+                    (at_expression ""))))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_7 =
+                  (message_expression PLACEHOLDER_6 integerValue)))
+              (declaration
+                (typedefed_specifier BOOL)
+                (init_declarator PLACEHOLDER_8 = NO))
+              (if_statement
+                (binary_expression PLACEHOLDER_7 >= 10000)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_8 = YES))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_7 =
+                      (binary_expression PLACEHOLDER_7 % 10000)))))
+              (if_statement
+                (binary_expression PLACEHOLDER_7 >= 1000)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_7 =
+                      (binary_expression PLACEHOLDER_7 % 1000)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 insertObject :
+                      (at_expression "jump") atIndex : 0))))
+              (if_statement
+                (binary_expression PLACEHOLDER_7 >= 100)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_7 =
+                      (binary_expression PLACEHOLDER_7 % 100)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 insertObject :
+                      (at_expression "close your eyes") atIndex : 0))))
+              (if_statement
+                (binary_expression PLACEHOLDER_7 >= 10)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_7 =
+                      (binary_expression PLACEHOLDER_7 % 10)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 insertObject :
+                      (at_expression "double blink") atIndex : 0))))
+              (if_statement
+                (binary_expression PLACEHOLDER_7 == 1)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 insertObject :
+                      (at_expression "wink") atIndex : 0))))
+              (if_statement PLACEHOLDER_8
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_9)) =
+                      (message_expression NSMutableArray arrayWithArray :
+                        (message_expression
+                          (message_expression PLACEHOLDER_5 reverseObjectEnumerator) allObjects)))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_9)) = PLACEHOLDER_5))))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSArray
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_9))))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

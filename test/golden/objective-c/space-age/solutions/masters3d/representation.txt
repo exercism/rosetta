@@ -1,0 +1,105 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")")
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name double)) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . seconds) = PLACEHOLDER_3))
+          (return_statement self))))
+    (implementation_definition
+      (function_definition double
+        (function_declarator PLACEHOLDER_4
+          (parameter_list
+            (parameter_declaration double PLACEHOLDER_3)))
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_3 * 100) / 100)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_5
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 7600530.24)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_6
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 19413907.2)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_7
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 31558149.76)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_8
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 59354294.4)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_9
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 374335776.0)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_10
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 929596608.0)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_11
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 2661041808.0)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_12
+        (compound_statement
+          (return_statement
+            (call_expression PLACEHOLDER_4
+              (argument_list
+                (binary_expression
+                  (field_expression self . seconds) / 5200418592.0)))))))))

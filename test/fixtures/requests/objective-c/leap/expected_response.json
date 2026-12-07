@@ -1,0 +1,20 @@
+{
+  "representation": {
+    "representation": "(translation_unit\n  (class_interface PLACEHOLDER_1 \"(\" \")\"\n    (property_declaration\n      (property_attributes_declaration\n        (property_attribute nonatomic)\n        (property_attribute assign))\n      (struct_declaration NSInteger\n        (struct_declarator PLACEHOLDER_2))))\n  (class_implementation PLACEHOLDER_1\n    (implementation_definition\n      (method_definition -\n        (method_type\n          (type_name instancetype)) PLACEHOLDER_3\n        (method_parameter\n          (method_type\n            (type_name NSNumber\n              (abstract_pointer_declarator *))) PLACEHOLDER_2)\n        (compound_statement\n          (expression_statement\n            (assignment_expression self =\n              (message_expression super init)))\n          (if_statement self\n            (compound_statement\n              (expression_statement\n                (assignment_expression _PLACEHOLDER_2 =\n                  (message_expression PLACEHOLDER_2 integerValue)))))\n          (return_statement self))))\n    (implementation_definition\n      (method_definition -\n        (method_type\n          (type_name\n            (typedefed_specifier BOOL))) PLACEHOLDER_4\n        (compound_statement\n          (return_statement\n            (binary_expression\n              (binary_expression\n                (binary_expression\n                  (binary_expression\n                    (field_expression self . (field_identifier PLACEHOLDER_2)) % 4) == 0) &&\n                (binary_expression\n                  (binary_expression\n                    (field_expression self . (field_identifier PLACEHOLDER_2)) % 100) != 0)) ||\n              (binary_expression\n                (binary_expression\n                  (field_expression self . (field_identifier PLACEHOLDER_2)) % 400) == 0)))))))\n  (class_interface PLACEHOLDER_1 : NSObject\n    (method_declaration -\n      (method_type\n        (type_name instancetype)) PLACEHOLDER_3\n      (method_parameter\n        (method_type\n          (type_name NSNumber\n            (abstract_pointer_declarator *))) PLACEHOLDER_2))\n    (method_declaration -\n      (method_type\n        (type_name\n          (typedefed_specifier BOOL))) PLACEHOLDER_4)))",
+    "mapping": {
+      "PLACEHOLDER_1": "Leap",
+      "PLACEHOLDER_2": "year",
+      "PLACEHOLDER_3": "initWithCalendarYear",
+      "PLACEHOLDER_4": "isLeapYear"
+    },
+    "version": 6
+  },
+  "snippet": {
+    "snippet": "@interface Leap ()\n@property (nonatomic, assign) NSInteger year;\n@end\n\n@implementation Leap\n\n- (instancetype)initWithCalendarYear:(NSNumber *)year {\n  self = [super init];\n  if (self) {\n    _year = [year integerValue];\n  }\n  return self;\n}\n\n- (BOOL)isLeapYear {\n",
+    "version": 2
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The objective-c track has no analysis rules yet"
+  }
+}

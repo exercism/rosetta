@@ -1,0 +1,82 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration
+        (generic_specifier NSArray <
+          (type_name NSString
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_2) =
+              (message_expression NSMutableArray array)))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 & 1)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_2 addObject :
+                  (at_expression "wink")))))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 & 2)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_2 addObject :
+                  (at_expression "double blink")))))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 & 4)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_2 addObject :
+                  (at_expression "close your eyes")))))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 & 8)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_2 addObject :
+                  (at_expression "jump")))))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 & 16)
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) =
+                  (field_expression
+                    (field_expression PLACEHOLDER_2 . reverseObjectEnumerator) . allObjects)))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_4))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration
+        (generic_specifier NSArray <
+          (type_name NSString
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))))

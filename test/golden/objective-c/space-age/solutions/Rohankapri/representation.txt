@@ -1,0 +1,101 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name double)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_3))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . yearOnEarth) = 31557600))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_4
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 0.2408467)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_5
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 0.61519726)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_6
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) /
+              (field_expression self . yearOnEarth))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_7
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 1.8808158)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_8
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 11.862615)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_9
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 29.447498)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_10
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 84.016846)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name double)) PLACEHOLDER_11
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) /
+                (field_expression self . yearOnEarth)) / 164.79132)))))))

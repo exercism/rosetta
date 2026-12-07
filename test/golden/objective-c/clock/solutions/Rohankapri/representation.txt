@@ -1,0 +1,155 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_4 =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_3 < 0) ?
+                (call_expression abs
+                  (argument_list
+                    (binary_expression
+                      (call_expression abs
+                        (argument_list
+                          (binary_expression PLACEHOLDER_3 % 24))) - 24))) :
+                (binary_expression PLACEHOLDER_3 % 24))))
+          (return_statement
+            (message_expression
+              (message_expression self class) PLACEHOLDER_2 : PLACEHOLDER_4 PLACEHOLDER_5 : 0)))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration (type_identifier PLACEHOLDER_1)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression
+                (message_expression PLACEHOLDER_1 alloc) init)))
+          (declaration int
+            (init_declarator PLACEHOLDER_7 =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_5 < 0) ?
+                (binary_expression
+                  (call_expression floor
+                    (argument_list
+                      (binary_expression PLACEHOLDER_5 / 60))) - 1) :
+                (call_expression floor
+                  (argument_list
+                    (binary_expression PLACEHOLDER_5 / 60))))))
+          (declaration int
+            (init_declarator PLACEHOLDER_8 =
+              (binary_expression PLACEHOLDER_3 + PLACEHOLDER_7)))
+          (declaration int
+            (init_declarator PLACEHOLDER_4 =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_8 < 0) ?
+                (call_expression abs
+                  (argument_list
+                    (binary_expression
+                      (call_expression abs
+                        (argument_list
+                          (binary_expression PLACEHOLDER_8 % 24))) - 24))) :
+                (binary_expression PLACEHOLDER_8 % 24))))
+          (declaration int
+            (init_declarator PLACEHOLDER_9 =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_5 < 0) ?
+                (call_expression abs
+                  (argument_list
+                    (binary_expression
+                      (call_expression abs
+                        (argument_list
+                          (binary_expression PLACEHOLDER_5 % 60))) - 60))) :
+                (binary_expression PLACEHOLDER_5 % 60))))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_6 . hours) = PLACEHOLDER_4))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_6 . (field_identifier PLACEHOLDER_5)) = PLACEHOLDER_9))
+          (return_statement PLACEHOLDER_6))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_11) =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_3 >= 10) ?
+                (at_expression "%d") :
+                (at_expression "0%d"))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_12) =
+              (conditional_expression
+                (binary_expression PLACEHOLDER_5 >= 10) ?
+                (at_expression "%d") :
+                (at_expression "0%d"))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_13) =
+              (message_expression NSString stringWithFormat :
+                (at_expression "%@:%@") PLACEHOLDER_11 PLACEHOLDER_12)))
+          (return_statement
+            (message_expression NSString stringWithFormat : PLACEHOLDER_13 PLACEHOLDER_3 PLACEHOLDER_5)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_14
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_5)
+        (compound_statement
+          (return_statement
+            (message_expression
+              (message_expression self class) PLACEHOLDER_2 :
+              (field_expression self . hours) PLACEHOLDER_5 :
+              (binary_expression
+                (field_expression self . (field_identifier PLACEHOLDER_5)) + PLACEHOLDER_5))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_15
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_5)
+        (compound_statement
+          (return_statement
+            (message_expression self PLACEHOLDER_14 :
+              (unary_expression - PLACEHOLDER_5))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_16
+        (compound_statement
+          (return_statement
+            (message_expression self PLACEHOLDER_10 :
+              (field_expression self . hours) PLACEHOLDER_5 :
+              (field_expression self . (field_identifier PLACEHOLDER_5)))))))))

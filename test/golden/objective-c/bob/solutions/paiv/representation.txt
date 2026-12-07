@@ -1,0 +1,59 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression PLACEHOLDER_3 =
+              (message_expression PLACEHOLDER_3 stringByTrimmingCharactersInSet :
+                (field_expression NSCharacterSet . whitespaceAndNewlineCharacterSet))))
+          (declaration
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_4 =
+              (binary_expression
+                (field_expression
+                  (message_expression PLACEHOLDER_3 rangeOfCharacterFromSet :
+                    (field_expression NSCharacterSet . letterCharacterSet)) . location) != NSNotFound)))
+          (declaration
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_5 =
+              (binary_expression
+                (field_expression
+                  (message_expression PLACEHOLDER_3 rangeOfCharacterFromSet :
+                    (field_expression NSCharacterSet . lowercaseLetterCharacterSet)) . location) != NSNotFound)))
+          (if_statement
+            (binary_expression PLACEHOLDER_4 &&
+              (unary_expression ! PLACEHOLDER_5))
+            (compound_statement
+              (return_statement
+                (at_expression "Whoa, chill out!"))))
+          (if_statement
+            (message_expression PLACEHOLDER_3 hasSuffix :
+              (at_expression "?"))
+            (compound_statement
+              (return_statement
+                (at_expression "Sure."))))
+          (if_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_3 . length) == 0)
+            (compound_statement
+              (return_statement
+                (at_expression "Fine. Be that way!"))))
+          (return_statement
+            (at_expression "Whatever."))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

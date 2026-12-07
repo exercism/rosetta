@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Anagram.m
+line: 26
+change: Changes the operator `==` to `!=` on line 26 of Anagram.m.

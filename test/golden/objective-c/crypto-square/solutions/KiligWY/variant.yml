@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: CryptoSquare.m
+line: 64
+change: Changes the operator `*` to `/` on line 64 of CryptoSquare.m.

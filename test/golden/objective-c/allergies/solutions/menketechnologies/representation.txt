@@ -1,0 +1,27 @@
+basic
+#import "\"Allergies.h\""
+@implementation Allergies
+- ( instancetype ) initWithScore :( Allergen ) score {
+_score = score ;
+return self ;
+}
+- ( BOOL ) hasAllergy :( Allergen ) allergen {
+return _score & allergen ;
+}
+@end
+#import <Foundation/Foundation.h>
+typedef NS_OPTIONS ( NSInteger , Allergen ) {
+AllergenEggs = 1 ,
+AllergenPeanuts = 2 ,
+AllergenShellfish = 4 ,
+AllergenStrawberries = 8 ,
+AllergenTomatoes = 16 ,
+AllergenChocolate = 32 ,
+AllergenPollen = 64 ,
+AllergenCats = 128
+};
+@interface Allergies : NSObject
+@property ( assign , nonatomic ) Allergen score ;
+- ( instancetype ) initWithScore :( Allergen ) score ;
+- ( BOOL ) hasAllergy :( Allergen ) allergen ;
+@end

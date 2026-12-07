@@ -1,0 +1,148 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration
+        (generic_specifier NSCountedSet <
+          (type_name NSString
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_3)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) =
+              (message_expression self PLACEHOLDER_5 : PLACEHOLDER_2)))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (generic_specifier NSArray <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (method_parameter
+          (method_type
+            (type_name
+              (generic_specifier NSArray <
+                (type_name NSString
+                  (abstract_pointer_declarator *)) >)
+              (abstract_pointer_declarator *))) PLACEHOLDER_7)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression NSMutableArray arrayWithCapacity :
+                (field_expression PLACEHOLDER_7 . count))))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_9) in PLACEHOLDER_7
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression
+                    (field_expression PLACEHOLDER_9 . length) ==
+                    (field_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_2)) . length)) &&
+                  (binary_expression
+                    (message_expression PLACEHOLDER_9 caseInsensitiveCompare :
+                      (field_expression self . (field_identifier PLACEHOLDER_2))) != NSOrderedSame))
+                (compound_statement
+                  (declaration NSCountedSet
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_10) =
+                      (message_expression self PLACEHOLDER_5 : PLACEHOLDER_9)))
+                  (if_statement
+                    (message_expression PLACEHOLDER_10 isEqual :
+                      (field_expression self . (field_identifier PLACEHOLDER_3)))
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_8 addObject : PLACEHOLDER_9))))))))
+          (return_statement PLACEHOLDER_8))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (generic_specifier NSCountedSet <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_11)
+        (compound_statement
+          (expression_statement
+            (assignment_expression PLACEHOLDER_11 =
+              (field_expression PLACEHOLDER_11 . lowercaseString)))
+          (declaration
+            (generic_specifier NSCountedSet <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_10) =
+              (message_expression NSCountedSet set)))
+          (expression_statement
+            (message_expression PLACEHOLDER_11 enumerateSubstringsInRange :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_11 . length))) options : NSStringEnumerationByComposedCharacterSequences usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSString
+                    (pointer_declarator * PLACEHOLDER_12))
+                  (parameter_declaration NSRange PLACEHOLDER_13)
+                  (parameter_declaration NSRange PLACEHOLDER_14)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_15)))
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_10 addObject : PLACEHOLDER_12))))))
+          (return_statement PLACEHOLDER_10)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2))
+    (method_declaration -
+      (method_type
+        (type_name
+          (generic_specifier NSArray <
+            (type_name NSString
+              (abstract_pointer_declarator *)) >)
+          (abstract_pointer_declarator *))) PLACEHOLDER_6
+      (method_parameter
+        (method_type
+          (type_name
+            (generic_specifier NSArray <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_7))))

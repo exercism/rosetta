@@ -1,0 +1,97 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (generic_specifier NSArray <
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name
+              (generic_specifier NSArray <
+                (type_name NSNumber
+                  (abstract_pointer_declarator *)) >)
+              (abstract_pointer_declarator *))) PLACEHOLDER_4) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_3 < 2) ||
+              (binary_expression PLACEHOLDER_5 < 2))
+            (expression_statement
+              (message_expression NSException raise :
+                (at_expression "badBase") format :
+                (at_expression "Bad base"))))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_6) in PLACEHOLDER_4
+            (if_statement
+              (binary_expression
+                (binary_expression
+                  (field_expression PLACEHOLDER_6 . intValue) < 0) ||
+                (binary_expression
+                  (field_expression PLACEHOLDER_6 . intValue) >= PLACEHOLDER_3))
+              (expression_statement
+                (message_expression NSException raise :
+                  (at_expression "badDigit") format :
+                  (at_expression "Bad input digit")))))
+          (declaration
+            (sized_type_specifier long)
+            (init_declarator PLACEHOLDER_7 = 0))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_6) in PLACEHOLDER_4
+            (expression_statement
+              (assignment_expression PLACEHOLDER_7 =
+                (binary_expression
+                  (binary_expression PLACEHOLDER_7 * PLACEHOLDER_3) +
+                  (field_expression PLACEHOLDER_6 . longValue)))))
+          (declaration
+            (generic_specifier NSMutableArray <
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression NSMutableArray array)))
+          (do_statement
+            (compound_statement
+              (declaration ldiv_t
+                (init_declarator PLACEHOLDER_9 =
+                  (call_expression ldiv
+                    (argument_list PLACEHOLDER_7 PLACEHOLDER_5))))
+              (expression_statement
+                (message_expression PLACEHOLDER_8 insertObject :
+                  (message_expression NSNumber numberWithLong :
+                    (field_expression PLACEHOLDER_9 . rem)) atIndex : 0))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 =
+                  (field_expression PLACEHOLDER_9 . quot))))
+            (binary_expression PLACEHOLDER_7 != 0))
+          (return_statement PLACEHOLDER_8)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name
+          (generic_specifier NSArray <
+            (type_name NSNumber
+              (abstract_pointer_declarator *)) >)
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name
+            (generic_specifier NSArray <
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_4) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5))))

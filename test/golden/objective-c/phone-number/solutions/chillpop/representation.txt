@@ -1,0 +1,108 @@
+(translation_unit
+  (declaration
+    (storage_class_specifier static) NSInteger
+    (type_qualifier const)
+    (init_declarator PLACEHOLDER_1 = 10))
+  (declaration
+    (storage_class_specifier static) NSInteger
+    (type_qualifier const)
+    (init_declarator PLACEHOLDER_2 = 11))
+  (class_interface PLACEHOLDER_3 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_4)))))
+  (class_implementation PLACEHOLDER_3
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_6 =
+                  (message_expression self PLACEHOLDER_7 : PLACEHOLDER_6)))
+              (if_statement
+                (binary_expression
+                  (binary_expression
+                    (field_expression PLACEHOLDER_6 . length) == PLACEHOLDER_2) &&
+                  (message_expression PLACEHOLDER_6 hasPrefix :
+                    (at_expression "1")))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 =
+                      (message_expression PLACEHOLDER_6 substringFromIndex : 1)))))
+              (if_statement
+                (binary_expression
+                  (field_expression PLACEHOLDER_6 . length) == PLACEHOLDER_1)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression _PLACEHOLDER_4 = PLACEHOLDER_6)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression _PLACEHOLDER_4 =
+                      (message_expression
+                        (at_expression "") stringByPaddingToLength : PLACEHOLDER_1 withString :
+                        (at_expression "0") startingAtIndex : 0)))))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression
+                (message_expression NSCharacterSet characterSetWithCharactersInString :
+                  (at_expression "0123456789")) invertedSet)))
+          (return_statement
+            (message_expression
+              (message_expression PLACEHOLDER_6 componentsSeparatedByCharactersInSet : PLACEHOLDER_8) componentsJoinedByString :
+              (at_expression ""))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_9
+        (compound_statement
+          (return_statement
+            (message_expression
+              (field_expression self . (field_identifier PLACEHOLDER_4)) substringToIndex : 3)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_11) =
+              (message_expression
+                (field_expression self . (field_identifier PLACEHOLDER_4)) mutableCopy)))
+          (expression_statement
+            (message_expression PLACEHOLDER_11 insertString :
+              (at_expression "(") atIndex : 0))
+          (expression_statement
+            (message_expression PLACEHOLDER_11 insertString :
+              (at_expression ") ") atIndex : 4))
+          (expression_statement
+            (message_expression PLACEHOLDER_11 insertString :
+              (at_expression "-") atIndex : 9))
+          (return_statement PLACEHOLDER_11))))))

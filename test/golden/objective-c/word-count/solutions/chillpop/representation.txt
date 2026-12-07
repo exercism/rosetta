@@ -1,0 +1,82 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 =
+                  (field_expression PLACEHOLDER_2 . lowercaseString)))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration NSMutableCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression
+                (message_expression NSCharacterSet whitespaceCharacterSet) mutableCopy)))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 formUnionWithCharacterSet :
+              (message_expression NSCharacterSet punctuationCharacterSet)))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 formUnionWithCharacterSet :
+              (message_expression NSCharacterSet symbolCharacterSet)))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) componentsSeparatedByCharactersInSet : PLACEHOLDER_5)))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_8) in PLACEHOLDER_6
+            (compound_statement
+              (if_statement
+                (unary_expression !
+                  (field_expression PLACEHOLDER_8 . length))
+                (compound_statement
+                  (continue_statement)))
+              (declaration NSNumber
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (subscript_expression PLACEHOLDER_7 PLACEHOLDER_8)))
+              (if_statement
+                (unary_expression ! PLACEHOLDER_4)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (at_expression 1))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (at_expression
+                        (binary_expression
+                          (message_expression PLACEHOLDER_4 integerValue) + 1))))))
+              (expression_statement
+                (assignment_expression
+                  (subscript_expression PLACEHOLDER_7 PLACEHOLDER_8) = PLACEHOLDER_4))))
+          (return_statement PLACEHOLDER_7))))))

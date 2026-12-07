@@ -1,0 +1,57 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSDictionaryStringNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSDictionaryNumberArrayString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration
+            (generic_specifier NSMutableDictionary <
+              (type_name NSString
+                (abstract_pointer_declarator *))
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_5) in
+            (message_expression PLACEHOLDER_3 allKeys)
+            (compound_statement
+              (declaration NSArrayString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression PLACEHOLDER_3 objectForKey : PLACEHOLDER_5)))
+              (for_statement NSString
+                (pointer_declarator * PLACEHOLDER_7) in PLACEHOLDER_6
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_8) =
+                      (message_expression PLACEHOLDER_7 lowercaseString)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 setValue : PLACEHOLDER_5 forKey : PLACEHOLDER_8))))))
+          (return_statement PLACEHOLDER_4))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_9
+        (method_parameter
+          (method_type
+            (type_name NSDictionary
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (return_statement
+            (cast_expression
+              (type_descriptor NSDictionaryStringNumber
+                (abstract_pointer_declarator *))
+              (message_expression PLACEHOLDER_1 PLACEHOLDER_2 :
+                (cast_expression
+                  (type_descriptor NSDictionaryNumberArrayString
+                    (abstract_pointer_declarator *)) PLACEHOLDER_3)))))))))

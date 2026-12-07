@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "robtimp"
+  ],
+  "contributors": [
+    "masters3d"
+  ],
+  "files": {
+    "solution": [
+      "Isogram.m",
+      "Isogram.h"
+    ],
+    "test": [
+      "IsogramTest.m"
+    ],
+    "example": [
+      ".meta/IsogramExample.m"
+    ]
+  },
+  "blurb": "Determine whether a phrase is an isogram, a word with no repeated letters.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Isogram"
+}

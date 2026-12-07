@@ -1,0 +1,112 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3
+        (compound_statement
+          (declaration
+            (generic_specifier NSArray <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (array_literal
+                (at_expression "A")
+                (at_expression "B")
+                (at_expression "C")
+                (at_expression "D")
+                (at_expression "E")
+                (at_expression "F")
+                (at_expression "G")
+                (at_expression "H")
+                (at_expression "I")
+                (at_expression "J")
+                (at_expression "K")
+                (at_expression "L")
+                (at_expression "M")
+                (at_expression "N")
+                (at_expression "O")
+                (at_expression "P")
+                (at_expression "Q")
+                (at_expression "R")
+                (at_expression "S")
+                (at_expression "T")
+                (at_expression "U")
+                (at_expression "V")
+                (at_expression "W")
+                (at_expression "X")
+                (at_expression "Y")
+                (at_expression "Z"))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (subscript_expression PLACEHOLDER_4
+                (binary_expression
+                  (call_expression arc4random
+                    (argument_list)) % 26))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (subscript_expression PLACEHOLDER_4
+                (binary_expression
+                  (call_expression arc4random
+                    (argument_list)) % 26))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression NSString stringWithFormat :
+                (at_expression "%d")
+                (call_expression arc4random_uniform
+                  (argument_list 10)))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression NSString stringWithFormat :
+                (at_expression "%d")
+                (call_expression arc4random_uniform
+                  (argument_list 10)))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (message_expression NSString stringWithFormat :
+                (at_expression "%d")
+                (call_expression arc4random_uniform
+                  (argument_list 10)))))
+          (return_statement
+            (message_expression NSString stringWithFormat :
+              (at_expression "%@%@%@%@%@") PLACEHOLDER_5 PLACEHOLDER_6 PLACEHOLDER_7 PLACEHOLDER_8 PLACEHOLDER_9)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_10
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression PLACEHOLDER_1 PLACEHOLDER_3)))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_11
+        (compound_statement
+          (return_statement
+            (field_expression self . (field_identifier PLACEHOLDER_2))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_12
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression PLACEHOLDER_1 PLACEHOLDER_3))))))))

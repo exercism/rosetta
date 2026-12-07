@@ -1,0 +1,144 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super PLACEHOLDER_3)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 =
+                  (message_expression
+                    (message_expression self class) PLACEHOLDER_4)))
+              (expression_statement
+                (message_expression
+                  (message_expression self class) PLACEHOLDER_5 : _PLACEHOLDER_2))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSMutableSet
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (compound_statement
+          (declaration
+            (storage_class_specifier static) NSMutableSet
+            (pointer_declarator * PLACEHOLDER_6))
+          (if_statement
+            (unary_expression ! PLACEHOLDER_6)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_6 =
+                  (message_expression NSMutableSet set)))))
+          (return_statement PLACEHOLDER_6))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (return_statement
+            (unary_expression !
+              (message_expression
+                (message_expression self PLACEHOLDER_6) containsObject : PLACEHOLDER_2))))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name void)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (message_expression
+              (message_expression self PLACEHOLDER_6) addObject : PLACEHOLDER_2)))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration unichar
+            (init_declarator
+              (function_declarator
+                (parenthesized_declarator
+                  (block_pointer_declarator PLACEHOLDER_8))
+                (parameter_list)) =
+              (block_literal
+                (type_name unichar)
+                (compound_statement
+                  (declaration unichar
+                    (init_declarator PLACEHOLDER_9 =
+                      (char_literal ' a ')))
+                  (if_statement
+                    (binary_expression
+                      (binary_expression
+                        (call_expression arc4random_uniform
+                          (argument_list 2)) % 2) == 0)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_9 =
+                          (char_literal ' A ')))))
+                  (return_statement
+                    (binary_expression PLACEHOLDER_9 +
+                      (call_expression arc4random_uniform
+                        (argument_list 26))))))))
+          (declaration NSInteger
+            (init_declarator
+              (function_declarator
+                (parenthesized_declarator
+                  (block_pointer_declarator PLACEHOLDER_10))
+                (parameter_list)) =
+              (block_literal
+                (type_name NSInteger)
+                (compound_statement
+                  (return_statement
+                    (call_expression arc4random_uniform
+                      (argument_list 10)))))))
+          (declaration NSString
+            (pointer_declarator * PLACEHOLDER_2))
+          (do_statement
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_2 =
+                  (message_expression NSString stringWithFormat :
+                    (at_expression "%c%c%ld%ld%ld")
+                    (call_expression PLACEHOLDER_8
+                      (argument_list))
+                    (call_expression PLACEHOLDER_8
+                      (argument_list))
+                    (call_expression PLACEHOLDER_10
+                      (argument_list))
+                    (call_expression PLACEHOLDER_10
+                      (argument_list))
+                    (call_expression PLACEHOLDER_10
+                      (argument_list))))))
+            (unary_expression !
+              (message_expression self PLACEHOLDER_7 : PLACEHOLDER_2)))
+          (return_statement PLACEHOLDER_2))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_11
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression
+                (message_expression self class) PLACEHOLDER_4))))))))

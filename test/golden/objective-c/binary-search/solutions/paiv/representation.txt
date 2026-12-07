@@ -1,0 +1,116 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration NSArray
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_5 = 1))
+            (binary_expression PLACEHOLDER_5 <
+              (field_expression PLACEHOLDER_4 . count)) ;
+            (update_expression ++ PLACEHOLDER_5)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (message_expression
+                    (subscript_expression PLACEHOLDER_4 PLACEHOLDER_5) integerValue) <
+                  (message_expression
+                    (subscript_expression PLACEHOLDER_4
+                      (binary_expression PLACEHOLDER_5 - 1)) integerValue))
+                (compound_statement
+                  (return_statement nil)))))
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_6
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_7)
+        (compound_statement
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_8 = 0)
+              (init_declarator PLACEHOLDER_9 =
+                (field_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) . count)))
+            (binary_expression PLACEHOLDER_8 < PLACEHOLDER_9) ;
+            (compound_statement
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_8 +
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_9 - PLACEHOLDER_8) / 2))))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_10 =
+                  (message_expression
+                    (subscript_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_5) integerValue)))
+              (if_statement
+                (binary_expression PLACEHOLDER_10 == PLACEHOLDER_7)
+                (compound_statement
+                  (return_statement PLACEHOLDER_5)))
+              (if_statement
+                (binary_expression PLACEHOLDER_10 < PLACEHOLDER_7)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_8 =
+                      (binary_expression PLACEHOLDER_5 + 1))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_9 = PLACEHOLDER_5))))))
+          (return_statement NSNotFound))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_11
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (field_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) . count) / 2))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_4))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration NSArray
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))
+    (method_declaration -
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_6
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_7))
+    (method_declaration -
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_11)))

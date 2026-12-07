@@ -1,0 +1,113 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1 : NSObject
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (message_expression self PLACEHOLDER_4 : PLACEHOLDER_3)
+            (compound_statement
+              (return_statement
+                (at_expression "Whoa, chill out!")))
+            (if_statement
+              (message_expression self PLACEHOLDER_5 : PLACEHOLDER_3)
+              (compound_statement
+                (return_statement
+                  (at_expression "Sure.")))
+              (if_statement
+                (message_expression self PLACEHOLDER_6 : PLACEHOLDER_3)
+                (compound_statement
+                  (return_statement
+                    (at_expression "Fine. Be that way!")))
+                (compound_statement
+                  (return_statement
+                    (at_expression "Whatever.")))))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name bool)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration bool
+            (init_declarator PLACEHOLDER_7 =
+              (binary_expression
+                (field_expression
+                  (message_expression PLACEHOLDER_3 rangeOfCharacterFromSet :
+                    (message_expression NSCharacterSet lowercaseLetterCharacterSet)) . location) == NSNotFound)))
+          (declaration bool
+            (init_declarator PLACEHOLDER_8 =
+              (binary_expression
+                (field_expression
+                  (message_expression PLACEHOLDER_3 rangeOfCharacterFromSet :
+                    (message_expression NSCharacterSet letterCharacterSet)) . location) != NSNotFound)))
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (field_expression PLACEHOLDER_3 . length) > 0) && PLACEHOLDER_7) && PLACEHOLDER_8)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name bool)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (return_statement
+            (message_expression PLACEHOLDER_3 hasSuffix :
+              (at_expression "?"))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name bool)) PLACEHOLDER_6
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (field_expression
+                (message_expression PLACEHOLDER_3 stringByTrimmingCharactersInSet :
+                  (message_expression NSCharacterSet whitespaceCharacterSet)) . length) == 0))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (instance_variables)
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name bool)) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name bool)) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name bool)) PLACEHOLDER_6
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

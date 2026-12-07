@@ -1,0 +1,107 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration
+            (storage_class_specifier static)
+            (type_qualifier const) int
+            (init_declarator
+              (array_declarator PLACEHOLDER_4) =
+              (initializer_list 1 3 3 2 1 4 2 4 1 8 5 1 3 1 1 3 10 1 1 1 1 4 4 8 4 10)))
+          (if_statement
+            (unary_expression ! PLACEHOLDER_3)
+            (compound_statement
+              (return_statement 0)))
+          (expression_statement
+            (assignment_expression PLACEHOLDER_3 =
+              (field_expression PLACEHOLDER_3 . lowercaseString)))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "[a-z]") options : 0 error : nil)))
+          (declaration
+            (type_qualifier __block) int
+            (init_declarator PLACEHOLDER_2 = 0))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 enumerateMatchesInString : PLACEHOLDER_3 options : 0 range :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_6))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_7)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_8)))
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_9) =
+                      (message_expression PLACEHOLDER_3 substringWithRange :
+                        (field_expression PLACEHOLDER_6 . range))))
+                  (declaration unichar
+                    (init_declarator PLACEHOLDER_10 =
+                      (message_expression PLACEHOLDER_9 characterAtIndex : 0)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_2 +=
+                      (subscript_expression PLACEHOLDER_4
+                        (binary_expression PLACEHOLDER_10 -
+                          (char_literal ' a ')))))))))
+          (return_statement PLACEHOLDER_2))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression
+                (field_expression self . class) PLACEHOLDER_2 : PLACEHOLDER_3)))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_11
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2)))))

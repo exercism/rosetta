@@ -1,0 +1,75 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration
+            (storage_class_specifier static) NSString
+            (init_declarator
+              (pointer_declarator *
+                (array_declarator PLACEHOLDER_5)) =
+              (initializer_list
+                (at_expression "No more bottles of beer on the wall, no more bottles of beer.\nGo to the store and buy some more, 99 bottles of beer on the wall.")
+                (at_expression "1 bottle of beer on the wall, 1 bottle of beer.\nTake one down and pass it around, no more bottles of beer on the wall.")
+                (at_expression "2 bottles of beer on the wall, 2 bottles of beer.\nTake one down and pass it around, 1 bottle of beer on the wall.")
+                (at_expression "%1$ld bottles of beer on the wall, %1$ld bottles of beer.\nTake one down and pass it around, %2$ld bottles of beer on the wall."))))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_7 =
+                (field_expression self . (field_identifier PLACEHOLDER_2))))
+            (binary_expression PLACEHOLDER_7 >= 0) ;
+            (update_expression -- PLACEHOLDER_7)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression NSString stringWithFormat :
+                    (subscript_expression PLACEHOLDER_5
+                      (call_expression MIN
+                        (argument_list 3 PLACEHOLDER_7))) PLACEHOLDER_7
+                    (binary_expression PLACEHOLDER_7 - 1))))
+              (expression_statement
+                (message_expression PLACEHOLDER_6 addObject : PLACEHOLDER_8))))
+          (return_statement
+            (message_expression PLACEHOLDER_6 componentsJoinedByString :
+              (at_expression "\n\n")))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2))
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_4)))

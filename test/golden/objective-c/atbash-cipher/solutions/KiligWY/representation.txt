@@ -1,0 +1,91 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3)))
+  (declaration
+    (storage_class_specifier static) NSString
+    (init_declarator
+      (pointer_declarator *
+        (type_qualifier const) PLACEHOLDER_4) =
+      (at_expression "abcdefghijklmnopqrstuvwxyz")))
+  (declaration
+    (storage_class_specifier static) NSString
+    (init_declarator
+      (pointer_declarator *
+        (type_qualifier const) PLACEHOLDER_5) =
+      (at_expression "zyxwvutsrqponmlkjihgfedcba")))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (at_expression "")))
+          (expression_statement
+            (assignment_expression PLACEHOLDER_3 =
+              (message_expression PLACEHOLDER_3 stringByReplacingOccurrencesOfString :
+                (at_expression "\\W") withString :
+                (at_expression "") options : NSRegularExpressionSearch range :
+                (call_expression NSMakeRange
+                  (argument_list 0
+                    (field_expression PLACEHOLDER_3 . length))))))
+          (expression_statement
+            (assignment_expression PLACEHOLDER_3 =
+              (message_expression PLACEHOLDER_3 lowercaseString)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression PLACEHOLDER_3 . length)) ;
+            (update_expression ++ PLACEHOLDER_7)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression PLACEHOLDER_3 substringWithRange :
+                    (call_expression NSMakeRange
+                      (argument_list PLACEHOLDER_7 1)))))
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_9 =
+                  (field_expression
+                    (message_expression PLACEHOLDER_4 rangeOfString : PLACEHOLDER_8) . location)))
+              (if_statement
+                (binary_expression PLACEHOLDER_9 != NSNotFound)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 =
+                      (message_expression PLACEHOLDER_6 stringByAppendingFormat :
+                        (at_expression "%c")
+                        (message_expression PLACEHOLDER_5 characterAtIndex : PLACEHOLDER_9)))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 =
+                      (message_expression PLACEHOLDER_6 stringByAppendingString : PLACEHOLDER_8)))))
+              (if_statement
+                (binary_expression
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_7 + 1) % 5) == 0) &&
+                  (binary_expression PLACEHOLDER_7 !=
+                    (binary_expression
+                      (field_expression PLACEHOLDER_3 . length) - 1)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 =
+                      (message_expression PLACEHOLDER_6 stringByAppendingString :
+                        (at_expression " "))))))))
+          (return_statement PLACEHOLDER_6))))))

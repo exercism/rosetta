@@ -1,0 +1,49 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSMutableArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name
+              (sized_type_specifier long))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression
+                (message_expression NSMutableArray alloc) init)))
+          (declaration
+            (sized_type_specifier long)
+            (init_declarator PLACEHOLDER_5 = PLACEHOLDER_3))
+          (for_statement
+            (declaration
+              (sized_type_specifier long)
+              (init_declarator PLACEHOLDER_6 = 2))
+            (binary_expression PLACEHOLDER_6 <=
+              (call_expression sqrt
+                (argument_list PLACEHOLDER_5))) ;
+            (update_expression PLACEHOLDER_6 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 % PLACEHOLDER_6) == 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 addObject :
+                      (message_expression NSNumber numberWithLong : PLACEHOLDER_6)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (binary_expression PLACEHOLDER_5 / PLACEHOLDER_6)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 =
+                      (binary_expression PLACEHOLDER_6 - 1)))))))
+          (if_statement
+            (binary_expression PLACEHOLDER_5 > 1)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_4 addObject :
+                  (message_expression NSNumber numberWithLong : PLACEHOLDER_5)))))
+          (return_statement PLACEHOLDER_4))))))

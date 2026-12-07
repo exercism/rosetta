@@ -1,0 +1,119 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super PLACEHOLDER_2))
+            (compound_statement
+              (expression_statement
+                (message_expression self setName :
+                  (message_expression self PLACEHOLDER_3)))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_4
+        (compound_statement
+          (expression_statement
+            (message_expression self setName :
+              (message_expression self PLACEHOLDER_3))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3
+        (compound_statement
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (at_expression "")))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (array_literal
+                (at_expression "A")
+                (at_expression "B")
+                (at_expression "C")
+                (at_expression "D")
+                (at_expression "E")
+                (at_expression "F")
+                (at_expression "G")
+                (at_expression "H")
+                (at_expression "I")
+                (at_expression "J")
+                (at_expression "K")
+                (at_expression "L")
+                (at_expression "M")
+                (at_expression "N")
+                (at_expression "O")
+                (at_expression "P")
+                (at_expression "Q")
+                (at_expression "R")
+                (at_expression "S")
+                (at_expression "T")
+                (at_expression "U")
+                (at_expression "V")
+                (at_expression "W")
+                (at_expression "X")
+                (at_expression "Y")
+                (at_expression "Z"))))
+          (declaration int
+            (init_declarator PLACEHOLDER_7 = 0))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 < 5) ;
+            (update_expression PLACEHOLDER_8 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression PLACEHOLDER_8 < 2)
+                (compound_statement
+                  (declaration int
+                    (init_declarator PLACEHOLDER_9 =
+                      (cast_expression
+                        (type_descriptor int)
+                        (message_expression PLACEHOLDER_6 count))))
+                  (declaration int
+                    (init_declarator PLACEHOLDER_10 =
+                      (binary_expression PLACEHOLDER_7 +
+                        (binary_expression
+                          (call_expression arc4random
+                            (argument_list)) %
+                          (binary_expression PLACEHOLDER_9 - PLACEHOLDER_7)))))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (message_expression PLACEHOLDER_5 stringByAppendingString :
+                        (message_expression PLACEHOLDER_6 objectAtIndex : PLACEHOLDER_10)))))
+                (compound_statement
+                  (declaration int
+                    (init_declarator PLACEHOLDER_9 = 9))
+                  (declaration int
+                    (init_declarator PLACEHOLDER_10 =
+                      (binary_expression PLACEHOLDER_7 +
+                        (binary_expression
+                          (call_expression arc4random
+                            (argument_list)) %
+                          (binary_expression PLACEHOLDER_9 - PLACEHOLDER_7)))))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (message_expression PLACEHOLDER_5 stringByAppendingString :
+                        (message_expression NSString stringWithFormat :
+                          (at_expression "%i") PLACEHOLDER_10))))))))
+          (return_statement PLACEHOLDER_5)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_5))))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_2)
+    (method_declaration -
+      (method_type
+        (type_name void)) PLACEHOLDER_4)))

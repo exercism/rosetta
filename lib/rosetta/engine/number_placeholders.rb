@@ -26,8 +26,12 @@ module Rosetta::Engine
     end
 
     private
+    # A leaf keeps the prefix it was written with, so a name with an
+    # optional prefix keeps it apart from the same name without one.
+    # _year and year  ->  _PLACEHOLDER_1 and PLACEHOLDER_1
     def written(leaf, placeholder)
-      text = "#{representation.names[leaf.type]}#{placeholder}"
+      prefix = representation.names[leaf.type]
+      text = "#{prefix if leaf.text.start_with?(prefix)}#{placeholder}"
       leaf.type == representation.names.keys.first ? text : "(#{leaf.type} #{text})"
     end
   end

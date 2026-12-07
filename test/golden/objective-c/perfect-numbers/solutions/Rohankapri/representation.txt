@@ -1,0 +1,54 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (message_expression self setNumber :
+                  (message_expression NSNumber numberWithInt : PLACEHOLDER_3)))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NumberClassification)) PLACEHOLDER_4
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_5 = 0))
+          (declaration int
+            (init_declarator PLACEHOLDER_3 =
+              (message_expression
+                (field_expression self . (field_identifier PLACEHOLDER_3)) intValue)))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_6 = 1))
+            (binary_expression PLACEHOLDER_6 <=
+              (binary_expression PLACEHOLDER_3 / 2)) ;
+            (update_expression PLACEHOLDER_6 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % PLACEHOLDER_6) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 += PLACEHOLDER_6))))))
+          (if_statement
+            (binary_expression PLACEHOLDER_5 == PLACEHOLDER_3)
+            (compound_statement
+              (return_statement NumberClassificationPerfect))
+            (if_statement
+              (binary_expression PLACEHOLDER_5 > PLACEHOLDER_3)
+              (compound_statement
+                (return_statement NumberClassificationAbundant))
+              (compound_statement
+                (return_statement NumberClassificationDeficient))))
+          (return_statement PLACEHOLDER_5))))))

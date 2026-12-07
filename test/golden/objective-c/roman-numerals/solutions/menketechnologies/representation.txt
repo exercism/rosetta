@@ -1,0 +1,84 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3)))
+  (struct_specifier (type_identifier PLACEHOLDER_4)
+    (field_declaration_list
+      (field_declaration NSInteger (field_identifier PLACEHOLDER_5))
+      (field_declaration NSString
+        (pointer_declarator * (field_identifier PLACEHOLDER_6)))))
+  (declaration
+    (storage_class_specifier static)
+    (struct_specifier (type_identifier PLACEHOLDER_4))
+    (init_declarator
+      (array_declarator PLACEHOLDER_7) =
+      (initializer_list
+        (initializer_list 1000
+          (at_expression "M"))
+        (initializer_list 900
+          (at_expression "CM"))
+        (initializer_list 500
+          (at_expression "D"))
+        (initializer_list 400
+          (at_expression "CD"))
+        (initializer_list 100
+          (at_expression "C"))
+        (initializer_list 90
+          (at_expression "XC"))
+        (initializer_list 50
+          (at_expression "L"))
+        (initializer_list 40
+          (at_expression "XL"))
+        (initializer_list 10
+          (at_expression "X"))
+        (initializer_list 9
+          (at_expression "IX"))
+        (initializer_list 5
+          (at_expression "V"))
+        (initializer_list 4
+          (at_expression "IV"))
+        (initializer_list 1
+          (at_expression "I")))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression NSMutableString string)))
+          (for_statement
+            (declaration
+              (struct_specifier (type_identifier PLACEHOLDER_4))
+              (init_declarator
+                (pointer_declarator * PLACEHOLDER_9) = PLACEHOLDER_7))
+            (field_expression PLACEHOLDER_9 -> (field_identifier PLACEHOLDER_5)) ;
+            (update_expression ++ PLACEHOLDER_9)
+            (compound_statement
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_10 =
+                  (binary_expression PLACEHOLDER_3 /
+                    (field_expression PLACEHOLDER_9 -> (field_identifier PLACEHOLDER_5)))))
+              (expression_statement
+                (message_expression PLACEHOLDER_8 appendString :
+                  (message_expression
+                    (at_expression "") stringByPaddingToLength :
+                    (binary_expression PLACEHOLDER_10 *
+                      (message_expression
+                        (field_expression PLACEHOLDER_9 -> (field_identifier PLACEHOLDER_6)) length)) withString :
+                    (field_expression PLACEHOLDER_9 -> (field_identifier PLACEHOLDER_6)) startingAtIndex : 0)))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %=
+                  (field_expression PLACEHOLDER_9 -> (field_identifier PLACEHOLDER_5))))))
+          (return_statement PLACEHOLDER_8))))))
