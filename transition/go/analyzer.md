@@ -66,10 +66,7 @@ The following comments now fire on fewer solutions:
 - `go.hamming.invert_if_for_happy_path_on_left` now only looks at the first branch of an `if` with an `==` condition. The original analyzer also looked in the `else` branch, so a loop inside `else` after `if a == b { return 0, nil }` used to get the comment.
 - `go.hamming.rune_index_used_with_bytes` now needs a `range` loop's index to pick a value of a different kind, such as `rb[i]` with `rb := []rune(b)` in `for i, r := range a`. The original analyzer fired on any comparison of runes, bytes or strings in a loop over a string. For example, `if aIndex == bIndex && aValue != bValue` inside two loops over the strands used to get the comment, and now doesn't.
 - `go.hamming.comparing_bytes_disguised_as_runes` now needs each converted value to be a byte. The original analyzer fired on any `rune(x[i])`, so `rune(ra[i]) != rune(rb[i])` with `ra := []rune(a)` used to get the comment, and now doesn't.
-
-### Regressions
-
-`go.hamming.declare_variable_when_needed_not_start_of_function` is no longer given. It needed to know where each variable is declared and used, which is more than a short check.
+- `go.hamming.declare_variable_when_needed_not_start_of_function` now needs a variable declared with `:=` or `var` in `Distance`, and another `return` between that declaration and the `return` that gives the variable. The original analyzer also fired for a named result or a parameter, and when the `return` sat in a block that didn't hold the `:=`. For example, `func Distance(a, b string) (count int, err error)` with an early `return` for strands of different lengths used to get the comment for `count`, and now doesn't.
 
 ## Raindrops
 
