@@ -110,18 +110,18 @@ The other 363 have `mutation: none`. For 321 the code has nothing to change (Tcl
 
 ### The near-miss merges today
 
-The variants find 25 near-miss merges. 23 are accepted, and 2 are still `undecided`: an Elixir and a Rust variant that swap a library call (`filter` and `map`).
+The variants find 26 near-miss merges. 24 are accepted, and 2 are still `undecided`: an Elixir and a Rust variant that swap a library call (`filter` and `map`).
 
 - 3 are in Common Lisp. The Common Lisp class keeps only the variable of a `loop` clause such as `for x from 1 to n`, so `(loop for i from 1 to n ...)` and `(loop for i from 2 to n ...)` get the same representation (in `binary`, `rail-fence-cipher` and `sieve`). Every solution that Rosetta sees passes its tests, so a loop bound that the representation leaves out can't matter to a mentor.
 - 19 change only an import, which Rosetta drops: a path in Ballerina (10), Odin (3) and Ruby (2), a name in a Haskell (1) or PureScript (2) import list, and a name in a Perl `qw` list (1). Each of these variants would no longer compile or pass its tests, so no real solution can look like it.
-- 1 in ABAP changes only a comment.
+- 1 in ABAP and 1 in Vim script change only a comment.
 
 ## The differences today
 
 The data holds 21,381 solutions in 85 tracks: 4,199 production groups of two or three solutions, and 8,815 singles.
 Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68).
-Compared with production, Rosetta today makes 198 splits and 251 merges, and 25 singles get the same representation as their variant.
-250 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
+Compared with production, Rosetta today makes 198 splits and 251 merges, and 26 singles get the same representation as their variant.
+250 of the merges, 24 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
 
 ### The 26 tracks that use Basic
 
@@ -148,10 +148,10 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-48 solutions get Basic's representation this way: 18 in Objective-C, 14 in AWK, 5 in Vim script, 2 each in ABAP, Batch and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin and Tcl.
+34 solutions get Basic's representation this way: 18 in Objective-C, 4 in AWK, 2 each in ABAP, Batch and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin, Tcl and Vim script.
 Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
-10 of the AWK ones are the basics exercise's `basics.sh`, a shell script that runs awk, and the Vim script ones use Vim9 script, which the Vim script language refuses.
-6 of the 48 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+The AWK ones put a rule on the same line as the `}` before it, or an assignment on the right of `&&`, which the grammar rejects. The Vim script one uses a Vim9 class, which the grammar doesn't parse.
+6 of the 34 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
 The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own outside any block, which cmd.exe ignores and the grammar doesn't parse.
 
 ### Per track
@@ -238,7 +238,7 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | uiua | Uiua | 217 | 39 | 100 | 76 | 91 | 1 | 4 | 0 | 0 |
 | unison | Unison | 115 | 5 | 100 | 43 | 97 | 0 | 0 | 0 | 2 |
 | vbnet | VBNet | 174 | 25 | 100 | 76 | 94 | 0 | 3 | 0 | 0 |
-| vimscript | Vimscript | 124 | 8 | 100 | 68 | 96 | 0 | 1 | 0 | 0 |
+| vimscript | Vimscript | 124 | 8 | 100 | 68 | 96 | 0 | 1 | 0 | 1 |
 | vlang | Vlang | 193 | 31 | 100 | 83 | 98 | 0 | 4 | 0 | 0 |
 | wasm | Wasm | 289 | 63 | 100 | 59 | 100 | 0 | 2 | 0 | 0 |
 | wren | Wren | 217 | 39 | 100 | 82 | 99 | 0 | 8 | 0 | 0 |

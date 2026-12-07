@@ -22,3 +22,10 @@
   status: accepted
   why: "The code only differs in whitespace and brackets that only group, and both solutions pass the tests."
   note: "The code first differs at `return a:year%4 == 0 && a:year%100 != 0|| a:year%400 == 0` and `return (a:year % 4 == 0 && a:year % 100 != 0) || a:year % 400 == 0`. `&&` binds tighter than `||`, so the brackets only group."
+- exercise: all-your-base
+  kind: near_miss_merge
+  solutions:
+    - [kruschk]
+  status: accepted
+  why: "The variant only changes a comment, which Rosetta drops."
+  note: "The variant gets the same representation. Changes the number `0` to `1` on line 10 of all_your_base.vim, inside the Vim9 comment `#   :echo Rebase([1, 0, 1], 2, 10)`."

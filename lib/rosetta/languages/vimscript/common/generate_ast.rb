@@ -10,9 +10,9 @@ module Rosetta::Languages::Vimscript::Common
     # already show them. Vim reads an abbreviated command, such as `fun` or
     # `endf`, as the full command, and the grammar gives it the full name.
     # fun! F() ... endf  ->  (function_definition (bang) (function_declaration F (parameters)) (body))
-    strip_tokens "let", "const", "unlet", "if", "elseif", "else", "endif", "for", "in", "endfor", "while",
-                 "endwhile", "function", "endfunction", "return", "call", "eval", "execute", "throw", "try",
-                 "catch", "finally", "endtry", "break", "continue", "echo", "scriptencoding"
+    strip_tokens "let", "const", "var", "unlet", "if", "elseif", "else", "endif", "for", "in", "endfor", "while",
+                 "endwhile", "function", "endfunction", "enddef", "return", "call", "eval", "execute", "throw",
+                 "try", "catch", "finally", "endtry", "break", "continue", "echo", "scriptencoding"
 
     # Strip the brackets, commas and other punctuation, because they are
     # layout. Keep the `;` in `[a; rest]`, because it collects the rest of
@@ -22,12 +22,21 @@ module Rosetta::Languages::Vimscript::Common
     strip_tokens "(", ")"
     strip_tokens "[", "]", ",", only_in: [:list, :list_assignment, :index_expression, :slice_expression]
     strip_tokens "{", "}", ",", only_in: [:dictionnary, :lambda_expression]
+    strip_tokens "=>", only_in: :lambda_expression
     strip_tokens ",", only_in: [:parameters, :call_expression]
     strip_tokens ":", only_in: [:dictionnary_entry, :slice_expression, :ternary_expression]
     strip_tokens "?", only_in: :ternary_expression
     strip_tokens "->", only_in: [:method_expression, :lambda_expression]
     strip_tokens ".", only_in: :field_expression
-    strip_tokens "=", only_in: [:let_statement, :const_statement, :default_parameter]
+    strip_tokens "=", only_in: [:let_statement, :const_statement, :var_statement, :assignment_statement,
+                                :default_parameter]
+
+    # Strip the marks around Vim9 script's types, because the `type` nodes
+    # already show them.
+    # def F(xs: list<string>)  ->  (function_declaration F (parameters (typed_parameter xs (type list (type string)))))
+    strip_tokens ":", only_in: [:typed_parameter, :var_statement, :const_statement, :function_declaration,
+                                :lambda_expression]
+    strip_tokens "<", ">", only_in: :type
     strip_tokens "!", only_in: :bang
     strip_tokens "&", only_in: :option
 
@@ -64,7 +73,8 @@ module Rosetta::Languages::Vimscript::Common
 
     def call
       tree.tap do
-        refuse_vim9_script!
+        write_vim9script_as_one_command!
+        mark_return_types!
         mark_brackets_that_only_group!
         write_signed_numbers_as_negations!
         write_spaced_dots_as_concatenation!
@@ -81,20 +91,24 @@ module Rosetta::Languages::Vimscript::Common
     end
 
     private
-    # Refuse a file in Vim9 script. Its declarations and types are words to
-    # this grammar, so the tree can't show what the code does, and the file
-    # gets Basic's representation instead.
-    # vim9script
-    # def g:Darts(x: any, y: any): number
-    def refuse_vim9_script!
-      raise Rosetta::CannotRepresent.new("parse_error", "The file uses Vim9 script") if vim9_script?
+    # Write the `vim9script` command as one leaf, because the grammar reads
+    # it as the command `vim` with the argument `9script`.
+    # vim9script  ->  (vim9script)
+    def write_vim9script_as_one_command!
+      transform(tree, "(unknown_builtin_statement) @command") do |match|
+        leaf(:vim9script, "vim9script") if text_of(match.node) == "vim9script"
+      end
     end
 
-    def vim9_script?
-      first = tree.named_children.first
-      return true if first && text_of(first) == "vim9script"
-
-      find_all(tree, "(unknown_command_name) @name").any? { |match| match.node.text == "def" }
+    # Give each return type a node type of its own, because a Vim9 lambda
+    # gives its parameters' types and its return type as children side by
+    # side.
+    # (x: number) => x  ->  (lambda_expression x (type number) x)
+    # (x): number => x  ->  (lambda_expression x (return_type number) x)
+    def mark_return_types!
+      each_node(tree) do |node, _|
+        node.type = "return_type" if node.type == "type" && node.field == "return_type"
+      end
     end
 
     ### Expressions ###
@@ -115,6 +129,9 @@ module Rosetta::Languages::Vimscript::Common
 
     def children_with_groups(node)
       children = node.children
+      arrow = lambda_arrow(node)
+      return [*children[..arrow], *grouped(children[(arrow + 1)..])] if arrow
+
       own = own_brackets(node)
       return grouped(children) unless own
 
@@ -128,6 +145,12 @@ module Rosetta::Languages::Vimscript::Common
 
       function = node.children.rindex { |child| child.field == "function" }
       (function + 1...node.children.size).find { |index| node.children[index].type == "(" }
+    end
+
+    # The brackets of a Vim9 lambda's parameters come before its `=>`, so
+    # only the code after the arrow can hold brackets that only group.
+    def lambda_arrow(node)
+      node.children.index { |child| !child.named? && child.type == "=>" } if node.type == "lambda_expression"
     end
 
     # Wraps each `(`, expression, `)` run of the children in a node.
@@ -383,6 +406,7 @@ module Rosetta::Languages::Vimscript::Common
       each_node(tree) do |node, _|
         case node.type
         when "let_statement", "const_statement" then mark_defined(node.named_children.first)
+        when "var_statement" then mark_defined(node[:name])
         when "for_loop" then mark_defined(node[:variable])
         when "function_declaration" then mark_defined(node[:name])
         when "lambda_expression" then lambda_parameters(node).each { |parameter| parameter.field = "name" }
@@ -399,9 +423,10 @@ module Rosetta::Languages::Vimscript::Common
       end
     end
 
-    # The parameters of a lambda come before its `->`.
+    # The parameters of a lambda come before its `->`, or its `=>` in Vim9
+    # script.
     def lambda_parameters(node)
-      arrow = node.children.index { |child| !child.named? && child.type == "->" }
+      arrow = node.children.index { |child| !child.named? && ["->", "=>"].include?(child.type) }
       node.children[0...arrow].select { |child| child.type == "identifier" }
     end
   end

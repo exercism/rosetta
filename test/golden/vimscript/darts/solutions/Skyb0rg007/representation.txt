@@ -1,14 +1,29 @@
-basic
-vim9script
-def g:Darts ( x : any , y : any ): number
-const r2 = x * x + y * y
-if r2 > 100
-return 0
-elseif r2 > 25
-return 1
-elseif r2 > 1
-return 5
-else
-return 10
-endif
-enddef
+(script_file vim9script
+  (function_definition def
+    (function_declaration PLACEHOLDER_1
+      (parameters
+        (typed_parameter PLACEHOLDER_2
+          (type any))
+        (typed_parameter PLACEHOLDER_3
+          (type any)))
+      (return_type number))
+    (body
+      (const_statement PLACEHOLDER_4
+        (binary_operation
+          (binary_operation PLACEHOLDER_2 * PLACEHOLDER_2) +
+          (binary_operation PLACEHOLDER_3 * PLACEHOLDER_3)))
+      (if_statement
+        (binary_operation PLACEHOLDER_4 > 100)
+        (body
+          (return_statement 0))
+        (elseif_statement
+          (binary_operation PLACEHOLDER_4 > 25)
+          (body
+            (return_statement 1)))
+        (elseif_statement
+          (binary_operation PLACEHOLDER_4 > 1)
+          (body
+            (return_statement 5)))
+        (else_statement
+          (body
+            (return_statement 10)))))))

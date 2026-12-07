@@ -6,7 +6,7 @@ None of them is made, because a change to Vimscript's own behaviour needs the ma
 
 ## Gaps in the grammar
 
-1. **Represent Vim9 script.** Five golden solutions are Vim9 script, and they get Basic's representation, because the grammar reads `def`, `var` and the types as plain words. Basic also keeps their `#` comments, because Rouge's Vimscript lexer only knows `"` comments. A grammar that parses Vim9 script would give them a tree, and `comment_text` could drop their comments in the meantime.
+1. **Parse Vim9 classes.** The grammar can't parse Vim9's `class` and `enum`, so a solution that uses them gets Basic's representation. One golden solution (high-scores) has a class, written in Vim 9.0's first class syntax, which today's Vim rejects.
 2. **Rename the names in commands the grammar doesn't know.** The grammar reads the arguments of commands such as `lockvar` as words, so `lockvar s:prototype` keeps the name `prototype` while the rest of the solution renames it. One golden solution (custom-set) uses `lockvar`.
 
 ## Syntactic sugar that Vim reads as the same

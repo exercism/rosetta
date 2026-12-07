@@ -83,8 +83,14 @@ class VimscriptGenerateASTTest < Minitest::Test
     refute_same "function! F(...)\n  return a:0\nendfunction\n", "function! F(...)\n  return a:000\nendfunction\n"
   end
 
-  def test_vim9_script_is_refused
-    assert_raises(Rosetta::CannotRepresent) { generate_ast("vim9script\ndef g:F(): number\n  return 1\nenddef\n") }
+  def test_vim9_brackets_that_only_group_are_dropped
+    assert_same "vim9script\nvar F = (x) => (x * 2)\n", "vim9script\nvar F = (x) => x * 2\n"
+    assert_same "vim9script\nvar n = (1 + 2)\n", "vim9script\nvar n = 1 + 2\n"
+  end
+
+  def test_vim9_types_stay
+    refute_same "vim9script\nvar n: number = 1\n", "vim9script\nvar n = 1\n"
+    refute_same "vim9script\nvar n: list<number> = []\n", "vim9script\nvar n: list<string> = []\n"
   end
 
   private
