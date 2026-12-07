@@ -29,6 +29,7 @@ module Rosetta::Languages::Go::Analysis
       check_for_error_values!
       check_for_error_without_return!
       check_for_inverted_if!
+      check_for_early_declarations!
       check_for_empty_string_check!
     end
 
@@ -114,6 +115,20 @@ module Rosetta::Languages::Go::Analysis
       actionable!("go.hamming.invert_if_for_happy_path_on_left") if inverted
     end
 
+    # Skip a solution that gets the comment about the inverted `if`,
+    # because following that comment moves the code around its returns.
+    #   count := 0
+    #   if len(a) != len(b) { return 0, errors.New("lengths differ") }
+    #   ...
+    #   return count, nil
+    def check_for_early_declarations!
+      return if comments.any? { |comment| comment[:comment] == "go.hamming.invert_if_for_happy_path_on_left" }
+
+      declared_too_early.each do |name|
+        actionable!("go.hamming.declare_variable_when_needed_not_start_of_function", returnVar: name)
+      end
+    end
+
     # if a == "" { return 0, nil }
     def check_for_empty_string_check!
       checks = nodes_of_type(body(distance), "if_statement").any? do |statement|
@@ -194,6 +209,47 @@ module Rosetta::Languages::Go::Analysis
       return false unless arguments&.one? && types.include?(node[:function]&.text)
 
       from.nil? || type_of(arguments.first, function) == from
+    end
+
+    # The names of the variables returned by Distance with another `return`
+    # between their first `:=` or `var` and that return. A parameter or a
+    # named result has no such declaration, so it never counts.
+    def declared_too_early
+      nodes = nodes_in_order(body(distance))
+      returns = nodes.each_index.select { |at| nodes[at].type == "return_statement" }
+      names = returns.flat_map do |at|
+        returned_names(nodes[at]).select do |name|
+          declared = nodes.index { |node| declared_names(node).include?(name) }
+          declared && returns.any? { |other| other > declared && other < at }
+        end
+      end
+      names.uniq
+    end
+
+    # Every node inside the node, in the order of the code. Leave out the
+    # nodes inside a function literal, because its returns belong to it.
+    def nodes_in_order(node)
+      return [] if node.nil? || node.type == "func_literal"
+
+      [node, *node.children.flat_map { |child| nodes_in_order(child) }]
+    end
+
+    # return count, nil  ->  "count"
+    def returned_names(statement) = identifiers(statement.named_children.first).map(&:text)
+
+    # count := 0    ->  "count"
+    # var a, b int  ->  "a" and "b"
+    def declared_names(node)
+      case node.type
+      when "short_var_declaration" then identifiers(node[:left]).map(&:text)
+      when "var_spec" then node.children.select { |child| child.field == "name" }.flat_map { |name| identifiers(name) }.map(&:text)
+      else []
+      end
+    end
+
+    def identifiers(node)
+      items = ["expression_list", "identifier_list"].include?(node&.type) ? node.named_children : [node].compact
+      items.select { |item| item.type == "identifier" }
     end
 
     def non_zero_number?(node)

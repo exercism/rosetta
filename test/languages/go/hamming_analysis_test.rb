@@ -119,6 +119,51 @@ class GoHammingAnalysisTest < Minitest::Test
     GO
   end
 
+  def test_a_variable_declared_before_an_earlier_return
+    comment = ["go.hamming.declare_variable_when_needed_not_start_of_function", { returnVar: "count" }]
+    assert_equal [comment], analyse(early("count := 0"))
+    assert_equal [comment], analyse(early("var count int"))
+    assert_equal ["actionable"], types(early("count := 0"))
+  end
+
+  def test_a_variable_declared_after_the_earlier_returns
+    assert_empty analyse(guarded('errors.New("strands differ")'))
+  end
+
+  def test_a_named_result_declared_before_an_earlier_return
+    assert_empty comments("hamming", <<~GO)
+      package hamming
+
+      func Distance(a, b string) (count int, err error) {
+      	if len(a) != len(b) {
+      		return 0, errors.New("strands differ")
+      	}
+      	count++
+      	return count, nil
+      }
+    GO
+  end
+
+  def test_a_return_inside_a_function_literal
+    assert_empty analyse("count := 0\nf := func() int {\n\treturn 1\n}\ncount = f()\nreturn count, nil")
+  end
+
+  def test_a_variable_declared_early_with_the_happy_path_inside_the_if
+    assert_equal ["go.hamming.invert_if_for_happy_path_on_left"], analyse(<<~GO)
+      count := 0
+      if len(a) > 100 {
+      	return 0, errors.New("strands too long")
+      }
+      if len(a) == len(b) {
+      	for i := range []rune(a) {
+      		count += i
+      	}
+      	return count, nil
+      }
+      return 0, errors.New("strands differ")
+    GO
+  end
+
   def test_a_check_for_empty_strands
     body = guarded('errors.New("strands differ")', extra: "if a == \"\" {\n\treturn 0, nil\n}\n")
     assert_equal ["go.hamming.extra_if_strings_empty"], analyse(body)
@@ -200,6 +245,11 @@ class GoHammingAnalysisTest < Minitest::Test
 
   # A loop that counts the places where the condition holds.
   def loop(header, condition) = "count := 0\n#{header}\n\tif #{condition} {\n\t\tcount++\n\t}\n}\nreturn count, nil"
+
+  # A variable declared before the error for strands of different lengths.
+  def early(declaration)
+    "#{declaration}\nif len(a) != len(b) {\n\treturn 0, errors.New(\"strands differ\")\n}\ncount++\nreturn count, nil"
+  end
 
   # An error for strands of different lengths, and a count of 0.
   def guarded(error, value: "0", extra: "")
