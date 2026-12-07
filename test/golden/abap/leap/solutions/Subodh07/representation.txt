@@ -1,18 +1,32 @@
-basic
-CLASS zcl_leap DEFINITION PUBLIC .
-PUBLIC SECTION .
-METHODS leap
-IMPORTING
-year TYPE i
-RETURNING
-VALUE ( result ) TYPE abap_bool .
-ENDCLASS .
-CLASS zcl_leap IMPLEMENTATION .
-METHOD leap .
-if ( year MOD 4 = 0 AND year MOD 100 <> 0 ) OR year MOD 400 = 0 .
-result = abap_true .
-else .
-result = abap_false .
-endif .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type abap_bool)))))))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (if_statement
+          (logical_expression
+            (logical_expression
+              (comparison_expression
+                (arithmetic_expression PLACEHOLDER_3 mod 4) = 0) and
+              (comparison_expression
+                (arithmetic_expression PLACEHOLDER_3 mod 100) <> 0)) or
+            (comparison_expression
+              (arithmetic_expression PLACEHOLDER_3 mod 400) = 0))
+          (statement_block
+            (assignment PLACEHOLDER_4 = abap_true))
+          (else_clause
+            (statement_block
+              (assignment PLACEHOLDER_4 = abap_false))))))))

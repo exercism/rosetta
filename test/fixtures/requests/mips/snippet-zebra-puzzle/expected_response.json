@@ -9,7 +9,7 @@
       "PLACEHOLDER_5": "UKRAINIAN",
       "PLACEHOLDER_6": "solution"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": ".eqv ENGLISHMAN 69\n.eqv JAPANESE   74\n.eqv NORWEGIAN  78\n.eqv SPANIARD   83\n.eqv UKRAINIAN  85\n\nsolution:\n        li $v0, NORWEGIAN\n        li $v1, JAPANESE\n        jr $ra\n",

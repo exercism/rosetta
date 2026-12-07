@@ -1,19 +1,33 @@
-basic
-unit EliudsEggs ;
-interface
-function EggCount ( const number : uint32 ) : uint8 ;
-implementation
-uses SysUtils ;
-function EggCount ( const number : uint32 ) : uint8 ;
-var
-num : uint32 ;
-begin
-result := 0 ;
-num := number ;
-while num > 0 do
-begin
-result := result + ( num and 1 );
-num := num >> 1 ;
-end ;
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg const PLACEHOLDER_3
+            (type
+              (typeref uint32))))
+        (typeref uint8)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg const PLACEHOLDER_3
+              (type
+                (typeref uint32))))
+          (typeref uint8))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref uint32))))
+        (block
+          (assignment result 0)
+          (assignment PLACEHOLDER_4 PLACEHOLDER_3)
+          (while
+            (exprBinary PLACEHOLDER_4 > 0)
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprBinary PLACEHOLDER_4 and 1)))
+              (assignment PLACEHOLDER_4
+                (exprBinary PLACEHOLDER_4 shr 1)))))))))

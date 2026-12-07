@@ -58,6 +58,8 @@ module Rosetta::Languages::FreePascal::Common
     STRING_PIECE = /'((?:[^']|'')*)'|#(\d+)|#\$(\h+)/
     STRING = /\A(?:#{STRING_PIECE})+\z/
 
+    SPELLINGS = { "otherwise" => "else", ">>" => "shr", "<<" => "shl" }.freeze
+
     def call
       tree.tap do
         write_keywords_as_tokens!
@@ -71,9 +73,10 @@ module Rosetta::Languages::FreePascal::Common
     # Write each keyword and operator as a token in lower case. The grammar
     # gives each one a node of its own, such as `kBegin`, which holds the
     # text as it is written. Free Pascal reads `otherwise` in a `case` as
-    # `else`.
+    # `else`, `>>` as `shr` and `<<` as `shl`.
     # BEGIN  ->  begin
     # otherwise  ->  else
+    # n >> 1  ->  (exprBinary n shr 1)
     def write_keywords_as_tokens!
       each_node(tree) do |node, _|
         next if node.leaf?
@@ -81,8 +84,8 @@ module Rosetta::Languages::FreePascal::Common
         node.children = node.children.map do |child|
           next child unless keyword?(child)
 
-          text = child.type == "kOtherwise" ? "else" : text_of(child).downcase
-          token(text).tap { |keyword| keyword.field = child.field }
+          text = text_of(child).strip.downcase
+          token(SPELLINGS.fetch(text, text)).tap { |keyword| keyword.field = child.field }
         end
       end
     end

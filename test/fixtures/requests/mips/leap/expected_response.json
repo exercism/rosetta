@@ -6,7 +6,7 @@
       "PLACEHOLDER_2": "end",
       "PLACEHOLDER_3": "set_leap"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "is_leap_year:\n        li      $v0, 0\n\n        rem     $t0, $a0, 4\n        bnez    $t0, end\n\n        rem     $t0, $a0, 100\n        bnez    $t0, set_leap\n\n        rem     $t0, $a0, 400\n        bnez    $t0, end\n\nset_leap:\n        li      $v0, 1\n",

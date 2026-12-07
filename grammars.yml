@@ -18,8 +18,8 @@
 #   tree-sitter exports the grammar as tree_sitter_<symbol>().
 
 c_sharp:
-  repo: https://github.com/tree-sitter/tree-sitter-c-sharp
-  commit: 8c0abe0b84a3681d3e6852ce2e2a1eecb4f731c5
+  repo: https://github.com/exercism/tree-sitter-c-sharp
+  commit: 2d6b475194f8b3b187e3b7a42cb7002cbe6ed1e2
 
 javascript:
   repo: https://github.com/tree-sitter/tree-sitter-javascript
@@ -217,12 +217,12 @@ roc:
   commit: 89dff5ddaa5f9d26bde6bf0634b653fad3a29ba6
 
 mips:
-  repo: https://github.com/omeyenburg/tree-sitter-mips
-  commit: 676f16a7662ccb4c494f131d26d9c1cc72bc2b52
+  repo: https://github.com/exercism/tree-sitter-mips
+  commit: 070ad97323f9dfe5eed9516e1112047c53f5aab6
 
 odin:
-  repo: https://github.com/BradLewis/tree-sitter-odin
-  commit: 91ecbcc509a171b5f77cf41630a60918bb0ca1e5
+  repo: https://github.com/exercism/tree-sitter-odin
+  commit: f4a7e4b6771099f03983711104997fd55fa9c658
 
 v:
   repo: https://github.com/exercism/tree-sitter-v
@@ -244,7 +244,7 @@ cfscript:
 
 abap:
   repo: https://github.com/exercism/tree-sitter-abap
-  commit: da477b07a1a43f584c79bb4139f1dec0f1ca60ad
+  commit: 5d9ddf2730c8ac7d1160d526cb3146c28deaf246
   generate: true
 
 perl:
@@ -297,7 +297,7 @@ tcl:
 
 pascal:
   repo: https://github.com/exercism/tree-sitter-pascal
-  commit: 7fb802b168b43da9a7b7db838c26e110a0676a4a
+  commit: ac9c9b8d300b5a5d1724cc9081e8420c6ad2612c
 
 vim:
   repo: https://github.com/exercism/tree-sitter-vim

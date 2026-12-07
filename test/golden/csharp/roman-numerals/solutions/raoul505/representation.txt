@@ -1,46 +1,206 @@
-basic
-using RomanSymbol = ( char letter , int value );
-public static class ArrayGetDefaultExtension {
-public static T GetOrDefault < T >( this T [] array , int index , T fallback = default !)
-=> ( uint ) index < ( uint ) array . Length ? array [ index ] : fallback ;
-}
-public static class RomanNumeralExtension
-{
-private static readonly RomanSymbol [] RomanLetterOrder =
-{
-( 'I' , 1 ),
-( 'V' , 5 ),
-( 'X' , 10 ),
-( 'L' , 50 ),
-( 'C' , 100 ),
-( 'D' , 500 ),
-( 'M' , 1000 ),
-};
-public static string ToRoman ( this int value )
-{
-string s = "\"\"" ;
-int remainder = value ;
-for ( int i = RomanLetterOrder . Length - 1 ; i >= 0 ; i -= 2 ){
-RomanSymbol big = RomanLetterOrder . GetOrDefault ( i + 2 );
-RomanSymbol medium = RomanLetterOrder . GetOrDefault ( i + 1 );
-RomanSymbol small = RomanLetterOrder [ i ];
-( int parse , remainder ) = int . DivRem ( remainder , small . value );
-string strPart = parse switch
-{
-0 => $"" ,
-1 => $" { small . letter } "\"" ,
-2 => $" { small . letter }{ small . letter } "\"" ,
-3 => $" { small . letter }{ small . letter }{ small . letter } "\"" ,
-4 => $" { small . letter }{ medium . letter } "\"" ,
-5 => $" { medium . letter } "\"" ,
-6 => $" { medium . letter }{ small . letter } "\"" ,
-7 => $" { medium . letter }{ small . letter }{ small . letter } "\"" ,
-8 => $" { medium . letter }{ small . letter }{ small . letter }{ small . letter } "\"" ,
-9 => $" { small . letter }{ big . letter } "\"" ,
-_ => throw new ArgumentOutOfRangeException ( nameof ( value ))
-};
-s += strPart ;
-}
-return s ;
-}
-}
+(compilation_unit
+  (class_declaration
+    (modifier public)
+    (modifier static) PLACEHOLDER_1
+    (declaration_list
+      (method_declaration
+        (modifier public)
+        (modifier static) PLACEHOLDER_2 PLACEHOLDER_3
+        (type_parameter_list <
+          (type_parameter PLACEHOLDER_2) >)
+        (parameter_list
+          (parameter this
+            (array_type PLACEHOLDER_2
+              (array_rank_specifier)) PLACEHOLDER_4)
+          (parameter int PLACEHOLDER_5)
+          (parameter PLACEHOLDER_2 PLACEHOLDER_6 =
+            (postfix_unary_expression
+              (default_expression default) !)))
+        (arrow_expression_clause
+          (conditional_expression
+            (binary_expression
+              (cast_expression uint PLACEHOLDER_5) <
+              (cast_expression uint
+                (member_access_expression PLACEHOLDER_4 Length)))
+            (element_access_expression PLACEHOLDER_4
+              (bracketed_argument_list
+                (argument PLACEHOLDER_5))) PLACEHOLDER_6)))))
+  (class_declaration
+    (modifier public)
+    (modifier static) PLACEHOLDER_7
+    (declaration_list
+      (field_declaration
+        (modifier private)
+        (modifier static)
+        (variable_declaration
+          (array_type RomanSymbol
+            (array_rank_specifier))
+          (variable_declarator PLACEHOLDER_8 =
+            (initializer_expression
+              (tuple_expression
+                (argument
+                  (character_literal ' I '))
+                (argument 1))
+              (tuple_expression
+                (argument
+                  (character_literal ' V '))
+                (argument 5))
+              (tuple_expression
+                (argument
+                  (character_literal ' X '))
+                (argument 10))
+              (tuple_expression
+                (argument
+                  (character_literal ' L '))
+                (argument 50))
+              (tuple_expression
+                (argument
+                  (character_literal ' C '))
+                (argument 100))
+              (tuple_expression
+                (argument
+                  (character_literal ' D '))
+                (argument 500))
+              (tuple_expression
+                (argument
+                  (character_literal ' M '))
+                (argument 1000))))))
+      (method_declaration
+        (modifier public)
+        (modifier static) string PLACEHOLDER_9
+        (parameter_list
+          (parameter this int PLACEHOLDER_10))
+        (block
+          (local_declaration_statement
+            (variable_declaration string
+              (variable_declarator PLACEHOLDER_11 = "")))
+          (local_declaration_statement
+            (variable_declaration int
+              (variable_declarator PLACEHOLDER_12 = PLACEHOLDER_10)))
+          (for_statement
+            (variable_declaration int
+              (variable_declarator PLACEHOLDER_13 =
+                (binary_expression
+                  (member_access_expression PLACEHOLDER_8 Length) - 1))) ;
+            (binary_expression PLACEHOLDER_13 >= 0) ;
+            (assignment_expression PLACEHOLDER_13 -= 2)
+            (block
+              (local_declaration_statement
+                (variable_declaration RomanSymbol
+                  (variable_declarator PLACEHOLDER_14 =
+                    (invocation_expression
+                      (member_access_expression PLACEHOLDER_8 PLACEHOLDER_3)
+                      (argument_list
+                        (argument
+                          (binary_expression PLACEHOLDER_13 + 2)))))))
+              (local_declaration_statement
+                (variable_declaration RomanSymbol
+                  (variable_declarator PLACEHOLDER_15 =
+                    (invocation_expression
+                      (member_access_expression PLACEHOLDER_8 PLACEHOLDER_3)
+                      (argument_list
+                        (argument
+                          (binary_expression PLACEHOLDER_13 + 1)))))))
+              (local_declaration_statement
+                (variable_declaration RomanSymbol
+                  (variable_declarator PLACEHOLDER_16 =
+                    (element_access_expression PLACEHOLDER_8
+                      (bracketed_argument_list
+                        (argument PLACEHOLDER_13))))))
+              (expression_statement
+                (assignment_expression
+                  (tuple_expression
+                    (argument
+                      (declaration_expression int PLACEHOLDER_17))
+                    (argument PLACEHOLDER_12)) =
+                  (invocation_expression
+                    (member_access_expression int DivRem)
+                    (argument_list
+                      (argument PLACEHOLDER_12)
+                      (argument
+                        (member_access_expression PLACEHOLDER_16 PLACEHOLDER_10))))))
+              (local_declaration_statement
+                (variable_declaration string
+                  (variable_declarator PLACEHOLDER_18 =
+                    (switch_expression PLACEHOLDER_17
+                      (switch_expression_arm
+                        (constant_pattern 0)
+                        (interpolated_string_expression $))
+                      (switch_expression_arm
+                        (constant_pattern 1)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 2)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 3)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 4)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_15 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 5)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_15 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 6)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_15 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 7)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_15 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 8)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_15 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })))
+                      (switch_expression_arm
+                        (constant_pattern 9)
+                        (interpolated_string_expression $
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_16 letter) })
+                          (interpolation {
+                            (member_access_expression PLACEHOLDER_14 letter) })))
+                      (switch_expression_arm _
+                        (throw_expression
+                          (object_creation_expression ArgumentOutOfRangeException
+                            (argument_list
+                              (argument
+                                (invocation_expression nameof
+                                  (argument_list
+                                    (argument PLACEHOLDER_10))))))))))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_11 += PLACEHOLDER_18))))
+          (return_statement PLACEHOLDER_11))))))

@@ -1,158 +1,336 @@
-basic
-# | Register | Usage | Type | Description |
-# | -------- | --------- | ------- | ------------------------------------------------------ |
-# | `$a0` | input | address | null-terminated input string |
-# | `$v0` | output | boolean | validity of input string (`0` = `false`, `1` = `true`) |
-# | `$t0-9` | temporary | any | used for temporary storage |
-#.include "\"impl.mips\""
-.globl valid
-valid:
-li $v0, 1
-addi $sp, $sp, -8
-sw $ra, 4($sp)
-sw $v1, 0($sp)
-jal copy_to_buffer
-jal strip_chars
-li $t5, 1
-sgt $v0, $t0, $t5
-ble $t0, $t5, valid_exit
-jal double_digits
-jal sum_and_mod
-valid_exit:
-jal clear_buffer
-lw $v1, 0($sp)
-lw $ra, 4($sp)
-addi $sp, $sp, 8
-jr $ra
-strip_chars:
-li $t0, 0
-la $t1, num_buffer
-move $t2, $t1
-li $v1, 1
-addi $sp, $sp, -8
-sw $ra, 4($sp)
-sw $v1, 0($sp)
-char_loop:
-lb $t3, 0($t1)
-beq $t3, $zero, strip_chars_success
-jal is_valid_character
-beq $v1, $zero, strip_chars_failure
-li $t4, 0x20 #' '
-bne $t3, $t4, char_loop_continue
-handle_space:
-addi $sp, $sp, -16
-sw $t3, -16($sp)
-sw $t1, -12($sp)
-sw $t2, -8($sp)
-sw $ra, -4($sp)
-jal shift_chars_left
-lw $ra, -4($sp)
-lw $t2, -8($sp)
-lw $t1, -12($sp)
-lw $t3, -16($sp)
-addi $sp, $sp, 16
-char_loop_continue:
-addi $t0, $t0, 1
-addi $t1, $t1, 1
-move $t2, $t1
-j char_loop
-strip_chars_failure:
-lw $v1, 0($sp)
-lw $ra, 4($sp)
-addi $sp, $sp, 8
-li $v1, 0
-jr $ra
-strip_chars_success:
-lw $v1, 0($sp)
-lw $ra, 4($sp)
-addi $sp, $sp, 8
-jr $ra
-is_valid_character:
-li $t4, 0x20 #' '
-seq $t6, $t3, $t4
-li $t5, 10
-add $t7, $t3, -0x30
-sltu $t7, $t7, $t5
-or $t7, $t7, $t6
-sne $v1, $t7, $zero
-jr $ra
-shift_chars_left:
-move $t2, $t1
-addi $t3, $t2, 1
-shift_chars_left_loop:
-lb $t6, 0($t3)
-sb $t6, 0($t2)
-beq $t6, $zero, shift_chars_left_exit
-addi $t2, $t2, 1
-addi $t3, $t3, 1
-j shift_chars_left_loop
-shift_chars_left_exit:
-sb $zero, 0($t2)
-jr $ra
-double_digits:
-li $t5, 10
-li $t7, 1
-li $t8, 2
-addi $t1, $t1, -1
-double_digit_loop:
-lb $t3, 0($t1)
-beq $t0, $zero, double_digits_exit
-div $t7, $t8
-mfhi $t9
-bne $t9, $zero, skip_all
-addi $t4, $t3, -0x30
-sll $t4, $t4, 1
-blt $t4, $t5, skip_subtract_nine
-addi $t4, $t4, -9
-skip_subtract_nine:
-addi $t3, $t4, 0x30
-sb $t3, 0($t1)
-skip_all:
-addi $t1, $t1, -1
-addi $t7, $t7, 1
-addi $t0, $t0, -1
-j double_digit_loop
-double_digits_exit:
-jr $ra
-sum_and_mod:
-la $t1, num_buffer
-li $t4, 0
-sum_loop:
-lb $t3, 0($t1)
-beq $t3, $zero, mod_sum
-addi $t3, $t3, -0x30
-add $t4, $t4, $t3
-addi $t1, $t1, 1
-j sum_loop
-mod_sum:
-li $t5, 10
-div $t4, $t5
-mfhi $t3
-seq $v0, $t3, $zero
-jr $ra
-copy_to_buffer:
-la $t0, num_buffer
-move $t2, $a0
-copy_to_buffer_loop:
-lb $t1, 0($t2)
-beq $t1, $zero, copy_to_buffer_exit
-sb $t1, 0($t0)
-addi, $t0, $t0, 1
-addi, $t2, $t2, 1
-j copy_to_buffer_loop
-copy_to_buffer_exit:
-sb $zero, 0($t0)
-jr $ra
-clear_buffer:
-la $t0, num_buffer
-li $t1, 44
-clear_buffer_loop:
-beq $t1, $zero, clear_buffer_exit
-sb $zero, 0($t0)
-addi $t0, $t0, 1
-addi $t1, $t1, -1
-j clear_buffer_loop
-clear_buffer_exit:
-jr $ra
-.data
-num_buffer: .space 44
+(program
+  (directive .globl
+    (directive_operands PLACEHOLDER_1))
+  (label PLACEHOLDER_1)
+  (instruction li
+    (operands $v0 1))
+  (instruction addi
+    (operands $sp $sp -8))
+  (instruction sw
+    (operands $ra
+      (parenthesized_expression 4
+        (operands $sp))))
+  (instruction sw
+    (operands $v1
+      (parenthesized_expression 0
+        (operands $sp))))
+  (instruction jal
+    (operands PLACEHOLDER_2))
+  (instruction jal
+    (operands PLACEHOLDER_3))
+  (instruction li
+    (operands $t5 1))
+  (instruction sgt
+    (operands $v0 $t0 $t5))
+  (instruction ble
+    (operands $t0 $t5 PLACEHOLDER_4))
+  (instruction jal
+    (operands PLACEHOLDER_5))
+  (instruction jal
+    (operands PLACEHOLDER_6))
+  (label PLACEHOLDER_4)
+  (instruction jal
+    (operands PLACEHOLDER_7))
+  (instruction lw
+    (operands $v1
+      (parenthesized_expression 0
+        (operands $sp))))
+  (instruction lw
+    (operands $ra
+      (parenthesized_expression 4
+        (operands $sp))))
+  (instruction addi
+    (operands $sp $sp 8))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_3)
+  (instruction li
+    (operands $t0 0))
+  (instruction la
+    (operands $t1 PLACEHOLDER_8))
+  (instruction move
+    (operands $t2 $t1))
+  (instruction li
+    (operands $v1 1))
+  (instruction addi
+    (operands $sp $sp -8))
+  (instruction sw
+    (operands $ra
+      (parenthesized_expression 4
+        (operands $sp))))
+  (instruction sw
+    (operands $v1
+      (parenthesized_expression 0
+        (operands $sp))))
+  (label PLACEHOLDER_9)
+  (instruction lb
+    (operands $t3
+      (parenthesized_expression 0
+        (operands $t1))))
+  (instruction beq
+    (operands $t3 $zero PLACEHOLDER_10))
+  (instruction jal
+    (operands PLACEHOLDER_11))
+  (instruction beq
+    (operands $v1 $zero PLACEHOLDER_12))
+  (instruction li
+    (operands $t4 32))
+  (instruction bne
+    (operands $t3 $t4 PLACEHOLDER_13))
+  (label PLACEHOLDER_14)
+  (instruction addi
+    (operands $sp $sp -16))
+  (instruction sw
+    (operands $t3
+      (parenthesized_expression -16
+        (operands $sp))))
+  (instruction sw
+    (operands $t1
+      (parenthesized_expression -12
+        (operands $sp))))
+  (instruction sw
+    (operands $t2
+      (parenthesized_expression -8
+        (operands $sp))))
+  (instruction sw
+    (operands $ra
+      (parenthesized_expression -4
+        (operands $sp))))
+  (instruction jal
+    (operands PLACEHOLDER_15))
+  (instruction lw
+    (operands $ra
+      (parenthesized_expression -4
+        (operands $sp))))
+  (instruction lw
+    (operands $t2
+      (parenthesized_expression -8
+        (operands $sp))))
+  (instruction lw
+    (operands $t1
+      (parenthesized_expression -12
+        (operands $sp))))
+  (instruction lw
+    (operands $t3
+      (parenthesized_expression -16
+        (operands $sp))))
+  (instruction addi
+    (operands $sp $sp 16))
+  (label PLACEHOLDER_13)
+  (instruction addi
+    (operands $t0 $t0 1))
+  (instruction addi
+    (operands $t1 $t1 1))
+  (instruction move
+    (operands $t2 $t1))
+  (instruction j
+    (operands PLACEHOLDER_9))
+  (label PLACEHOLDER_12)
+  (instruction lw
+    (operands $v1
+      (parenthesized_expression 0
+        (operands $sp))))
+  (instruction lw
+    (operands $ra
+      (parenthesized_expression 4
+        (operands $sp))))
+  (instruction addi
+    (operands $sp $sp 8))
+  (instruction li
+    (operands $v1 0))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_10)
+  (instruction lw
+    (operands $v1
+      (parenthesized_expression 0
+        (operands $sp))))
+  (instruction lw
+    (operands $ra
+      (parenthesized_expression 4
+        (operands $sp))))
+  (instruction addi
+    (operands $sp $sp 8))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_11)
+  (instruction li
+    (operands $t4 32))
+  (instruction seq
+    (operands $t6 $t3 $t4))
+  (instruction li
+    (operands $t5 10))
+  (instruction add
+    (operands $t7 $t3 -48))
+  (instruction sltu
+    (operands $t7 $t7 $t5))
+  (instruction or
+    (operands $t7 $t7 $t6))
+  (instruction sne
+    (operands $v1 $t7 $zero))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_15)
+  (instruction move
+    (operands $t2 $t1))
+  (instruction addi
+    (operands $t3 $t2 1))
+  (label PLACEHOLDER_16)
+  (instruction lb
+    (operands $t6
+      (parenthesized_expression 0
+        (operands $t3))))
+  (instruction sb
+    (operands $t6
+      (parenthesized_expression 0
+        (operands $t2))))
+  (instruction beq
+    (operands $t6 $zero PLACEHOLDER_17))
+  (instruction addi
+    (operands $t2 $t2 1))
+  (instruction addi
+    (operands $t3 $t3 1))
+  (instruction j
+    (operands PLACEHOLDER_16))
+  (label PLACEHOLDER_17)
+  (instruction sb
+    (operands $zero
+      (parenthesized_expression 0
+        (operands $t2))))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_5)
+  (instruction li
+    (operands $t5 10))
+  (instruction li
+    (operands $t7 1))
+  (instruction li
+    (operands $t8 2))
+  (instruction addi
+    (operands $t1 $t1 -1))
+  (label PLACEHOLDER_18)
+  (instruction lb
+    (operands $t3
+      (parenthesized_expression 0
+        (operands $t1))))
+  (instruction beq
+    (operands $t0 $zero PLACEHOLDER_19))
+  (instruction div
+    (operands $t7 $t8))
+  (instruction mfhi
+    (operands $t9))
+  (instruction bne
+    (operands $t9 $zero PLACEHOLDER_20))
+  (instruction addi
+    (operands $t4 $t3 -48))
+  (instruction sll
+    (operands $t4 $t4 1))
+  (instruction blt
+    (operands $t4 $t5 PLACEHOLDER_21))
+  (instruction addi
+    (operands $t4 $t4 -9))
+  (label PLACEHOLDER_21)
+  (instruction addi
+    (operands $t3 $t4 48))
+  (instruction sb
+    (operands $t3
+      (parenthesized_expression 0
+        (operands $t1))))
+  (label PLACEHOLDER_20)
+  (instruction addi
+    (operands $t1 $t1 -1))
+  (instruction addi
+    (operands $t7 $t7 1))
+  (instruction addi
+    (operands $t0 $t0 -1))
+  (instruction j
+    (operands PLACEHOLDER_18))
+  (label PLACEHOLDER_19)
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_6)
+  (instruction la
+    (operands $t1 PLACEHOLDER_8))
+  (instruction li
+    (operands $t4 0))
+  (label PLACEHOLDER_22)
+  (instruction lb
+    (operands $t3
+      (parenthesized_expression 0
+        (operands $t1))))
+  (instruction beq
+    (operands $t3 $zero PLACEHOLDER_23))
+  (instruction addi
+    (operands $t3 $t3 -48))
+  (instruction add
+    (operands $t4 $t4 $t3))
+  (instruction addi
+    (operands $t1 $t1 1))
+  (instruction j
+    (operands PLACEHOLDER_22))
+  (label PLACEHOLDER_23)
+  (instruction li
+    (operands $t5 10))
+  (instruction div
+    (operands $t4 $t5))
+  (instruction mfhi
+    (operands $t3))
+  (instruction seq
+    (operands $v0 $t3 $zero))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_2)
+  (instruction la
+    (operands $t0 PLACEHOLDER_8))
+  (instruction move
+    (operands $t2 $a0))
+  (label PLACEHOLDER_24)
+  (instruction lb
+    (operands $t1
+      (parenthesized_expression 0
+        (operands $t2))))
+  (instruction beq
+    (operands $t1 $zero PLACEHOLDER_25))
+  (instruction sb
+    (operands $t1
+      (parenthesized_expression 0
+        (operands $t0))))
+  (instruction addi
+    (operands $t0 $t0 1))
+  (instruction addi
+    (operands $t2 $t2 1))
+  (instruction j
+    (operands PLACEHOLDER_24))
+  (label PLACEHOLDER_25)
+  (instruction sb
+    (operands $zero
+      (parenthesized_expression 0
+        (operands $t0))))
+  (instruction jr
+    (operands $ra))
+  (label PLACEHOLDER_7)
+  (instruction la
+    (operands $t0 PLACEHOLDER_8))
+  (instruction li
+    (operands $t1 44))
+  (label PLACEHOLDER_26)
+  (instruction beq
+    (operands $t1 $zero PLACEHOLDER_27))
+  (instruction sb
+    (operands $zero
+      (parenthesized_expression 0
+        (operands $t0))))
+  (instruction addi
+    (operands $t0 $t0 1))
+  (instruction addi
+    (operands $t1 $t1 -1))
+  (instruction j
+    (operands PLACEHOLDER_26))
+  (label PLACEHOLDER_27)
+  (instruction jr
+    (operands $ra))
+  (directive .data)
+  (label PLACEHOLDER_8)
+  (directive
+    (integer_mnemonic .space)
+    (directive_operands 44)))

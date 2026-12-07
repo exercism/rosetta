@@ -1,206 +1,454 @@
-basic
-#+feature dynamic-literals
-package forth
-// Forth is a low-level stack-based programming language. Words (primitives and user-defined)
-// are kept in a dictionary and pretty-much every word can be redefined.
-//
-// See https://skilldrick.github.io/easyforth/ (chapters: Introduction, Adding Some Numbers,
-// Defining Words, and Stack Manipulations for material in this exercise).
-// Set of Errors returned by `evaluate()`.
-Error :: enum {
-None,
-Cant_Nest_Definitions,
-Cant_Redefine_Compilation_Word,
-Cant_Redefine_Number,
-Divide_By_Zero,
-Incomplete_Definition,
-Stack_Underflow,
-Unknown_Word,
-Unimplemented,
-}
-BinOp :: proc(a, b: int) -> (int, Error)
-bin_ops := map[string]BinOp {
-"\"+\"" = proc(a, b: int) -> (int, Error) {
-return a + b, .None
-},
-"\"-\"" = proc(a, b: int) -> (int, Error) {
-return a - b, .None
-},
-"\"*\"" = proc(a, b: int) -> (int, Error) {
-return a * b, .None
-},
-"\"/\"" = proc(a, b: int) -> (int, Error) {
-if b == 0 {
-return 0, .Divide_By_Zero
-}
-return a / b, .None
-},
-}
-BinOpInstr :: proc(f: ^Forth, op: string) -> Error
-@(private)
-bin_ops_instr :: proc(f: ^Forth, op: string) -> Error {
-if len(f.stack) < 2 {
-return .Stack_Underflow
-}
-b := pop(&f.stack)
-a := pop(&f.stack)
-v, err := bin_ops[op](a, b)
-if err != .None {
-return err
-}
-append(&f.stack, v)
-return .None
-}
-InstrProc :: proc(f: ^Forth) -> Error
-instrs := map[string]InstrProc {
-"\"dup\"" = proc(f: ^Forth) -> Error {
-if len(f.stack) < 1 {
-return .Stack_Underflow
-}
-a := slice.last(f.stack[:])
-append(&f.stack, a)
-return .None
-},
-"\"drop\"" = proc(f: ^Forth) -> Error {
-if len(f.stack) < 1 {
-return .Stack_Underflow
-}
-pop(&f.stack)
-return .None
-},
-"\"swap\"" = proc(f: ^Forth) -> Error {
-if len(f.stack) < 2 {
-return .Stack_Underflow
-}
-// TODO could use swap probably
-b := pop(&f.stack)
-a := pop(&f.stack)
-append(&f.stack, b)
-append(&f.stack, a)
-return .None
-},
-"\"over\"" = proc(f: ^Forth) -> Error {
-if len(f.stack) < 2 {
-return .Stack_Underflow
-}
-append(&f.stack, f.stack[len(f.stack) - 2])
-return .None
-},
-}
-@(private)
-execOp :: proc(f: ^Forth, op: string) -> Error {
-if op in f.macros {
-for w in f.macros[op] {
-execOp(f, w) or_return
-}
-return .None
-}
-if op in bin_ops {
-return bin_ops_instr(f, op)
-}
-if op in instrs {
-return instrs[op](f)
-}
-v, ok := strconv.parse_i64(op)
-if ok {
-append(&f.stack, int(v))
-return .None
-}
-return .Unknown_Word
-}
-Forth :: struct {
-stack: [dynamic]int,
-macros: map[string][]string,
-}
-@(private)
-add_definition :: proc(f: ^Forth, ws: []string) -> Error {
-if len(ws) < 2 {
-return .Incomplete_Definition
-}
-k := ws[0]
-n, ok := strconv.parse_i64(k)
-if ok {
-return .Cant_Redefine_Number
-}
-v := make([dynamic]string)
-for w in ws[1:] {
-if w in f.macros {
-for x in f.macros[w] {
-append(&v, x)
-}
-} else {
-append(&v, w)
-}
-}
-if k in f.macros {delete(f.macros[k])}
-f.macros[k] = v[:]
-return .None
-}
-@(private)
-check_and_add_definition :: proc(f: ^Forth, ws: []string, i: int) -> (int, Error) {
-w := ws[i]
-if w == "\":\"" {
-end := i
-for j := i + 1; j < len(ws); j += 1 {
-if ws[j] == "\":\"" {
-return -1, .Cant_Nest_Definitions
-}
-if ws[j] == "\";\"" {
-end = j; break
-}
-}
-if end == i {
-return -1, .Incomplete_Definition
-}
-err := add_definition(f, ws[i + 1:end])
-if err != .None {
-return -1, err
-}
-return end, .None
-}
-return i, .None
-}
-@(private)
-execOps :: proc(f: ^Forth, ws: []string) -> Error {
-for i := 0; i < len(ws); i += 1 {
-end := check_and_add_definition(f, ws, i) or_return
-if (end == i) {
-execOp(f, ws[i]) or_return
-} else {
-i = end
-}
-}
-return .None
-}
-// Evaluates fires a Forth VM and feeds it the user input lines.
-// It return the state of the Forth VM stack and an error if one occurs.
-evaluate :: proc(_input: ..string) -> (output: []int, error: Error) {
-//
-// first to_lower so we can forget about that
-// and we don't need to track a lot of strings.to_lower allocations...
-//
-input := make([]string, len(_input))
-defer {
-for s in input {delete(s)}
-delete(input)
-}
-for s, i in _input {
-input[i] = strings.to_lower(s)
-}
-//
-f := Forth {
-stack = make([dynamic]int),
-macros = make(map[string][]string),
-}
-defer {
-delete(f.stack)
-for k, l in f.macros {delete(l)}
-delete(f.macros)
-}
-for str in input {
-ws := strings.split(str, "\"" "\")"
-defer delete(ws)
-execOps(&f, ws) or_return
-}
-return slice.clone(f.stack[:]), .None
-}
+(source_file
+  (build_tag)
+  (package_declaration PLACEHOLDER_1)
+  (enum_declaration PLACEHOLDER_2
+    (enum_member PLACEHOLDER_3)
+    (enum_member PLACEHOLDER_4)
+    (enum_member PLACEHOLDER_5)
+    (enum_member PLACEHOLDER_6)
+    (enum_member PLACEHOLDER_7)
+    (enum_member PLACEHOLDER_8)
+    (enum_member PLACEHOLDER_9)
+    (enum_member PLACEHOLDER_10)
+    (enum_member PLACEHOLDER_11))
+  (procedure_declaration PLACEHOLDER_12
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_13 PLACEHOLDER_14 : int))
+      (tuple_type int PLACEHOLDER_2)))
+  (variable_declaration PLACEHOLDER_15 :=
+    (map string PLACEHOLDER_12 "+"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_13 PLACEHOLDER_14 : int))
+        (tuple_type int PLACEHOLDER_2)
+        (block
+          (return_statement
+            (binary_expression PLACEHOLDER_13 + PLACEHOLDER_14)
+            (member_expression PLACEHOLDER_3)))) "-"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_13 PLACEHOLDER_14 : int))
+        (tuple_type int PLACEHOLDER_2)
+        (block
+          (return_statement
+            (binary_expression PLACEHOLDER_13 - PLACEHOLDER_14)
+            (member_expression PLACEHOLDER_3)))) "*"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_13 PLACEHOLDER_14 : int))
+        (tuple_type int PLACEHOLDER_2)
+        (block
+          (return_statement
+            (binary_expression PLACEHOLDER_13 * PLACEHOLDER_14)
+            (member_expression PLACEHOLDER_3)))) "/"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_13 PLACEHOLDER_14 : int))
+        (tuple_type int PLACEHOLDER_2)
+        (block
+          (if_statement
+            (binary_expression PLACEHOLDER_14 == 0)
+            (block
+              (return_statement 0
+                (member_expression PLACEHOLDER_7))))
+          (return_statement
+            (binary_expression PLACEHOLDER_13 / PLACEHOLDER_14)
+            (member_expression PLACEHOLDER_3))))))
+  (procedure_declaration PLACEHOLDER_16
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_19 : string)) PLACEHOLDER_2))
+  (procedure_declaration
+    (attributes
+      (attribute private)) PLACEHOLDER_20
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_19 : string)) PLACEHOLDER_2
+      (block
+        (if_statement
+          (binary_expression
+            (call_expression len
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) < 2)
+          (block
+            (return_statement
+              (member_expression PLACEHOLDER_9))))
+        (assignment_statement PLACEHOLDER_14 :=
+          (call_expression pop
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21))))
+        (assignment_statement PLACEHOLDER_13 :=
+          (call_expression pop
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21))))
+        (assignment_statement PLACEHOLDER_22 PLACEHOLDER_23 :=
+          (call_expression
+            (index_expression PLACEHOLDER_15 PLACEHOLDER_19) PLACEHOLDER_13 PLACEHOLDER_14))
+        (if_statement
+          (binary_expression PLACEHOLDER_23 !=
+            (member_expression PLACEHOLDER_3))
+          (block
+            (return_statement PLACEHOLDER_23)))
+        (call_expression append
+          (unary_expression &
+            (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) PLACEHOLDER_22)
+        (return_statement
+          (member_expression PLACEHOLDER_3)))))
+  (procedure_declaration PLACEHOLDER_24
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))) PLACEHOLDER_2))
+  (variable_declaration PLACEHOLDER_25 :=
+    (map string PLACEHOLDER_24 "dup"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_17 :
+            (pointer_type ^ PLACEHOLDER_18))) PLACEHOLDER_2
+        (block
+          (if_statement
+            (binary_expression
+              (call_expression len
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) < 1)
+            (block
+              (return_statement
+                (member_expression PLACEHOLDER_9))))
+          (assignment_statement PLACEHOLDER_13 :=
+            (call_expression
+              (member_expression slice last)
+              (slice_expression
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21) :)))
+          (call_expression append
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) PLACEHOLDER_13)
+          (return_statement
+            (member_expression PLACEHOLDER_3)))) "drop"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_17 :
+            (pointer_type ^ PLACEHOLDER_18))) PLACEHOLDER_2
+        (block
+          (if_statement
+            (binary_expression
+              (call_expression len
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) < 1)
+            (block
+              (return_statement
+                (member_expression PLACEHOLDER_9))))
+          (call_expression pop
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)))
+          (return_statement
+            (member_expression PLACEHOLDER_3)))) "swap"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_17 :
+            (pointer_type ^ PLACEHOLDER_18))) PLACEHOLDER_2
+        (block
+          (if_statement
+            (binary_expression
+              (call_expression len
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) < 2)
+            (block
+              (return_statement
+                (member_expression PLACEHOLDER_9))))
+          (assignment_statement PLACEHOLDER_14 :=
+            (call_expression pop
+              (unary_expression &
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21))))
+          (assignment_statement PLACEHOLDER_13 :=
+            (call_expression pop
+              (unary_expression &
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21))))
+          (call_expression append
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) PLACEHOLDER_14)
+          (call_expression append
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) PLACEHOLDER_13)
+          (return_statement
+            (member_expression PLACEHOLDER_3)))) "over"
+      (procedure_type
+        (parameters
+          (parameter PLACEHOLDER_17 :
+            (pointer_type ^ PLACEHOLDER_18))) PLACEHOLDER_2
+        (block
+          (if_statement
+            (binary_expression
+              (call_expression len
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) < 2)
+            (block
+              (return_statement
+                (member_expression PLACEHOLDER_9))))
+          (call_expression append
+            (unary_expression &
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21))
+            (index_expression
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21)
+              (binary_expression
+                (call_expression len
+                  (member_expression PLACEHOLDER_17 PLACEHOLDER_21)) - 2)))
+          (return_statement
+            (member_expression PLACEHOLDER_3))))))
+  (procedure_declaration
+    (attributes
+      (attribute private)) PLACEHOLDER_26
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_19 : string)) PLACEHOLDER_2
+      (block
+        (if_statement
+          (in_expression PLACEHOLDER_19 in
+            (member_expression PLACEHOLDER_17 PLACEHOLDER_27))
+          (block
+            (for_statement PLACEHOLDER_28 in
+              (index_expression
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_27) PLACEHOLDER_19)
+              (block
+                (or_return_expression
+                  (call_expression PLACEHOLDER_26 PLACEHOLDER_17 PLACEHOLDER_28))))
+            (return_statement
+              (member_expression PLACEHOLDER_3))))
+        (if_statement
+          (in_expression PLACEHOLDER_19 in PLACEHOLDER_15)
+          (block
+            (return_statement
+              (call_expression PLACEHOLDER_20 PLACEHOLDER_17 PLACEHOLDER_19))))
+        (if_statement
+          (in_expression PLACEHOLDER_19 in PLACEHOLDER_25)
+          (block
+            (return_statement
+              (call_expression
+                (index_expression PLACEHOLDER_25 PLACEHOLDER_19) PLACEHOLDER_17))))
+        (assignment_statement PLACEHOLDER_22 PLACEHOLDER_29 :=
+          (call_expression
+            (member_expression strconv parse_i64) PLACEHOLDER_19))
+        (if_statement PLACEHOLDER_29
+          (block
+            (call_expression append
+              (unary_expression &
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_21))
+              (call_expression int PLACEHOLDER_22))
+            (return_statement
+              (member_expression PLACEHOLDER_3))))
+        (return_statement
+          (member_expression PLACEHOLDER_10)))))
+  (struct_declaration PLACEHOLDER_18
+    (field PLACEHOLDER_21
+      (array_type dynamic int))
+    (field PLACEHOLDER_27
+      (map_type string
+        (array_type string))))
+  (procedure_declaration
+    (attributes
+      (attribute private)) PLACEHOLDER_30
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_31 :
+          (array_type string))) PLACEHOLDER_2
+      (block
+        (if_statement
+          (binary_expression
+            (call_expression len PLACEHOLDER_31) < 2)
+          (block
+            (return_statement
+              (member_expression PLACEHOLDER_8))))
+        (assignment_statement PLACEHOLDER_32 :=
+          (index_expression PLACEHOLDER_31 0))
+        (assignment_statement PLACEHOLDER_33 PLACEHOLDER_29 :=
+          (call_expression
+            (member_expression strconv parse_i64) PLACEHOLDER_32))
+        (if_statement PLACEHOLDER_29
+          (block
+            (return_statement
+              (member_expression PLACEHOLDER_6))))
+        (assignment_statement PLACEHOLDER_22 :=
+          (call_expression make
+            (array_type dynamic string)))
+        (for_statement PLACEHOLDER_28 in
+          (slice_expression PLACEHOLDER_31 1 :)
+          (block
+            (if_statement
+              (in_expression PLACEHOLDER_28 in
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_27))
+              (block
+                (for_statement PLACEHOLDER_34 in
+                  (index_expression
+                    (member_expression PLACEHOLDER_17 PLACEHOLDER_27) PLACEHOLDER_28)
+                  (block
+                    (call_expression append
+                      (unary_expression & PLACEHOLDER_22) PLACEHOLDER_34))))
+              (else_clause
+                (block
+                  (call_expression append
+                    (unary_expression & PLACEHOLDER_22) PLACEHOLDER_28))))))
+        (if_statement
+          (in_expression PLACEHOLDER_32 in
+            (member_expression PLACEHOLDER_17 PLACEHOLDER_27))
+          (block
+            (call_expression delete
+              (index_expression
+                (member_expression PLACEHOLDER_17 PLACEHOLDER_27) PLACEHOLDER_32))))
+        (assignment_statement
+          (index_expression
+            (member_expression PLACEHOLDER_17 PLACEHOLDER_27) PLACEHOLDER_32) =
+          (slice_expression PLACEHOLDER_22 :))
+        (return_statement
+          (member_expression PLACEHOLDER_3)))))
+  (procedure_declaration
+    (attributes
+      (attribute private)) PLACEHOLDER_35
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_31 :
+          (array_type string))
+        (parameter PLACEHOLDER_36 : int))
+      (tuple_type int PLACEHOLDER_2)
+      (block
+        (assignment_statement PLACEHOLDER_28 :=
+          (index_expression PLACEHOLDER_31 PLACEHOLDER_36))
+        (if_statement
+          (binary_expression PLACEHOLDER_28 == ":")
+          (block
+            (assignment_statement PLACEHOLDER_37 := PLACEHOLDER_36)
+            (for_statement
+              (assignment_statement PLACEHOLDER_38 :=
+                (binary_expression PLACEHOLDER_36 + 1)) ;
+              (binary_expression PLACEHOLDER_38 <
+                (call_expression len PLACEHOLDER_31)) ;
+              (update_statement PLACEHOLDER_38 += 1)
+              (block
+                (if_statement
+                  (binary_expression
+                    (index_expression PLACEHOLDER_31 PLACEHOLDER_38) == ":")
+                  (block
+                    (return_statement
+                      (unary_expression - 1)
+                      (member_expression PLACEHOLDER_4))))
+                (if_statement
+                  (binary_expression
+                    (index_expression PLACEHOLDER_31 PLACEHOLDER_38) == ";")
+                  (block
+                    (assignment_statement PLACEHOLDER_37 = PLACEHOLDER_38)
+                    (break_statement)))))
+            (if_statement
+              (binary_expression PLACEHOLDER_37 == PLACEHOLDER_36)
+              (block
+                (return_statement
+                  (unary_expression - 1)
+                  (member_expression PLACEHOLDER_8))))
+            (assignment_statement PLACEHOLDER_23 :=
+              (call_expression PLACEHOLDER_30 PLACEHOLDER_17
+                (slice_expression PLACEHOLDER_31
+                  (binary_expression PLACEHOLDER_36 + 1) : PLACEHOLDER_37)))
+            (if_statement
+              (binary_expression PLACEHOLDER_23 !=
+                (member_expression PLACEHOLDER_3))
+              (block
+                (return_statement
+                  (unary_expression - 1) PLACEHOLDER_23)))
+            (return_statement PLACEHOLDER_37
+              (member_expression PLACEHOLDER_3))))
+        (return_statement PLACEHOLDER_36
+          (member_expression PLACEHOLDER_3)))))
+  (procedure_declaration
+    (attributes
+      (attribute private)) PLACEHOLDER_39
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_17 :
+          (pointer_type ^ PLACEHOLDER_18))
+        (parameter PLACEHOLDER_31 :
+          (array_type string))) PLACEHOLDER_2
+      (block
+        (for_statement
+          (assignment_statement PLACEHOLDER_36 := 0) ;
+          (binary_expression PLACEHOLDER_36 <
+            (call_expression len PLACEHOLDER_31)) ;
+          (update_statement PLACEHOLDER_36 += 1)
+          (block
+            (assignment_statement PLACEHOLDER_37 :=
+              (or_return_expression
+                (call_expression PLACEHOLDER_35 PLACEHOLDER_17 PLACEHOLDER_31 PLACEHOLDER_36)))
+            (if_statement
+              (binary_expression PLACEHOLDER_37 == PLACEHOLDER_36)
+              (block
+                (or_return_expression
+                  (call_expression PLACEHOLDER_26 PLACEHOLDER_17
+                    (index_expression PLACEHOLDER_31 PLACEHOLDER_36))))
+              (else_clause
+                (block
+                  (assignment_statement PLACEHOLDER_36 = PLACEHOLDER_37))))))
+        (return_statement
+          (member_expression PLACEHOLDER_3)))))
+  (procedure_declaration PLACEHOLDER_40
+    (procedure
+      (parameters
+        (parameter PLACEHOLDER_41 :
+          (variadic_type string)))
+      (tuple_type
+        (named_type PLACEHOLDER_42
+          (array_type int))
+        (named_type PLACEHOLDER_43 PLACEHOLDER_2))
+      (block
+        (assignment_statement PLACEHOLDER_44 :=
+          (call_expression make
+            (array_type string)
+            (call_expression len PLACEHOLDER_41)))
+        (defer_statement
+          (block
+            (for_statement PLACEHOLDER_45 in PLACEHOLDER_44
+              (block
+                (call_expression delete PLACEHOLDER_45)))
+            (call_expression delete PLACEHOLDER_44)))
+        (for_statement PLACEHOLDER_45 PLACEHOLDER_36 in PLACEHOLDER_41
+          (block
+            (assignment_statement
+              (index_expression PLACEHOLDER_44 PLACEHOLDER_36) =
+              (call_expression
+                (member_expression strings to_lower) PLACEHOLDER_45))))
+        (assignment_statement PLACEHOLDER_17 :=
+          (struct PLACEHOLDER_18
+            (struct_field PLACEHOLDER_21
+              (call_expression make
+                (array_type dynamic int)))
+            (struct_field PLACEHOLDER_27
+              (call_expression make
+                (map_type string
+                  (array_type string))))))
+        (defer_statement
+          (block
+            (call_expression delete
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21))
+            (for_statement PLACEHOLDER_32 PLACEHOLDER_46 in
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_27)
+              (block
+                (call_expression delete PLACEHOLDER_46)))
+            (call_expression delete
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_27))))
+        (for_statement PLACEHOLDER_47 in PLACEHOLDER_44
+          (block
+            (assignment_statement PLACEHOLDER_31 :=
+              (call_expression
+                (member_expression strings split) PLACEHOLDER_47 " "))
+            (defer_statement
+              (call_expression delete PLACEHOLDER_31))
+            (or_return_expression
+              (call_expression PLACEHOLDER_39
+                (unary_expression & PLACEHOLDER_17) PLACEHOLDER_31))))
+        (return_statement
+          (call_expression
+            (member_expression slice clone)
+            (slice_expression
+              (member_expression PLACEHOLDER_17 PLACEHOLDER_21) :))
+          (member_expression PLACEHOLDER_3))))))
