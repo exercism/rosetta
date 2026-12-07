@@ -258,6 +258,22 @@ class ClojureTest < RosettaTest
     assert_same_representation "(defprotocol Shape (area [this]))", "(defprotocol Figure (size [self]))"
   end
 
+  ### Imports ###
+
+  def test_imports_are_dropped_at_the_top_level_and_in_ns
+    assert_same_representation "(ns app (:require [clojure.string :as str]) (:import java.util.Date))\n(defn f [x] x)",
+      "(ns app)\n(defn f [x] x)"
+    assert_same_representation "(require '[clojure.string :as str])\n(do (use 'clojure.set))\n(defn f [x] x)",
+      "(do)\n(defn f [x] x)"
+  end
+
+  def test_code_that_looks_like_an_import_is_kept_elsewhere
+    refute_same_representation "(defn f [m] (:require m))", "(defn f [m] (:use m))"
+    refute_same_representation "(defn f [] '(require x))", "(defn f [] '(require y))"
+    refute_same_representation "(defmacro m [x] `(use ~x))", "(defmacro m [x] `(use ~x ~x))"
+    refute_same_representation "(defn f [] (require 'clojure.set))", "(defn f [] (require 'clojure.string))"
+  end
+
   ### Syntax errors ###
 
   def test_unbalanced_code_gets_a_basic_representation

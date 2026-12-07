@@ -7,7 +7,7 @@
       "PLACEHOLDER_3": "divisible-by?",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "(define (leap-year? year)\n  (define (divisible-by? n) (zero? (remainder year n)))\n  (and (divisible-by? 4)\n       (or (not (divisible-by? 100))\n           (divisible-by? 400))))\n",

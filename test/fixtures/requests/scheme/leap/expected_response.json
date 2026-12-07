@@ -7,7 +7,7 @@
       "PLACEHOLDER_3": "divisible?",
       "PLACEHOLDER_4": "n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "(define (leap-year? year)\n  (let ([divisible? (lambda (n) (zero? (modulo year n)))])\n    (and (divisible? 4)\n         (or (not (divisible? 100)) (divisible? 400)))))\n",

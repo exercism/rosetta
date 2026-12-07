@@ -115,6 +115,21 @@ A language lists the code that counts as an import, as code patterns (see [code-
 imports 'require "{{_}}"'
 ```
 
+### imports_appear_in
+
+In some languages, imports can appear only at the top level of a file and inside a few forms, such as Clojure's `ns`.
+Elsewhere, code that matches an import is data or ordinary code, such as the quoted list `'(require x)` or Clojure's keyword lookup `(:require m)`.
+A language like this lists the forms that can hold imports, as code patterns or node types.
+The engine then drops imports only from among a file's top-level code and from among the children of these forms, when each form is itself in such a place.
+So it drops `(:require ...)` from a top-level `ns`, and keeps `(:require m)` in a function.
+List the forms that keep their body at the top level too, such as Common Lisp's `progn` and Scheme's `begin`.
+If a language doesn't list any forms, the engine drops imports wherever they are.
+
+```ruby
+imports_appear_in "(ns {{...}})",
+                  "(do {{...}})"
+```
+
 ## Verbs for Normalise
 
 These verbs go in `common/normalise.rb` or `representation/normalise.rb`, and the analysis's `analysis/normalise.rb` can use them too.

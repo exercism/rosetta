@@ -13,6 +13,12 @@ class LfeTest < RosettaTest
     assert_same_representation "(include-lib \"lfe/include/clj.lfe\")\n(defun f () 1)", "(defun f () 1)"
   end
 
+  def test_code_that_looks_like_an_import_is_kept_elsewhere
+    refute_same_representation "(defun f () '(import (from lists (map 2))))", "(defun f () '(import (from lists (map 3))))"
+    refute_same_representation "(defun f () `(include-lib \"x\"))", "(defun f () `(include-lib \"y\"))"
+    refute_same_representation "(defun f (x) (import x))", "(defun f (x) (import x x))"
+  end
+
   def test_names_the_solution_defines_are_renamed
     assert_same_representation "(defmodule leap (export (leap-year 1)))\n(defun leap-year (year) (rem year 4))",
       "(defmodule leap (export (is-leap 1)))\n(defun is-leap (y) (rem y 4))"

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Lfe::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename symbols. LFE names its modules, functions, variables and
     # records with symbols.
@@ -16,6 +16,15 @@ module Rosetta::Languages::Lfe::Representation
             "(module-alias {{...}})", # (defmodule leap «(module-alias (lists l))»)
             "(include-lib {{...}})",  # «(include-lib "lfe/include/clj.lfe")»
             "(include-file {{...}})"  # «(include-file "leap.lfe")»
+
+    # Drop imports only at the top level and inside these forms, because
+    # `defmodule` holds the module's imports and aliases, and a top-level
+    # `progn` or `eval-when-compile` keeps its body at the top level.
+    # Elsewhere, a list that looks like an import is data or ordinary code,
+    # such as `'(import (from lists (map 2)))`.
+    imports_appear_in "(defmodule {{...}})",        # «(defmodule leap (import (from lists (map 2))))»
+                      "(progn {{...}})",            # «(progn (include-lib "lfe/include/clj.lfe"))»
+                      "(eval-when-compile {{...}})" # «(eval-when-compile (include-lib "lfe/include/clj.lfe"))»
 
     # Let code patterns use these words as names, because the grammar reads
     # them as keywords only inside `defmodule`, and LFE's reader reads them

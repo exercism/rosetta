@@ -10,7 +10,7 @@ Scheme had no representer of its own, so the track used Basic. These are the Sch
 - **Exact and inexact numbers stay apart.** `#x1F` and `31` now generate the same representation, but `1` and `1.0` stay apart, and a rational such as `1/2` keeps its text.
 - **A string keeps its text if it has a rare escape.** Rosetta reads `\n`, `\\` and `\"`, so `"a\nb"` and a string with a real line break generate the same representation. A string with any other escape keeps its text.
 - **A datum commented out with `#;` makes no difference**, as other comments don't. For example, `(define (f x) #;(display x) x)` and `(define (f x) x)` now generate the same representation.
-- **`import`, `use-modules`, `define-module` and `export` forms make no difference**, because Rosetta drops them as imports.
+- **`import`, `use-modules`, `define-module` and `export` forms make no difference at the top level**, because Rosetta drops them as imports. The same goes for these forms in a `library` or `define-library`, and in a top-level `begin`. Anywhere else, such a form still counts, as in `(define (f) '(import (rnrs)))`.
 - **Every Scheme solution will get a new representation**, because Scheme's version goes from Basic's 5 to 7.
 
 ## Global changes

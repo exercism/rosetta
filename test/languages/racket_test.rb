@@ -13,6 +13,19 @@ class RacketTest < RosettaTest
       "#lang racket\n(define (f l) (first l))\n"
   end
 
+  def test_imports_are_dropped_at_the_top_level_and_in_modules
+    assert_same_representation "#lang racket\n(module+ test (require rackunit) (check-equal? 1 1))\n",
+      "#lang racket\n(module+ test (check-equal? 1 1))\n"
+    assert_same_representation "#lang racket\n(begin (require racket/list) (define x 1))\n",
+      "#lang racket\n(begin (define x 1))\n"
+  end
+
+  def test_code_that_looks_like_an_import_is_kept_elsewhere
+    refute_same_representation "#lang racket\n(define (f) '(require racket/list))\n",
+      "#lang racket\n(define (f) '(require racket/string))\n"
+    refute_same_representation "#lang racket\n(define (f) #'(require x))\n", "#lang racket\n(define (f) #'(require y))\n"
+  end
+
   def test_names_the_solution_defines_are_renamed
     assert_same_representation "#lang racket\n(provide leap-year?)\n(define (leap-year? year) (divides? year 4))\n" \
                                "(define (divides? n d) (zero? (remainder n d)))\n",
