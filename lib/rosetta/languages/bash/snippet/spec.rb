@@ -3,7 +3,8 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::Bash::Snippet
   class Spec < Rosetta::Engine::Snippet
-    # Bump the version whenever the snippet of any solution could change.
+    # Bump the version whenever the snippet of any solution could change, and
+    # bump AWK's too, because AWK reads its shell-script solutions with Bash.
     version 2
 
     # Remove every comment, wherever it is, including the `#!` line.

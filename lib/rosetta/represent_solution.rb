@@ -44,8 +44,10 @@ module Rosetta
     def language = Languages.for(track_slug)
     def too_large? = solution_files.sum { |name, source| name.bytesize + source.bytesize } > MAX_SOLUTION_BYTES
 
+    # The result keeps the track's version when another track's language
+    # reads the solution (see Engine::Language.other_solutions_are).
     def represent
-      language.(solution_files, trees:)
+      Languages.for(track_slug, solution_files).(solution_files, trees:).tap { |result| result.version = language.version }
     rescue CannotRepresent => e
       raise unless e.reason == "parse_error"
 

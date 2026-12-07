@@ -10,6 +10,7 @@ These are the AWK-specific changes:
       shift = 13
   }
   ```
+- **A shell script gets Bash's snippet.** The basics exercise's solution is `basics.sh`, a shell script that runs `awk`. Its snippet leaves out the script's own comments, such as the `#!/bin/sh` line, and keeps the AWK programs as written, including the comments inside them.
 - **The snippet keeps a `#` inside a string.** The original snippet extractor cut the line at the first `#`, wherever it was. For example, `print "#" $1 ", " $2` used to show as `print "`, and now shows in full.
 
 ## Global changes

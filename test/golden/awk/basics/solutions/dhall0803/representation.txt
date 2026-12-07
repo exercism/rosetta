@@ -1,28 +1,5 @@
-basic
-awk '
-BEGIN { FS = "\":\"" }
-{ print $1 }
-' . / passwd
-awk '
-{ print NR }
-' . / passwd
-awk '
-function startsWith ( text , prefix ) {
-return text ~ "\"^\"" prefix
-}
-function homeDirectoryIsValid ( homeDirectory ) {
-return startsWith ( homeDirectory , "\"/home\"" ) || startsWith ( homeDirectory , "\"/root\"" )
-}
-BEGIN { FS = "\":\"" }
-! homeDirectoryIsValid ( $6 ) { print }
-' . / passwd
-awk '
-function startsWith ( text , prefix ) {
-return text ~ "\"^\"" prefix
-}
-function homeDirectoryIsValid ( homeDirectory ) {
-return startsWith ( homeDirectory , "\"/home\"" ) || startsWith ( homeDirectory , "\"/root\"" )
-}
-BEGIN { FS = "\":\"" }
-homeDirectoryIsValid ( $6 ) && $7 == "\"/bin/bash\"" { print }
-' . / passwd
+(program
+  (command awk "\n    BEGIN { FS = \":\" }\n    { print $1 }\n" ./passwd)
+  (command awk "\n    { print NR }\n" ./passwd)
+  (command awk "\n    # returns true if the text starts with the prefix\n    # \n    #   startsWith(\"Hello, World!\", \"He\")   # => true\n    #   startsWith(\"Goodbye, Mars!\", \"He\")  # => false\n    #\n    function startsWith(text, prefix) {\n        return text ~ \"^\"prefix\n    }\n    \n    function homeDirectoryIsValid(homeDirectory) {\n        return startsWith(homeDirectory, \"/home\") || startsWith(homeDirectory, \"/root\") \n    }\n\n    BEGIN { FS = \":\" }\n    !homeDirectoryIsValid($6) { print }\n" ./passwd)
+  (command awk "\n    function startsWith(text, prefix) {\n        return text ~ \"^\"prefix\n    }\n\n    function homeDirectoryIsValid(homeDirectory) {\n        return startsWith(homeDirectory, \"/home\") || startsWith(homeDirectory, \"/root\") \n    }\n    \n    BEGIN { FS = \":\" }\n    homeDirectoryIsValid($6) && $7 == \"/bin/bash\" { print }\n" ./passwd))

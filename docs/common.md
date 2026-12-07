@@ -90,6 +90,17 @@ It ignores other files, such as Rust's `Cargo.toml`.
 extensions ".rb"
 ```
 
+### other_solutions_are
+
+Some tracks have an exercise in another language, such as AWK's basics exercise, whose solution is a shell script that runs awk.
+A language names the track whose language reads a solution with none of its own source files.
+That language then gives the solution's representation and snippet, and the response keeps the track's own versions.
+So a change to the other language's output must also bump the versions of the track that uses it.
+
+```ruby
+other_solutions_are "bash"
+```
+
 ### comments_are
 
 A language lists the node types that are comments.
