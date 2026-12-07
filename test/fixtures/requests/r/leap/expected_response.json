@@ -11,6 +11,6 @@
   },
   "snippet": {
     "snippet": "leap <- function(year) {\n  divisible <- \\(n) year %% n == 0\n  divisible(4) && (!divisible(100) || divisible(400))\n}\n",
-    "version": 2
+    "version": 3
   }
 }

@@ -199,6 +199,29 @@ class SnippetTest < Minitest::Test
     assert_equal "  METHOD leap.\n  ENDMETHOD.\n", snippet(code, track: "abap")
   end
 
+  def test_a_language_that_works_on_lines_can_remove_the_comments_found_in_the_tree
+    code = "namespace Leap\n\n/-- Is it a leap year? -/\ndef x := 1 /- inline -/\n\n" \
+           "/- A block\n   comment -/\ndef y := 2\n\nend Leap\n"
+    assert_equal "def x := 1\n\ndef y := 2\n", snippet(code, track: "lean")
+  end
+
+  def test_removes_a_comment_after_a_string_that_holds_the_other_quote
+    code = "CLASS zcl_a IMPLEMENTATION.\n  METHOD a.\n    REPLACE ALL OCCURRENCES OF `'` IN a WITH space. \" No quotes\n" \
+           "  ENDMETHOD.\nENDCLASS.\n"
+    expected = "  METHOD a.\n    REPLACE ALL OCCURRENCES OF `'` IN a WITH space.\n  ENDMETHOD.\nENDCLASS.\n"
+    assert_equal expected, snippet(code, track: "abap")
+  end
+
+  def test_skips_the_statements_at_the_top_of_a_container_with_a_body_node
+    code = "module Leap\n\nusing Dates\nexport is_leap_year\n\nis_leap_year(y) = y % 4 == 0\n\nend\n"
+    assert_equal "is_leap_year(y) = y % 4 == 0\n", snippet(code, track: "julia")
+  end
+
+  def test_skips_the_separator_that_the_tree_leaves_out_after_a_skipped_statement
+    code = "library(stringr); library(purrr)\n\nf <- function(x) x\n"
+    assert_equal "f <- function(x) x\n", snippet(code, track: "r")
+  end
+
   ### Tracks with no language of their own ###
 
   def test_removes_the_comments_found_by_the_lexer

@@ -67,6 +67,7 @@ remove :comments, :docstrings
 This declaration skips the statements at the top of the file that start with one of these words, such as imports.
 A word must match a whole word, in any case, so `:require` doesn't match `require_relative`.
 The engine stops at the first other statement, so the same words further down stay.
+It also skips any punctuation straight after a skipped statement that the grammar leaves out of the tree, such as the `;` in R's `library(a); library(b)`.
 
 ```ruby
 skip_at_top :import, :from
@@ -78,6 +79,13 @@ If skipping would leave nothing, the engine keeps the containers, and if that le
 
 ```ruby
 containers :named_module, :namespace
+```
+
+If the grammar puts the statements inside a container in a node of their own, as Julia's grammar puts the body of `module Leap` in a `block`, give that node's type too.
+The engine then goes on with the statements inside that node.
+
+```ruby
+containers module_definition: :block
 ```
 
 Without a tree, `skip_at_top` skips lines.
@@ -97,3 +105,12 @@ These declarations only work without a tree:
 - `comment_lines "//", "/*" => "*/"` finds comments by the way they start, for a track with no Rouge lexer. A string is a line comment, and a pair is a block comment's start and end. A block comment must start its line. A line comment may also follow code after a space, unless it might be inside a string.
 
 `lines_only` makes a language with a grammar apply its rules to lines, for a grammar with no useful tree for the code at the top of a file.
+
+On lines, the engine finds the comments with the track's Rouge lexer, which can miss some of them (Rouge's Lean lexer only knows `--` comments).
+If the grammar finds every comment, add `comments_from_tree: true`.
+The engine then parses the file, removes the comments found in the tree, and applies the other rules to lines.
+If the file doesn't parse, the engine finds the comments with Rouge.
+
+```ruby
+lines_only comments_from_tree: true
+```
