@@ -1,0 +1,100 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (declString string)))
+              (declField PLACEHOLDER_4
+                (type
+                  (typeref integer))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (declString string)))))
+              (declProc function PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (typeref integer))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (declString string)))))
+        (block
+          (assignment PLACEHOLDER_3 PLACEHOLDER_6)
+          (assignment PLACEHOLDER_4
+            (exprCall length
+              (exprArgs PLACEHOLDER_6)))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_9 PLACEHOLDER_10
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_3 = "")
+            (raise
+              (exprCall
+                (exprDot eargumentexception PLACEHOLDER_5)
+                (exprArgs "series cannot be empty"))))
+          (if
+            (exprBinary PLACEHOLDER_8 > PLACEHOLDER_4)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_5)
+                (exprArgs "slice length cannot be greater than series length"))))
+          (if
+            (exprBinary PLACEHOLDER_8 = 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_5)
+                (exprArgs "slice length cannot be zero"))))
+          (if
+            (exprBinary PLACEHOLDER_8 < 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_5)
+                (exprArgs "slice length cannot be negative"))))
+          (assignment PLACEHOLDER_10
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 - PLACEHOLDER_8) + 1))
+          (statement
+            (exprCall setlength
+              (exprArgs PLACEHOLDER_11 PLACEHOLDER_10)))
+          (for
+            (assignment PLACEHOLDER_9 1) to PLACEHOLDER_10
+            (assignment
+              (exprSubscript PLACEHOLDER_11
+                (exprArgs
+                  (exprBinary PLACEHOLDER_9 - 1)))
+              (exprCall copy
+                (exprArgs PLACEHOLDER_3 PLACEHOLDER_9 PLACEHOLDER_8))))
+          (assignment result PLACEHOLDER_11))))))

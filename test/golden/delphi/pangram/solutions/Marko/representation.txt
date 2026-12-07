@@ -1,0 +1,35 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref boolean)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref char))))
+        (block
+          (assignment result true)
+          (for
+            (assignment PLACEHOLDER_4 "a") to "z"
+            (if
+              (exprUnary not
+                (exprCall
+                  (exprDot
+                    (exprDot PLACEHOLDER_3 tolowerinvariant) contains)
+                  (exprArgs PLACEHOLDER_4)))
+              (statement
+                (exprCall exit
+                  (exprArgs false))))))))))

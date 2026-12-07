@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uOcrNumbers.pas
+line: 71
+change: Changes the operator `=` to `<>` on line 71 of uOcrNumbers.pas.

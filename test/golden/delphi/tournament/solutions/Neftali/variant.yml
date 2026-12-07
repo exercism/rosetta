@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uTournament.pas
+line: 67
+change: Changes the operator `<` to `<=` on line 67 of uTournament.pas.

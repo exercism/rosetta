@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uSeries.pas
+line: 38
+change: Changes the operator `<` to `<=` on line 38 of uSeries.pas.

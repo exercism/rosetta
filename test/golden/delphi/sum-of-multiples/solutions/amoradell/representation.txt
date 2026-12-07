@@ -1,0 +1,53 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer)))
+                (declArg PLACEHOLDER_5
+                  (type
+                    (declArray array
+                      (type
+                        (typeref integer))))))
+              (typeref integer))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_5
+              (type
+                (declArray array
+                  (type
+                    (typeref integer))))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 0)
+          (for
+            (assignment PLACEHOLDER_7 1) to
+            (exprBinary PLACEHOLDER_4 - 1)
+            (block
+              (foreach PLACEHOLDER_6 PLACEHOLDER_5
+                (block
+                  (if
+                    (exprBinary
+                      (exprBinary PLACEHOLDER_6 > 0) and
+                      (exprBinary
+                        (exprBinary PLACEHOLDER_7 mod PLACEHOLDER_6) = 0))
+                    (block
+                      (assignment result
+                        (exprBinary result + PLACEHOLDER_7))
+                      (statement break))))))))))))

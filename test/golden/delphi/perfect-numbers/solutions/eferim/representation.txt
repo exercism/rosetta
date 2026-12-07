@@ -1,0 +1,82 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6))))
+        (declType PLACEHOLDER_7
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref integer))))
+                (typeref integer)))
+            (declSection public
+              (declProc class function PLACEHOLDER_10
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref integer))))
+                (typeref PLACEHOLDER_3)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 0)
+          (for
+            (assignment PLACEHOLDER_11 1) to
+            (exprBinary PLACEHOLDER_9 div 2)
+            (if
+              (exprBinary
+                (exprBinary PLACEHOLDER_9 mod PLACEHOLDER_11) = 0)
+              (assignment result
+                (exprBinary result + PLACEHOLDER_11))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_3))
+        (declVars
+          (declVar PLACEHOLDER_12
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_9 < 1)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "Classification is only possible for natural numbers."))))
+          (assignment result PLACEHOLDER_4)
+          (assignment PLACEHOLDER_12
+            (exprCall PLACEHOLDER_8
+              (exprArgs PLACEHOLDER_9)))
+          (if
+            (exprBinary PLACEHOLDER_12 > PLACEHOLDER_9)
+            (assignment result PLACEHOLDER_6))
+          (if
+            (exprBinary PLACEHOLDER_12 = PLACEHOLDER_9)
+            (assignment result PLACEHOLDER_5)))))))

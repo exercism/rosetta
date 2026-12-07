@@ -1,0 +1,99 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (declString string))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_4
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (declString string)))))
+              (declProc function PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref integer))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_3 trim) = emptystr)
+            (raise
+              (exprCall
+                (exprDot eargumentexception PLACEHOLDER_4)
+                (exprArgs "series cannot be empty"))))
+          (if
+            (exprBinary PLACEHOLDER_7 = 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_4)
+                (exprArgs "slice length cannot be zero"))))
+          (if
+            (exprBinary PLACEHOLDER_7 < 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_4)
+                (exprArgs "slice length cannot be negative"))))
+          (if
+            (exprBinary PLACEHOLDER_7 >
+              (exprDot PLACEHOLDER_3 length))
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception PLACEHOLDER_4)
+                (exprArgs "slice length cannot be greater than series length"))))
+          (assignment PLACEHOLDER_9 0)
+          (assignment result
+            (exprBrackets))
+          (while
+            (exprBinary
+              (exprBinary PLACEHOLDER_9 + PLACEHOLDER_7) <=
+              (exprDot PLACEHOLDER_3 length))
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets
+                    (exprCall
+                      (exprDot PLACEHOLDER_3 substring)
+                      (exprArgs PLACEHOLDER_9 PLACEHOLDER_7)))))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_9)))))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_4)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (exprCall
+              (inherited PLACEHOLDER_4)))
+          (assignment PLACEHOLDER_3 PLACEHOLDER_5))))))

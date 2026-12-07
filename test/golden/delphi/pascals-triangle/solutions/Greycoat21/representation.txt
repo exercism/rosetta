@@ -1,0 +1,86 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs integer)))))
+        (declType PLACEHOLDER_3
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs PLACEHOLDER_2)))))
+        (declType PLACEHOLDER_4
+          (declClass class
+            (typeref tobject)
+            (declSection public
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (typeref integer))))
+                (typeref PLACEHOLDER_3)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_4 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_3))
+        (declVars
+          (declVar PLACEHOLDER_7 PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9 PLACEHOLDER_10
+            (type
+              (typeref PLACEHOLDER_2))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (assignment PLACEHOLDER_10
+            (exprBrackets 1))
+          (for
+            (assignment PLACEHOLDER_7 0) to
+            (exprBinary PLACEHOLDER_6 - 1)
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets PLACEHOLDER_10)))
+              (assignment PLACEHOLDER_9
+                (exprBrackets))
+              (for
+                (assignment PLACEHOLDER_8
+                  (exprCall low
+                    (exprArgs PLACEHOLDER_10))) to
+                (exprCall high
+                  (exprArgs PLACEHOLDER_10))
+                (block
+                  (ifElse
+                    (exprBinary PLACEHOLDER_8 =
+                      (exprCall low
+                        (exprArgs PLACEHOLDER_10)))
+                    (assignment PLACEHOLDER_9
+                      (exprBinary PLACEHOLDER_9 +
+                        (exprBrackets 1)))
+                    (assignment PLACEHOLDER_9
+                      (exprBinary PLACEHOLDER_9 +
+                        (exprBrackets
+                          (exprBinary
+                            (exprSubscript PLACEHOLDER_10
+                              (exprArgs
+                                (exprBinary PLACEHOLDER_8 - 1))) +
+                            (exprSubscript PLACEHOLDER_10
+                              (exprArgs PLACEHOLDER_8)))))))
+                  (if
+                    (exprBinary PLACEHOLDER_8 =
+                      (exprCall high
+                        (exprArgs PLACEHOLDER_10)))
+                    (assignment PLACEHOLDER_9
+                      (exprBinary PLACEHOLDER_9 +
+                        (exprBrackets 1))))))
+              (assignment PLACEHOLDER_10 PLACEHOLDER_9))))))))

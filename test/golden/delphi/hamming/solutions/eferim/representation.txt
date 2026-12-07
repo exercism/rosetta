@@ -1,0 +1,63 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4 PLACEHOLDER_5
+                    (type
+                      (declString string))))
+                (typeref integer)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 0)
+          (if
+            (exprBinary
+              (exprCall length
+                (exprArgs PLACEHOLDER_4)) <>
+              (exprCall length
+                (exprArgs PLACEHOLDER_5)))
+            (raise
+              (exprCall
+                (exprDot eargumentexception create)
+                (exprArgs "error: left and right strands must be of equal length"))))
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 = PLACEHOLDER_5) or
+              (exprBinary
+                (exprCall length
+                  (exprArgs PLACEHOLDER_4)) = 0))
+            (statement exit))
+          (if
+            (exprBinary
+              (exprSubscript PLACEHOLDER_4
+                (exprArgs 1)) <>
+              (exprSubscript PLACEHOLDER_5
+                (exprArgs 1)))
+            (assignment result 1))
+          (statement
+            (exprCall delete
+              (exprArgs PLACEHOLDER_4 1 1)))
+          (statement
+            (exprCall delete
+              (exprArgs PLACEHOLDER_5 1 1)))
+          (assignment result
+            (exprBinary result +
+              (exprCall PLACEHOLDER_3
+                (exprArgs PLACEHOLDER_4 PLACEHOLDER_5)))))))))

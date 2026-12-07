@@ -1,0 +1,84 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs integer))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs integer)))))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (defProc
+          (declProc procedure PLACEHOLDER_7)
+          (block
+            (assignment PLACEHOLDER_5
+              (exprDot
+                (exprTpl tlist integer) create))
+            (for
+              (assignment
+                (varAssignDef var PLACEHOLDER_8) 2) to PLACEHOLDER_4
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_5 add)
+                  (exprArgs PLACEHOLDER_8))))))
+        (defProc
+          (declProc procedure PLACEHOLDER_9)
+          (block
+            (assignment
+              (varAssignDef var PLACEHOLDER_10)
+              (exprBinary PLACEHOLDER_6 + PLACEHOLDER_6))
+            (while
+              (exprBinary PLACEHOLDER_10 <= PLACEHOLDER_4)
+              (block
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_5 remove)
+                    (exprArgs PLACEHOLDER_10)))
+                (assignment PLACEHOLDER_10
+                  (exprBinary PLACEHOLDER_10 + PLACEHOLDER_6))))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_4 < 2)
+            (statement exit))
+          (statement PLACEHOLDER_7)
+          (repeat
+            (statements
+              (assignment PLACEHOLDER_6
+                (exprDot PLACEHOLDER_5 first))
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets PLACEHOLDER_6)))
+              (statement
+                (exprCall
+                  (exprDot PLACEHOLDER_5 remove)
+                  (exprArgs PLACEHOLDER_6)))
+              (statement PLACEHOLDER_9))
+            (exprBinary
+              (exprDot PLACEHOLDER_5 count) = 0))
+          (statement
+            (exprDot PLACEHOLDER_5 disposeof)))))))

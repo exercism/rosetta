@@ -1,0 +1,86 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref boolean)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_5 PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_7 1)
+          (while
+            (exprBinary PLACEHOLDER_6 > 0)
+            (block
+              (while
+                (exprUnary not
+                  (exprCall odd
+                    (exprArgs PLACEHOLDER_6)))
+                (block
+                  (assignment PLACEHOLDER_6
+                    (exprBinary PLACEHOLDER_6 shr 1))
+                  (assignment PLACEHOLDER_5
+                    (exprCall sqr
+                      (exprArgs PLACEHOLDER_5)))))
+              (assignment PLACEHOLDER_6
+                (exprCall pred
+                  (exprArgs PLACEHOLDER_6)))
+              (assignment PLACEHOLDER_7
+                (exprBinary PLACEHOLDER_7 * PLACEHOLDER_5))))
+          (assignment result PLACEHOLDER_7)))
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_8 PLACEHOLDER_9
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_10
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref char))))
+        (block
+          (case PLACEHOLDER_3
+            (caseCase
+              (caseLabel
+                (range 0 9))
+              (assignment result true))
+            (caseCase
+              (caseLabel
+                (range 10 99))
+              (assignment result false)) else
+            (block
+              (assignment PLACEHOLDER_10
+                (exprCall inttostr
+                  (exprArgs PLACEHOLDER_3)))
+              (assignment PLACEHOLDER_8
+                (exprDot PLACEHOLDER_10 length))
+              (assignment PLACEHOLDER_9 0)
+              (foreach PLACEHOLDER_11 PLACEHOLDER_10
+                (assignment PLACEHOLDER_9
+                  (exprBinary PLACEHOLDER_9 +
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs
+                        (exprCall strtoint
+                          (exprArgs PLACEHOLDER_11)) PLACEHOLDER_8)))))
+              (assignment result
+                (exprBinary PLACEHOLDER_9 = PLACEHOLDER_3)))))))))

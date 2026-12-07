@@ -1,0 +1,120 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declArray array
+                        (type
+                          (typeref integer)))))
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (typeref integer))))
+                (typeref boolean)))
+            (declSection public
+              (declProc class function PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref integer)))
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (declArray array
+                        (type
+                          (typeref integer))))))
+                (typeref integer))
+              (declVars class
+                (declVar PLACEHOLDER_9
+                  (type
+                    (typeref
+                      (typerefTpl tarray
+                        (typerefArgs integer)))))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declArray array
+                  (type
+                    (typeref integer)))))
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref integer))))
+        (block
+          (assignment result false)
+          (for
+            (assignment PLACEHOLDER_10
+              (exprCall low
+                (exprArgs PLACEHOLDER_4))) to
+            (exprCall high
+              (exprArgs PLACEHOLDER_4))
+            (if
+              (exprBinary
+                (exprSubscript PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_10)) = PLACEHOLDER_5)
+              (block
+                (assignment result true)
+                (statement break))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_8
+              (type
+                (declArray array
+                  (type
+                    (typeref integer))))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_12
+            (type
+              (declArray array
+                (type
+                  (typeref integer))))))
+        (block
+          (assignment result 0)
+          (foreach PLACEHOLDER_11 PLACEHOLDER_8
+            (block
+              (if
+                (exprBinary PLACEHOLDER_11 > 0)
+                (block
+                  (for
+                    (assignment PLACEHOLDER_10 1) to
+                    (exprBinary PLACEHOLDER_7 - 1)
+                    (if
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_10 mod PLACEHOLDER_11) = 0) and
+                        (exprUnary not
+                          (exprCall PLACEHOLDER_3
+                            (exprArgs PLACEHOLDER_12 PLACEHOLDER_10))))
+                      (statement
+                        (exprCall insert
+                          (exprArgs PLACEHOLDER_10 PLACEHOLDER_12
+                            (exprCall high
+                              (exprArgs PLACEHOLDER_12)))))))))))
+          (assignment result
+            (exprCall sumint
+              (exprArgs PLACEHOLDER_12))))))))

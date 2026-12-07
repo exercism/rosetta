@@ -1,0 +1,149 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string string)))))
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs string)))))
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_8
+            (type
+              (declString string))))
+        (defProc
+          (declProc procedure PLACEHOLDER_9)
+          (block
+            (assignment PLACEHOLDER_5
+              (exprDot
+                (exprTpl tdictionary string string) create))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "AUG" "Methionine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UUU" "Phenylalanine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UUC" "Phenylalanine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UUA" "Leucine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UUG" "Leucine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UCU" "Serine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UCC" "Serine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UCA" "Serine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UCG" "Serine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UAU" "Tyrosine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UAC" "Tyrosine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UGU" "Cysteine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UGC" "Cysteine")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UGG" "Tryptophan")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UAA" "STOP")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UAG" "STOP")))
+            (statement
+              (exprCall
+                (exprDot PLACEHOLDER_5 add)
+                (exprArgs "UGA" "STOP")))))
+        (block
+          (statement PLACEHOLDER_9)
+          (assignment PLACEHOLDER_6
+            (exprDot
+              (exprTpl tlist string) create))
+          (assignment PLACEHOLDER_7 1)
+          (assignment PLACEHOLDER_8 "")
+          (while
+            (exprBinary
+              (exprBinary PLACEHOLDER_7 <
+                (exprCall length
+                  (exprArgs PLACEHOLDER_4))) and
+              (exprBinary PLACEHOLDER_8 <> "STOP"))
+            (block
+              (assignment PLACEHOLDER_8
+                (exprSubscript
+                  (exprDot PLACEHOLDER_5 items)
+                  (exprArgs
+                    (exprCall copy
+                      (exprArgs PLACEHOLDER_4 PLACEHOLDER_7 3)))))
+              (if
+                (exprBinary PLACEHOLDER_8 <> "STOP")
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_6 add)
+                    (exprArgs PLACEHOLDER_8))))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_7 3)))))
+          (assignment result
+            (exprDot PLACEHOLDER_6 toarray)))))))

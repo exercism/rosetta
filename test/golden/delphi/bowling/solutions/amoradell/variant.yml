@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBowling.pas
+line: 126
+change: Changes the operator `+` to `-` on line 126 of uBowling.pas.

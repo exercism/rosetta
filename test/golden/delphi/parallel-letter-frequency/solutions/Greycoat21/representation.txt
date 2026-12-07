@@ -1,0 +1,91 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs char integer)))))
+        (declType PLACEHOLDER_3
+          (declClass class
+            (declProc class function PLACEHOLDER_4
+              (declArgs
+                (declArg const PLACEHOLDER_5
+                  (type
+                    (declString string))))
+              (typeref PLACEHOLDER_2))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_4)
+          (declArgs
+            (declArg const PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref PLACEHOLDER_2))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref PLACEHOLDER_2)))
+          (declVar PLACEHOLDER_7
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_6
+            (exprDot PLACEHOLDER_2 create))
+          (assignment PLACEHOLDER_7
+            (exprDot PLACEHOLDER_5 tolower))
+          (statement
+            (exprCall
+              (exprDot tparallel for)
+              (exprArgs
+                (exprCall low
+                  (exprArgs PLACEHOLDER_7))
+                (exprCall high
+                  (exprArgs PLACEHOLDER_7))
+                (lambda procedure
+                  (declArgs
+                    (declArg PLACEHOLDER_8
+                      (type
+                        (typeref int64))))
+                  (declVars
+                    (declVar PLACEHOLDER_9
+                      (type
+                        (typeref char)))
+                    (declVar PLACEHOLDER_10
+                      (type
+                        (typeref integer))))
+                  (block
+                    (assignment PLACEHOLDER_9
+                      (exprSubscript PLACEHOLDER_7
+                        (exprArgs PLACEHOLDER_8)))
+                    (if
+                      (exprDot PLACEHOLDER_9 isletter)
+                      (block
+                        (statement
+                          (exprCall
+                            (exprDot tmonitor enter)
+                            (exprArgs PLACEHOLDER_6)))
+                        (try
+                          (statements
+                            (ifElse
+                              (exprCall
+                                (exprDot PLACEHOLDER_6 trygetvalue)
+                                (exprArgs PLACEHOLDER_9 PLACEHOLDER_10))
+                              (statement
+                                (exprCall
+                                  (exprDot PLACEHOLDER_6 addorsetvalue)
+                                  (exprArgs PLACEHOLDER_9
+                                    (exprBinary PLACEHOLDER_10 + 1))))
+                              (statement
+                                (exprCall
+                                  (exprDot PLACEHOLDER_6 add)
+                                  (exprArgs PLACEHOLDER_9 1))))) finally
+                          (statements
+                            (statement
+                              (exprCall
+                                (exprDot tmonitor exit)
+                                (exprArgs PLACEHOLDER_6))))))))))))
+          (assignment result PLACEHOLDER_6))))))

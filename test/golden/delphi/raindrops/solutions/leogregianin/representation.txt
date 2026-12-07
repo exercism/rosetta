@@ -1,0 +1,44 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (typeref integer))))
+                (typeref string)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 mod 3) = 0)
+            (assignment result
+              (exprBinary result + "Pling")))
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 mod 5) = 0)
+            (assignment result
+              (exprBinary result + "Plang")))
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 mod 7) = 0)
+            (assignment result
+              (exprBinary result + "Plong")))
+          (if
+            (exprBinary result = "")
+            (assignment result
+              (exprCall inttostr
+                (exprArgs PLACEHOLDER_4)))))))))

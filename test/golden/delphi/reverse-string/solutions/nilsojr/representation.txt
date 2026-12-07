@@ -1,0 +1,22 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref string)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprCall reversestring
+              (exprArgs PLACEHOLDER_3))))))))

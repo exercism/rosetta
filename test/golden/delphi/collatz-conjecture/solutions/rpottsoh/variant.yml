@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uCollatzconjecture.pas
+line: 28
+change: Changes the operator `and` to `or` on line 28 of uCollatzconjecture.pas.

@@ -1,0 +1,47 @@
+basic
+unit uLuhn ;
+interface
+type
+TLuhn = class
+class function Valid ( Str : string ): Boolean ;
+end ;
+implementation
+uses
+Character , SysUtils ;
+function StripWhiteSpace ( Str : string ): string ;
+begin
+for var Chr in Str do
+if not Chr . IsWhiteSpace then
+Result := Result + Chr ;
+end ;
+function HasNonDigits ( Str : string ): Boolean ;
+begin
+Result := False ;
+for var Chr in Str do
+if not Chr . IsDigit then
+Exit ( True );
+end ;
+class function TLuhn . Valid ( Str : string ): Boolean ;
+begin
+var ClnStr := StripWhiteSpace ( Str );
+if ( ClnStr . Length < 2 )
+or HasNonDigits ( ClnStr ) then
+Exit ( False );
+var NewStr := ClnStr ;
+for var i := 1 to ClnStr . Length do begin
+if (( ClnStr . Length - i ) mod 2 ) = 1 then begin
+var Digit := 0 ;
+TryStrToInt ( ClnStr [ i ], Digit );
+var NewDigit := ( Digit * 2 );
+if NewDigit > 9 then
+NewDigit := NewDigit - 9 ;
+NewStr [ i ] := NewDigit . ToString [ 1 ];
+end ;
+end ;
+var DigitSum := 0 ;
+for var Chr in NewStr do begin
+DigitSum := DigitSum + string ( Chr ). ToInteger ;
+end ;
+Result := ( DigitSum mod 10 = 0 );
+end ;
+end .

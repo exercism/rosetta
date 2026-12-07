@@ -69,7 +69,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 | csharp | tree-sitter/tree-sitter-c-sharp | tree-sitter org | 327 | 2026-11-18 | 41 | 15 | yes | yes (stable) | Active | not measured | Official org. Marked stable in nvim-treesitter main. 41 commits in 12 months. |
 | d | gdamore/tree-sitter-d | individual | 67 | 2026-06-19 | 10 | 14 | yes | yes (unstable) | Active | not measured | Single main maintainer (gdamore). Latest tag v0.9.1 (2026-06-19). |
 | dart | UserNobody14/tree-sitter-dart | individual | 108 | 2026-10-18 | 13 | 15 | yes | yes (unstable) | Active | not measured | Two live candidates. The original has 108 stars and 13 commits in 12 months, and nvim-treesitter uses it. The nielsenko repo is newer and much busier. Unsure which one to pick. Alternative: nielsenko/tree-sitter-dart (11 stars, 156 commits in 12 months, tag v0.3.0 2026-10-25). |
-| delphi | Isopod/tree-sitter-pascal | individual | 81 | 2026-11-22 | 11 | 14 | yes | yes (unstable) | Active | not measured | Unsure which to pick. The Pascal grammar is the established one and covers Free Pascal and Delphi syntax. A Delphi-only grammar exists but is brand new. Alternative: Alexl-git/tree-sitter-delphi13 (4 stars, 311 commits in 12 months, most by an account named delphi13-fresh). |
+| delphi | exercism/tree-sitter-pascal (f32cfad6c630) | Exercism org | 0 | 2026-11-22 | 11 | 15 | yes | yes (unstable) | Active | 93.4% (281/301) golden, has_error | Shares Free Pascal's grammar. 17 of the 20 files that fail declare the variable of a `for ... in` loop inline (`for var x in xs do`), which the grammar doesn't parse. An alternative is Alexl-git/tree-sitter-delphi13 (4 stars, 311 commits in 12 months, most by an account named delphi13-fresh). |
 | elixir | elixir-lang/tree-sitter-elixir | language org | 287 | 2026-10-20 | 9 | 14 | yes | yes (unstable) | Active | not measured | Owned by the elixir-lang org. 9 commits in 12 months, release v0.3.5 (2026-03-02). ABI 14. |
 | elm | elm-tooling/tree-sitter-elm | community org | 87 | 2026-07-20 | 34 | 15 | yes | yes (unstable) | Active | not measured | Revived in the last year (34 commits, release v5.9.4 on 2026-07-08). |
 | emacs-lisp | Wilfred/tree-sitter-elisp | individual | 84 | 2026-08-18 | 38 | 15 | yes | no | Active | not measured | Not in nvim-treesitter (maps to the name elisp). Most recent commits are by an account called "claude" (28 of 38 in 12 months). Single human maintainer. |
@@ -142,7 +142,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 - perl5 is `perl`. raku is a separate grammar, and nvim-treesitter does not have it.
 - vimscript is `vim`, in the `tree-sitter-grammars/tree-sitter-vim` repo.
 - objective-c is `objc`.
-- free-pascal and delphi both use `pascal`. Rosetta has a language for free-pascal only.
+- free-pascal and delphi both use `pascal`, and Rosetta has a language for each.
 - wasm is `wat` (Rosetta's name too).
 - vlang is `v`, and it lives inside the `vlang/v-analyzer` repo.
 - sqlite uses `sql`, a general SQL grammar, in Exercism's fork of DerekStride/tree-sitter-sql.
@@ -156,7 +156,6 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 Tracks where the choice of grammar is unclear:
 
 - dart (two live repos, the established one and a much busier newer one)
-- delphi (Rosetta pins Exercism's Pascal fork for free-pascal, and a Delphi-only grammar exists but is new)
 
 Grammars that depend on one maintainer, where over 70% of the last 100 commits in 12 months came from one human: abap, red, scheme, racket, idris, kotlin, roc, wren, erlang, php, ocaml, r, gdscript, rust and the tree-sitter-grammars repos that clason maintains (c and lua). Several official tree-sitter org repos (c, cpp, ruby, rust, haskell, php) also have only 1 to 4 committers in the last 12 months, and the same names (maxbrunsfeld, amaanq, clason) appear across several of them. If a few people leave, many grammars could go quiet together.
 

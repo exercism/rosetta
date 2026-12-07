@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uQueenAttack.pas
+line: 24
+change: Changes the operator `or` to `and` on line 24 of uQueenAttack.pas.

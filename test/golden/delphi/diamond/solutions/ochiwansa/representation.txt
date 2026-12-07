@@ -1,0 +1,100 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc function PLACEHOLDER_3
+              (declArgs
+                (declArg const PLACEHOLDER_4
+                  (type
+                    (typeref char))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg const PLACEHOLDER_4
+              (type
+                (typeref char))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref char)))
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7 PLACEHOLDER_8
+            (type
+              (typeref integer))))
+        (block
+          (assignment result "")
+          (assignment PLACEHOLDER_6
+            (exprBinary
+              (exprCall ord
+                (exprArgs PLACEHOLDER_4)) -
+              (exprCall ord
+                (exprArgs "A"))))
+          (assignment PLACEHOLDER_7
+            (exprBinary PLACEHOLDER_6 + 1))
+          (assignment PLACEHOLDER_8
+            (exprUnary - 1))
+          (for
+            (assignment PLACEHOLDER_5 "A") to PLACEHOLDER_4
+            (block
+              (statement
+                (exprCall dec
+                  (exprArgs PLACEHOLDER_7)))
+              (assignment result
+                (exprBinary
+                  (exprBinary result +
+                    (exprCall stringofchar
+                      (exprArgs " " PLACEHOLDER_7))) + PLACEHOLDER_5))
+              (if
+                (exprBinary PLACEHOLDER_8 > 0)
+                (block
+                  (assignment result
+                    (exprBinary
+                      (exprBinary result +
+                        (exprCall stringofchar
+                          (exprArgs " " PLACEHOLDER_8))) + PLACEHOLDER_5))))
+              (assignment result
+                (exprBinary
+                  (exprBinary result +
+                    (exprCall stringofchar
+                      (exprArgs " " PLACEHOLDER_7))) + "\r\n"))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_8 2)))))
+          (statement
+            (exprCall dec
+              (exprArgs PLACEHOLDER_8 2)))
+          (for
+            (assignment PLACEHOLDER_5
+              (exprCall pred
+                (exprArgs PLACEHOLDER_4))) downto "A"
+            (block
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_7)))
+              (statement
+                (exprCall dec
+                  (exprArgs PLACEHOLDER_8 2)))
+              (assignment result
+                (exprBinary
+                  (exprBinary result +
+                    (exprCall stringofchar
+                      (exprArgs " " PLACEHOLDER_7))) + PLACEHOLDER_5))
+              (if
+                (exprBinary PLACEHOLDER_8 > 0)
+                (block
+                  (assignment result
+                    (exprBinary
+                      (exprBinary result +
+                        (exprCall stringofchar
+                          (exprArgs " " PLACEHOLDER_8))) + PLACEHOLDER_5))))
+              (assignment result
+                (exprBinary
+                  (exprBinary result +
+                    (exprCall stringofchar
+                      (exprArgs " " PLACEHOLDER_7))) + "\r\n")))))))))

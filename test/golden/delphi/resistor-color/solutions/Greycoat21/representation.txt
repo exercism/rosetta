@@ -1,0 +1,72 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6)
+              (declEnumValue PLACEHOLDER_7)
+              (declEnumValue PLACEHOLDER_8)
+              (declEnumValue PLACEHOLDER_9)
+              (declEnumValue PLACEHOLDER_10)
+              (declEnumValue PLACEHOLDER_11)
+              (declEnumValue PLACEHOLDER_12))))
+        (declType PLACEHOLDER_13
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_14
+                (declArgs
+                  (declArg PLACEHOLDER_15
+                    (type
+                      (declString string))))
+                (typeref integer))
+              (declProc class function PLACEHOLDER_16
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_14)
+          (declArgs
+            (declArg PLACEHOLDER_15
+              (type
+                (declString string))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprCall getenumvalue
+              (exprArgs
+                (exprCall typeinfo
+                  (exprArgs PLACEHOLDER_2)) PLACEHOLDER_15)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_16)
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_17
+            (type
+              (typeref integer))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (for
+            (assignment PLACEHOLDER_17
+              (exprCall ord
+                (exprArgs PLACEHOLDER_3))) to
+            (exprCall ord
+              (exprArgs PLACEHOLDER_12))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets
+                  (exprCall getenumname
+                    (exprArgs
+                      (exprCall typeinfo
+                        (exprArgs PLACEHOLDER_2)) PLACEHOLDER_17)))))))))))

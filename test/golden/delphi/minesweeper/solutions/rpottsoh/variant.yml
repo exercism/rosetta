@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uMineSweeper.pas
+line: 34
+change: Changes the operator `+` to `-` on line 34 of uMineSweeper.pas.

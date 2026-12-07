@@ -1,0 +1,179 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5)
+              (declEnumValue PLACEHOLDER_6))))
+        (declType PLACEHOLDER_7
+          (declClass record
+            (declField PLACEHOLDER_8
+              (type
+                (typeref integer)))
+            (declField PLACEHOLDER_9
+              (type
+                (typeref integer)))
+            (declProc constructor PLACEHOLDER_10
+              (declArgs
+                (declArg const PLACEHOLDER_11 PLACEHOLDER_12
+                  (type
+                    (typeref integer)))))))
+        (declType PLACEHOLDER_13
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_14
+                (type
+                  (typeref PLACEHOLDER_7)))
+              (declField PLACEHOLDER_15
+                (type
+                  (typeref PLACEHOLDER_2)))
+              (declProc procedure PLACEHOLDER_16)
+              (declProc procedure PLACEHOLDER_17)
+              (declProc procedure PLACEHOLDER_18))
+            (declSection public
+              (declProc constructor PLACEHOLDER_10
+                (declArgs
+                  (declArg PLACEHOLDER_19
+                    (type
+                      (typeref PLACEHOLDER_2)))
+                  (declArg PLACEHOLDER_20
+                    (type
+                      (typeref PLACEHOLDER_7)))))
+              (declProc procedure PLACEHOLDER_21
+                (declArgs
+                  (declArg const PLACEHOLDER_22
+                    (type
+                      (declString string)))))
+              (declProc destructor PLACEHOLDER_23
+                (procAttribute override))
+              (declProp PLACEHOLDER_24
+                (type
+                  (typeref PLACEHOLDER_7)) read PLACEHOLDER_14)
+              (declProp PLACEHOLDER_25
+                (type
+                  (typeref PLACEHOLDER_2)) read PLACEHOLDER_15))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_7 PLACEHOLDER_10)
+          (declArgs
+            (declArg const PLACEHOLDER_11 PLACEHOLDER_12
+              (type
+                (typeref integer)))))
+        (block
+          (assignment PLACEHOLDER_8 PLACEHOLDER_11)
+          (assignment PLACEHOLDER_9 PLACEHOLDER_12)))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_19
+              (type
+                (typeref PLACEHOLDER_2)))
+            (declArg PLACEHOLDER_20
+              (type
+                (typeref PLACEHOLDER_7)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_10))
+          (assignment PLACEHOLDER_14
+            (exprCall
+              (exprDot PLACEHOLDER_7 PLACEHOLDER_10)
+              (exprArgs
+                (exprDot PLACEHOLDER_20 PLACEHOLDER_8)
+                (exprDot PLACEHOLDER_20 PLACEHOLDER_9))))
+          (assignment PLACEHOLDER_15 PLACEHOLDER_19)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_23))
+        (block
+          (statement
+            (inherited))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_21)
+          (declArgs
+            (declArg const PLACEHOLDER_22
+              (type
+                (declString string)))))
+        (declVars
+          (declVar PLACEHOLDER_26
+            (type
+              (typeref char))))
+        (block
+          (foreach PLACEHOLDER_26 PLACEHOLDER_22
+            (case
+              (exprCall ansiindexstr
+                (exprArgs PLACEHOLDER_26
+                  (exprBrackets "L" "R" "A")))
+              (caseCase
+                (caseLabel 0)
+                (statement PLACEHOLDER_16))
+              (caseCase
+                (caseLabel 1)
+                (statement PLACEHOLDER_17))
+              (caseCase
+                (caseLabel 2)
+                (statement PLACEHOLDER_18))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_16))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_15 = PLACEHOLDER_3)
+            (assignment PLACEHOLDER_15 PLACEHOLDER_6)
+            (assignment PLACEHOLDER_15
+              (exprCall PLACEHOLDER_2
+                (exprArgs
+                  (exprBinary
+                    (exprBinary
+                      (exprCall ord
+                        (exprArgs PLACEHOLDER_15)) - 1) mod 4)))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_17))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_15 = PLACEHOLDER_6)
+            (assignment PLACEHOLDER_15 PLACEHOLDER_3)
+            (assignment PLACEHOLDER_15
+              (exprCall PLACEHOLDER_2
+                (exprArgs
+                  (exprBinary
+                    (exprBinary
+                      (exprCall ord
+                        (exprArgs PLACEHOLDER_15)) + 1) mod 4)))))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_13 PLACEHOLDER_18))
+        (block
+          (case PLACEHOLDER_15
+            (caseCase
+              (caseLabel PLACEHOLDER_3)
+              (statement
+                (exprCall inc
+                  (exprArgs
+                    (exprDot PLACEHOLDER_14 PLACEHOLDER_9)))))
+            (caseCase
+              (caseLabel PLACEHOLDER_4)
+              (statement
+                (exprCall inc
+                  (exprArgs
+                    (exprDot PLACEHOLDER_14 PLACEHOLDER_8)))))
+            (caseCase
+              (caseLabel PLACEHOLDER_5)
+              (statement
+                (exprCall dec
+                  (exprArgs
+                    (exprDot PLACEHOLDER_14 PLACEHOLDER_9)))))
+            (caseCase
+              (caseLabel PLACEHOLDER_6)
+              (statement
+                (exprCall dec
+                  (exprArgs
+                    (exprDot PLACEHOLDER_14 PLACEHOLDER_8)))))))))))

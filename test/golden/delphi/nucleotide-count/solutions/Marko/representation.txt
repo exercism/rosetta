@@ -1,0 +1,124 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_4
+                (type
+                  (declString string)))
+              (declField PLACEHOLDER_5
+                (type
+                  (typeref
+                    (typerefTpl tdictionary
+                      (typerefArgs char integer))))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (declString string)))))
+              (declProc destructor PLACEHOLDER_8
+                (procAttribute override))
+              (declProc function PLACEHOLDER_9
+                (typeref
+                  (typerefTpl tdictionary
+                    (typerefArgs char integer))))
+              (declProc function PLACEHOLDER_10
+                (declArgs
+                  (declArg PLACEHOLDER_11
+                    (type
+                      (typeref char))))
+                (typeref integer)))))))
+    (implementation
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_10)
+          (declArgs
+            (declArg PLACEHOLDER_11
+              (type
+                (typeref char))))
+          (typeref integer))
+        (block
+          (if
+            (exprUnary not
+              (exprCall
+                (exprDot PLACEHOLDER_5 containskey)
+                (exprArgs PLACEHOLDER_11)))
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 PLACEHOLDER_6)
+                (exprArgs "Invalid nucleotide in strand"))))
+          (assignment result
+            (exprSubscript
+              (exprDot PLACEHOLDER_5 items)
+              (exprArgs PLACEHOLDER_11)))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_6))
+          (assignment PLACEHOLDER_4 PLACEHOLDER_7)
+          (assignment PLACEHOLDER_5
+            (exprDot
+              (exprTpl tdictionary char integer) PLACEHOLDER_6))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "A" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "T" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "C" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "G" 0)))))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_8))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_5 free))
+          (statement
+            (inherited))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_9)
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs char integer))))
+        (declVars
+          (declVar PLACEHOLDER_11
+            (type
+              (typeref char))))
+        (block
+          (foreach PLACEHOLDER_11 PLACEHOLDER_4
+            (block
+              (if
+                (exprCall
+                  (exprDot PLACEHOLDER_5 containskey)
+                  (exprArgs PLACEHOLDER_11))
+                (assignment
+                  (exprSubscript
+                    (exprDot PLACEHOLDER_5 items)
+                    (exprArgs PLACEHOLDER_11))
+                  (exprBinary
+                    (exprSubscript
+                      (exprDot PLACEHOLDER_5 items)
+                      (exprArgs PLACEHOLDER_11)) + 1)))))
+          (assignment result PLACEHOLDER_5))))))

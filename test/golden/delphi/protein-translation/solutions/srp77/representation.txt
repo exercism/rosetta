@@ -1,0 +1,146 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))
+            (declSection public
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (declString string))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (block
+          (assignment result
+            (exprBrackets))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "AUG")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Methionine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UUU" "UUC")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Phenylalanine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UUA" "UUG")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Leucine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UCU" "UCC" "UCA" "UCG")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Serine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UAU" "UAC")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Tyrosine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UGU" "UGC")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Cysteine"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UGG")))
+            (assignment result
+              (exprBinary result +
+                (exprBrackets "Tryptophan"))))
+          (if
+            (exprCall ansimatchstr
+              (exprArgs PLACEHOLDER_4
+                (exprBrackets "UAA" "UAG" "UGA")))
+            (assignment result
+              (exprBrackets "STOP")))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (declString string))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (declVars
+          (declVar PLACEHOLDER_7
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_8
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_9
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs string))))))
+        (block
+          (assignment PLACEHOLDER_7
+            (exprBinary
+              (exprCall length
+                (exprArgs PLACEHOLDER_6)) div 3))
+          (assignment PLACEHOLDER_8 1)
+          (while
+            (exprBinary PLACEHOLDER_8 <= PLACEHOLDER_7)
+            (block
+              (assignment PLACEHOLDER_9
+                (exprCall copy
+                  (exprArgs PLACEHOLDER_6
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary PLACEHOLDER_8 - 1) * 3) + 1) 3)))
+              (assignment PLACEHOLDER_10
+                (exprCall PLACEHOLDER_3
+                  (exprArgs PLACEHOLDER_9)))
+              (ifElse
+                (exprCall ansimatchstr
+                  (exprArgs "STOP" PLACEHOLDER_10))
+                (statement exit)
+                (assignment result
+                  (exprBinary result + PLACEHOLDER_10)))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_8))))))))))

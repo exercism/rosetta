@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "filiptoskovic"
+  ],
+  "contributors": [
+    "rpottsoh"
+  ],
+  "files": {
+    "solution": [
+      "uAtbashCipher.pas"
+    ],
+    "test": [
+      "uAtbashCipherTests.pas"
+    ],
+    "example": [
+      ".meta/uAtbashCipherExample.pas"
+    ]
+  },
+  "blurb": "Create an implementation of the Atbash cipher, an ancient encryption system created in the Middle East.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Atbash"
+}

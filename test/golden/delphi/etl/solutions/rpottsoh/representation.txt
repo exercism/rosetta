@@ -1,0 +1,59 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref
+                      (typerefTpl tdictionary
+                        (typerefArgs integer
+                          (typerefTpl tlist
+                            (typerefArgs string))))))))
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref
+                  (typerefTpl tdictionary
+                    (typerefArgs integer
+                      (typerefTpl tlist
+                        (typerefArgs
+                          (typerefDot system string)))))))))
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs string integer))))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tpair
+                  (typerefArgs integer
+                    (typerefTpl tlist
+                      (typerefArgs string)))))))
+          (declVar PLACEHOLDER_6
+            (type
+              (declString string))))
+        (block
+          (assignment result
+            (exprDot
+              (exprTpl tdictionary string integer) create))
+          (foreach PLACEHOLDER_5 PLACEHOLDER_4
+            (foreach PLACEHOLDER_6
+              (exprDot PLACEHOLDER_5 value)
+              (statement
+                (exprCall
+                  (exprDot result add)
+                  (exprArgs
+                    (exprDot PLACEHOLDER_6 tolower)
+                    (exprDot PLACEHOLDER_5 key)))))))))))

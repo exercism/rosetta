@@ -1,0 +1,116 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception)))
+        (declType PLACEHOLDER_3
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_4
+                (type
+                  (declString string)))
+              (declField PLACEHOLDER_5
+                (type
+                  (typeref
+                    (typerefTpl tdictionary
+                      (typerefArgs char integer)))))
+              (declProc procedure PLACEHOLDER_6))
+            (declSection public
+              (declProc constructor PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_8
+                    (type
+                      (declString string)))))
+              (declProc destructor PLACEHOLDER_9
+                (procAttribute override))
+              (declProp PLACEHOLDER_10
+                (type
+                  (typeref
+                    (typerefTpl tdictionary
+                      (typerefArgs char integer)))) read PLACEHOLDER_5)
+              (declProc procedure PLACEHOLDER_11
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (declString string))))))))))
+    (implementation
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_11)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (declString string)))))
+        (block
+          (assignment PLACEHOLDER_4 PLACEHOLDER_12)
+          (statement PLACEHOLDER_6)))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_7))
+          (assignment PLACEHOLDER_5
+            (exprCall
+              (exprDot
+                (exprTpl tdictionary char integer) PLACEHOLDER_7)
+              (exprArgs 4)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "A" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "T" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "C" 0)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_5 add)
+              (exprArgs "G" 0)))
+          (assignment PLACEHOLDER_4 PLACEHOLDER_8)
+          (statement PLACEHOLDER_6)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_9))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_5 free))
+          (statement
+            (inherited))))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_6))
+        (declVars
+          (declVar PLACEHOLDER_13
+            (type
+              (typeref char))))
+        (block
+          (foreach PLACEHOLDER_13
+            (exprDot PLACEHOLDER_4 toupper)
+            (ifElse
+              (exprCall
+                (exprDot PLACEHOLDER_5 containskey)
+                (exprArgs PLACEHOLDER_13))
+              (assignment
+                (exprSubscript
+                  (exprDot PLACEHOLDER_5 items)
+                  (exprArgs PLACEHOLDER_13))
+                (exprBinary
+                  (exprSubscript
+                    (exprDot PLACEHOLDER_5 items)
+                    (exprArgs PLACEHOLDER_13)) + 1))
+              (raise
+                (exprCall
+                  (exprDot PLACEHOLDER_2 PLACEHOLDER_7)
+                  (exprArgs "Invalid nucleotide in strand"))))))))))

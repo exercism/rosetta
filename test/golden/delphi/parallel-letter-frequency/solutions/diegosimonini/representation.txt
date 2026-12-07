@@ -1,0 +1,76 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg const PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs char integer))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg const PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs char integer))))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_5)
+            (exprDot
+              (exprTpl tdictionary char integer) create))
+          (statement
+            (exprCall
+              (exprDot tparallel for)
+              (exprArgs 1
+                (exprDot PLACEHOLDER_4 length)
+                (lambda procedure
+                  (declArgs
+                    (declArg PLACEHOLDER_6
+                      (type
+                        (typeref integer))))
+                  (block
+                    (assignment
+                      (varAssignDef var PLACEHOLDER_7)
+                      (exprSubscript PLACEHOLDER_4
+                        (exprArgs PLACEHOLDER_6)))
+                    (if
+                      (exprUnary not
+                        (exprDot PLACEHOLDER_7 isletter))
+                      (statement exit))
+                    (if
+                      (exprDot PLACEHOLDER_7 isupper)
+                      (assignment PLACEHOLDER_7
+                        (exprDot PLACEHOLDER_7 tolower)))
+                    (varDef var PLACEHOLDER_8
+                      (typeref integer))
+                    (statement
+                      (exprCall monitorenter
+                        (exprArgs PLACEHOLDER_5)))
+                    (ifElse
+                      (exprCall
+                        (exprDot PLACEHOLDER_5 containskey)
+                        (exprArgs PLACEHOLDER_7))
+                      (assignment PLACEHOLDER_8
+                        (exprBinary
+                          (exprSubscript PLACEHOLDER_5
+                            (exprArgs PLACEHOLDER_7)) + 1))
+                      (assignment PLACEHOLDER_8 1))
+                    (statement
+                      (exprCall
+                        (exprDot PLACEHOLDER_5 addorsetvalue)
+                        (exprArgs PLACEHOLDER_7 PLACEHOLDER_8)))
+                    (statement
+                      (exprCall monitorexit
+                        (exprArgs PLACEHOLDER_5))))))))
+          (assignment result PLACEHOLDER_5))))))

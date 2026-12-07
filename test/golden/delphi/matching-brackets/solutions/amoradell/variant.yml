@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBracketPush.pas
+line: 48
+change: Changes the operator `>` to `>=` on line 48 of uBracketPush.pas.

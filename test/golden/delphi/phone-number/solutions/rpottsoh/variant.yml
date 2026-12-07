@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPhoneNumber.pas
+line: 124
+change: Changes the operator `and` to `or` on line 124 of uPhoneNumber.pas.

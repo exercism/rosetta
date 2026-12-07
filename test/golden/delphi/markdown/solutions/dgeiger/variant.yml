@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uMarkdown.pas
+line: 168
+change: Changes the operator `and` to `or` on line 168 of uMarkdown.pas.

@@ -1,0 +1,92 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declVars class
+                (declVar PLACEHOLDER_3
+                  (type
+                    (typeref
+                      (typerefTpl tdictionary
+                        (typerefArgs char char)))))))
+            (declSection public
+              (declProc class function PLACEHOLDER_4
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (declString string))))
+                (typeref string)
+                (procAttribute static)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_4)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment result "")
+          (assignment
+            (varAssignDef var PLACEHOLDER_6) "")
+          (if
+            (exprUnary not
+              (exprDot
+                (exprCall trim
+                  (exprArgs PLACEHOLDER_5)) isempty))
+            (block
+              (if
+                (exprUnary not
+                  (exprCall assigned
+                    (exprArgs PLACEHOLDER_3)))
+                (block
+                  (assignment PLACEHOLDER_3
+                    (exprDot
+                      (exprTpl tdictionary char char) create))
+                  (with PLACEHOLDER_3
+                    (block
+                      (statement
+                        (exprCall add
+                          (exprArgs "G" "C")))
+                      (statement
+                        (exprCall add
+                          (exprArgs "C" "G")))
+                      (statement
+                        (exprCall add
+                          (exprArgs "T" "A")))
+                      (statement
+                        (exprCall add
+                          (exprArgs "A" "U")))))))
+              (assignment
+                (varAssignDef var PLACEHOLDER_7)
+                (exprDot
+                  (exprDot PLACEHOLDER_5 toupper) tochararray))
+              (assignment
+                (varAssignDef var PLACEHOLDER_8) 0)
+              (while
+                (exprBinary PLACEHOLDER_8 <=
+                  (exprCall high
+                    (exprArgs PLACEHOLDER_7)))
+                (block
+                  (varDef var PLACEHOLDER_9
+                    (typeref char))
+                  (ifElse
+                    (exprCall
+                      (exprDot PLACEHOLDER_3 trygetvalue)
+                      (exprArgs
+                        (exprSubscript PLACEHOLDER_7
+                          (exprArgs PLACEHOLDER_8)) PLACEHOLDER_9))
+                    (block
+                      (assignment PLACEHOLDER_6
+                        (exprBinary PLACEHOLDER_6 + PLACEHOLDER_9))
+                      (statement
+                        (exprCall inc
+                          (exprArgs PLACEHOLDER_8))))
+                    (block
+                      (assignment PLACEHOLDER_6 "")
+                      (statement break)))))))
+          (assignment result PLACEHOLDER_6))))))

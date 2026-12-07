@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uRomanNumerals.pas
+line: 38
+change: Changes the operator `or` to `and` on line 38 of uRomanNumerals.pas.

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPigLatin.pas
+line: 76
+change: Changes the operator `or` to `and` on line 76 of uPigLatin.pas.

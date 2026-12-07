@@ -1,0 +1,33 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref tobject)
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprCall copy
+              (exprArgs
+                (exprCall datetoiso8601
+                  (exprArgs
+                    (exprCall incsecond
+                      (exprArgs
+                        (exprCall iso8601todate
+                          (exprArgs PLACEHOLDER_4)) 1000000000)))) 1 19))))))))

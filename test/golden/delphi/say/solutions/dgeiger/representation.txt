@@ -1,0 +1,355 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref int64))))
+        (typeref string)))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_4
+          (type
+            (typeref int64))
+          (defaultValue 1000))
+        (declConst PLACEHOLDER_5
+          (type
+            (typeref int64))
+          (defaultValue 1000000))
+        (declConst PLACEHOLDER_6
+          (type
+            (typeref int64))
+          (defaultValue 1000000000))
+        (declConst PLACEHOLDER_7
+          (type
+            (typeref int64))
+          (defaultValue 1000000000000)))
+      (declVars
+        (declVar PLACEHOLDER_8
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs integer string)))))
+        (declVar PLACEHOLDER_9
+          (type
+            (typeref
+              (typerefTpl tdictionary
+                (typerefArgs integer string))))))
+      (defProc
+        (declProc procedure PLACEHOLDER_10)
+        (block
+          (assignment PLACEHOLDER_8
+            (exprDot
+              (exprTpl tdictionary integer string) create))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 1 "one")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 2 "two")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 3 "three")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 4 "four")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 5 "five")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 6 "six")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 7 "seven")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 8 "eight")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 9 "nine")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 10 "ten")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 11 "eleven")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 12 "twelve")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 13 "thirteen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 14 "fourteen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 15 "fifteen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 16 "sixteen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 17 "seventeen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 18 "eighteen")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_8 add)
+              (exprArgs 19 "nineteen")))
+          (assignment PLACEHOLDER_9
+            (exprDot
+              (exprTpl tdictionary integer string) create))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 2 "twenty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 3 "thirty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 4 "forty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 5 "fifty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 6 "sixty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 7 "seventy")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 8 "eighty")))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_9 add)
+              (exprArgs 9 "ninety")))))
+      (defProc
+        (declProc procedure PLACEHOLDER_11)
+        (block
+          (statement
+            (exprDot PLACEHOLDER_8 destroy))
+          (statement
+            (exprDot PLACEHOLDER_9 destroy))))
+      (defProc
+        (declProc function PLACEHOLDER_12
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_13
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_14
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_15
+            (type
+              (typeref integer))))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_3 < 20)
+            (assignment result
+              (exprSubscript
+                (exprDot PLACEHOLDER_8 items)
+                (exprArgs PLACEHOLDER_3)))
+            (block
+              (assignment PLACEHOLDER_13
+                (exprBinary PLACEHOLDER_3 div 100))
+              (assignment PLACEHOLDER_14
+                (exprBinary
+                  (exprBinary PLACEHOLDER_3 mod 100) div 10))
+              (assignment PLACEHOLDER_15
+                (exprBinary PLACEHOLDER_3 mod 10))
+              (if
+                (exprBinary PLACEHOLDER_13 > 0)
+                (assignment result
+                  (exprBinary
+                    (exprSubscript
+                      (exprDot PLACEHOLDER_8 items)
+                      (exprArgs PLACEHOLDER_13)) + " hundred ")))
+              (ifElse
+                (exprBinary PLACEHOLDER_15 > 0)
+                (ifElse
+                  (exprBinary PLACEHOLDER_14 > 0)
+                  (assignment result
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary result +
+                          (exprSubscript
+                            (exprDot PLACEHOLDER_9 items)
+                            (exprArgs PLACEHOLDER_14))) + "-") +
+                      (exprCall PLACEHOLDER_12
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_3 mod 10)))))
+                  (assignment result
+                    (exprBinary result +
+                      (exprCall PLACEHOLDER_12
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_3 mod 10))))))
+                (if
+                  (exprBinary PLACEHOLDER_14 > 0)
+                  (assignment result
+                    (exprBinary result +
+                      (exprSubscript
+                        (exprDot PLACEHOLDER_9 items)
+                        (exprArgs PLACEHOLDER_14))))))))
+          (assignment result
+            (exprCall trim
+              (exprArgs result)))))
+      (defProc
+        (declProc function PLACEHOLDER_16
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall PLACEHOLDER_12
+                (exprArgs PLACEHOLDER_3)) + " thousand"))))
+      (defProc
+        (declProc function PLACEHOLDER_17
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall PLACEHOLDER_12
+                (exprArgs PLACEHOLDER_3)) + " million"))))
+      (defProc
+        (declProc function PLACEHOLDER_18
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall PLACEHOLDER_12
+                (exprArgs PLACEHOLDER_3)) + " billion"))))
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref int64))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_19
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_20
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_21
+            (type
+              (typeref integer)))
+          (declVar PLACEHOLDER_22
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_3 < 0) or
+              (exprBinary PLACEHOLDER_3 >= PLACEHOLDER_7))
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception create)
+                (exprArgs "input out of range"))))
+          (if
+            (exprBinary PLACEHOLDER_3 = 0)
+            (block
+              (assignment result "zero")
+              (statement exit)))
+          (assignment PLACEHOLDER_22
+            (exprBinary PLACEHOLDER_3 mod PLACEHOLDER_4))
+          (assignment PLACEHOLDER_21
+            (exprBinary PLACEHOLDER_3 div PLACEHOLDER_4))
+          (assignment PLACEHOLDER_20 0)
+          (assignment PLACEHOLDER_19 0)
+          (if
+            (exprBinary PLACEHOLDER_21 >= PLACEHOLDER_4)
+            (block
+              (assignment PLACEHOLDER_20
+                (exprBinary PLACEHOLDER_21 div PLACEHOLDER_4))
+              (assignment PLACEHOLDER_21
+                (exprBinary PLACEHOLDER_21 mod PLACEHOLDER_4))))
+          (if
+            (exprBinary PLACEHOLDER_20 >= PLACEHOLDER_4)
+            (block
+              (assignment PLACEHOLDER_19
+                (exprBinary PLACEHOLDER_20 div PLACEHOLDER_4))
+              (assignment PLACEHOLDER_20
+                (exprBinary PLACEHOLDER_20 mod PLACEHOLDER_4))))
+          (if
+            (exprBinary PLACEHOLDER_19 > 0)
+            (assignment result
+              (exprBinary
+                (exprBinary result +
+                  (exprCall PLACEHOLDER_18
+                    (exprArgs PLACEHOLDER_19))) + " ")))
+          (if
+            (exprBinary PLACEHOLDER_20 > 0)
+            (assignment result
+              (exprBinary
+                (exprBinary result +
+                  (exprCall PLACEHOLDER_17
+                    (exprArgs PLACEHOLDER_20))) + " ")))
+          (if
+            (exprBinary PLACEHOLDER_21 > 0)
+            (assignment result
+              (exprBinary
+                (exprBinary result +
+                  (exprCall PLACEHOLDER_16
+                    (exprArgs PLACEHOLDER_21))) + " ")))
+          (if
+            (exprBinary PLACEHOLDER_22 > 0)
+            (assignment result
+              (exprBinary result +
+                (exprCall PLACEHOLDER_12
+                  (exprArgs PLACEHOLDER_22)))))
+          (assignment result
+            (exprCall trim
+              (exprArgs result))))))
+    (initialization
+      (statement PLACEHOLDER_10))
+    (finalization
+      (statement PLACEHOLDER_11))))

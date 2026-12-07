@@ -1,0 +1,73 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref boolean)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7 PLACEHOLDER_8 PLACEHOLDER_9
+            (type
+              (typeref integer))))
+        (block
+          (assignment result false)
+          (assignment PLACEHOLDER_5
+            (exprCall
+              (exprDot PLACEHOLDER_4 replace)
+              (exprArgs "-" "")))
+          (if
+            (exprCall
+              (exprDot tregex ismatch)
+              (exprArgs PLACEHOLDER_5 "^(\\d{9}[\\dX])$"))
+            (block
+              (assignment PLACEHOLDER_6 0)
+              (assignment PLACEHOLDER_7 10)
+              (assignment PLACEHOLDER_8 0)
+              (for
+                (assignment PLACEHOLDER_9
+                  (exprCall low
+                    (exprArgs PLACEHOLDER_5))) to
+                (exprCall high
+                  (exprArgs PLACEHOLDER_5))
+                (block
+                  (ifElse
+                    (exprBinary
+                      (exprBinary
+                        (exprSubscript PLACEHOLDER_5
+                          (exprArgs PLACEHOLDER_9)) = "X") and
+                      (exprBinary PLACEHOLDER_9 = 10))
+                    (assignment PLACEHOLDER_8 10)
+                    (assignment PLACEHOLDER_8
+                      (exprCall
+                        (exprDot string tointeger)
+                        (exprArgs
+                          (exprSubscript PLACEHOLDER_5
+                            (exprArgs PLACEHOLDER_9))))))
+                  (assignment PLACEHOLDER_6
+                    (exprBinary PLACEHOLDER_6 +
+                      (exprBinary PLACEHOLDER_8 * PLACEHOLDER_7)))
+                  (statement
+                    (exprCall dec
+                      (exprArgs PLACEHOLDER_7)))))
+              (assignment result
+                (exprBinary
+                  (exprBinary PLACEHOLDER_6 mod 11) = 0)))))))))

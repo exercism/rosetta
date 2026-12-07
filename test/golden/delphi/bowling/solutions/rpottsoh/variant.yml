@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBowling.pas
+line: 152
+change: Changes the operator `and` to `or` on line 152 of uBowling.pas.

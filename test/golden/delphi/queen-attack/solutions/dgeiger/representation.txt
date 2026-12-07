@@ -1,0 +1,93 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (typeref integer)))
+              (declField PLACEHOLDER_4
+                (type
+                  (typeref integer))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6 PLACEHOLDER_7
+                    (type
+                      (typeref integer)))))
+              (declProc function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref PLACEHOLDER_2))))
+                (typeref boolean)))))))
+    (implementation
+      (declConsts
+        (declConst PLACEHOLDER_10
+          (defaultValue 0))
+        (declConst PLACEHOLDER_11
+          (defaultValue 7))
+        (declConst PLACEHOLDER_12
+          (defaultValue 0))
+        (declConst PLACEHOLDER_13
+          (defaultValue 7)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref PLACEHOLDER_2))))
+          (typeref boolean))
+        (block
+          (assignment result false)
+          (if
+            (exprBinary PLACEHOLDER_3 =
+              (exprDot PLACEHOLDER_9 PLACEHOLDER_3))
+            (assignment result true))
+          (if
+            (exprBinary PLACEHOLDER_4 =
+              (exprDot PLACEHOLDER_9 PLACEHOLDER_4))
+            (assignment result true))
+          (if
+            (exprBinary
+              (exprCall abs
+                (exprArgs
+                  (exprBinary PLACEHOLDER_3 -
+                    (exprDot PLACEHOLDER_9 PLACEHOLDER_3)))) =
+              (exprCall abs
+                (exprArgs
+                  (exprBinary PLACEHOLDER_4 -
+                    (exprDot PLACEHOLDER_9 PLACEHOLDER_4)))))
+            (assignment result true))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6 PLACEHOLDER_7
+              (type
+                (typeref integer)))))
+        (block
+          (if
+            (exprUnary not
+              (exprBinary PLACEHOLDER_6 in
+                (exprBrackets
+                  (range PLACEHOLDER_10 PLACEHOLDER_11))))
+            (raise
+              (exprCall
+                (exprDot eargumentexception PLACEHOLDER_5)
+                (exprArgs "row not on board"))))
+          (if
+            (exprUnary not
+              (exprBinary PLACEHOLDER_7 in
+                (exprBrackets
+                  (range PLACEHOLDER_12 PLACEHOLDER_13))))
+            (raise
+              (exprCall
+                (exprDot eargumentexception PLACEHOLDER_5)
+                (exprArgs "row not on board"))))
+          (assignment PLACEHOLDER_3 PLACEHOLDER_6)
+          (assignment PLACEHOLDER_4 PLACEHOLDER_7))))))

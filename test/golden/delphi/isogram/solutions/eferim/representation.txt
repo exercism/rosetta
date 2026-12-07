@@ -1,0 +1,57 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref boolean)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_4
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs char)))))
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref char))))
+        (block
+          (assignment PLACEHOLDER_4
+            (exprDot
+              (exprTpl tlist char) create))
+          (assignment PLACEHOLDER_3
+            (exprDot PLACEHOLDER_3 toupperinvariant))
+          (assignment result true)
+          (foreach PLACEHOLDER_5 PLACEHOLDER_3
+            (block
+              (if
+                (exprDot PLACEHOLDER_5 isletter)
+                (block
+                  (if
+                    (exprBinary
+                      (exprCall
+                        (exprDot PLACEHOLDER_4 indexof)
+                        (exprArgs PLACEHOLDER_5)) >
+                      (exprUnary - 1))
+                    (block
+                      (statement
+                        (exprDot PLACEHOLDER_4 free))
+                      (statement
+                        (exprCall exit
+                          (exprArgs false)))))
+                  (statement
+                    (exprCall
+                      (exprDot PLACEHOLDER_4 add)
+                      (exprArgs PLACEHOLDER_5)))))))
+          (statement
+            (exprDot PLACEHOLDER_4 free)))))))

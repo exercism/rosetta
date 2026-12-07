@@ -1,0 +1,58 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref int64))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs int64))))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref int64))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs int64))))
+        (block
+          (statement
+            (exprCall setlength
+              (exprArgs result 0)))
+          (if
+            (exprBinary PLACEHOLDER_4 = 1)
+            (statement exit))
+          (while
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 mod 2) = 0)
+            (block
+              (assignment PLACEHOLDER_4
+                (exprBinary PLACEHOLDER_4 div 2))
+              (assignment result
+                (exprBinary result +
+                  (exprBrackets 2)))))
+          (assignment
+            (varAssignDef var PLACEHOLDER_5) 3)
+          (while
+            (exprBinary PLACEHOLDER_4 <> 1)
+            (block
+              (while
+                (exprBinary
+                  (exprBinary PLACEHOLDER_4 mod PLACEHOLDER_5) = 0)
+                (block
+                  (assignment PLACEHOLDER_4
+                    (exprBinary PLACEHOLDER_4 div PLACEHOLDER_5))
+                  (assignment result
+                    (exprBinary result +
+                      (exprBrackets PLACEHOLDER_5)))))
+              (assignment PLACEHOLDER_5
+                (exprBinary PLACEHOLDER_5 + 2)))))))))

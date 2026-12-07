@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPalindromeProducts.pas
+line: 104
+change: Changes the operator `=` to `<>` on line 104 of uPalindromeProducts.pas.

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uPerfectNumbers.pas
+line: 24
+change: Changes the operator `div` to `mod` on line 24 of uPerfectNumbers.pas.

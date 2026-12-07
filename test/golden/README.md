@@ -2,7 +2,8 @@
 
 This folder holds real solutions that students published on Exercism, for every track.
 For each track there are up to 100 groups of solutions that production gave the same representation (usually three solutions each), and up to 100 solutions that production gave a representation of their own (the singles).
-All of them passed the tests.
+All of them passed the tests, apart from Delphi's.
+The Delphi track has no test runner, so its solutions are the ones their students published, and nothing checked them against the tests. Production grouped few of them, so Delphi has up to 300 singles.
 Each single also has a near-miss variant: a copy with one small change to its code, which must get a different representation.
 
 Three tests in [`test/golden_test.rb`](../golden_test.rb) run over every track:
@@ -103,8 +104,8 @@ For a Basic track, it uses the track's lexer tokens (or, for a track with no lex
 It never changes comments, docstrings, or the names in an import or include.
 It can change other parts of an import, such as a path, an Erlang export's arity or a Haskell import list, and those variants no longer compile.
 
-Of the 8,041 singles, 7,727 have a variant: 5,361 change an operator, 1,760 a number, 354 a string, 204 a library call and 48 a boolean.
-The other 314 have `mutation: none`. For 312 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), and for 2 no change left code that still parses.
+Of the 8,315 singles, 7,977 have a variant: 5,598 change an operator, 1,768 a number, 358 a string, 204 a library call and 49 a boolean.
+The other 338 have `mutation: none`. For 316 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 20 in Delphi the solution itself doesn't parse, and for 2 no change left code that still parses.
 
 ### The near-miss merges today
 
@@ -116,10 +117,10 @@ The variants find 25 near-miss merges. 23 are accepted, and 2 are still `undecid
 
 ## The differences today
 
-The data holds 20,581 solutions in 82 tracks: 4,187 production groups of two or three solutions, and 8,041 singles.
-Each track has between 33 and 100 singles (the median is 100), from between 22 and 100 exercises (the median is 69).
-Compared with production, Rosetta today makes 198 splits and 246 merges, and 25 singles get the same representation as their variant.
-245 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
+The data holds 20,881 solutions in 83 tracks: 4,199 production groups of two or three solutions, and 8,315 singles.
+Each track has between 33 and 274 singles (the median is 100), from between 22 and 100 exercises (the median is 69).
+Compared with production, Rosetta today makes 198 splits and 248 merges, and 25 singles get the same representation as their variant.
+247 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
 
 ### The 26 tracks that use Basic
 
@@ -132,9 +133,9 @@ Today's Basic does the opposite: it keeps line breaks, the spaces between tokens
 - 19 merges are solutions that differ only in comments or whitespace.
 - 1 Pharo merge is of a solution that also holds a `TestResults.txt`. Basic ignores that file, and the code is the same as the other group's.
 
-### The 56 tracks with a language of their own
+### The 57 tracks with a language of their own
 
-These tracks have 58 splits and 226 merges.
+These tracks have 58 splits and 228 merges.
 
 The main causes of splits are:
 
@@ -146,7 +147,7 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-Five solutions get Basic's representation this way: four in GDScript and one in C#.
+Twenty-five solutions get Basic's representation this way: 20 in Delphi, four in GDScript and one in C#.
 
 ### Per track
 
@@ -180,6 +181,7 @@ Five solutions get Basic's representation this way: four in GDScript and one in 
 | euphoria | Euphoria | 109 | 3 | 100 | 62 | 98 | 0 | 0 | 0 | 0 |
 | factor | Factor | 146 | 16 | 100 | 100 | 84 | 0 | 5 | 0 | 0 |
 | fortran | Fortran | 130 | 10 | 100 | 38 | 100 | 0 | 0 | 0 | 0 |
+| delphi | Delphi | 300 | 12 | 274 | 75 | 250 | 0 | 2 | 0 | 0 |
 | free-pascal | FreePascal | 103 | 1 | 100 | 90 | 96 | 0 | 0 | 0 | 0 |
 | fsharp | FSharp | 397 | 99 | 100 | 87 | 94 | 1 | 7 | 0 | 0 |
 | futhark | Futhark | 103 | 1 | 100 | 80 | 100 | 0 | 0 | 0 | 0 |

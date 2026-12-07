@@ -1,0 +1,21 @@
+{
+  "authors": [
+    "filiptoskovic"
+  ],
+  "contributors": [
+    "rpottsoh"
+  ],
+  "files": {
+    "solution": [
+      "uRobotSimulator.pas"
+    ],
+    "test": [
+      "uRobotSimulatorTests.pas"
+    ],
+    "example": [
+      ".meta/uRobotSimulatorExample.pas"
+    ]
+  },
+  "blurb": "Write a robot simulator.",
+  "source": "Inspired by an interview question at a famous company."
+}

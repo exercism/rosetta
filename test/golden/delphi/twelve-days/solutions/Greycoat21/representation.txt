@@ -1,0 +1,152 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref string)
+              (procAttribute overload))
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_5 PLACEHOLDER_6
+                  (type
+                    (typeref integer))))
+              (typeref string)
+              (procAttribute overload))))
+        (declType PLACEHOLDER_7
+          (declClass record
+            (declField PLACEHOLDER_8 PLACEHOLDER_9 PLACEHOLDER_10
+              (type
+                (declString string))))))
+      (declConsts
+        (declConst PLACEHOLDER_11
+          (type
+            (declArray array
+              (range 1 12)
+              (type
+                (typeref PLACEHOLDER_7))))
+          (defaultValue
+            (arrInitializer
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "first")
+                (recInitializerField PLACEHOLDER_9 "a")
+                (recInitializerField PLACEHOLDER_10 "Partridge in a Pear Tree"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "second")
+                (recInitializerField PLACEHOLDER_9 "two")
+                (recInitializerField PLACEHOLDER_10 "Turtle Doves"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "third")
+                (recInitializerField PLACEHOLDER_9 "three")
+                (recInitializerField PLACEHOLDER_10 "French Hens"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "fourth")
+                (recInitializerField PLACEHOLDER_9 "four")
+                (recInitializerField PLACEHOLDER_10 "Calling Birds"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "fifth")
+                (recInitializerField PLACEHOLDER_9 "five")
+                (recInitializerField PLACEHOLDER_10 "Gold Rings"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "sixth")
+                (recInitializerField PLACEHOLDER_9 "six")
+                (recInitializerField PLACEHOLDER_10 "Geese-a-Laying"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "seventh")
+                (recInitializerField PLACEHOLDER_9 "seven")
+                (recInitializerField PLACEHOLDER_10 "Swans-a-Swimming"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "eighth")
+                (recInitializerField PLACEHOLDER_9 "eight")
+                (recInitializerField PLACEHOLDER_10 "Maids-a-Milking"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "ninth")
+                (recInitializerField PLACEHOLDER_9 "nine")
+                (recInitializerField PLACEHOLDER_10 "Ladies Dancing"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "tenth")
+                (recInitializerField PLACEHOLDER_9 "ten")
+                (recInitializerField PLACEHOLDER_10 "Lords-a-Leaping"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "eleventh")
+                (recInitializerField PLACEHOLDER_9 "eleven")
+                (recInitializerField PLACEHOLDER_10 "Pipers Piping"))
+              (recInitializer
+                (recInitializerField PLACEHOLDER_8 "twelfth")
+                (recInitializerField PLACEHOLDER_9 "twelve")
+                (recInitializerField PLACEHOLDER_10 "Drummers Drumming")))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_12
+            (type
+              (typeref integer))))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary "On the " +
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_11
+                      (exprArgs PLACEHOLDER_4)) PLACEHOLDER_8)) + " day of Christmas ") + "my true love gave to me: "))
+          (for
+            (assignment PLACEHOLDER_12 PLACEHOLDER_4) downto 1
+            (block
+              (assignment result
+                (exprBinary
+                  (exprBinary
+                    (exprBinary result +
+                      (exprDot
+                        (exprSubscript PLACEHOLDER_11
+                          (exprArgs PLACEHOLDER_12)) PLACEHOLDER_9)) + " ") +
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_11
+                      (exprArgs PLACEHOLDER_12)) PLACEHOLDER_10)))
+              (if
+                (exprBinary PLACEHOLDER_12 <> 1)
+                (assignment result
+                  (exprBinary result + ", ")))
+              (if
+                (exprBinary PLACEHOLDER_12 = 2)
+                (assignment result
+                  (exprBinary result + "and ")))))
+          (assignment result
+            (exprBinary result + "."))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_5 PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_13 PLACEHOLDER_12
+            (type
+              (typeref integer))))
+        (block
+          (assignment result "")
+          (for
+            (assignment PLACEHOLDER_13 PLACEHOLDER_5) to PLACEHOLDER_6
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprCall PLACEHOLDER_3
+                    (exprArgs PLACEHOLDER_13))))
+              (if
+                (exprBinary PLACEHOLDER_13 <> PLACEHOLDER_6)
+                (assignment result
+                  (exprBinary result + "\\n"))))))))))

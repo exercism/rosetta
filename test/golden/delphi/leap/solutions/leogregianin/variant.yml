@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uleap.pas
+line: 15
+change: Changes the operator `=` to `<>` on line 15 of uleap.pas.

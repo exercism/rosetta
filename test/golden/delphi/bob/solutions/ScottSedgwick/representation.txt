@@ -1,0 +1,45 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection public
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref string)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment PLACEHOLDER_4
+            (exprDot PLACEHOLDER_4 trim))
+          (ifElse
+            (exprBinary
+              (exprCall
+                (exprDot tregex ismatch)
+                (exprArgs PLACEHOLDER_4 "[A-Z]")) and
+              (exprUnary not
+                (exprCall
+                  (exprDot tregex ismatch)
+                  (exprArgs PLACEHOLDER_4 "[a-z]"))))
+            (assignment result "Whoa, chill out!")
+            (ifElse
+              (exprCall
+                (exprDot PLACEHOLDER_4 endswith)
+                (exprArgs "?"))
+              (assignment result "Sure.")
+              (ifElse
+                (exprBinary PLACEHOLDER_4 = "")
+                (assignment result "Fine.  Be that way!")
+                (assignment result "Whatever.")))))))))

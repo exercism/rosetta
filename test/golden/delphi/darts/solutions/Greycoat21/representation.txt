@@ -1,0 +1,81 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4 PLACEHOLDER_5
+                    (type
+                      (typeref real))))
+                (typeref real))
+              (declProc class function PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref real))))
+                (typeref integer)))
+            (declSection public
+              (declProc class function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_4 PLACEHOLDER_5
+                    (type
+                      (typeref real))))
+                (typeref integer)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (typeref real))))
+          (typeref real))
+        (block
+          (assignment result
+            (exprCall sqrt
+              (exprArgs
+                (exprBinary
+                  (exprBinary PLACEHOLDER_4 * PLACEHOLDER_4) +
+                  (exprBinary PLACEHOLDER_5 * PLACEHOLDER_5)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref real))))
+          (typeref integer))
+        (block
+          (ifElse
+            (exprBinary PLACEHOLDER_7 <= 1)
+            (assignment result 10)
+            (ifElse
+              (exprBinary PLACEHOLDER_7 <= 5)
+              (assignment result 5)
+              (ifElse
+                (exprBinary PLACEHOLDER_7 <= 10)
+                (assignment result 1)
+                (assignment result 0))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_4 PLACEHOLDER_5
+              (type
+                (typeref real))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref real))))
+        (block
+          (assignment PLACEHOLDER_9
+            (exprCall PLACEHOLDER_3
+              (exprArgs PLACEHOLDER_4 PLACEHOLDER_5)))
+          (assignment result
+            (exprCall PLACEHOLDER_6
+              (exprArgs PLACEHOLDER_9))))))))

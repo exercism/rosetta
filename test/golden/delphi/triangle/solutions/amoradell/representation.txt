@@ -1,0 +1,140 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (declEnum
+              (declEnumValue PLACEHOLDER_3)
+              (declEnumValue PLACEHOLDER_4)
+              (declEnumValue PLACEHOLDER_5))))
+        (declType PLACEHOLDER_6
+          (declClass class
+            (declProc class function PLACEHOLDER_7
+              (declArgs
+                (declArg PLACEHOLDER_8
+                  (type
+                    (typeref PLACEHOLDER_2)))
+                (declArg PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11
+                  (type
+                    (typeref double))))
+              (typeref boolean))))))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_12
+          (declArgs
+            (declArg PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11
+              (type
+                (typeref double))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary PLACEHOLDER_9 > 0) and
+                (exprBinary PLACEHOLDER_10 > 0)) and
+              (exprBinary PLACEHOLDER_11 > 0)))))
+      (defProc
+        (declProc function PLACEHOLDER_13
+          (declArgs
+            (declArg PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11
+              (type
+                (typeref double))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary PLACEHOLDER_9 <=
+                  (exprBinary PLACEHOLDER_10 + PLACEHOLDER_11)) and
+                (exprBinary PLACEHOLDER_10 <=
+                  (exprBinary PLACEHOLDER_9 + PLACEHOLDER_11))) and
+              (exprBinary PLACEHOLDER_11 <=
+                (exprBinary PLACEHOLDER_9 + PLACEHOLDER_10))))))
+      (defProc
+        (declProc function PLACEHOLDER_14
+          (declArgs
+            (declArg PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11
+              (type
+                (typeref double))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary
+                  (exprBinary PLACEHOLDER_9 + PLACEHOLDER_10) = PLACEHOLDER_11) or
+                (exprBinary
+                  (exprBinary PLACEHOLDER_9 + PLACEHOLDER_11) = PLACEHOLDER_10)) or
+              (exprBinary
+                (exprBinary PLACEHOLDER_10 + PLACEHOLDER_11) = PLACEHOLDER_9)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref PLACEHOLDER_2)))
+            (declArg PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11
+              (type
+                (typeref double))))
+          (typeref boolean))
+        (block
+          (assignment result false)
+          (case PLACEHOLDER_8
+            (caseCase
+              (caseLabel PLACEHOLDER_3)
+              (block
+                (assignment result
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary PLACEHOLDER_9 = PLACEHOLDER_11) and
+                          (exprBinary PLACEHOLDER_9 = PLACEHOLDER_10)) and
+                        (exprCall PLACEHOLDER_13
+                          (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))) and
+                      (exprUnary not
+                        (exprCall PLACEHOLDER_14
+                          (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11)))) and
+                    (exprCall PLACEHOLDER_12
+                      (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))))))
+            (caseCase
+              (caseLabel PLACEHOLDER_4)
+              (block
+                (assignment result
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary
+                            (exprBinary PLACEHOLDER_9 = PLACEHOLDER_11) or
+                            (exprBinary PLACEHOLDER_10 = PLACEHOLDER_11)) or
+                          (exprBinary PLACEHOLDER_10 = PLACEHOLDER_9)) and
+                        (exprUnary not
+                          (exprCall PLACEHOLDER_14
+                            (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11)))) and
+                      (exprCall PLACEHOLDER_13
+                        (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))) and
+                    (exprCall PLACEHOLDER_12
+                      (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))))))
+            (caseCase
+              (caseLabel PLACEHOLDER_5)
+              (block
+                (assignment result
+                  (exprBinary
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary
+                          (exprBinary
+                            (exprBinary PLACEHOLDER_9 <> PLACEHOLDER_11) and
+                            (exprBinary PLACEHOLDER_9 <> PLACEHOLDER_10)) and
+                          (exprBinary PLACEHOLDER_11 <> PLACEHOLDER_10)) and
+                        (exprCall PLACEHOLDER_13
+                          (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))) and
+                      (exprUnary not
+                        (exprCall PLACEHOLDER_14
+                          (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11)))) and
+                    (exprCall PLACEHOLDER_12
+                      (exprArgs PLACEHOLDER_9 PLACEHOLDER_10 PLACEHOLDER_11))))))))))))

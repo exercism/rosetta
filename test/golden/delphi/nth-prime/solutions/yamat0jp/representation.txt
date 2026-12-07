@@ -1,0 +1,103 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declConsts
+          (declConst PLACEHOLDER_4
+            (defaultValue 1000000)))
+        (declVars
+          (declVar PLACEHOLDER_5
+            (type
+              (typeref
+                (typerefTpl tlist
+                  (typerefArgs
+                    (typerefTpl tpair
+                      (typerefArgs integer boolean)))))))
+          (declVar PLACEHOLDER_6 PLACEHOLDER_7
+            (type
+              (typeref integer))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_3 = 0)
+            (raise
+              (exprCall
+                (exprDot eargumentoutofrangeexception create)
+                (exprArgs "there is no zeroth prime"))))
+          (assignment PLACEHOLDER_5
+            (exprDot
+              (exprTpl tlist
+                (exprTpl tpair integer boolean)) create))
+          (try
+            (statements
+              (for
+                (assignment
+                  (varAssignDef var PLACEHOLDER_8) 0) to PLACEHOLDER_4
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_5 add)
+                    (exprArgs
+                      (exprCall
+                        (exprDot
+                          (exprTpl tpair integer boolean) create)
+                        (exprArgs PLACEHOLDER_8 true))))))
+              (for
+                (assignment
+                  (varAssignDef var PLACEHOLDER_8) 2) to
+                (exprBinary
+                  (exprDot PLACEHOLDER_5 count) - 1)
+                (if
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_5
+                      (exprArgs PLACEHOLDER_8)) value)
+                  (block
+                    (assignment PLACEHOLDER_6
+                      (exprBinary 2 * PLACEHOLDER_8))
+                    (while
+                      (exprBinary PLACEHOLDER_6 <= PLACEHOLDER_4)
+                      (block
+                        (assignment
+                          (exprSubscript PLACEHOLDER_5
+                            (exprArgs PLACEHOLDER_6))
+                          (exprCall
+                            (exprDot
+                              (exprTpl tpair integer boolean) create)
+                            (exprArgs PLACEHOLDER_6 false)))
+                        (statement
+                          (exprCall inc
+                            (exprArgs PLACEHOLDER_6 PLACEHOLDER_8))))))))
+              (assignment PLACEHOLDER_7 0)
+              (assignment result 0)
+              (for
+                (assignment
+                  (varAssignDef var PLACEHOLDER_8) 2) to PLACEHOLDER_4
+                (if
+                  (exprDot
+                    (exprSubscript PLACEHOLDER_5
+                      (exprArgs PLACEHOLDER_8)) value)
+                  (block
+                    (statement
+                      (exprCall inc
+                        (exprArgs PLACEHOLDER_7)))
+                    (if
+                      (exprBinary PLACEHOLDER_7 = PLACEHOLDER_3)
+                      (assignment result
+                        (exprDot
+                          (exprSubscript PLACEHOLDER_5
+                            (exprArgs PLACEHOLDER_8)) key))))))) finally
+            (statements
+              (statement
+                (exprDot PLACEHOLDER_5 free)))))))))

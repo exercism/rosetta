@@ -1,0 +1,66 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer))
+      (declProc function PLACEHOLDER_4
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer))
+      (declProc function PLACEHOLDER_5
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprCall sqr
+              (exprArgs
+                (exprBinary
+                  (exprBinary PLACEHOLDER_3 *
+                    (exprBinary PLACEHOLDER_3 + 1)) div 2))))))
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprBinary PLACEHOLDER_3 *
+                  (exprBinary PLACEHOLDER_3 + 1)) *
+                (exprBinary
+                  (exprBinary 2 * PLACEHOLDER_3) + 1)) div 6))))
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall PLACEHOLDER_2
+                (exprArgs PLACEHOLDER_3)) -
+              (exprCall PLACEHOLDER_4
+                (exprArgs PLACEHOLDER_3)))))))))

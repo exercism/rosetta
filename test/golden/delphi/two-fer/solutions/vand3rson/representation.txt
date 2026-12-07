@@ -1,0 +1,31 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (typeref string)
+        (procAttribute overload))
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg const PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref string)
+        (procAttribute overload)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg const PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (assignment result
+            (exprBinary
+              (exprBinary "One for " + PLACEHOLDER_3) + ", one for me."))))
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (typeref string))
+        (block
+          (assignment result "One for you, one for me."))))))

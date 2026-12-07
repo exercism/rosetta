@@ -1,0 +1,60 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer))))
+              (typeref uint64)
+              (procAttribute static))
+            (declProc class function PLACEHOLDER_5
+              (typeref uint64)
+              (procAttribute static))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer))))
+          (typeref uint64))
+        (block
+          (if
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 < 1) or
+              (exprBinary PLACEHOLDER_4 > 64))
+            (raise
+              (exprCall
+                (exprDot erangeerror createfmt)
+                (exprArgs "Argument of %d is out of bounds.  Must be > 0 and < 65"
+                  (exprBrackets PLACEHOLDER_4)))))
+          (ifElse
+            (exprBinary PLACEHOLDER_4 = 1)
+            (assignment result 1)
+            (assignment result
+              (exprBinary 2 *
+                (exprCall PLACEHOLDER_3
+                  (exprArgs
+                    (exprBinary PLACEHOLDER_4 - 1))))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (typeref uint64))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 0)
+          (for
+            (assignment PLACEHOLDER_6 1) to 64
+            (assignment result
+              (exprBinary result +
+                (exprCall PLACEHOLDER_3
+                  (exprArgs PLACEHOLDER_6))))))))))

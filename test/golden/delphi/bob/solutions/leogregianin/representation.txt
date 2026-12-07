@@ -1,0 +1,127 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declProc class function PLACEHOLDER_3
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref boolean)
+                (procAttribute static))
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref boolean)
+                (procAttribute static))
+              (declProc class function PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref boolean)
+                (procAttribute static)))
+            (declSection public
+              (declProc class function PLACEHOLDER_7
+                (declArgs
+                  (declArg PLACEHOLDER_4
+                    (type
+                      (declString string))))
+                (typeref string)
+                (procAttribute static)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall
+                (exprDot
+                  (exprDot system sysutils) trim)
+                (exprArgs PLACEHOLDER_4)) = ""))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_8 PLACEHOLDER_9
+            (type
+              (typeref integer))))
+        (block
+          (assignment PLACEHOLDER_9 0)
+          (for
+            (assignment PLACEHOLDER_8 1) to
+            (exprCall length
+              (exprArgs PLACEHOLDER_4))
+            (if
+              (exprCall
+                (exprDot
+                  (exprDot system character) isletter)
+                (exprArgs
+                  (exprSubscript PLACEHOLDER_4
+                    (exprArgs PLACEHOLDER_8))))
+              (statement
+                (exprCall inc
+                  (exprArgs PLACEHOLDER_9)))))
+          (assignment result
+            (exprBinary
+              (exprBinary
+                (exprCall
+                  (exprDot
+                    (exprDot system sysutils) uppercase)
+                  (exprArgs PLACEHOLDER_4)) = PLACEHOLDER_4) and
+              (exprBinary PLACEHOLDER_9 > 0)))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref boolean))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot
+                (exprDot system strutils) endstext)
+              (exprArgs "?"
+                (exprCall trim
+                  (exprArgs PLACEHOLDER_4)))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (ifElse
+            (exprCall PLACEHOLDER_3
+              (exprArgs PLACEHOLDER_4))
+            (assignment result "Fine.  Be that way!")
+            (ifElse
+              (exprCall PLACEHOLDER_5
+                (exprArgs PLACEHOLDER_4))
+              (assignment result "Whoa, chill out!")
+              (ifElse
+                (exprCall PLACEHOLDER_6
+                  (exprArgs PLACEHOLDER_4))
+                (assignment result "Sure.")
+                (assignment result "Whatever.")))))))))

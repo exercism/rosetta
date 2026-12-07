@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBracketPush.pas
+line: 30
+change: Changes the operator `or` to `and` on line 30 of uBracketPush.pas.

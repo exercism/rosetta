@@ -1,0 +1,144 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType
+          (genericTpl PLACEHOLDER_2
+            (genericArgs
+              (genericArg PLACEHOLDER_3)))
+          (declIntf
+            (declProc procedure PLACEHOLDER_4
+              (declArgs
+                (declArg PLACEHOLDER_5
+                  (type
+                    (typeref PLACEHOLDER_3)))))
+            (declProc procedure PLACEHOLDER_6
+              (declArgs
+                (declArg PLACEHOLDER_5
+                  (type
+                    (typeref PLACEHOLDER_3)))))
+            (declProc function PLACEHOLDER_7
+              (typeref PLACEHOLDER_3))
+            (declProc procedure PLACEHOLDER_8)))
+        (declType
+          (genericTpl PLACEHOLDER_9
+            (genericArgs
+              (genericArg PLACEHOLDER_3)))
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref
+              (typerefTpl PLACEHOLDER_2
+                (typerefArgs PLACEHOLDER_3)))
+            (declSection private
+              (declField PLACEHOLDER_10
+                (type
+                  (typeref
+                    (typerefTpl tqueue
+                      (typerefArgs PLACEHOLDER_3))))))
+            (declSection public
+              (declProc procedure PLACEHOLDER_4
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (typeref PLACEHOLDER_3)))))
+              (declProc procedure PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (typeref PLACEHOLDER_3)))))
+              (declProc function PLACEHOLDER_7
+                (typeref PLACEHOLDER_3))
+              (declProc procedure PLACEHOLDER_8)
+              (declProc constructor PLACEHOLDER_11
+                (declArgs
+                  (declArg PLACEHOLDER_12
+                    (type
+                      (typeref integer))))))))))
+    (implementation
+      (defProc
+        (declProc procedure
+          (genericDot
+            (genericTpl PLACEHOLDER_9
+              (genericArgs
+                (genericArg PLACEHOLDER_3))) PLACEHOLDER_8))
+        (block
+          (statement
+            (exprDot PLACEHOLDER_10 PLACEHOLDER_8))))
+      (defProc
+        (declProc constructor
+          (genericDot
+            (genericTpl PLACEHOLDER_9
+              (genericArgs
+                (genericArg PLACEHOLDER_3))) PLACEHOLDER_11)
+          (declArgs
+            (declArg PLACEHOLDER_12
+              (type
+                (typeref integer)))))
+        (block
+          (assignment PLACEHOLDER_10
+            (exprDot
+              (exprTpl tqueue PLACEHOLDER_3) PLACEHOLDER_11))
+          (assignment
+            (exprDot PLACEHOLDER_10 capacity) PLACEHOLDER_12)))
+      (defProc
+        (declProc procedure
+          (genericDot
+            (genericTpl PLACEHOLDER_9
+              (genericArgs
+                (genericArg PLACEHOLDER_3))) PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref PLACEHOLDER_3)))))
+        (block
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_10 count) =
+              (exprDot PLACEHOLDER_10 capacity))
+            (statement
+              (exprDot PLACEHOLDER_10 dequeue)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_10 enqueue)
+              (exprArgs PLACEHOLDER_5)))))
+      (defProc
+        (declProc function
+          (genericDot
+            (genericTpl PLACEHOLDER_9
+              (genericArgs
+                (genericArg PLACEHOLDER_3))) PLACEHOLDER_7)
+          (typeref PLACEHOLDER_3))
+        (block
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_10 count) = 0)
+            (raise
+              (exprCall
+                (exprDot einvalidopexception PLACEHOLDER_11)
+                (exprArgs "Buffer Empty; Unable to Read from Buffer."))))
+          (assignment result
+            (exprDot PLACEHOLDER_10 dequeue))))
+      (defProc
+        (declProc procedure
+          (genericDot
+            (genericTpl PLACEHOLDER_9
+              (genericArgs
+                (genericArg PLACEHOLDER_3))) PLACEHOLDER_4)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref PLACEHOLDER_3)))))
+        (block
+          (if
+            (exprBinary
+              (exprDot PLACEHOLDER_10 count) =
+              (exprDot PLACEHOLDER_10 capacity))
+            (raise
+              (exprCall
+                (exprDot einvalidopexception PLACEHOLDER_11)
+                (exprArgs "Buffer Full; Unable to Write to Buffer."))))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_10 enqueue)
+              (exprArgs PLACEHOLDER_5))))))))

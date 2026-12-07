@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBowling.pas
+line: 127
+change: Changes the operator `=` to `<>` on line 127 of uBowling.pas.

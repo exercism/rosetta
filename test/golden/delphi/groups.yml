@@ -1,0 +1,364 @@
+# The groups these solutions were in on production. Each exercise lists its
+# production representations by id, with the solutions in each. A solution
+# that was alone in its representation is a group of one.
+acronym:
+  1601523: [rpottsoh]
+  1601525: [vand3rson]
+  1601526: [amoradell]
+  1601527: [eferim]
+all-your-base:
+  1601516: [Zorica]
+  1601517: [Greycoat21]
+  1601518: [mva91]
+  1601519: [Selticq]
+allergies:
+  1602046: [amoradell]
+  1602047: [rpottsoh]
+  1602048: [Greycoat21]
+  1602049: [eferim, phaelteixeira]
+  1602050: [donaldklopper]
+anagram:
+  1602867: [Marko]
+  1602868: [eferim]
+  1602869: [mva91]
+  1602870: [Greycoat21]
+armstrong-numbers:
+  1601870: [rpottsoh]
+  1601871: [amoradell]
+  1601872: [eferim]
+  1601873: [mva91]
+atbash-cipher:
+  1601584: [Greycoat21]
+  1601586: [Neftali]
+  1601587: [dgeiger]
+  1601588: [CorwinStar2021]
+bank-account:
+  1602117: [rpottsoh]
+  1602119: [tracsgh]
+  1602120: [amoradell]
+  1602121: [jinnblue]
+beer-song:
+  1601755: [rpottsoh]
+  1601757: [amoradell]
+  1601758: [eferim]
+  1601759: [Marko]
+binary-search:
+  1602543: [rpottsoh]
+  1602545: [amoradell]
+  1602546: [eferim]
+  1602547: [heptalophos]
+binary-search-tree:
+  1602509: [Greycoat21]
+  1602511: [dgeiger]
+  1602513: [lucvtzel]
+  5780477: [yamat0jp]
+bob:
+  1602514: [ScottSedgwick]
+  1602515: [kotp]
+  1602516: [rpottsoh]
+  1602517: [leogregianin]
+book-store:
+  1602718: [rpottsoh]
+  1602719: [eferim]
+  1602720: [Greycoat21]
+  5822408: [yamat0jp]
+bowling:
+  1602187: [rpottsoh]
+  1602188: [amoradell]
+  1602189: [eferim]
+  1602190: [Greycoat21]
+circular-buffer:
+  1602880: [rpottsoh]
+  1602881: [amoradell]
+  1602882: [eferim]
+  1602884: [Greycoat21]
+clock:
+  1601495: [rpottsoh]
+  1601496: [amoradell]
+  1601499: [eferim]
+  1601500: [heptalophos]
+collatz-conjecture:
+  1602760: [rpottsoh]
+  1602761: [amoradell]
+  1602762: [eferim]
+  1602764: [Marko]
+crypto-square:
+  1601611: [Greycoat21]
+  1601613: [Neftali]
+  1601615: [dgeiger]
+  1601616: [lucvtzel]
+darts:
+  1602482: [Zorica]
+  1602483: [rpottsoh]
+  1602484: [Greycoat21]
+  1602485: [mva91]
+diamond:
+  1601656: [mva91]
+  1601658: [Greycoat21]
+  1601659: [ochiwansa]
+  4931447: [amoradell]
+difference-of-squares:
+  1602731: [rpottsoh]
+  1602733: [amoradell]
+  1602734: [eferim]
+  1602735: [Marko]
+etl:
+  1602805: [rpottsoh]
+  1602807: [amoradell]
+  1602808: [eferim]
+  1602809: [Zorica]
+food-chain:
+  1601684: [Greycoat21]
+  1601686: [dgeiger]
+  1601687: [Neftali]
+  1601688: [lucvtzel]
+gigasecond:
+  1602317: [Zorica]
+  1602318: [mva91]
+  1602319: [srp77]
+  1602320: [LucasXvr, rpottsoh]
+  1602321: [amoradell]
+grade-school:
+  1601664: [rpottsoh]
+  1601665: [eferim]
+  1601666: [Marko]
+  1601667: [heptalophos]
+grains:
+  1602687: [rpottsoh]
+  1602688: [eferim]
+  1602689: [amoradell]
+  1602690: [Marko]
+hamming:
+  1602575: [LucasXvr, rpottsoh]
+  1602578: [tracsgh]
+  1602579: [amoradell]
+  1602580: [jinnblue]
+  1602581: [eferim]
+high-scores:
+  1601893: [Zorica]
+  1601894: [LucasXvr, rpottsoh]
+  1601895: [amoradell]
+  1601896: [Greycoat21]
+  1601897: [niafron182]
+isbn-verifier:
+  1601847: [rpottsoh]
+  1601848: [amoradell]
+  1601849: [UntestedDevelopment]
+  1601850: [jinnblue]
+isogram:
+  1602136: [rpottsoh]
+  1602138: [vand3rson]
+  1602139: [amoradell]
+  1602141: [eferim]
+kindergarten-garden:
+  1602724: [eferim]
+  1602726: [Greycoat21]
+  1602727: [Neftali]
+  1602728: [dgeiger]
+leap:
+  1602378: [ScottSedgwick]
+  1602379: [leogregianin]
+  1602380: [LucasXvr, rpottsoh]
+  1602382: [tracsgh]
+  1602383: [amoradell]
+luhn:
+  1601649: [amoradell]
+  1601650: [mva91]
+  1601651: [Greycoat21]
+  1601652: [dgeiger]
+markdown:
+  1602291: [Greycoat21]
+  1602292: [dgeiger]
+  4920624: [amoradell]
+  5703400: [yamat0jp]
+matching-brackets:
+  1602171: [rpottsoh]
+  1602172: [amoradell]
+  1602173: [eferim]
+  1602174: [Marko]
+matrix:
+  1602556: [Greycoat21]
+  1602560: [Neftali]
+  1602561: [dgeiger]
+  1602563: [lucvtzel]
+meetup:
+  1602562: [eferim]
+  1602564: [Zorica]
+  1602566: [mva91]
+  1602567: [Greycoat21]
+minesweeper:
+  1601886: [rpottsoh]
+  1601887: [amoradell]
+  1601888: [eferim]
+  1601889: [Greycoat21]
+nth-prime:
+  1601926: [Greycoat21]
+  1601928: [dgeiger]
+  4719801: [Neftali]
+  5824743: [yamat0jp]
+nucleotide-count:
+  1602817: [rpottsoh]
+  1602820: [amoradell]
+  1602821: [Marko]
+  1602822: [eferim]
+ocr-numbers:
+  1601492: [Greycoat21]
+  1601494: [dgeiger]
+  1601497: [Neftali]
+  1601498: [lucvtzel]
+palindrome-products:
+  1602894: [Greycoat21]
+  1602897: [dgeiger]
+  1602898: [lucvtzel]
+  5778460: [yamat0jp]
+pangram:
+  1602248: [vand3rson]
+  1602250: [amoradell]
+  1602251: [eferim]
+  1602252: [Marko]
+parallel-letter-frequency:
+  1601750: [rpottsoh]
+  1601752: [Greycoat21]
+  1601753: [diegosimonini]
+  1601754: [Selticq]
+pascals-triangle:
+  1602750: [mva91]
+  1602752: [Greycoat21]
+  1602753: [Neftali]
+  1602754: [Selticq]
+perfect-numbers:
+  1602293: [rpottsoh]
+  1602294: [amoradell]
+  1602295: [eferim]
+  1602296: [Marko]
+phone-number:
+  1602618: [rpottsoh]
+  1602619: [amoradell]
+  1602620: [eferim]
+  1602621: [Greycoat21]
+pig-latin:
+  1602071: [rpottsoh]
+  1602072: [amoradell]
+  1602073: [eferim]
+  1602074: [Greycoat21]
+poker:
+  1602721: [rpottsoh]
+  1602722: [eferim]
+  1602723: [Greycoat21]
+  1602725: [lucvtzel]
+prime-factors:
+  1601835: [Zorica]
+  1601838: [mva91]
+  1601839: [srp77]
+  1601840: [Greycoat21]
+protein-translation:
+  1601591: [Zorica]
+  1601592: [srp77]
+  1601593: [Greycoat21]
+proverb:
+  1602497: [rpottsoh]
+  1602498: [amoradell]
+  1602500: [eferim]
+queen-attack:
+  1602785: [Greycoat21]
+  1602786: [Neftali]
+  1602787: [dgeiger]
+raindrops:
+  1601622: [rpottsoh]
+  1601623: [leogregianin]
+  1601626: [tracsgh]
+rational-numbers:
+  1602076: [Greycoat21]
+  1602078: [mva91]
+  1602079: [Neftali]
+resistor-color:
+  1602635: [LucasXvr, rpottsoh]
+  1602636: [amoradell]
+  1602637: [mva91]
+  1602639: [Greycoat21]
+reverse-string:
+  1602192: [rpottsoh]
+  1602193: [amoradell]
+  1602194: [nilsojr]
+rna-transcription:
+  1601811: [ScottSedgwick]
+  1601812: [rpottsoh]
+  1601814: [leogregianin]
+robot-name:
+  1602093: [Zorica]
+  1602094: [Greycoat21]
+  4741010: [amoradell]
+robot-simulator:
+  1601642: [Greycoat21]
+  1601644: [Neftali]
+  1601645: [dgeiger]
+roman-numerals:
+  1601859: [rpottsoh]
+  1601860: [amoradell]
+  1601862: [eferim]
+rotational-cipher:
+  1601553: [Greycoat21]
+  1601554: [Neftali]
+  1601555: [e-ri-c]
+saddle-points:
+  1602128: [rpottsoh]
+  1602130: [amoradell]
+  1602132: [eferim]
+say:
+  1601568: [Greycoat21]
+  1601569: [ochiwansa]
+  1601570: [dgeiger]
+scrabble-score:
+  1602232: [amoradell]
+  1602233: [mva91]
+  1602234: [Greycoat21]
+secret-handshake:
+  1601600: [rpottsoh]
+  1601603: [amoradell]
+  1601605: [eferim]
+series:
+  1602790: [amoradell]
+  1602791: [mva91]
+  1602792: [srp77]
+sieve:
+  1601572: [amoradell]
+  1601573: [Zorica]
+  1601574: [mva91]
+space-age:
+  1601689: [rpottsoh]
+  1601690: [amoradell]
+  1601691: [eferim]
+  1601694: [LucasXvr, nilsojr]
+sum-of-multiples:
+  1601736: [amoradell]
+  1601738: [eferim]
+  1601739: [nilsojr]
+tournament:
+  1601729: [Greycoat21]
+  1601731: [Neftali]
+  1601732: [dgeiger]
+triangle:
+  1602851: [rpottsoh]
+  1602852: [amoradell]
+  1602854: [eferim]
+twelve-days:
+  1602494: [Greycoat21]
+  1602496: [dgeiger]
+  4707970: [amoradell]
+two-fer:
+  1601930: [mohdelphist44, rpottsoh, trannamquan]
+  1601931: [leogregianin]
+  1601932: [vand3rson]
+  1601933: [tracsgh]
+  1601934: [Tranquil, amoradell]
+  1602014: [LucasXvr, volfy]
+  1602043: [KuranesEternal, mohic]
+  3789357: [Demozz02, EduardoFelichak, VitorAlbara]
+word-count:
+  1602086: [rpottsoh]
+  1602090: [eferim]
+  1602091: [amoradell]
+wordy:
+  1601617: [amoradell]
+  1601618: [eferim]
+  1601619: [rpottsoh]

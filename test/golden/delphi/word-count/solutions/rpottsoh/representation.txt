@@ -1,0 +1,115 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declIntf
+            (typeref iinvokable)
+            (declProc function PLACEHOLDER_3
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer)))))))
+      (declProc function PLACEHOLDER_4
+        (declArgs
+          (declArg PLACEHOLDER_5
+            (type
+              (declString string))))
+        (typeref PLACEHOLDER_2)))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_6
+          (declClass class
+            (typeref tinterfacedobject)
+            (typeref PLACEHOLDER_2)
+            (declSection private
+              (declField PLACEHOLDER_7
+                (type
+                  (declString string))))
+            (declSection public
+              (declProc constructor PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (declString string)))))
+              (declProc function PLACEHOLDER_3
+                (typeref
+                  (typerefTpl tdictionary
+                    (typerefArgs string integer))))))))
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall
+              (exprDot PLACEHOLDER_6 PLACEHOLDER_8)
+              (exprArgs PLACEHOLDER_5)))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_8))
+          (assignment PLACEHOLDER_7 PLACEHOLDER_5)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_6 PLACEHOLDER_3)
+          (typeref
+            (typerefTpl tdictionary
+              (typerefArgs string integer))))
+        (declVars
+          (declVar PLACEHOLDER_9
+            (type
+              (typeref
+                (typerefTpl tdictionary
+                  (typerefArgs string integer)))))
+          (declVar PLACEHOLDER_10
+            (type
+              (typeref tmatch)))
+          (declVar PLACEHOLDER_11
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_9
+            (exprDot
+              (exprTpl tdictionary string integer) PLACEHOLDER_8))
+          (assignment PLACEHOLDER_7
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs
+                (exprDot PLACEHOLDER_7 tolower) "\\\\[a-z]" " ")))
+          (assignment PLACEHOLDER_10
+            (exprCall
+              (exprDot tregex PLACEHOLDER_10)
+              (exprArgs PLACEHOLDER_7 "\\w+'\\w+|\\w+")))
+          (while
+            (exprDot PLACEHOLDER_10 success)
+            (block
+              (assignment PLACEHOLDER_11
+                (exprDot PLACEHOLDER_10 value))
+              (if
+                (exprUnary not
+                  (exprCall
+                    (exprDot PLACEHOLDER_9 containskey)
+                    (exprArgs PLACEHOLDER_11)))
+                (statement
+                  (exprCall
+                    (exprDot PLACEHOLDER_9 add)
+                    (exprArgs PLACEHOLDER_11 0))))
+              (assignment
+                (exprSubscript PLACEHOLDER_9
+                  (exprArgs PLACEHOLDER_11))
+                (exprBinary
+                  (exprSubscript PLACEHOLDER_9
+                    (exprArgs PLACEHOLDER_11)) + 1))
+              (assignment PLACEHOLDER_10
+                (exprDot PLACEHOLDER_10 nextmatch))))
+          (assignment result PLACEHOLDER_9))))))

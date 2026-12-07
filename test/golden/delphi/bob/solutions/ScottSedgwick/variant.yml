@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uBob.pas
+line: 21
+change: Changes the operator `and` to `or` on line 21 of uBob.pas.

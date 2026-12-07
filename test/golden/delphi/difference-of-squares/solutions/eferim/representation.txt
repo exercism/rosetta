@@ -1,0 +1,76 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer))
+      (declProc function PLACEHOLDER_4
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer))
+      (declProc function PLACEHOLDER_5
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (typeref integer))))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 1)
+          (for
+            (assignment PLACEHOLDER_6 2) to PLACEHOLDER_3
+            (assignment result
+              (exprBinary result + PLACEHOLDER_6)))
+          (assignment result
+            (exprCall sqr
+              (exprArgs result)))))
+      (defProc
+        (declProc function PLACEHOLDER_4
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (declVars
+          (declVar PLACEHOLDER_6
+            (type
+              (typeref integer))))
+        (block
+          (assignment result 1)
+          (for
+            (assignment PLACEHOLDER_6 2) to PLACEHOLDER_3
+            (assignment result
+              (exprBinary result +
+                (exprCall sqr
+                  (exprArgs PLACEHOLDER_6)))))))
+      (defProc
+        (declProc function PLACEHOLDER_5
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (typeref integer))))
+          (typeref integer))
+        (block
+          (assignment result
+            (exprBinary
+              (exprCall PLACEHOLDER_2
+                (exprArgs PLACEHOLDER_3)) -
+              (exprCall PLACEHOLDER_4
+                (exprArgs PLACEHOLDER_3)))))))))

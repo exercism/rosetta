@@ -1,0 +1,111 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (declString string)))
+              (declVars class
+                (declVar PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (declProc function PLACEHOLDER_5
+                (typeref string)))
+            (declSection public
+              (declProp PLACEHOLDER_6
+                (type
+                  (declString string)) read PLACEHOLDER_3 write PLACEHOLDER_3)
+              (declProc procedure PLACEHOLDER_7)
+              (declProc constructor PLACEHOLDER_8)
+              (declProc destructor PLACEHOLDER_9
+                (procAttribute override)))))))
+    (implementation
+      (declVars
+        (declVar PLACEHOLDER_10
+          (type
+            (typeref tstringlist))))
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8))
+        (block
+          (assignment PLACEHOLDER_3 PLACEHOLDER_5)))
+      (defProc
+        (declProc destructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_9))
+        (block
+          (statement
+            (inherited))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (typeref string))
+        (declVars
+          (declVar PLACEHOLDER_11
+            (type
+              (declString string)))
+          (declVar PLACEHOLDER_12
+            (type
+              (typeref integer))))
+        (block
+          (statement randomize)
+          (repeat
+            (statements
+              (assignment PLACEHOLDER_11
+                (exprBinary
+                  (exprCall chr
+                    (exprArgs
+                      (exprBinary
+                        (exprCall ord
+                          (exprArgs "A")) +
+                        (exprCall random
+                          (exprArgs 26))))) +
+                  (exprCall chr
+                    (exprArgs
+                      (exprBinary
+                        (exprCall ord
+                          (exprArgs "Z")) -
+                        (exprCall random
+                          (exprArgs 26)))))))
+              (assignment PLACEHOLDER_11
+                (exprBinary PLACEHOLDER_11 +
+                  (exprCall format
+                    (exprArgs "%.3d"
+                      (exprBrackets
+                        (exprCall random
+                          (exprArgs 1000))))))))
+            (exprBinary
+              (exprCall
+                (exprDot PLACEHOLDER_10 indexof)
+                (exprArgs PLACEHOLDER_11)) =
+              (exprUnary - 1)))
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_10 add)
+              (exprArgs PLACEHOLDER_11)))
+          (assignment result PLACEHOLDER_11)))
+      (defProc
+        (declProc procedure
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_7))
+        (block
+          (statement
+            (exprCall
+              (exprDot PLACEHOLDER_10 delete)
+              (exprArgs
+                (exprCall
+                  (exprDot PLACEHOLDER_10 indexof)
+                  (exprArgs PLACEHOLDER_3)))))
+          (assignment PLACEHOLDER_3 PLACEHOLDER_5))))
+    (initialization
+      (assignment PLACEHOLDER_10
+        (exprDot tstringlist PLACEHOLDER_8))
+      (assignment
+        (exprDot PLACEHOLDER_10 sorted) true))
+    (finalization
+      (statement
+        (exprDot PLACEHOLDER_10 clear))
+      (statement
+        (exprDot PLACEHOLDER_10 free)))))

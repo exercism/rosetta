@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: uWordCount.pas
+line: 51
+change: Changes the operator `+` to `-` on line 51 of uWordCount.pas.

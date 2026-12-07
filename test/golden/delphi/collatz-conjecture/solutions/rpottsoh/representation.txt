@@ -1,0 +1,65 @@
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (typeref exception))))
+      (declProc function PLACEHOLDER_3
+        (declArgs
+          (declArg PLACEHOLDER_4
+            (type
+              (typeref integer)))
+          (declArg PLACEHOLDER_5
+            (type
+              (typeref integer))
+            (defaultValue 1000)))
+        (typeref integer)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_3
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref integer))
+              (defaultValue 1000)))
+          (typeref integer))
+        (defProc
+          (declProc function PLACEHOLDER_6
+            (declArgs
+              (declArg PLACEHOLDER_7
+                (type
+                  (typeref integer))))
+            (typeref integer))
+          (block
+            (ifElse
+              (exprCall odd
+                (exprArgs PLACEHOLDER_7))
+              (assignment result
+                (exprBinary
+                  (exprBinary PLACEHOLDER_7 * 3) + 1))
+              (assignment result
+                (exprBinary PLACEHOLDER_7 div 2)))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_4 <= 0)
+            (raise
+              (exprCall
+                (exprDot PLACEHOLDER_2 create)
+                (exprArgs "error: Only positive numbers are allowed"))))
+          (assignment result 0)
+          (while
+            (exprBinary
+              (exprBinary PLACEHOLDER_4 > 1) and
+              (exprBinary result < PLACEHOLDER_5))
+            (block
+              (assignment PLACEHOLDER_4
+                (exprCall PLACEHOLDER_6
+                  (exprArgs PLACEHOLDER_4)))
+              (statement
+                (exprCall inc
+                  (exprArgs result))))))))))
