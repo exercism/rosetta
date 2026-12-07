@@ -1,0 +1,84 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (at_expression "")))
+              (for_statement
+                (declaration NSInteger
+                  (init_declarator PLACEHOLDER_5 = PLACEHOLDER_3))
+                (binary_expression PLACEHOLDER_5 >= 0) ;
+                (update_expression -- PLACEHOLDER_5)
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (field_expression PLACEHOLDER_4 . length) > 0)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_4 =
+                          (message_expression PLACEHOLDER_4 stringByAppendingString :
+                            (at_expression "\n\n"))))))
+                  (if_statement
+                    (binary_expression PLACEHOLDER_5 == 1)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_4 =
+                          (message_expression PLACEHOLDER_4 stringByAppendingString :
+                            (at_expression "1 bottle of beer on the wall, 1 bottle of beer.\nTake one down and pass it around, no more bottles of beer on the wall.")))))
+                    (if_statement
+                      (binary_expression PLACEHOLDER_5 == 0)
+                      (compound_statement
+                        (expression_statement
+                          (assignment_expression PLACEHOLDER_4 =
+                            (message_expression PLACEHOLDER_4 stringByAppendingFormat :
+                              (at_expression "No more bottles of beer on the wall, no more bottles of beer.\nGo to the store and buy some more, 99 bottles of beer on the wall.")))))
+                      (compound_statement
+                        (expression_statement
+                          (assignment_expression PLACEHOLDER_4 =
+                            (message_expression PLACEHOLDER_4 stringByAppendingFormat :
+                              (at_expression "%ld bottles of beer on the wall, %ld bottles of beer.\nTake one down and pass it around, %ld bottle%@ of beer on the wall.")
+                              (cast_expression
+                                (type_descriptor
+                                  (sized_type_specifier long)) PLACEHOLDER_5)
+                              (cast_expression
+                                (type_descriptor
+                                  (sized_type_specifier long)) PLACEHOLDER_5)
+                              (cast_expression
+                                (type_descriptor
+                                  (sized_type_specifier long))
+                                (binary_expression PLACEHOLDER_5 - 1))
+                              (conditional_expression
+                                (binary_expression
+                                  (binary_expression PLACEHOLDER_5 - 1) > 1) ?
+                                (at_expression "s") :
+                                (at_expression ""))))))))))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_6)) = PLACEHOLDER_4))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute copy))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_6))))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

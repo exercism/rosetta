@@ -1,0 +1,141 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "(.)\\1*") options : 0 error : nil)))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableString string)))
+          (expression_statement
+            (message_expression PLACEHOLDER_4 enumerateMatchesInString : PLACEHOLDER_3 options : 0 PLACEHOLDER_6 :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_7))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (declaration NSRange
+                    (init_declarator PLACEHOLDER_6 =
+                      (field_expression PLACEHOLDER_7 . (field_identifier PLACEHOLDER_6))))
+                  (if_statement
+                    (binary_expression
+                      (field_expression PLACEHOLDER_6 . length) > 1)
+                    (compound_statement
+                      (declaration NSString
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_10) =
+                          (message_expression PLACEHOLDER_3 substringWithRange :
+                            (call_expression NSMakeRange
+                              (argument_list
+                                (field_expression PLACEHOLDER_6 . location) 1)))))
+                      (expression_statement
+                        (message_expression PLACEHOLDER_5 appendFormat :
+                          (at_expression "%ld%@")
+                          (field_expression PLACEHOLDER_6 . length) PLACEHOLDER_10)))
+                    (compound_statement
+                      (declaration NSString
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_10) =
+                          (message_expression PLACEHOLDER_3 substringWithRange : PLACEHOLDER_6)))
+                      (expression_statement
+                        (message_expression PLACEHOLDER_5 appendString : PLACEHOLDER_10))))))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "(\\d+)?(.)") options : 0 error : nil)))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_12) =
+              (message_expression NSMutableString string)))
+          (expression_statement
+            (message_expression PLACEHOLDER_4 enumerateMatchesInString : PLACEHOLDER_3 options : 0 PLACEHOLDER_6 :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_7))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (declaration NSRange
+                    (init_declarator PLACEHOLDER_13 =
+                      (message_expression PLACEHOLDER_7 rangeAtIndex : 1)))
+                  (declaration NSRange
+                    (init_declarator PLACEHOLDER_14 =
+                      (message_expression PLACEHOLDER_7 rangeAtIndex : 2)))
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_10) =
+                      (message_expression PLACEHOLDER_3 substringWithRange : PLACEHOLDER_14)))
+                  (if_statement
+                    (binary_expression
+                      (field_expression PLACEHOLDER_13 . location) == NSNotFound)
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_12 appendString : PLACEHOLDER_10)))
+                    (compound_statement
+                      (declaration NSInteger
+                        (init_declarator PLACEHOLDER_15 =
+                          (message_expression
+                            (message_expression PLACEHOLDER_3 substringWithRange : PLACEHOLDER_13) integerValue)))
+                      (for_statement
+                        (declaration NSInteger
+                          (init_declarator PLACEHOLDER_16 = 0))
+                        (binary_expression PLACEHOLDER_16 < PLACEHOLDER_15) ;
+                        (update_expression ++ PLACEHOLDER_16)
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_12 appendString : PLACEHOLDER_10))))))))))
+          (return_statement PLACEHOLDER_12)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_11
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

@@ -1,0 +1,88 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super PLACEHOLDER_3)))
+          (expression_statement
+            (message_expression self PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_4
+        (compound_statement
+          (declaration
+            (storage_class_specifier static)
+            (type_qualifier const) char
+            (init_declarator
+              (array_declarator PLACEHOLDER_5) = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+          (declaration
+            (storage_class_specifier static)
+            (type_qualifier const) char
+            (init_declarator
+              (array_declarator PLACEHOLDER_6) = "0123456789"))
+          (declaration int
+            (init_declarator PLACEHOLDER_7 =
+              (call_expression arc4random_uniform
+                (argument_list
+                  (binary_expression
+                    (binary_expression 26 * 26) * 1000)))))
+          (declaration char
+            (array_declarator PLACEHOLDER_2 5))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 < 2) ;
+            (comma_expression
+              (update_expression ++ PLACEHOLDER_8)
+              (assignment_expression PLACEHOLDER_7 /= 26))
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (subscript_expression PLACEHOLDER_2 PLACEHOLDER_8) =
+                  (subscript_expression PLACEHOLDER_5
+                    (binary_expression PLACEHOLDER_7 % 26))))))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_8 = 2))
+            (binary_expression PLACEHOLDER_8 < 5) ;
+            (comma_expression
+              (update_expression ++ PLACEHOLDER_8)
+              (assignment_expression PLACEHOLDER_7 /= 10))
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (subscript_expression PLACEHOLDER_2 PLACEHOLDER_8) =
+                  (subscript_expression PLACEHOLDER_6
+                    (binary_expression PLACEHOLDER_7 % 10))))))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) =
+              (message_expression
+                (message_expression NSString alloc) initWithBytes : PLACEHOLDER_2 length :
+                (sizeof_expression PLACEHOLDER_2) encoding : NSUTF8StringEncoding)))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))
+    (method_declaration -
+      (method_type
+        (type_name void)) PLACEHOLDER_4)))

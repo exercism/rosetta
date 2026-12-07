@@ -1,0 +1,46 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_3 < 0) ||
+              (binary_expression PLACEHOLDER_3 > 999999999999))
+            (compound_statement
+              (return_statement nil)))
+          (declaration
+            (storage_class_specifier static) dispatch_once_t PLACEHOLDER_4)
+          (declaration
+            (storage_class_specifier static) NSNumberFormatter
+            (pointer_declarator * PLACEHOLDER_5))
+          (expression_statement
+            (call_expression dispatch_once
+              (argument_list
+                (pointer_expression & PLACEHOLDER_4)
+                (block_literal
+                  (compound_statement
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_5 =
+                        (message_expression
+                          (message_expression NSNumberFormatter alloc) init)))
+                    (expression_statement
+                      (assignment_expression
+                        (field_expression PLACEHOLDER_5 . numberStyle) = NSNumberFormatterSpellOutStyle)))))))
+          (return_statement
+            (message_expression PLACEHOLDER_5 stringFromNumber :
+              (at_expression PLACEHOLDER_3)))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

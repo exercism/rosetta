@@ -1,0 +1,96 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic))
+      (struct_declaration
+        (generic_specifier NSDictionary <
+          (type_name NSString
+            (abstract_pointer_declarator *))
+          (type_name NSNumber
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "\\w+") options : 0 error : nil)))
+          (declaration NSCountedSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSCountedSet set)))
+          (expression_statement
+            (message_expression PLACEHOLDER_5 enumerateMatchesInString : PLACEHOLDER_4 options : 0 range :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_4 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_7))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_10) =
+                      (message_expression PLACEHOLDER_4 substringWithRange :
+                        (field_expression PLACEHOLDER_7 . range))))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_6 addObject :
+                      (field_expression PLACEHOLDER_10 . lowercaseString)))))))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_11) =
+              (message_expression NSMutableDictionary dictionaryWithCapacity :
+                (field_expression PLACEHOLDER_6 . (field_identifier PLACEHOLDER_2)))))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_12) in PLACEHOLDER_6
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (subscript_expression PLACEHOLDER_11 PLACEHOLDER_12) =
+                  (at_expression
+                    (message_expression PLACEHOLDER_6 countForObject : PLACEHOLDER_12))))))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_11))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute strong)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration
+        (generic_specifier NSDictionary <
+          (type_name NSString
+            (abstract_pointer_declarator *))
+          (type_name NSNumber
+            (abstract_pointer_declarator *)) >)
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))))

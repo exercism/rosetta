@@ -1,0 +1,197 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (instance_variables
+      (instance_variable
+        (struct_declaration
+          (sized_type_specifier long)
+          (struct_declarator PLACEHOLDER_2)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_3)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_4)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_5)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_6)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_7)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_8)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_9)))
+      (instance_variable
+        (struct_declaration float
+          (struct_declarator PLACEHOLDER_10))))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration
+        (sized_type_specifier long)
+        (struct_declarator PLACEHOLDER_2)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_3)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_4)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_5)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_6)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_7)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_8)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_9)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration float
+        (struct_declarator PLACEHOLDER_10)))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_11
+      (method_parameter
+        (method_type
+          (type_name
+            (sized_type_specifier long))) PLACEHOLDER_12)))
+  (preproc_def PLACEHOLDER_13 "((float) 365.25)")
+  (preproc_def PLACEHOLDER_14 "((float) 0.2408467 * 365.25)")
+  (preproc_def PLACEHOLDER_15 "((float) 0.61519726 * 365.25)")
+  (preproc_def PLACEHOLDER_16 "((float) 1.8808158 * 365.25)")
+  (preproc_def PLACEHOLDER_17 "((float) 11.862615 * 365.25)")
+  (preproc_def PLACEHOLDER_18 "((float) 29.447498 * 365.25)")
+  (preproc_def PLACEHOLDER_19 "((float) 84.016846 * 365.25)")
+  (preproc_def PLACEHOLDER_20 "((float) 164.79132 * 365.25)")
+  (class_implementation PLACEHOLDER_1 : NSObject
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_2))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_3))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_4))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_5))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_6))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_7))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_8))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_9))
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_10))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name
+              (sized_type_specifier long))) PLACEHOLDER_12)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super self)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_12))
+              (expression_statement
+                (message_expression self PLACEHOLDER_21))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_21
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_3)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_13)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_4)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_14)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_5)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_15)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_6)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_16)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_7)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_17)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_8)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_19)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_9)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_20)))
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_10)) =
+              (message_expression self PLACEHOLDER_22 : PLACEHOLDER_18))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name float)) PLACEHOLDER_22
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_23)
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (call_expression floorf
+                (argument_list
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression
+                        (field_expression self . (field_identifier PLACEHOLDER_2)) /
+                        (binary_expression
+                          (binary_expression PLACEHOLDER_23 * 24) * 3600)) * 100) + 0.5))) / 100)))))))

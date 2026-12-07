@@ -1,0 +1,79 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (message_expression
+              (message_expression NSPredicate predicateWithFormat :
+                (at_expression "SELF MATCHES %@")
+                (at_expression "^[ACGT]{1,}$")) evaluateWithObject : PLACEHOLDER_3)
+            (compound_statement
+              (declaration NSMutableString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (message_expression NSMutableString string)))
+              (expression_statement
+                (message_expression PLACEHOLDER_3 enumerateSubstringsInRange :
+                  (call_expression NSMakeRange
+                    (argument_list 0
+                      (field_expression PLACEHOLDER_3 . length))) options : NSStringEnumerationByComposedCharacterSequences usingBlock :
+                  (block_literal
+                    (parameter_list
+                      (parameter_declaration NSString
+                        (pointer_declarator *
+                          (type_qualifier _Nullable) PLACEHOLDER_5))
+                      (parameter_declaration NSRange PLACEHOLDER_6)
+                      (parameter_declaration NSRange PLACEHOLDER_7)
+                      (parameter_declaration
+                        (typedefed_specifier BOOL)
+                        (pointer_declarator *
+                          (type_qualifier _Nonnull) PLACEHOLDER_8)))
+                    (compound_statement
+                      (if_statement
+                        (message_expression PLACEHOLDER_5 isEqualToString :
+                          (at_expression "A"))
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_4 appendString :
+                              (at_expression "U")))))
+                      (if_statement
+                        (message_expression PLACEHOLDER_5 isEqualToString :
+                          (at_expression "C"))
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_4 appendString :
+                              (at_expression "G")))))
+                      (if_statement
+                        (message_expression PLACEHOLDER_5 isEqualToString :
+                          (at_expression "G"))
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_4 appendString :
+                              (at_expression "C")))))
+                      (if_statement
+                        (message_expression PLACEHOLDER_5 isEqualToString :
+                          (at_expression "T"))
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_4 appendString :
+                              (at_expression "A")))))))))
+              (return_statement PLACEHOLDER_4))
+            (compound_statement
+              (return_statement nil)))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

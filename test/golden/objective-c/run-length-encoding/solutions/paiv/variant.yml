@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: RunLengthEncoding.m
+line: 27
+change: Changes the operator `==` to `!=` on line 27 of RunLengthEncoding.m.

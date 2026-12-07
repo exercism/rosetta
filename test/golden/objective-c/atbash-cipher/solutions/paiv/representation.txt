@@ -1,0 +1,101 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (at_expression "0123456789abcdefghijklmnopqrstuvwxyz9876543210")))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableDictionary dictionaryWithCapacity :
+                (field_expression PLACEHOLDER_4 . length))))
+          (expression_statement
+            (message_expression PLACEHOLDER_4 enumerateSubstringsInRange :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (binary_expression
+                    (field_expression PLACEHOLDER_4 . length) - 10))) options : NSStringEnumerationByComposedCharacterSequences usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSString
+                    (pointer_declarator * PLACEHOLDER_6))
+                  (parameter_declaration NSRange PLACEHOLDER_7)
+                  (parameter_declaration NSRange PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (subscript_expression PLACEHOLDER_5 PLACEHOLDER_6) =
+                      (message_expression PLACEHOLDER_4 substringWithRange :
+                        (call_expression NSMakeRange
+                          (argument_list
+                            (binary_expression
+                              (binary_expression
+                                (field_expression PLACEHOLDER_4 . length) - 1) -
+                              (field_expression PLACEHOLDER_7 . location)) 1)))))))))
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_10) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "[0-9A-Za-z]") options : 0 error : nil)))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_11) =
+              (message_expression NSMutableString stringWithCapacity :
+                (field_expression PLACEHOLDER_3 . length))))
+          (expression_statement
+            (message_expression PLACEHOLDER_10 enumerateMatchesInString : PLACEHOLDER_3 options : 0 range :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_12))
+                  (parameter_declaration NSMatchingFlags PLACEHOLDER_13)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_9)))
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (binary_expression
+                        (field_expression PLACEHOLDER_11 . length) % 6) == 5)
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_11 appendString :
+                          (at_expression " ")))))
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_14) =
+                      (field_expression
+                        (message_expression PLACEHOLDER_3 substringWithRange :
+                          (field_expression PLACEHOLDER_12 . range)) . lowercaseString)))
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_15) =
+                      (subscript_expression PLACEHOLDER_5 PLACEHOLDER_14)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_11 appendString : PLACEHOLDER_15))))))
+          (return_statement PLACEHOLDER_11)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

@@ -1,0 +1,22 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name nonnull NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name
+              (type_qualifier nullable) NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression PLACEHOLDER_3 != nil)
+            (compound_statement
+              (return_statement
+                (message_expression NSString stringWithFormat :
+                  (at_expression "One for %@, one for me.") PLACEHOLDER_3)))
+            (compound_statement
+              (return_statement
+                (at_expression "One for you, one for me.")))))))))

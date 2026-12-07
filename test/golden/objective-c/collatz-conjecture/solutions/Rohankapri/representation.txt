@@ -1,0 +1,36 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (sized_type_specifier long))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_4 = 0))
+          (declaration int
+            (init_declarator PLACEHOLDER_5 = PLACEHOLDER_3))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 < 1)
+            (return_statement NSNotFound))
+          (while_statement
+            (binary_expression PLACEHOLDER_5 > 1)
+            (compound_statement
+              (expression_statement
+                (update_expression PLACEHOLDER_4 ++))
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 % 2) != 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_5 * 3) + 1))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (binary_expression PLACEHOLDER_5 / 2)))))))
+          (return_statement PLACEHOLDER_4))))))

@@ -1,0 +1,68 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (at_expression "")))
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % 3) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (message_expression PLACEHOLDER_4 stringByAppendingString :
+                        (at_expression "Pling"))))))
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % 5) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (message_expression PLACEHOLDER_4 stringByAppendingString :
+                        (at_expression "Plang"))))))
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % 7) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (message_expression PLACEHOLDER_4 stringByAppendingString :
+                        (at_expression "Plong"))))))
+              (if_statement
+                (binary_expression
+                  (field_expression PLACEHOLDER_4 . length) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (message_expression
+                        (at_expression PLACEHOLDER_3) stringValue)))))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_5)) = PLACEHOLDER_4))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute copy))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_5))))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

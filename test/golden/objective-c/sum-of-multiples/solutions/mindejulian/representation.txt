@@ -1,0 +1,57 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1 : NSObject
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_6 = 0))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_7 = 1))
+            (binary_expression PLACEHOLDER_7 <
+              (message_expression PLACEHOLDER_3 intValue)) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (for_statement
+                (declaration int
+                  (init_declarator PLACEHOLDER_8 = 0))
+                (binary_expression PLACEHOLDER_8 <
+                  (message_expression PLACEHOLDER_5 count)) ;
+                (update_expression PLACEHOLDER_8 ++)
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_7 %
+                        (message_expression
+                          (message_expression PLACEHOLDER_5 objectAtIndex : PLACEHOLDER_8) intValue)) == 0)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_6 += PLACEHOLDER_7))
+                      (break_statement)))))))
+          (return_statement
+            (message_expression NSNumber numberWithInt : PLACEHOLDER_6))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (instance_variables)
+    (method_declaration +
+      (method_type
+        (type_name NSNumber
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_5))))

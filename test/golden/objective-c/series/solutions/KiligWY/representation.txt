@@ -1,0 +1,88 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (instance_variables
+      (instance_variable
+        (struct_declaration NSString
+          (struct_declarator
+            (pointer_declarator * _PLACEHOLDER_2)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 = PLACEHOLDER_4))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_6)
+        (compound_statement
+          (if_statement
+            (binary_expression PLACEHOLDER_6 >
+              (field_expression _PLACEHOLDER_2 . length))
+            (compound_statement
+              (return_statement nil)))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 <
+              (field_expression _PLACEHOLDER_2 . length)) ;
+            (update_expression ++ PLACEHOLDER_8)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_7 addObject :
+                  (at_expression
+                    (message_expression
+                      (message_expression _PLACEHOLDER_2 substringWithRange :
+                        (call_expression NSMakeRange
+                          (argument_list PLACEHOLDER_8 1))) integerValue))))))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 <=
+              (binary_expression
+                (field_expression _PLACEHOLDER_2 . length) - PLACEHOLDER_6)) ;
+            (update_expression ++ PLACEHOLDER_8)
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_9 addObject :
+                  (message_expression PLACEHOLDER_7 subarrayWithRange :
+                    (call_expression NSMakeRange
+                      (argument_list PLACEHOLDER_8 PLACEHOLDER_6)))))))
+          (return_statement PLACEHOLDER_9)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name NSArray
+          (abstract_pointer_declarator *))) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_6))))

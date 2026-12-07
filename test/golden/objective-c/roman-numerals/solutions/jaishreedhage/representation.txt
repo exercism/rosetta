@@ -1,0 +1,230 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSMutableString string)))
+          (declaration NSInteger PLACEHOLDER_5)
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 1000)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 1000)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "M")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 1000))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 900)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 900)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "CM")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 900))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 500)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 500)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "D")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 500))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 400)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 400)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "CD")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 400))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 100)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 100)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "C")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 100))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 90)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 90)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "XC")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 90))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 50)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 50)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "L")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 50))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 40)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 40)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "XL")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 40))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 10)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 10)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "X")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 10))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 9)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 9)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "IX")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 9))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 5)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 5)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "V")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 5))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 4)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (binary_expression PLACEHOLDER_3 / 4)))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "IV")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 %= 4))))
+          (if_statement
+            (binary_expression PLACEHOLDER_3 >= 1)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 = PLACEHOLDER_3))
+              (while_statement
+                (binary_expression PLACEHOLDER_5 > 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 appendString :
+                      (at_expression "I")))
+                  (expression_statement
+                    (update_expression PLACEHOLDER_5 --))))))
+          (return_statement PLACEHOLDER_4)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_3))))

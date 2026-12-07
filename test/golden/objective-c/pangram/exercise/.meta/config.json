@@ -1,0 +1,22 @@
+{
+  "authors": [],
+  "contributors": [
+    "masters3d",
+    "robtimp"
+  ],
+  "files": {
+    "solution": [
+      "Pangram.m",
+      "Pangram.h"
+    ],
+    "test": [
+      "PangramTest.m"
+    ],
+    "example": [
+      ".meta/PangramExample.m"
+    ]
+  },
+  "blurb": "Determine whether a phrase uses every letter in the Latin alphabet.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Pangram"
+}

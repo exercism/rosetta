@@ -1,0 +1,88 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name TriangleKind)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_3)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_4)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration (type_identifier PLACEHOLDER_1)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression
+                (message_expression PLACEHOLDER_1 alloc) init)))
+          (if_statement
+            (unary_expression !
+              (message_expression PLACEHOLDER_6 PLACEHOLDER_7 : PLACEHOLDER_3 : PLACEHOLDER_4 : PLACEHOLDER_5))
+            (compound_statement
+              (declaration NSException
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (message_expression NSException exceptionWithName :
+                    (at_expression "NotTriangleException") reason :
+                    (at_expression "Not a triangle") userInfo : nil)))
+              (throw_statement PLACEHOLDER_8)))
+          (declaration NSSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (message_expression
+                (message_expression NSSet alloc) initWithObjects :
+                (message_expression NSNumber numberWithFloat : PLACEHOLDER_3)
+                (message_expression NSNumber numberWithFloat : PLACEHOLDER_4)
+                (message_expression NSNumber numberWithFloat : PLACEHOLDER_5) nil)))
+          (if_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_9 count) == 1)
+            (compound_statement
+              (return_statement TriangleKindEquilateral))
+            (if_statement
+              (binary_expression
+                (message_expression PLACEHOLDER_9 count) == 2)
+              (compound_statement
+                (return_statement TriangleKindIsosceles))
+              (compound_statement
+                (return_statement TriangleKindScalene)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_3)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_4)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression PLACEHOLDER_3 <= 0) ||
+                (binary_expression PLACEHOLDER_4 <= 0)) ||
+              (binary_expression PLACEHOLDER_5 <= 0))
+            (compound_statement
+              (return_statement NO)))
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 + PLACEHOLDER_4) >= PLACEHOLDER_5) &&
+                (binary_expression
+                  (binary_expression PLACEHOLDER_4 + PLACEHOLDER_5) >= PLACEHOLDER_3)) &&
+              (binary_expression
+                (binary_expression PLACEHOLDER_3 + PLACEHOLDER_5) >= PLACEHOLDER_4))
+            (compound_statement
+              (return_statement YES))
+            (compound_statement
+              (return_statement NO))))))))

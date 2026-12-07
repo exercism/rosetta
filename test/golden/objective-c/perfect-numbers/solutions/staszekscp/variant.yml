@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: PerfectNumbers.m
+line: 27
+change: Changes the operator `==` to `!=` on line 27 of PerfectNumbers.m.

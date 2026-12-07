@@ -1,0 +1,65 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name int)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression PLACEHOLDER_3 < 1)
+            (compound_statement
+              (return_statement 0)))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_5 = 2)) ;
+            (update_expression ++ PLACEHOLDER_5)
+            (compound_statement
+              (declaration NSNumber
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression PLACEHOLDER_4 objectForKey :
+                    (at_expression PLACEHOLDER_5))))
+              (if_statement PLACEHOLDER_6
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 removeObjectForKey :
+                      (at_expression PLACEHOLDER_5)))
+                  (declaration int
+                    (init_declarator PLACEHOLDER_7 =
+                      (binary_expression
+                        (field_expression PLACEHOLDER_6 . intValue) + PLACEHOLDER_5)))
+                  (while_statement
+                    (message_expression PLACEHOLDER_4 objectForKey :
+                      (at_expression PLACEHOLDER_7))
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_7 +=
+                          (field_expression PLACEHOLDER_6 . intValue)))))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 setObject : PLACEHOLDER_6 forKey :
+                      (at_expression PLACEHOLDER_7))))
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (update_expression -- PLACEHOLDER_3) == 0)
+                    (compound_statement
+                      (return_statement PLACEHOLDER_5)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 setObject :
+                      (at_expression PLACEHOLDER_5) forKey :
+                      (at_expression
+                        (binary_expression PLACEHOLDER_5 * PLACEHOLDER_5))))))))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name int)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name int)) PLACEHOLDER_3))))

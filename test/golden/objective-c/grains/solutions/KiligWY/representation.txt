@@ -1,0 +1,43 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (sized_type_specifier unsigned long long))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_3 <= 0) ||
+              (binary_expression PLACEHOLDER_3 > 64))
+            (compound_statement
+              (return_statement -1)))
+          (return_statement
+            (call_expression exp2
+              (argument_list
+                (binary_expression PLACEHOLDER_3 - 1)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (sized_type_specifier unsigned long long))) PLACEHOLDER_4
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (message_expression self PLACEHOLDER_2 : 64) * 2) - 1))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name
+          (sized_type_specifier unsigned long long))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name
+          (sized_type_specifier unsigned long long))) PLACEHOLDER_4)))

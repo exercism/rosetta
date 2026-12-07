@@ -1,0 +1,40 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression PLACEHOLDER_3 <= 0)
+            (compound_statement
+              (return_statement NSNotFound)))
+          (declaration NSInteger
+            (init_declarator PLACEHOLDER_4 = 0))
+          (while_statement
+            (binary_expression PLACEHOLDER_3 != 1)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % 2) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_3 /= 2)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_3 =
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_3 * 3) + 1)))))
+              (expression_statement
+                (update_expression PLACEHOLDER_4 ++))))
+          (return_statement PLACEHOLDER_4)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

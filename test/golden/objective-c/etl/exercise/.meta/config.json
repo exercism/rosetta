@@ -1,0 +1,24 @@
+{
+  "authors": [],
+  "contributors": [
+    "chillpop",
+    "hankturowski",
+    "kytrinyx",
+    "masters3d"
+  ],
+  "files": {
+    "solution": [
+      "Etl.m",
+      "Etl.h"
+    ],
+    "test": [
+      "EtlTest.m"
+    ],
+    "example": [
+      ".meta/EtlExample.m"
+    ]
+  },
+  "blurb": "Change the data format for scoring a game to more easily add other languages.",
+  "source": "Based on an exercise by the JumpstartLab team for students at The Turing School of Software and Design.",
+  "source_url": "https://www.turing.edu/"
+}

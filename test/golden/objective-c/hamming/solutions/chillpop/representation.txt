@@ -1,0 +1,37 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (declaration NSUInteger
+            (init_declarator PLACEHOLDER_6 = 0))
+          (declaration NSInteger
+            (init_declarator PLACEHOLDER_7 =
+              (call_expression MIN
+                (argument_list
+                  (field_expression PLACEHOLDER_3 . (field_identifier PLACEHOLDER_7))
+                  (field_expression PLACEHOLDER_5 . (field_identifier PLACEHOLDER_7))))))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_8 = 0))
+            (binary_expression PLACEHOLDER_8 < PLACEHOLDER_7) ;
+            (update_expression PLACEHOLDER_8 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (message_expression PLACEHOLDER_3 characterAtIndex : PLACEHOLDER_8) !=
+                  (message_expression PLACEHOLDER_5 characterAtIndex : PLACEHOLDER_8))
+                (compound_statement
+                  (expression_statement
+                    (update_expression PLACEHOLDER_6 ++))))))
+          (return_statement PLACEHOLDER_6))))))

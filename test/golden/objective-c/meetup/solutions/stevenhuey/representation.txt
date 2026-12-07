@@ -1,0 +1,389 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_3)))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_6)
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_7)
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_8
+      (method_parameter
+        (method_type
+          (type_name MeetupOptions)) PLACEHOLDER_9))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_10
+      (method_parameter
+        (method_type
+          (type_name MeetupDayOfWeek)) PLACEHOLDER_11) PLACEHOLDER_12
+      (method_parameter
+        (method_type
+          (type_name MeetupOptions)) PLACEHOLDER_9))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_13
+      (method_parameter
+        (method_type
+          (type_name MeetupOptions)) PLACEHOLDER_9))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_14
+      (method_parameter
+        (method_type
+          (type_name MeetupDayOfWeek)) PLACEHOLDER_11))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_15
+      (method_parameter
+        (method_type
+          (type_name MeetupOptions)) PLACEHOLDER_9))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_16
+      (method_parameter
+        (method_type
+          (type_name MeetupDayOfWeek)) PLACEHOLDER_11))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_17
+      (method_parameter
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_5))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_18
+      (method_parameter
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_5))
+    (method_declaration -
+      (method_type
+        (type_name NSDate
+          (abstract_pointer_declarator *))) PLACEHOLDER_19)
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_20
+      (method_parameter
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_21) PLACEHOLDER_22
+      (method_parameter
+        (method_type
+          (type_name MeetupDayOfWeek)) PLACEHOLDER_11)))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (preproc_call #pragma "mark - Meetup"))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_23
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_2) PLACEHOLDER_24
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 = PLACEHOLDER_2))
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_3 = PLACEHOLDER_3))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_25
+        (method_parameter
+          (method_type
+            (type_name MeetupDayOfWeek)) PLACEHOLDER_11) PLACEHOLDER_12
+        (method_parameter
+          (method_type
+            (type_name MeetupOptions)) PLACEHOLDER_9)
+        (compound_statement
+          (declaration NSDate
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) = nil))
+          (if_statement
+            (message_expression self PLACEHOLDER_8 : PLACEHOLDER_9)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (message_expression self PLACEHOLDER_10 : PLACEHOLDER_11 PLACEHOLDER_12 : PLACEHOLDER_9))))
+            (if_statement
+              (message_expression self PLACEHOLDER_13 : PLACEHOLDER_9)
+              (compound_statement
+                (expression_statement
+                  (assignment_expression PLACEHOLDER_5 =
+                    (message_expression self PLACEHOLDER_14 : PLACEHOLDER_11))))
+              (if_statement
+                (message_expression self PLACEHOLDER_15 : PLACEHOLDER_9)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (message_expression self PLACEHOLDER_16 : PLACEHOLDER_11)))))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (preproc_call #pragma "mark - Internal"))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_2) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration NSDateComponents
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_26) =
+              (message_expression
+                (message_expression NSDateComponents alloc) init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_26 . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_26 . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_3))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_26 . (field_identifier PLACEHOLDER_5)) = PLACEHOLDER_5))
+          (expression_statement)
+          (return_statement
+            (message_expression
+              (message_expression NSCalendar currentCalendar) dateFromComponents : PLACEHOLDER_26)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (compound_statement
+          (return_statement
+            (message_expression self PLACEHOLDER_4 :
+              (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_3 :
+              (field_expression self . (field_identifier PLACEHOLDER_3)) PLACEHOLDER_5 : 1)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_7
+        (compound_statement
+          (return_statement
+            (message_expression self PLACEHOLDER_4 :
+              (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_3 :
+              (field_expression self . (field_identifier PLACEHOLDER_3)) PLACEHOLDER_5 : 13)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_8
+        (method_parameter
+          (method_type
+            (type_name MeetupOptions)) PLACEHOLDER_9)
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (binary_expression MeetupOptionsFirst == PLACEHOLDER_9) ||
+                  (binary_expression MeetupOptionsSecond == PLACEHOLDER_9)) ||
+                (binary_expression MeetupOptionsThird == PLACEHOLDER_9)) ||
+              (binary_expression MeetupOptionsFourth == PLACEHOLDER_9))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (method_parameter
+          (method_type
+            (type_name MeetupDayOfWeek)) PLACEHOLDER_11) PLACEHOLDER_12
+        (method_parameter
+          (method_type
+            (type_name MeetupOptions)) PLACEHOLDER_9)
+        (compound_statement
+          (declaration NSDateComponents
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_26) =
+              (message_expression
+                (message_expression NSDateComponents alloc) init)))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_26 . weekday) = PLACEHOLDER_11))
+          (expression_statement
+            (assignment_expression
+              (field_expression PLACEHOLDER_26 . weekdayOrdinal) = PLACEHOLDER_9))
+          (return_statement
+            (message_expression
+              (message_expression NSCalendar currentCalendar) nextDateAfterDate :
+              (message_expression self PLACEHOLDER_6) matchingComponents : PLACEHOLDER_26 PLACEHOLDER_9 : NSCalendarMatchNextTime)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_13
+        (method_parameter
+          (method_type
+            (type_name MeetupOptions)) PLACEHOLDER_9)
+        (compound_statement
+          (return_statement
+            (binary_expression MeetupOptionsLast == PLACEHOLDER_9)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_14
+        (method_parameter
+          (method_type
+            (type_name MeetupDayOfWeek)) PLACEHOLDER_11)
+        (compound_statement
+          (declaration NSDate
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression self PLACEHOLDER_19)))
+          (do_statement
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (message_expression self PLACEHOLDER_17 : PLACEHOLDER_5))))
+            (unary_expression !
+              (message_expression self PLACEHOLDER_20 : PLACEHOLDER_5 PLACEHOLDER_22 : PLACEHOLDER_11)))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_15
+        (method_parameter
+          (method_type
+            (type_name MeetupOptions)) PLACEHOLDER_9)
+        (compound_statement
+          (return_statement
+            (binary_expression MeetupOptionsTeenth == PLACEHOLDER_9)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_16
+        (method_parameter
+          (method_type
+            (type_name MeetupDayOfWeek)) PLACEHOLDER_11)
+        (compound_statement
+          (declaration NSDate
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression self PLACEHOLDER_7)))
+          (while_statement
+            (unary_expression !
+              (message_expression self PLACEHOLDER_20 : PLACEHOLDER_5 PLACEHOLDER_22 : PLACEHOLDER_11))
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_5 =
+                  (message_expression self PLACEHOLDER_18 : PLACEHOLDER_5)))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_17
+        (method_parameter
+          (method_type
+            (type_name NSDate
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (return_statement
+            (message_expression
+              (message_expression NSCalendar currentCalendar) dateByAddingUnit : NSCalendarUnitDay value : -1 toDate : PLACEHOLDER_5 PLACEHOLDER_9 : NSCalendarSearchBackwards)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_18
+        (method_parameter
+          (method_type
+            (type_name NSDate
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (return_statement
+            (message_expression
+              (message_expression NSCalendar currentCalendar) dateByAddingUnit : NSCalendarUnitDay value : 1 toDate : PLACEHOLDER_5 PLACEHOLDER_9 : NSCalendarMatchNextTime)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDate
+            (abstract_pointer_declarator *))) PLACEHOLDER_19
+        (compound_statement
+          (return_statement
+            (message_expression
+              (message_expression NSCalendar currentCalendar) dateByAddingUnit : NSCalendarUnitMonth value : 1 toDate :
+              (message_expression self PLACEHOLDER_6) PLACEHOLDER_9 : NSCalendarMatchNextTime)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_20
+        (method_parameter
+          (method_type
+            (type_name NSDate
+              (abstract_pointer_declarator *))) PLACEHOLDER_21) PLACEHOLDER_22
+        (method_parameter
+          (method_type
+            (type_name MeetupDayOfWeek)) PLACEHOLDER_11)
+        (compound_statement
+          (declaration NSDateComponents
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_26) =
+              (message_expression
+                (message_expression NSCalendar currentCalendar) PLACEHOLDER_26 : NSCalendarUnitWeekday fromDate : PLACEHOLDER_21)))
+          (return_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_26 . weekday) == PLACEHOLDER_11)))))))

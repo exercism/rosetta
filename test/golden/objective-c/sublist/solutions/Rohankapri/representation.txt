@@ -1,0 +1,106 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name SublistKind)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_3 PLACEHOLDER_6) ==
+              (message_expression PLACEHOLDER_5 PLACEHOLDER_6))
+            (compound_statement
+              (declaration int
+                (init_declarator PLACEHOLDER_6 =
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_3 PLACEHOLDER_6))))
+              (for_statement
+                (declaration int
+                  (init_declarator PLACEHOLDER_7 = 0))
+                (binary_expression PLACEHOLDER_7 < PLACEHOLDER_6) ;
+                (update_expression PLACEHOLDER_7 ++)
+                (compound_statement
+                  (if_statement
+                    (message_expression
+                      (message_expression PLACEHOLDER_3 objectAtIndex : PLACEHOLDER_7) isNotEqualTo :
+                      (message_expression PLACEHOLDER_5 objectAtIndex : PLACEHOLDER_7))
+                    (compound_statement
+                      (return_statement SublistKindUnequal)))))
+              (return_statement SublistKindEqual)))
+          (declaration
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_8 =
+              (binary_expression
+                (message_expression PLACEHOLDER_3 PLACEHOLDER_6) >
+                (message_expression PLACEHOLDER_5 PLACEHOLDER_6))))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (conditional_expression PLACEHOLDER_8 ? PLACEHOLDER_3 : PLACEHOLDER_5)))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_10) =
+              (conditional_expression PLACEHOLDER_8 ? PLACEHOLDER_5 : PLACEHOLDER_3)))
+          (declaration int
+            (init_declarator PLACEHOLDER_11 =
+              (binary_expression
+                (binary_expression
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_9 PLACEHOLDER_6)) -
+                  (cast_expression
+                    (type_descriptor int)
+                    (message_expression PLACEHOLDER_10 PLACEHOLDER_6))) + 1)))
+          (if_statement
+            (binary_expression
+              (cast_expression
+                (type_descriptor int)
+                (message_expression PLACEHOLDER_10 PLACEHOLDER_6)) == 0)
+            (compound_statement
+              (return_statement
+                (conditional_expression PLACEHOLDER_8 ? SublistKindSuperlist : SublistKindSublist))))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 < PLACEHOLDER_11) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (if_statement
+                (message_expression
+                  (message_expression PLACEHOLDER_9 objectAtIndex : PLACEHOLDER_7) isEqualTo :
+                  (message_expression PLACEHOLDER_10 objectAtIndex : 0))
+                (compound_statement
+                  (for_statement
+                    (declaration int
+                      (init_declarator PLACEHOLDER_12 = 1))
+                    (binary_expression PLACEHOLDER_12 <=
+                      (cast_expression
+                        (type_descriptor int)
+                        (message_expression PLACEHOLDER_10 PLACEHOLDER_6))) ;
+                    (update_expression PLACEHOLDER_12 ++)
+                    (compound_statement
+                      (if_statement
+                        (binary_expression PLACEHOLDER_12 ==
+                          (cast_expression
+                            (type_descriptor int)
+                            (message_expression PLACEHOLDER_10 PLACEHOLDER_6)))
+                        (compound_statement
+                          (return_statement
+                            (conditional_expression PLACEHOLDER_8 ? SublistKindSuperlist : SublistKindSublist))))
+                      (if_statement
+                        (message_expression
+                          (message_expression PLACEHOLDER_9 objectAtIndex :
+                            (binary_expression PLACEHOLDER_7 + PLACEHOLDER_12)) isNotEqualTo :
+                          (message_expression PLACEHOLDER_10 objectAtIndex : PLACEHOLDER_12))
+                        (compound_statement
+                          (break_statement)))))))))
+          (return_statement SublistKindUnequal))))))

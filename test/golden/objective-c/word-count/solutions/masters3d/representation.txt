@@ -1,0 +1,75 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (declaration NSString
+        (init_declarator
+          (pointer_declarator * PLACEHOLDER_2) =
+          (at_expression ""))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression PLACEHOLDER_2 = PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (compound_statement
+          (declaration NSMutableCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableCharacterSet punctuationCharacterSet)))
+          (expression_statement
+            (message_expression PLACEHOLDER_6 addCharactersInString :
+              (at_expression ":,!&$%^")))
+          (expression_statement
+            (assignment_expression PLACEHOLDER_2 =
+              (message_expression
+                (message_expression PLACEHOLDER_2 componentsSeparatedByCharactersInSet : PLACEHOLDER_6) componentsJoinedByString :
+                (at_expression ""))))
+          (declaration
+            (generic_specifier NSArray <
+              (type_name NSString
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression
+                (message_expression PLACEHOLDER_2 lowercaseString) componentsSeparatedByString :
+                (at_expression " "))))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression NSMutableDictionary dictionary)))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_9 = 0))
+            (binary_expression PLACEHOLDER_9 <
+              (field_expression PLACEHOLDER_7 . (field_identifier PLACEHOLDER_5))) ;
+            (update_expression PLACEHOLDER_9 ++)
+            (compound_statement
+              (declaration int
+                (init_declarator PLACEHOLDER_10 =
+                  (binary_expression
+                    (message_expression
+                      (message_expression PLACEHOLDER_8 objectForKey :
+                        (subscript_expression PLACEHOLDER_7 PLACEHOLDER_9)) intValue) + 1)))
+              (if_statement
+                (unary_expression !
+                  (message_expression
+                    (subscript_expression PLACEHOLDER_7 PLACEHOLDER_9) isEqualToString :
+                    (at_expression "")))
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_8 setObject :
+                      (message_expression NSNumber numberWithInt : PLACEHOLDER_10) forKey :
+                      (subscript_expression PLACEHOLDER_7 PLACEHOLDER_9)))))))
+          (return_statement PLACEHOLDER_8))))))

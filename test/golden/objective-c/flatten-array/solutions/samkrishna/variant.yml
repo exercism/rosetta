@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: FlattenArray.m
+line: 13
+change: Changes the operator `==` to `!=` on line 13 of FlattenArray.m.

@@ -1,0 +1,74 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (method_declaration +
+      (method_type
+        (type_name int)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name int)) PLACEHOLDER_3))
+    (property_declaration
+      (struct_declaration int
+        (struct_declarator PLACEHOLDER_4))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name int)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_5 = 0))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_6 = 1))
+            (binary_expression PLACEHOLDER_6 < PLACEHOLDER_3) ;
+            (update_expression PLACEHOLDER_6 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % PLACEHOLDER_6) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (binary_expression PLACEHOLDER_5 + PLACEHOLDER_6)))))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_8)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_4)) = PLACEHOLDER_8))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NumberClassification)) PLACEHOLDER_9
+        (compound_statement
+          (declaration int
+            (init_declarator PLACEHOLDER_10 =
+              (message_expression PLACEHOLDER_1 PLACEHOLDER_2 :
+                (field_expression self . (field_identifier PLACEHOLDER_4)))))
+          (if_statement
+            (binary_expression PLACEHOLDER_10 ==
+              (field_expression self . (field_identifier PLACEHOLDER_4)))
+            (compound_statement
+              (return_statement NumberClassificationPerfect)))
+          (if_statement
+            (binary_expression PLACEHOLDER_10 >
+              (field_expression self . (field_identifier PLACEHOLDER_4)))
+            (compound_statement
+              (return_statement NumberClassificationAbundant)))
+          (if_statement
+            (binary_expression PLACEHOLDER_10 <
+              (field_expression self . (field_identifier PLACEHOLDER_4)))
+            (compound_statement
+              (return_statement NumberClassificationDeficient)))
+          (return_statement NumberClassificationNone))))))

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: BracketPushExample.m
+line: 19
+change: Changes the operator `||` to `&&` on line 19 of BracketPushExample.m.

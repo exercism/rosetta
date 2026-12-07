@@ -1,0 +1,31 @@
+basic
+#import "\"NthPrime.h\""
+@interface NthPrime ()
++ ( BOOL ) isPrime :( int ) number ;
+@end
+@implementation NthPrime
++ ( int ) primeNum :( int ) number {
+NSMutableArray < NSNumber *> * primes = [ NSMutableArray new ];
+int primeSuggestion = 2 ;
+while ( primes . count < number ) {
+if ([ NthPrime isPrime : primeSuggestion ])
+[ primes addObject :[ NSNumber numberWithInt : primeSuggestion ]];
+primeSuggestion ++ ;
+}
+return [[ primes lastObject ] intValue ];
+}
++ ( BOOL ) isPrime :( int ) number {
+int dividersCount = 2 ;
+for ( int i = 2 ; i < number ; i ++ ) {
+if ( i != number && number % i == 0 )
+dividersCount ++ ;
+}
+return dividersCount == 2 ;
+}
+@end
+#import <Foundation/Foundation.h>
+NS_ASSUME_NONNULL_BEGIN
+@interface NthPrime : NSObject
++ ( int ) primeNum :( int ) number ;
+@end
+NS_ASSUME_NONNULL_END

@@ -1,0 +1,95 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSUInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (unary_expression !
+              (assignment_expression self =
+                (message_expression super init)))
+            (compound_statement
+              (return_statement nil)))
+          (expression_statement
+            (assignment_expression _PLACEHOLDER_3 = PLACEHOLDER_3))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableString string)))
+          (declaration
+            (generic_specifier NSArray <
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (array_literal
+                (at_expression 3)
+                (at_expression 5)
+                (at_expression 7))))
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (array_literal
+                (at_expression "Pling")
+                (at_expression "Plang")
+                (at_expression "Plong"))))
+          (for_statement
+            (declaration NSUInteger
+              (init_declarator PLACEHOLDER_7 = 0))
+            (binary_expression PLACEHOLDER_7 <
+              (field_expression PLACEHOLDER_6 . count)) ;
+            (update_expression PLACEHOLDER_7 ++)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_3)) %
+                    (field_expression
+                      (subscript_expression PLACEHOLDER_6 PLACEHOLDER_7) . integerValue)) == 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 appendString :
+                      (subscript_expression PLACEHOLDER_4 PLACEHOLDER_7)))))))
+          (if_statement
+            (unary_expression !
+              (field_expression PLACEHOLDER_5 . length))
+            (compound_statement
+              (expression_statement
+                (message_expression PLACEHOLDER_5 appendFormat :
+                  (at_expression "%lu")
+                  (field_expression self . (field_identifier PLACEHOLDER_3))))))
+          (return_statement
+            (message_expression PLACEHOLDER_5 copy))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readonly)
+        (property_attribute assign))
+      (struct_declaration NSUInteger
+        (struct_declarator PLACEHOLDER_3)))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute readonly)
+        (property_attribute strong))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_4))))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSUInteger)) PLACEHOLDER_3))))

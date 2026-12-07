@@ -1,0 +1,55 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSCountedSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSCountedSet PLACEHOLDER_4)))
+          (for_statement
+            (declaration NSUInteger
+              (init_declarator PLACEHOLDER_5 = 0))
+            (binary_expression PLACEHOLDER_5 <
+              (field_expression PLACEHOLDER_3 . length)) ;
+            (update_expression ++ PLACEHOLDER_5)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression
+                    (message_expression NSString stringWithFormat :
+                      (at_expression "%c")
+                      (message_expression PLACEHOLDER_3 characterAtIndex : PLACEHOLDER_5)) lowercaseString)))
+              (if_statement
+                (binary_expression
+                  (message_expression PLACEHOLDER_6 isEqualToString :
+                    (at_expression "-")) ||
+                  (message_expression PLACEHOLDER_6 isEqualToString :
+                    (at_expression " ")))
+                (continue_statement))
+              (expression_statement
+                (message_expression PLACEHOLDER_4 addObject : PLACEHOLDER_6))))
+          (for_statement NSString
+            (pointer_declarator * PLACEHOLDER_6) in PLACEHOLDER_4
+            (if_statement
+              (binary_expression
+                (message_expression PLACEHOLDER_4 countForObject : PLACEHOLDER_6) > 1)
+              (return_statement false)))
+          (return_statement true)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

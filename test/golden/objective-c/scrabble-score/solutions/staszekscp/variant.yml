@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ScrabbleScore.m
+line: 46
+change: Changes the operator `+` to `-` on line 46 of ScrabbleScore.m.

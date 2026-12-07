@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Luhn/LuhnTest/Luhn.m
+line: 41
+change: Changes the operator `*` to `/` on line 41 of Luhn/LuhnTest/Luhn.m.

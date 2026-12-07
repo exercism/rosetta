@@ -1,0 +1,166 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2)))
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_1)
+          (abstract_pointer_declarator *))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_4) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5))
+    (method_declaration -
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_1)
+          (abstract_pointer_declarator *))) PLACEHOLDER_6)
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_7
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_8))
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_9)
+    (method_declaration -
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_1)
+          (abstract_pointer_declarator *))) PLACEHOLDER_10
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5))
+    (method_declaration -
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_1)
+          (abstract_pointer_declarator *))) PLACEHOLDER_11
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5)))
+  (declaration
+    (storage_class_specifier static) NSInteger
+    (type_qualifier const)
+    (init_declarator PLACEHOLDER_12 = 60))
+  (declaration
+    (storage_class_specifier static) NSInteger
+    (type_qualifier const)
+    (init_declarator PLACEHOLDER_13 =
+      (binary_expression 24 * PLACEHOLDER_12)))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_4) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration
+            (typedefed_specifier id)
+            (init_declarator PLACEHOLDER_14 =
+              (message_expression
+                (message_expression self alloc) init)))
+          (declaration NSInteger
+            (init_declarator PLACEHOLDER_2 =
+              (binary_expression
+                (binary_expression PLACEHOLDER_12 * PLACEHOLDER_4) + PLACEHOLDER_5)))
+          (expression_statement
+            (message_expression PLACEHOLDER_14 setTime : PLACEHOLDER_2))
+          (expression_statement
+            (message_expression PLACEHOLDER_14 PLACEHOLDER_6))
+          (return_statement
+            (cast_expression
+              (type_descriptor (type_identifier PLACEHOLDER_1)
+                (abstract_pointer_declarator *)) PLACEHOLDER_14)))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) %= PLACEHOLDER_13))
+          (if_statement
+            (binary_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) < 0)
+            (expression_statement
+              (assignment_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) += PLACEHOLDER_13)))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_7
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_1)
+              (abstract_pointer_declarator *))) PLACEHOLDER_8)
+        (compound_statement
+          (return_statement
+            (binary_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) ==
+              (field_expression PLACEHOLDER_8 . (field_identifier PLACEHOLDER_2)))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_9
+        (compound_statement
+          (declaration div_t
+            (init_declarator PLACEHOLDER_2 =
+              (call_expression div
+                (argument_list
+                  (cast_expression
+                    (type_descriptor int)
+                    (field_expression self . (field_identifier PLACEHOLDER_2))) PLACEHOLDER_12))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_15) =
+              (message_expression
+                (message_expression NSString alloc) initWithFormat :
+                (at_expression "%02d:%02d")
+                (field_expression PLACEHOLDER_2 . quot)
+                (field_expression PLACEHOLDER_2 . rem))))
+          (return_statement PLACEHOLDER_15))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) += PLACEHOLDER_5))
+          (expression_statement
+            (message_expression self PLACEHOLDER_6))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_1)
+            (abstract_pointer_declarator *))) PLACEHOLDER_11
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (expression_statement
+            (assignment_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) -= PLACEHOLDER_5))
+          (expression_statement
+            (message_expression self PLACEHOLDER_6))
+          (return_statement self))))))

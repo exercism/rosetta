@@ -1,0 +1,175 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration double
+            (init_declarator PLACEHOLDER_4 = PLACEHOLDER_3))
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression
+                (message_expression NSMutableArray alloc) init)))
+          (while_statement
+            (binary_expression PLACEHOLDER_4 > 0)
+            (compound_statement
+              (if_statement
+                (binary_expression PLACEHOLDER_4 > 1000)
+                (compound_statement
+                  (declaration double
+                    (init_declarator PLACEHOLDER_6 =
+                      (binary_expression
+                        (call_expression floor
+                          (argument_list
+                            (binary_expression PLACEHOLDER_4 / 1000))) * 1000)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 addObject :
+                      (message_expression NSNumber numberWithDouble : PLACEHOLDER_6)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 -= PLACEHOLDER_6)))
+                (if_statement
+                  (binary_expression PLACEHOLDER_4 > 100)
+                  (compound_statement
+                    (declaration double
+                      (init_declarator PLACEHOLDER_7 =
+                        (binary_expression
+                          (call_expression floor
+                            (argument_list
+                              (binary_expression PLACEHOLDER_4 / 100))) * 100)))
+                    (expression_statement
+                      (message_expression PLACEHOLDER_5 addObject :
+                        (message_expression NSNumber numberWithDouble : PLACEHOLDER_7)))
+                    (expression_statement
+                      (assignment_expression PLACEHOLDER_4 -= PLACEHOLDER_7)))
+                  (if_statement
+                    (binary_expression PLACEHOLDER_4 > 10)
+                    (compound_statement
+                      (declaration double
+                        (init_declarator PLACEHOLDER_8 =
+                          (binary_expression
+                            (call_expression floor
+                              (argument_list
+                                (binary_expression PLACEHOLDER_4 / 10))) * 10)))
+                      (expression_statement
+                        (message_expression PLACEHOLDER_5 addObject :
+                          (message_expression NSNumber numberWithDouble : PLACEHOLDER_8)))
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_4 -= PLACEHOLDER_8)))
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_5 addObject :
+                          (message_expression NSNumber numberWithDouble : PLACEHOLDER_4)))
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_4 = 0))))))))
+          (declaration NSDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_9) =
+              (dictionary_literal
+                (dictionary_pair
+                  (at_expression 1)
+                  (at_expression "I"))
+                (dictionary_pair
+                  (at_expression 2)
+                  (at_expression "II"))
+                (dictionary_pair
+                  (at_expression 3)
+                  (at_expression "III"))
+                (dictionary_pair
+                  (at_expression 4)
+                  (at_expression "IV"))
+                (dictionary_pair
+                  (at_expression 5)
+                  (at_expression "V"))
+                (dictionary_pair
+                  (at_expression 6)
+                  (at_expression "VI"))
+                (dictionary_pair
+                  (at_expression 7)
+                  (at_expression "VII"))
+                (dictionary_pair
+                  (at_expression 8)
+                  (at_expression "VIII"))
+                (dictionary_pair
+                  (at_expression 9)
+                  (at_expression "IX"))
+                (dictionary_pair
+                  (at_expression 10)
+                  (at_expression "X"))
+                (dictionary_pair
+                  (at_expression 20)
+                  (at_expression "XX"))
+                (dictionary_pair
+                  (at_expression 30)
+                  (at_expression "XXX"))
+                (dictionary_pair
+                  (at_expression 40)
+                  (at_expression "XL"))
+                (dictionary_pair
+                  (at_expression 50)
+                  (at_expression "L"))
+                (dictionary_pair
+                  (at_expression 60)
+                  (at_expression "LX"))
+                (dictionary_pair
+                  (at_expression 70)
+                  (at_expression "LXX"))
+                (dictionary_pair
+                  (at_expression 80)
+                  (at_expression "LXXX"))
+                (dictionary_pair
+                  (at_expression 90)
+                  (at_expression "XC"))
+                (dictionary_pair
+                  (at_expression 100)
+                  (at_expression "C"))
+                (dictionary_pair
+                  (at_expression 200)
+                  (at_expression "CC"))
+                (dictionary_pair
+                  (at_expression 300)
+                  (at_expression "CCC"))
+                (dictionary_pair
+                  (at_expression 400)
+                  (at_expression "CD"))
+                (dictionary_pair
+                  (at_expression 500)
+                  (at_expression "D"))
+                (dictionary_pair
+                  (at_expression 600)
+                  (at_expression "DC"))
+                (dictionary_pair
+                  (at_expression 700)
+                  (at_expression "DCC"))
+                (dictionary_pair
+                  (at_expression 800)
+                  (at_expression "DCCC"))
+                (dictionary_pair
+                  (at_expression 900)
+                  (at_expression "CM"))
+                (dictionary_pair
+                  (at_expression 1000)
+                  (at_expression "M"))
+                (dictionary_pair
+                  (at_expression 2000)
+                  (at_expression "MM"))
+                (dictionary_pair
+                  (at_expression 3000)
+                  (at_expression "MMM")))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_10) =
+              (at_expression "")))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_11) in PLACEHOLDER_5
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_10 =
+                  (message_expression PLACEHOLDER_10 stringByAppendingString :
+                    (message_expression PLACEHOLDER_9 objectForKey : PLACEHOLDER_11))))))
+          (return_statement PLACEHOLDER_10))))))

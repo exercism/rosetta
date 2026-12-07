@@ -1,0 +1,95 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name int)) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (message_expression self setScore : PLACEHOLDER_3))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name Allergen)) PLACEHOLDER_5)
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (array_literal
+                (at_expression 128)
+                (at_expression 64)
+                (at_expression 32)
+                (at_expression 16)
+                (at_expression 8)
+                (at_expression 4)
+                (at_expression 2)
+                (at_expression 1))))
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression
+                (message_expression NSMutableDictionary alloc) initWithDictionary :
+                (dictionary_literal
+                  (dictionary_pair
+                    (at_expression 128)
+                    (at_expression AllergenCats))
+                  (dictionary_pair
+                    (at_expression 64)
+                    (at_expression AllergenPollen))
+                  (dictionary_pair
+                    (at_expression 32)
+                    (at_expression AllergenChocolate))
+                  (dictionary_pair
+                    (at_expression 16)
+                    (at_expression AllergenTomatoes))
+                  (dictionary_pair
+                    (at_expression 8)
+                    (at_expression AllergenStrawberries))
+                  (dictionary_pair
+                    (at_expression 4)
+                    (at_expression AllergenShellfish))
+                  (dictionary_pair
+                    (at_expression 2)
+                    (at_expression AllergenPeanuts))
+                  (dictionary_pair
+                    (at_expression 1)
+                    (at_expression AllergenEggs))))))
+          (declaration int
+            (init_declarator PLACEHOLDER_8 =
+              (message_expression self PLACEHOLDER_3)))
+          (if_statement
+            (binary_expression PLACEHOLDER_8 > 255)
+            (compound_statement
+              (return_statement NO)))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_9) in PLACEHOLDER_6
+            (compound_statement
+              (declaration Allergen
+                (init_declarator PLACEHOLDER_10 =
+                  (message_expression
+                    (message_expression PLACEHOLDER_7 objectForKey : PLACEHOLDER_9) intValue)))
+              (if_statement
+                (binary_expression
+                  (message_expression PLACEHOLDER_9 intValue) <= PLACEHOLDER_8)
+                (compound_statement
+                  (if_statement
+                    (binary_expression PLACEHOLDER_10 == PLACEHOLDER_5)
+                    (compound_statement
+                      (return_statement YES)))
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_8 -=
+                      (message_expression PLACEHOLDER_9 intValue)))))))
+          (return_statement NO))))))

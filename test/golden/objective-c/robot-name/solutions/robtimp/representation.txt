@@ -1,0 +1,114 @@
+(translation_unit
+  (declaration
+    (storage_class_specifier static) NSMutableArray
+    (pointer_declarator * PLACEHOLDER_1))
+  (class_implementation PLACEHOLDER_2
+    (instance_variables
+      (instance_variable
+        (struct_declaration NSString
+          (struct_declarator
+            (pointer_declarator * _PLACEHOLDER_3)))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name void)) PLACEHOLDER_4
+        (compound_statement
+          (if_statement
+            (unary_expression ! PLACEHOLDER_1)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_1 =
+                  (message_expression
+                    (message_expression NSMutableArray alloc) PLACEHOLDER_5))))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_5
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super PLACEHOLDER_5)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_3 =
+                  (message_expression self PLACEHOLDER_6)))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_7
+        (compound_statement
+          (expression_statement
+            (assignment_expression _PLACEHOLDER_3 =
+              (message_expression self PLACEHOLDER_6))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3
+        (compound_statement
+          (expression_statement
+            (call_expression NSLog
+              (argument_list
+                (at_expression "allNames: %@") PLACEHOLDER_1)))
+          (return_statement _PLACEHOLDER_3))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_6
+        (compound_statement
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_8) =
+              (message_expression
+                (message_expression NSMutableString alloc) PLACEHOLDER_5)))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_9 = 0))
+            (binary_expression PLACEHOLDER_9 < 2) ;
+            (update_expression PLACEHOLDER_9 ++)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_8 =
+                  (field_expression
+                    (message_expression PLACEHOLDER_8 stringByAppendingString :
+                      (message_expression self PLACEHOLDER_10)) . mutableCopy)))))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_9 = 0))
+            (binary_expression PLACEHOLDER_9 < 3) ;
+            (update_expression PLACEHOLDER_9 ++)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_8 =
+                  (field_expression
+                    (message_expression PLACEHOLDER_8 stringByAppendingString :
+                      (message_expression NSString stringWithFormat :
+                        (at_expression "%d")
+                        (call_expression arc4random_uniform
+                          (argument_list 10)))) . mutableCopy)))))
+          (if_statement
+            (message_expression PLACEHOLDER_1 containsObject : PLACEHOLDER_8)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_8 =
+                  (field_expression
+                    (message_expression self PLACEHOLDER_6) . mutableCopy)))))
+          (expression_statement
+            (message_expression PLACEHOLDER_1 addObject : PLACEHOLDER_8))
+          (return_statement PLACEHOLDER_8))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_10
+        (compound_statement
+          (return_statement
+            (message_expression NSString stringWithFormat :
+              (at_expression "%c")
+              (binary_expression
+                (call_expression arc4random_uniform
+                  (argument_list 26)) +
+                (char_literal ' A ')))))))))

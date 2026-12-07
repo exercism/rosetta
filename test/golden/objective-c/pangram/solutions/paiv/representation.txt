@@ -1,0 +1,33 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSCharacterSet characterSetWithCharactersInString :
+                (at_expression "abcdefghijklmnopqrstuvwxyz"))))
+          (declaration NSCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSCharacterSet characterSetWithCharactersInString :
+                (field_expression PLACEHOLDER_3 . lowercaseString))))
+          (return_statement
+            (message_expression PLACEHOLDER_5 isSupersetOfSet : PLACEHOLDER_4))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

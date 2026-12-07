@@ -1,0 +1,45 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name int)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression
+                (message_expression NSMutableSet alloc) init)))
+          (declaration NSCharacterSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSCharacterSet characterSetWithCharactersInString :
+                (at_expression "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"))))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_6 = 0))
+            (binary_expression PLACEHOLDER_6 <
+              (message_expression PLACEHOLDER_3 length)) ;
+            (update_expression PLACEHOLDER_6 ++)
+            (compound_statement
+              (declaration unichar
+                (init_declarator PLACEHOLDER_7 =
+                  (message_expression PLACEHOLDER_3 characterAtIndex : PLACEHOLDER_6)))
+              (if_statement
+                (message_expression PLACEHOLDER_5 characterIsMember : PLACEHOLDER_7)
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_8) =
+                      (message_expression
+                        (message_expression NSString stringWithFormat :
+                          (at_expression "%c") PLACEHOLDER_7) lowercaseString)))
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 addObject : PLACEHOLDER_8))))))
+          (return_statement
+            (binary_expression
+              (message_expression PLACEHOLDER_4 count) == 26)))))))

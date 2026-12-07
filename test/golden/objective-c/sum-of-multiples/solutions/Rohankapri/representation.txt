@@ -1,0 +1,53 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSNumber
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_3) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_5)
+        (compound_statement
+          (declaration NSMutableSet
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression
+                (message_expression NSMutableSet alloc) init)))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_7) in PLACEHOLDER_5
+            (compound_statement
+              (declaration NSInteger
+                (init_declarator PLACEHOLDER_8 =
+                  (message_expression PLACEHOLDER_7 integerValue)))
+              (if_statement
+                (binary_expression PLACEHOLDER_8 > 0)
+                (compound_statement
+                  (for_statement
+                    (declaration int
+                      (init_declarator PLACEHOLDER_9 = 1))
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_8 * PLACEHOLDER_9) <
+                      (message_expression PLACEHOLDER_3 integerValue)) ;
+                    (update_expression PLACEHOLDER_9 ++)
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_6 addObject :
+                          (message_expression NSNumber numberWithInteger :
+                            (binary_expression PLACEHOLDER_8 * PLACEHOLDER_9))))))))))
+          (declaration int
+            (init_declarator PLACEHOLDER_10 = 0))
+          (for_statement NSNumber
+            (pointer_declarator * PLACEHOLDER_7) in PLACEHOLDER_6
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_10 =
+                  (binary_expression PLACEHOLDER_10 +
+                    (message_expression PLACEHOLDER_7 intValue))))))
+          (return_statement
+            (message_expression NSNumber numberWithInt : PLACEHOLDER_10)))))))

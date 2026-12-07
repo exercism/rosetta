@@ -2,8 +2,8 @@
 
 This folder holds real solutions that students published on Exercism, for every track.
 For each track there are up to 100 groups of solutions that production gave the same representation (usually three solutions each), and up to 100 solutions that production gave a representation of their own (the singles).
-All of them passed the tests, apart from Delphi's.
-The Delphi track has no test runner, so its solutions are the ones their students published, and nothing checked them against the tests. Production grouped few of them, so Delphi has up to 300 singles.
+All of them passed the tests, apart from Delphi's and Objective-C's.
+The Delphi and Objective-C tracks have no test runner, so their solutions are the ones their students published, and nothing checked them against the tests. Production grouped few of them, so each of these tracks has up to 300 singles.
 Each single also has a near-miss variant: a copy with one small change to its code, which must get a different representation.
 
 Three tests in [`test/golden_test.rb`](../golden_test.rb) run over every track:
@@ -104,8 +104,8 @@ For a Basic track, it uses the track's lexer tokens (or, for a track with no lex
 It never changes comments, docstrings, or the names in an import or include.
 It can change other parts of an import, such as a path, an Erlang export's arity or a Haskell import list, and those variants no longer compile.
 
-Of the 8,315 singles, 7,977 have a variant: 5,598 change an operator, 1,768 a number, 358 a string, 204 a library call and 49 a boolean.
-The other 338 have `mutation: none`. For 316 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 20 in Delphi the solution itself doesn't parse, and for 2 no change left code that still parses.
+Of the 8,615 singles, 8,255 have a variant: 5,848 change an operator, 1,777 a number, 364 a string, 217 a library call and 49 a boolean.
+The other 360 have `mutation: none`. For 320 the code has nothing to change (Tcl has 46 of them, Prolog 19 and Factor 16), for 38 the solution gets Basic's representation because a file doesn't parse (20 in Delphi and 18 in Objective-C), and for 2 no change left code that still parses.
 
 ### The near-miss merges today
 
@@ -117,8 +117,8 @@ The variants find 25 near-miss merges. 23 are accepted, and 2 are still `undecid
 
 ## The differences today
 
-The data holds 20,881 solutions in 83 tracks: 4,199 production groups of two or three solutions, and 8,315 singles.
-Each track has between 33 and 274 singles (the median is 100), from between 22 and 100 exercises (the median is 69).
+The data holds 21,181 solutions in 84 tracks: 4,199 production groups of two or three solutions, and 8,615 singles.
+Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68.5).
 Compared with production, Rosetta today makes 198 splits and 248 merges, and 25 singles get the same representation as their variant.
 247 of the merges, 23 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
 
@@ -133,7 +133,7 @@ Today's Basic does the opposite: it keeps line breaks, the spaces between tokens
 - 19 merges are solutions that differ only in comments or whitespace.
 - 1 Pharo merge is of a solution that also holds a `TestResults.txt`. Basic ignores that file, and the code is the same as the other group's.
 
-### The 57 tracks with a language of their own
+### The 58 tracks with a language of their own
 
 These tracks have 58 splits and 228 merges.
 
@@ -147,7 +147,7 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-Twenty-five solutions get Basic's representation this way: 20 in Delphi, four in GDScript and one in C#.
+43 solutions get Basic's representation this way: 20 in Delphi, 18 in Objective-C, four in GDScript and one in C#. Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
 
 ### Per track
 
@@ -202,6 +202,7 @@ Twenty-five solutions get Basic's representation this way: 20 in Delphi, four in
 | mips | Mips | 124 | 8 | 100 | 52 | 100 | 0 | 0 | 0 | 0 |
 | moonscript | Moonscript | 100 | 0 | 100 | 99 | 98 | 0 | 0 | 0 | 0 |
 | nim | Nim | 256 | 52 | 100 | 64 | 98 | 1 | 8 | 0 | 0 |
+| objective-c | ObjectiveC | 300 | 0 | 300 | 51 | 278 | 0 | 0 | 0 | 0 |
 | ocaml | OCaml | 244 | 48 | 100 | 48 | 100 | 0 | 9 | 0 | 0 |
 | odin | Odin | 160 | 20 | 100 | 65 | 100 | 0 | 5 | 0 | 3 |
 | perl5 | Perl5 | 151 | 17 | 100 | 75 | 100 | 0 | 2 | 0 | 1 |

@@ -1,0 +1,105 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSMutableDictionary
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2)))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSMutableDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (compound_statement
+          (if_statement
+            (unary_expression ! _PLACEHOLDER_2)
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 =
+                  (message_expression NSMutableDictionary dictionary)))))
+          (return_statement _PLACEHOLDER_2))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_3
+        (compound_statement
+          (return_statement
+            (field_expression self . (field_identifier PLACEHOLDER_2))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSDictionary
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (compound_statement
+          (declaration NSMutableDictionary
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableDictionary dictionary)))
+          (expression_statement
+            (message_expression
+              (field_expression self . (field_identifier PLACEHOLDER_2)) enumerateKeysAndObjectsUsingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSNumber
+                    (pointer_declarator * PLACEHOLDER_6))
+                  (parameter_declaration NSArray
+                    (pointer_declarator * PLACEHOLDER_7))
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * PLACEHOLDER_8)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (subscript_expression PLACEHOLDER_5 PLACEHOLDER_6) =
+                      (message_expression PLACEHOLDER_7 sortedArrayUsingSelector :
+                        (selector_expression compare:))))))))
+          (return_statement PLACEHOLDER_5))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_9
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (return_statement
+            (conditional_expression
+              (subscript_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_6) ? :
+              (array_literal))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_10
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_11) PLACEHOLDER_12
+        (method_parameter
+          (method_type
+            (type_name NSNumber
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (subscript_expression
+                (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_6)))
+          (if_statement
+            (unary_expression ! PLACEHOLDER_7)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_7 =
+                  (message_expression NSMutableArray array)))
+              (expression_statement
+                (assignment_expression
+                  (subscript_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) PLACEHOLDER_6) = PLACEHOLDER_7))))
+          (expression_statement
+            (message_expression PLACEHOLDER_7 addObject : PLACEHOLDER_11)))))))

@@ -1,0 +1,87 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression PLACEHOLDER_3 =
+              (message_expression PLACEHOLDER_3 stringByReplacingOccurrencesOfString :
+                (at_expression "[^a-zA-Z ]") withString :
+                (at_expression " ") options : NSRegularExpressionSearch range :
+                (call_expression NSMakeRange
+                  (argument_list 0
+                    (field_expression PLACEHOLDER_3 . length))))))
+          (declaration
+            (type_qualifier __block) NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (at_expression "")))
+          (expression_statement
+            (message_expression PLACEHOLDER_3 enumerateSubstringsInRange :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) options : NSStringEnumerationByWords usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSString
+                    (pointer_declarator *
+                      (type_qualifier _Nullable) PLACEHOLDER_5))
+                  (parameter_declaration NSRange PLACEHOLDER_6)
+                  (parameter_declaration NSRange PLACEHOLDER_7)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator *
+                      (type_qualifier _Nonnull) PLACEHOLDER_8)))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_4 =
+                      (message_expression PLACEHOLDER_4 stringByAppendingString :
+                        (message_expression
+                          (message_expression PLACEHOLDER_5 substringToIndex : 1) uppercaseString))))
+                  (for_statement
+                    (declaration NSInteger
+                      (init_declarator PLACEHOLDER_9 = 1))
+                    (binary_expression PLACEHOLDER_9 <
+                      (field_expression PLACEHOLDER_5 . length)) ;
+                    (update_expression ++ PLACEHOLDER_9)
+                    (compound_statement
+                      (declaration NSString
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_10) =
+                          (message_expression PLACEHOLDER_5 substringWithRange :
+                            (call_expression NSMakeRange
+                              (argument_list PLACEHOLDER_9 1)))))
+                      (declaration NSString
+                        (init_declarator
+                          (pointer_declarator * PLACEHOLDER_11) =
+                          (message_expression PLACEHOLDER_5 substringWithRange :
+                            (call_expression NSMakeRange
+                              (argument_list
+                                (binary_expression PLACEHOLDER_9 - 1) 1)))))
+                      (if_statement
+                        (binary_expression
+                          (message_expression PLACEHOLDER_10 isEqualToString :
+                            (message_expression PLACEHOLDER_10 uppercaseString)) &&
+                          (message_expression PLACEHOLDER_11 isEqualToString :
+                            (message_expression PLACEHOLDER_11 lowercaseString)))
+                        (compound_statement
+                          (expression_statement
+                            (assignment_expression PLACEHOLDER_4 =
+                              (message_expression PLACEHOLDER_4 stringByAppendingString : PLACEHOLDER_10)))))))))))
+          (return_statement PLACEHOLDER_4)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

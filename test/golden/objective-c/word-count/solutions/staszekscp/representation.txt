@@ -1,0 +1,71 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (declaration NSMutableDictionary
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_4) =
+                  (message_expression
+                    (message_expression NSMutableDictionary alloc) init)))
+              (declaration NSCharacterSet
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_5) =
+                  (message_expression
+                    (message_expression NSCharacterSet alphanumericCharacterSet) invertedSet)))
+              (declaration NSArray
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_6) =
+                  (message_expression PLACEHOLDER_3 componentsSeparatedByCharactersInSet : PLACEHOLDER_5)))
+              (for_statement NSString
+                (pointer_declarator * PLACEHOLDER_7) in PLACEHOLDER_6
+                (compound_statement
+                  (declaration NSString
+                    (init_declarator
+                      (pointer_declarator * PLACEHOLDER_8) =
+                      (message_expression PLACEHOLDER_7 lowercaseString)))
+                  (if_statement
+                    (message_expression PLACEHOLDER_4 objectForKey : PLACEHOLDER_8)
+                    (compound_statement
+                      (declaration int
+                        (init_declarator PLACEHOLDER_9 =
+                          (binary_expression
+                            (message_expression
+                              (message_expression PLACEHOLDER_4 objectForKey : PLACEHOLDER_8) intValue) + 1)))
+                      (expression_statement
+                        (message_expression PLACEHOLDER_4 setObject :
+                          (message_expression NSNumber numberWithInt : PLACEHOLDER_9) forKey : PLACEHOLDER_8)))
+                    (if_statement
+                      (message_expression PLACEHOLDER_8 isNotEqualTo :
+                        (at_expression ""))
+                      (compound_statement
+                        (expression_statement
+                          (message_expression PLACEHOLDER_4 setObject :
+                            (at_expression 1) forKey : PLACEHOLDER_8)))))))
+              (expression_statement
+                (message_expression self setCount : PLACEHOLDER_4))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (struct_declaration NSDictionary
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_10))))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

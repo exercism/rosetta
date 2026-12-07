@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "robtimp"
+  ],
+  "contributors": [
+    "masters3d"
+  ],
+  "files": {
+    "solution": [
+      "Triangle.m",
+      "Triangle.h"
+    ],
+    "test": [
+      "TriangleTest.m"
+    ],
+    "example": [
+      ".meta/TriangleExample.m"
+    ]
+  },
+  "blurb": "Determine if a triangle is equilateral, isosceles, or scalene.",
+  "source": "The Ruby Koans triangle project, parts 1 & 2",
+  "source_url": "https://www.rubykoans.com/"
+}

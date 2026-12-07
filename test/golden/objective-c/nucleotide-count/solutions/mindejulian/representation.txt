@@ -1,0 +1,167 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1 : NSObject
+    (implementation_definition
+      (property_implementation @synthesize PLACEHOLDER_2))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier id))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (if_statement self
+            (compound_statement
+              (expression_statement
+                (message_expression self PLACEHOLDER_4 : PLACEHOLDER_2))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) = PLACEHOLDER_2))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name int)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (declaration NSArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_7) =
+              (message_expression NSArray arrayWithObjects :
+                (at_expression "A")
+                (at_expression "T")
+                (at_expression "C")
+                (at_expression "G") nil)))
+          (declaration NSUInteger
+            (init_declarator PLACEHOLDER_8 =
+              (message_expression PLACEHOLDER_7 indexOfObject : PLACEHOLDER_6)))
+          (declaration int
+            (init_declarator PLACEHOLDER_9 = 0))
+          (if_statement
+            (binary_expression PLACEHOLDER_8 != NSNotFound)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_9 = 0))
+              (for_statement
+                (declaration int
+                  (init_declarator PLACEHOLDER_10 = 0))
+                (binary_expression PLACEHOLDER_10 <
+                  (message_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_2)) length)) ;
+                (update_expression PLACEHOLDER_10 ++)
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (cast_expression
+                        (type_descriptor unichar)
+                        (message_expression
+                          (field_expression self . (field_identifier PLACEHOLDER_2)) characterAtIndex : PLACEHOLDER_10)) ==
+                      (cast_expression
+                        (type_descriptor unichar)
+                        (message_expression PLACEHOLDER_6 characterAtIndex : 0)))
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression PLACEHOLDER_9 += 1))))))))
+          (return_statement PLACEHOLDER_9))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name void)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_2)
+        (compound_statement
+          (declaration NSRange
+            (init_declarator PLACEHOLDER_11 =
+              (message_expression PLACEHOLDER_2 rangeOfCharacterFromSet :
+                (message_expression
+                  (message_expression NSCharacterSet characterSetWithCharactersInString :
+                    (at_expression "ATCG")) invertedSet))))
+          (if_statement
+            (binary_expression
+              (field_expression PLACEHOLDER_11 . location) != NSNotFound)
+            (compound_statement
+              (throw_statement
+                (message_expression NSException exceptionWithName :
+                  (at_expression "Invalid DNA Strand") reason :
+                  (at_expression "Invalid") userInfo :
+                  (dictionary_literal))))))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (generic_specifier NSDictionary <
+              (type_name NSString
+                (abstract_pointer_declarator *))
+              (type_name NSNumber
+                (abstract_pointer_declarator *)) >)
+            (abstract_pointer_declarator *))) PLACEHOLDER_12
+        (compound_statement
+          (return_statement
+            (dictionary_literal
+              (dictionary_pair
+                (at_expression "A")
+                (message_expression NSNumber numberWithInt :
+                  (message_expression self PLACEHOLDER_5 :
+                    (at_expression "A"))))
+              (dictionary_pair
+                (at_expression "T")
+                (message_expression NSNumber numberWithInt :
+                  (message_expression self PLACEHOLDER_5 :
+                    (at_expression "T"))))
+              (dictionary_pair
+                (at_expression "C")
+                (message_expression NSNumber numberWithInt :
+                  (message_expression self PLACEHOLDER_5 :
+                    (at_expression "C"))))
+              (dictionary_pair
+                (at_expression "G")
+                (message_expression NSNumber numberWithInt :
+                  (message_expression self PLACEHOLDER_5 :
+                    (at_expression "G"))))))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (instance_variables
+      (instance_variable
+        (struct_declaration NSString
+          (struct_declarator
+            (pointer_declarator * PLACEHOLDER_2)))))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute strong))
+      (struct_declaration NSString
+        (struct_declarator
+          (pointer_declarator * PLACEHOLDER_2))))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier id))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2))
+    (method_declaration -
+      (method_type
+        (type_name int)) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_6))
+    (method_declaration -
+      (method_type
+        (type_name
+          (generic_specifier NSDictionary <
+            (type_name NSString
+              (abstract_pointer_declarator *))
+            (type_name NSNumber
+              (abstract_pointer_declarator *)) >)
+          (abstract_pointer_declarator *))) PLACEHOLDER_12)))

@@ -17,6 +17,13 @@ class NumberPlaceholdersTest < Minitest::Test
     assert_equal "(program (constant PLACEHOLDER_1) (simple_symbol :PLACEHOLDER_2))", Rosetta::Engine::Serialize.(tree)
   end
 
+  def test_keeps_a_prefix_only_where_the_name_was_written_with_it
+    tree = node(:program, renamed(leaf("go", :simple_symbol)), renamed(leaf(":go", :simple_symbol)))
+    mapping = Rosetta::Engine::NumberPlaceholders.(tree, ToyLanguage::Representation::Spec)
+    assert_equal({ "PLACEHOLDER_1" => "go" }, mapping)
+    assert_equal "(program (simple_symbol PLACEHOLDER_1) (simple_symbol :PLACEHOLDER_1))", Rosetta::Engine::Serialize.(tree)
+  end
+
   private
   def renamed(leaf) = leaf.tap { leaf.renamed = true }
 end

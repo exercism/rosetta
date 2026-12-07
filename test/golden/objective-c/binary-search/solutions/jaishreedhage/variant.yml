@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: BinarySearch/BinarySearchTest/BinarySearch.m
+line: 44
+change: Changes the operator `/` to `*` on line 44 of BinarySearch/BinarySearchTest/BinarySearch.m.

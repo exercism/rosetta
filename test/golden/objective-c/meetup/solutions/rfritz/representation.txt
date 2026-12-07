@@ -1,0 +1,64 @@
+basic
+#import "\"Meetup.h\""
+@implementation Meetup
+- ( Meetup * ) initWithYear :( NSUInteger ) year andMonth :( NSUInteger ) month {
+self = [ super init ];
+if ( self ) {
+self . year = year ;
+self . month = month ;
+}
+return self ;
+}
+- ( NSDate * ) dayForDayOfWeek :( MeetupDayOfWeek ) dayOfWeek andOptions :( MeetupOptions ) meetupOptions {
+NSCalendar * calendar = [ NSCalendar calendarWithIdentifier : NSCalendarIdentifierGregorian ];
+NSDateComponents * dateFilter = [[ NSDateComponents alloc ] init ];
+dateFilter . calendar = calendar ;
+dateFilter . year = self . year ;
+dateFilter . month = self . month ;
+NSDate * date ;
+if ( meetupOptions < MeetupOptionsLast ) {
+dateFilter . weekday = dayOfWeek ;
+dateFilter . weekdayOrdinal = meetupOptions ;
+date = [ calendar dateFromComponents : dateFilter ];
+} else if ( meetupOptions == MeetupOptionsLast ) {
+NSDate * firstOfMonth = [ calendar dateFromComponents : dateFilter ];
+NSRange daysInMonth = [ calendar rangeOfUnit : NSCalendarUnitDay inUnit : NSCalendarUnitMonth forDate : firstOfMonth ];
+dateFilter . day = daysInMonth . length ;
+NSDate * lastInMonth = [ calendar dateFromComponents : dateFilter ];
+NSInteger lastWeekday = [ calendar component : NSCalendarUnitWeekday fromDate : lastInMonth ];
+NSInteger lastWeekNumber = [ calendar component : NSCalendarUnitWeekOfMonth fromDate : lastInMonth ];
+dateFilter . day = NSDateComponentUndefined ;
+dateFilter . weekday = dayOfWeek ;
+if ( dayOfWeek <= lastWeekday ) {
+dateFilter . weekOfMonth = lastWeekNumber ;
+} else {
+dateFilter . weekOfMonth = lastWeekNumber - 1 ;
+}
+date = [ calendar dateFromComponents : dateFilter ];
+} else if ( meetupOptions == MeetupOptionsTeenth ) {
+for ( NSInteger day = 13 ; day <= 19 ; day ++ ) {
+dateFilter . day = day ;
+date = [ calendar dateFromComponents : dateFilter ];
+if ( dayOfWeek == [ calendar component : NSCalendarUnitWeekday fromDate : date ])
+break ;
+}
+} else {
+[ NSException raise : @"badMeetupTime" format : "@\"Bad meetup time\"" ];
+}
+return date ;
+}
+@end
+#import <Foundation/Foundation.h>
+typedef NS_CLOSED_ENUM ( NSUInteger , MeetupDayOfWeek ) {
+MeetupDayOfWeekSunday = 1 , MeetupDayOfWeekMonday , MeetupDayOfWeekTuesday , MeetupDayOfWeekWednesday ,
+MeetupDayOfWeekThursday , MeetupDayOfWeekFriday , MeetupDayOfWeekSaturday ,
+};
+typedef NS_ENUM ( NSUInteger , MeetupOptions ) {
+MeetupOptionsFirst = 1 , MeetupOptionsSecond , MeetupOptionsThird , MeetupOptionsFourth ,
+MeetupOptionsLast = 11 , MeetupOptionsTeenth
+};
+@interface Meetup : NSObject
+@property NSUInteger year , month ;
+- ( Meetup * ) initWithYear :( NSUInteger ) year andMonth :( NSUInteger ) month ;
+- ( NSDate * ) dayForDayOfWeek :( MeetupDayOfWeek ) dayOfWeek andOptions :( MeetupOptions ) meetupOptions ;
+@end

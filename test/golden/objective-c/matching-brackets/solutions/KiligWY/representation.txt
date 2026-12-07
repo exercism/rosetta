@@ -1,0 +1,103 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration
+            (type_qualifier __block) NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSMutableArray PLACEHOLDER_4)))
+          (declaration
+            (type_qualifier __block)
+            (typedefed_specifier BOOL)
+            (init_declarator PLACEHOLDER_5 = YES))
+          (expression_statement
+            (message_expression PLACEHOLDER_3 enumerateSubstringsInRange :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) options : NSStringEnumerationByComposedCharacterSequences usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSString
+                    (pointer_declarator *
+                      (type_qualifier _Nullable) PLACEHOLDER_6))
+                  (parameter_declaration NSRange PLACEHOLDER_7)
+                  (parameter_declaration NSRange PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator *
+                      (type_qualifier _Nonnull) PLACEHOLDER_9)))
+                (compound_statement
+                  (if_statement
+                    (binary_expression
+                      (binary_expression
+                        (message_expression PLACEHOLDER_6 isEqualToString :
+                          (at_expression "[")) ||
+                        (message_expression PLACEHOLDER_6 isEqualToString :
+                          (at_expression "{"))) ||
+                      (message_expression PLACEHOLDER_6 isEqualToString :
+                        (at_expression "(")))
+                    (compound_statement
+                      (expression_statement
+                        (message_expression PLACEHOLDER_4 addObject : PLACEHOLDER_6))))
+                  (if_statement
+                    (binary_expression
+                      (binary_expression
+                        (message_expression PLACEHOLDER_6 isEqualToString :
+                          (at_expression "]")) ||
+                        (message_expression PLACEHOLDER_6 isEqualToString :
+                          (at_expression "}"))) ||
+                      (message_expression PLACEHOLDER_6 isEqualToString :
+                        (at_expression ")")))
+                    (compound_statement
+                      (if_statement
+                        (binary_expression
+                          (binary_expression
+                            (binary_expression
+                              (message_expression PLACEHOLDER_6 isEqualToString :
+                                (at_expression "]")) &&
+                              (message_expression
+                                (message_expression PLACEHOLDER_4 lastObject) isEqualToString :
+                                (at_expression "["))) ||
+                            (binary_expression
+                              (message_expression PLACEHOLDER_6 isEqualToString :
+                                (at_expression "}")) &&
+                              (message_expression
+                                (message_expression PLACEHOLDER_4 lastObject) isEqualToString :
+                                (at_expression "{")))) ||
+                          (binary_expression
+                            (message_expression PLACEHOLDER_6 isEqualToString :
+                              (at_expression ")")) &&
+                            (message_expression
+                              (message_expression PLACEHOLDER_4 lastObject) isEqualToString :
+                              (at_expression "("))))
+                        (compound_statement
+                          (expression_statement
+                            (message_expression PLACEHOLDER_4 removeLastObject)))
+                        (compound_statement
+                          (expression_statement
+                            (assignment_expression PLACEHOLDER_5 = NO))
+                          (expression_statement
+                            (assignment_expression
+                              (pointer_expression * PLACEHOLDER_9) = YES))))))))))
+          (return_statement
+            (binary_expression PLACEHOLDER_5 &&
+              (binary_expression
+                (field_expression PLACEHOLDER_4 . count) == 0)))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

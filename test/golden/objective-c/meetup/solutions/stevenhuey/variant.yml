@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Meetup/Meetup/Meetup.m
+line: 173
+change: Changes the operator `==` to `!=` on line 173 of Meetup/Meetup/Meetup.m.

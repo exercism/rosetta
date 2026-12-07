@@ -1,0 +1,41 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSRegularExpression
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSRegularExpression regularExpressionWithPattern :
+                (at_expression "^\\p{L}|(?<=[^\\p{L}'])\\p{L}|(?<=\\p{Ll})\\p{Lu}") options : 0 error : nil)))
+          (declaration NSMutableString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_5) =
+              (message_expression NSMutableString string)))
+          (expression_statement
+            (message_expression PLACEHOLDER_4 enumerateMatchesInString : PLACEHOLDER_3 options : 0 range :
+              (call_expression NSMakeRange
+                (argument_list 0
+                  (field_expression PLACEHOLDER_3 . length))) usingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration NSTextCheckingResult
+                    (pointer_declarator * PLACEHOLDER_6))
+                  (parameter_declaration NSMatchingFlags _PLACEHOLDER_7)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator * _PLACEHOLDER_8)))
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_5 appendString :
+                      (field_expression
+                        (message_expression PLACEHOLDER_3 substringWithRange :
+                          (field_expression PLACEHOLDER_6 . range)) . uppercaseString)))))))
+          (return_statement PLACEHOLDER_5))))))

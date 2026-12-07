@@ -1,0 +1,55 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSMutableArray array)))
+          (expression_statement
+            (message_expression self PLACEHOLDER_5 : PLACEHOLDER_4 PLACEHOLDER_6 : PLACEHOLDER_3))
+          (return_statement PLACEHOLDER_4))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name void)) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSMutableArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_4) PLACEHOLDER_6
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_7 = 2))
+            (binary_expression PLACEHOLDER_7 <= PLACEHOLDER_3) ;
+            (update_expression ++ PLACEHOLDER_7)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 % PLACEHOLDER_7) == 0)
+                (compound_statement
+                  (expression_statement
+                    (message_expression PLACEHOLDER_4 addObject :
+                      (at_expression PLACEHOLDER_7)))
+                  (expression_statement
+                    (message_expression self PLACEHOLDER_5 : PLACEHOLDER_4 PLACEHOLDER_6 :
+                      (binary_expression PLACEHOLDER_3 / PLACEHOLDER_7)))
+                  (break_statement)))))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSArray
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))))

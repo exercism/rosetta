@@ -1,0 +1,116 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (if_statement
+                (message_expression
+                  (message_expression NSPredicate predicateWithFormat :
+                    (at_expression "SELF MATCHES %@")
+                    (at_expression "^[0-9 ]{1,}$")) evaluateWithObject : PLACEHOLDER_3)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_3 =
+                      (message_expression PLACEHOLDER_3 stringByReplacingOccurrencesOfString :
+                        (at_expression " ") withString :
+                        (at_expression ""))))
+                  (if_statement
+                    (binary_expression
+                      (field_expression PLACEHOLDER_3 . length) <= 1)
+                    (compound_statement
+                      (expression_statement
+                        (assignment_expression
+                          (field_expression self . (field_identifier PLACEHOLDER_4)) = false)))
+                    (compound_statement
+                      (declaration
+                        (type_qualifier __block) NSInteger
+                        (init_declarator PLACEHOLDER_5 = 0))
+                      (expression_statement
+                        (message_expression PLACEHOLDER_3 enumerateSubstringsInRange :
+                          (call_expression NSMakeRange
+                            (argument_list 0
+                              (field_expression PLACEHOLDER_3 . length))) options : NSStringEnumerationByComposedCharacterSequences usingBlock :
+                          (block_literal
+                            (parameter_list
+                              (parameter_declaration NSString
+                                (pointer_declarator *
+                                  (type_qualifier _Nullable) PLACEHOLDER_6))
+                              (parameter_declaration NSRange PLACEHOLDER_7)
+                              (parameter_declaration NSRange PLACEHOLDER_8)
+                              (parameter_declaration
+                                (typedefed_specifier BOOL)
+                                (pointer_declarator *
+                                  (type_qualifier _Nonnull) PLACEHOLDER_9)))
+                            (compound_statement
+                              (if_statement
+                                (binary_expression
+                                  (binary_expression
+                                    (binary_expression
+                                      (binary_expression
+                                        (field_expression PLACEHOLDER_3 . length) % 2) == 0) &&
+                                    (binary_expression
+                                      (binary_expression
+                                        (field_expression PLACEHOLDER_7 . location) % 2) == 0)) ||
+                                  (binary_expression
+                                    (binary_expression
+                                      (binary_expression
+                                        (field_expression PLACEHOLDER_3 . length) % 2) == 1) &&
+                                    (binary_expression
+                                      (binary_expression
+                                        (field_expression PLACEHOLDER_7 . location) % 2) == 1)))
+                                (compound_statement
+                                  (if_statement
+                                    (binary_expression
+                                      (binary_expression
+                                        (message_expression PLACEHOLDER_6 integerValue) * 2) > 9)
+                                    (compound_statement
+                                      (expression_statement
+                                        (assignment_expression PLACEHOLDER_5 +=
+                                          (binary_expression
+                                            (binary_expression
+                                              (message_expression PLACEHOLDER_6 integerValue) * 2) - 9))))
+                                    (compound_statement
+                                      (expression_statement
+                                        (assignment_expression PLACEHOLDER_5 +=
+                                          (binary_expression
+                                            (message_expression PLACEHOLDER_6 integerValue) * 2))))))
+                                (compound_statement
+                                  (expression_statement
+                                    (assignment_expression PLACEHOLDER_5 +=
+                                      (message_expression PLACEHOLDER_6 integerValue)))))))))
+                      (expression_statement
+                        (assignment_expression
+                          (field_expression self . (field_identifier PLACEHOLDER_4)) =
+                          (conditional_expression
+                            (binary_expression
+                              (binary_expression PLACEHOLDER_5 % 10) == 0) ? YES : NO))))))
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_4)) = NO))))))
+          (return_statement self)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration
+        (typedefed_specifier BOOL)
+        (struct_declarator PLACEHOLDER_4)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ss/ss/ScrabbleScore.m
+line: 43
+change: Changes the operator `<` to `<=` on line 43 of ss/ss/ScrabbleScore.m.

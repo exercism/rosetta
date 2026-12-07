@@ -1,0 +1,24 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (unary_expression ! PLACEHOLDER_3)
+            (compound_statement
+              (expression_statement
+                (assignment_expression PLACEHOLDER_3 =
+                  (at_expression "World")))))
+          (declaration NSString
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_4) =
+              (message_expression NSString stringWithFormat :
+                (at_expression "Hello, %@!") PLACEHOLDER_3)))
+          (return_statement PLACEHOLDER_4))))))

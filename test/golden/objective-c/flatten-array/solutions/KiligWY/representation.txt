@@ -1,0 +1,68 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_2) =
+              (message_expression NSMutableArray PLACEHOLDER_3)))
+          (return_statement
+            (message_expression self PLACEHOLDER_4 : PLACEHOLDER_2 PLACEHOLDER_5 : PLACEHOLDER_3)))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSMutableArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_2) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name NSArray
+              (abstract_pointer_declarator *))) PLACEHOLDER_6)
+        (compound_statement
+          (expression_statement
+            (message_expression PLACEHOLDER_6 enumerateObjectsUsingBlock :
+              (block_literal
+                (parameter_list
+                  (parameter_declaration
+                    (typedefed_specifier id)
+                    (type_qualifier _Nonnull) PLACEHOLDER_7)
+                  (parameter_declaration NSUInteger PLACEHOLDER_8)
+                  (parameter_declaration
+                    (typedefed_specifier BOOL)
+                    (pointer_declarator *
+                      (type_qualifier _Nonnull) PLACEHOLDER_9)))
+                (compound_statement
+                  (if_statement
+                    (message_expression PLACEHOLDER_7 isKindOfClass :
+                      (message_expression NSArray class))
+                    (compound_statement
+                      (expression_statement
+                        (message_expression self PLACEHOLDER_4 : PLACEHOLDER_2 PLACEHOLDER_5 : PLACEHOLDER_7)))
+                    (if_statement
+                      (unary_expression !
+                        (message_expression PLACEHOLDER_7 isKindOfClass :
+                          (message_expression NSNull class)))
+                      (compound_statement
+                        (expression_statement
+                          (message_expression PLACEHOLDER_2 addObject : PLACEHOLDER_7)))))))))
+          (return_statement PLACEHOLDER_2)))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name NSArray
+          (abstract_pointer_declarator *))) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSArray
+            (abstract_pointer_declarator *))) PLACEHOLDER_3))))

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: grains/Tests/Grains.m
+line: 6
+change: Changes the operator `<` to `<=` on line 6 of grains/Tests/Grains.m.

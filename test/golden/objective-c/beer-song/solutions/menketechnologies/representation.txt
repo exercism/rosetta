@@ -1,0 +1,80 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_3)
+        (compound_statement
+          (expression_statement
+            (assignment_expression _PLACEHOLDER_3 = PLACEHOLDER_3))
+          (return_statement self))))
+    (implementation_definition
+      (declaration
+        (storage_class_specifier static) NSString
+        (init_declarator
+          (pointer_declarator *
+            (array_declarator PLACEHOLDER_4)) =
+          (initializer_list
+            (at_expression "No more bottles of beer on the wall, no more bottles of beer.\nGo to the store and buy some more, 99 bottles of beer on the wall.")
+            (at_expression "1 bottle of beer on the wall, 1 bottle of beer.\nTake one down and pass it around, no more bottles of beer on the wall.")
+            (at_expression "%1$ld bottles of beer on the wall, %1$ld bottles of beer.\nTake one down and pass it around, %2$ld bottle%3$@ of beer on the wall.")))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_5
+        (compound_statement
+          (declaration NSMutableArray
+            (init_declarator
+              (pointer_declarator * PLACEHOLDER_6) =
+              (message_expression NSMutableArray array)))
+          (for_statement
+            (declaration NSInteger
+              (init_declarator PLACEHOLDER_7 = _PLACEHOLDER_3))
+            (binary_expression PLACEHOLDER_7 >= 0) ;
+            (update_expression -- PLACEHOLDER_7)
+            (compound_statement
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_8) =
+                  (conditional_expression
+                    (binary_expression PLACEHOLDER_7 == 0) ?
+                    (subscript_expression PLACEHOLDER_4 0) :
+                    (conditional_expression
+                      (binary_expression PLACEHOLDER_7 == 1) ?
+                      (subscript_expression PLACEHOLDER_4 1) :
+                      (subscript_expression PLACEHOLDER_4 2)))))
+              (declaration NSString
+                (init_declarator
+                  (pointer_declarator * PLACEHOLDER_9) =
+                  (conditional_expression
+                    (binary_expression PLACEHOLDER_7 > 2) ?
+                    (at_expression "s") :
+                    (at_expression ""))))
+              (expression_statement
+                (message_expression PLACEHOLDER_6 addObject :
+                  (message_expression NSString stringWithFormat : PLACEHOLDER_8 PLACEHOLDER_7
+                    (binary_expression PLACEHOLDER_7 - 1) PLACEHOLDER_9)))))
+          (return_statement
+            (message_expression PLACEHOLDER_6 componentsJoinedByString :
+              (at_expression "\n\n")))))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_3)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_3))
+    (method_declaration -
+      (method_type
+        (type_name NSString
+          (abstract_pointer_declarator *))) PLACEHOLDER_5)))

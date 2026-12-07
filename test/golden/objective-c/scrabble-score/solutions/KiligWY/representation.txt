@@ -1,0 +1,156 @@
+(translation_unit
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute nonatomic)
+        (property_attribute assign))
+      (struct_declaration NSInteger
+        (struct_declarator PLACEHOLDER_2)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4))
+    (method_declaration +
+      (method_type
+        (type_name NSInteger)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_4)))
+  (declaration
+    (storage_class_specifier static) NSDictionary
+    (pointer_declarator * PLACEHOLDER_5))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (if_statement
+                (unary_expression ! PLACEHOLDER_5)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_5 =
+                      (dictionary_literal
+                        (dictionary_pair
+                          (at_expression "A")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "E")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "I")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "O")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "U")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "L")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "N")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "R")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "S")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "T")
+                          (at_expression 1))
+                        (dictionary_pair
+                          (at_expression "D")
+                          (at_expression 2))
+                        (dictionary_pair
+                          (at_expression "G")
+                          (at_expression 2))
+                        (dictionary_pair
+                          (at_expression "B")
+                          (at_expression 3))
+                        (dictionary_pair
+                          (at_expression "C")
+                          (at_expression 3))
+                        (dictionary_pair
+                          (at_expression "M")
+                          (at_expression 3))
+                        (dictionary_pair
+                          (at_expression "P")
+                          (at_expression 3))
+                        (dictionary_pair
+                          (at_expression "F")
+                          (at_expression 4))
+                        (dictionary_pair
+                          (at_expression "H")
+                          (at_expression 4))
+                        (dictionary_pair
+                          (at_expression "V")
+                          (at_expression 4))
+                        (dictionary_pair
+                          (at_expression "W")
+                          (at_expression 4))
+                        (dictionary_pair
+                          (at_expression "Y")
+                          (at_expression 4))
+                        (dictionary_pair
+                          (at_expression "K")
+                          (at_expression 5))
+                        (dictionary_pair
+                          (at_expression "J")
+                          (at_expression 8))
+                        (dictionary_pair
+                          (at_expression "X")
+                          (at_expression 8))
+                        (dictionary_pair
+                          (at_expression "Q")
+                          (at_expression 10))
+                        (dictionary_pair
+                          (at_expression "Z")
+                          (at_expression 10)))))))
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_2)) = 0))
+              (for_statement
+                (declaration NSInteger
+                  (init_declarator PLACEHOLDER_6 = 0))
+                (binary_expression PLACEHOLDER_6 <
+                  (field_expression PLACEHOLDER_4 . length)) ;
+                (update_expression ++ PLACEHOLDER_6)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression
+                      (field_expression self . (field_identifier PLACEHOLDER_2)) +=
+                      (message_expression
+                        (subscript_expression PLACEHOLDER_5
+                          (message_expression
+                            (message_expression PLACEHOLDER_4 substringWithRange :
+                              (call_expression NSMakeRange
+                                (argument_list PLACEHOLDER_6 1))) uppercaseString)) integerValue)))))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_4)
+        (compound_statement
+          (return_statement
+            (message_expression
+              (message_expression
+                (message_expression self alloc) PLACEHOLDER_3 : PLACEHOLDER_4) PLACEHOLDER_2)))))))

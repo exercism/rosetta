@@ -1,0 +1,38 @@
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name NSString
+            (abstract_pointer_declarator *))) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name NSString
+              (abstract_pointer_declarator *))) PLACEHOLDER_3)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (message_expression
+                (message_expression PLACEHOLDER_3 uppercaseString) isEqualToString : PLACEHOLDER_3) &&
+              (unary_expression !
+                (message_expression
+                  (message_expression PLACEHOLDER_3 lowercaseString) isEqualToString : PLACEHOLDER_3)))
+            (compound_statement
+              (return_statement
+                (at_expression "Whoa, chill out!"))))
+          (if_statement
+            (message_expression
+              (message_expression PLACEHOLDER_3 stringByTrimmingCharactersInSet :
+                (message_expression NSCharacterSet whitespaceCharacterSet)) isEqualToString :
+              (at_expression ""))
+            (compound_statement
+              (return_statement
+                (at_expression "Fine. Be that way!"))))
+          (if_statement
+            (message_expression PLACEHOLDER_3 hasSuffix :
+              (at_expression "?"))
+            (compound_statement
+              (return_statement
+                (at_expression "Sure."))))
+          (return_statement
+            (at_expression "Whatever.")))))))
