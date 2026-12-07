@@ -10,21 +10,15 @@ module Rosetta::Languages::Bash::Analysis
       # student to remove them.
       def guard_leftover_boilerplate! = guards << [:check_for_leftover_boilerplate!]
 
-      # A comment if the solution runs one of the commands, with any
-      # arguments or redirects (see commands_run_by). A function of the same
-      # name, defined in the solution, runs in place of the command, so
-      # calling it doesn't count.
+      # A comment if the solution names one of the commands, as a command or
+      # as any argument (see command_words). A function of the same name,
+      # defined in the solution, runs in place of the command, so calling it
+      # doesn't count.
       #   guard_avoids_commands! "rev", comment: "bash.reverse-string.uses_rev"
       def guard_avoids_commands!(*names, comment:) = guards << [:check_avoids_commands!, names, comment]
     end
 
     BOILERPLATE = "# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***".freeze
-
-    # Each of these runs the command named by its first argument that
-    # isn't an option or an assignment.
-    #   xargs -n1 rev
-    #   env LC_ALL=C rev
-    WRAPPERS = ["command", "exec", "xargs", "env", "nohup"].freeze
 
     private
     ### Checks ###
@@ -34,7 +28,7 @@ module Rosetta::Languages::Bash::Analysis
     end
 
     def check_avoids_commands!(names, key)
-      actionable!(key) if commands.any? { |command| names.intersect?(commands_run_by(command)) }
+      actionable!(key) if commands.any? { |command| names.intersect?(command_words(command)) }
     end
 
     ### Questions ###
@@ -51,21 +45,18 @@ module Rosetta::Languages::Bash::Analysis
       found
     end
 
-    # The names of the commands that the command runs. A command named by a
-    # path, or run by one of the WRAPPERS, never runs a function.
+    # The command's name and its arguments, which can name a command for
+    # `xargs`, `nohup` or `command` to run. A path counts as the command
+    # at its end. A variable's name never counts, only the words assigned
+    # to it.
     #   rev                  ->  "rev", unless the solution defines `rev`
     #   $cmd, after cmd=rev  ->  "rev", unless the solution defines `rev`
     #   /usr/bin/rev         ->  "rev"
-    #   command rev          ->  "command" and "rev"
-    def commands_run_by(command)
+    #   xargs -n 1 rev       ->  "xargs", "-n", "1" and "rev"
+    def command_words(command)
       named = words(command[:name]) - function_names
-      wrapped = WRAPPERS.include?(command[:name]&.text) ? words(wrapped_argument(command)) : []
-      (named + wrapped).map { |name| File.basename(name) }
-    end
-
-    def wrapped_argument(command)
-      arguments = command.children.select { |child| child.field == "argument" }
-      arguments.find { |argument| !argument.text&.start_with?("-") && !argument.text&.include?("=") }
+      arguments = command.children.select { |child| child.field == "argument" }.flat_map { |argument| words(argument) }
+      (named + arguments).map { |word| File.basename(word) }
     end
 
     # The words that a command's name or argument can stand for. A variable
