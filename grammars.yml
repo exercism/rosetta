@@ -234,8 +234,8 @@ jq:
   commit: cd60921e24ab810dfe5fd549c7fa7aa8b7773234
 
 awk:
-  repo: https://github.com/konomanoasa/tree-sitter-awk
-  commit: 552eaeb83831b55bd3ab2737fc5ba7b9713d62ce
+  repo: https://github.com/exercism/tree-sitter-awk
+  commit: 23669a1807e2ecc47a36bc714b4cf49f464fa352
 
 cfscript:
   repo: https://github.com/cfmleditor/tree-sitter-cfml

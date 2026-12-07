@@ -1,3 +1,27 @@
-basic
-{ for ( j = 2 ; $1 > 1 ; j ++ ) if ( $1 % j == 0 ){ c = c ? c "\" \"" j : j ; $1 /= j -- }
-$0 = c } 1
+(program
+  (rule
+    (statement_list
+      (for_statement
+        (assignment_expression PLACEHOLDER_1 = 2) ;
+        (binary_expression
+          (field_reference 1) > 1) ;
+        (update_expression PLACEHOLDER_1 ++)
+        (statement_list
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (field_reference 1) % PLACEHOLDER_1) == 0)
+            (statement_list
+              (expression_statement
+                (assignment_expression PLACEHOLDER_2 =
+                  (conditional_expression PLACEHOLDER_2
+                    (concatenation_expression
+                      (concatenation_expression PLACEHOLDER_2 " ") PLACEHOLDER_1) PLACEHOLDER_1)))
+              (expression_statement
+                (assignment_expression
+                  (field_reference 1) /=
+                  (update_expression PLACEHOLDER_1 --)))))))
+      (expression_statement
+        (assignment_expression
+          (field_reference 0) = PLACEHOLDER_2))))
+  (rule 1))
