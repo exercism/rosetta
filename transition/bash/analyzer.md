@@ -31,7 +31,7 @@ fi
 
 ### Regressions
 
-`bash.reverse-string.uses_rev` also fires on fewer solutions, because it misses a `rev` if the script builds its name at run time. The original analyzer caught that, because it ran the script. For example, `cmd=rev; echo "$1" | $cmd` used to get `bash.reverse-string.uses_rev`, and now gets no comment.
+`bash.reverse-string.uses_rev` also fires on fewer solutions, because it misses a `rev` if its name only appears when the script runs. It finds a `rev` named by a variable set to `rev` in the script (`$cmd`, `${cmd}` or `"$cmd"`), a `rev` named by its path (`/usr/bin/rev`), and a `rev` run by `command`, `exec`, `xargs`, `env` or `nohup`. It misses a `rev` run by `eval`, a `rev` named by a variable built from pieces, and a `rev` after an option that takes a value, such as `xargs -n 1 rev`. The original analyzer caught these, because it ran the script. For example, `eval "rev <<< $1"` used to get `bash.reverse-string.uses_rev`, and now gets no comment.
 
 ## Global changes
 
