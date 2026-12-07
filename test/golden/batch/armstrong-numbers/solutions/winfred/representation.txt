@@ -1,0 +1,87 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_1)))
+  (label (label_name PLACEHOLDER_5))
+  (if not
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_4) "\"") ==
+      (operand "\"\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) += 1)
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~1"))))
+      (goto (label_name PLACEHOLDER_5))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand PLACEHOLDER_1)))
+  (label (label_name PLACEHOLDER_6))
+  (if not
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_4) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~0,1"))))
+      (set_arithmetic
+        (target PLACEHOLDER_8) = 1)
+      (for /l (loop_variable PLACEHOLDER_9)
+        (items
+          (item "1")
+          (item "1")
+          (item
+            (expand PLACEHOLDER_2)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_8) *=
+            (name PLACEHOLDER_7))))
+      (set_arithmetic
+        (target PLACEHOLDER_3) +=
+        (name PLACEHOLDER_8))
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~1"))))
+      (goto (label_name PLACEHOLDER_6))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_3) "\"") ==
+      (operand "\""
+        (expand PLACEHOLDER_1) "\""))
+    (block
+      (set
+        (target PLACEHOLDER_10)
+        (value "true")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_10)
+          (value "false")))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_10))))

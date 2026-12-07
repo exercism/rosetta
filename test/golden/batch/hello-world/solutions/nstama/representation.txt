@@ -1,0 +1,24 @@
+(program
+  (quiet
+    (echo off))
+  (call "Hello__World!"
+    (argument "echo"))
+  (exit /b)
+  (label (label_name PLACEHOLDER_1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %0))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_2
+        (modifier ":~1"))))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_2
+        (modifier ":__=, "))))
+  (command
+    (argument %1)
+    (argument
+      (expand PLACEHOLDER_2))))

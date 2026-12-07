@@ -1,0 +1,563 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_1) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (label (label_name PLACEHOLDER_5))
+  (set
+    (target PLACEHOLDER_6)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_3) ",1"))))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_6) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "Q"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 10)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "q"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 10)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "Z"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 10)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "z"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 10)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "J"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 8)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "j"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 8)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "X"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 8)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "x"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 8)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "K"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 5)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "k"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 5)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "D"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 2)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "d"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 2)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "G"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 2)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "g"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 2)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "B"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "b"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "C"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "c"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "M"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "m"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "P"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "p"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 3)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "F"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "f"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "H"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "h"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "W"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "w"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "v"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "V"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "y"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "Y"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 4)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "A"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "a"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "E"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "e"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "I"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "i"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "o"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "O"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "u"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "U"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "L"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "l"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "N"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "n"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "R"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "r"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "S"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "s"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "T"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_6)) ==
+      (operand "t"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) + 1)))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand_delayed PLACEHOLDER_3)) + 1)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_4))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

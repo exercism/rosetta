@@ -1,0 +1,84 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_1) =
+    (name
+      (expand PLACEHOLDER_1)) - 1)
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand PLACEHOLDER_2)) - 1)
+  (set
+    (target PLACEHOLDER_4 [ 0 ])
+    (value "I know an old lady who swallowed a fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 1 ])
+    (value "I know an old lady who swallowed a spider.\\nIt wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 2 ])
+    (value "I know an old lady who swallowed a bird.\\nHow absurd to swallow a bird!\\nShe swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 3 ])
+    (value "I know an old lady who swallowed a cat.\\nImagine that, to swallow a cat!\\nShe swallowed the cat to catch the bird.\\nShe swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 4 ])
+    (value "I know an old lady who swallowed a dog.\\nWhat a hog, to swallow a dog!\\nShe swallowed the dog to catch the cat.\\nShe swallowed the cat to catch the bird.\\nShe swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 5 ])
+    (value "I know an old lady who swallowed a goat.\\nJust opened her throat and swallowed a goat!\\nShe swallowed the goat to catch the dog.\\nShe swallowed the dog to catch the cat.\\nShe swallowed the cat to catch the bird.\\nShe swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 6 ])
+    (value "I know an old lady who swallowed a cow.\\nI don't know how she swallowed a cow!\\nShe swallowed the cow to catch the goat.\\nShe swallowed the goat to catch the dog.\\nShe swallowed the dog to catch the cat.\\nShe swallowed the cat to catch the bird.\\nShe swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.\\nShe swallowed the spider to catch the fly.\\nI don't know why she swallowed the fly. Perhaps she'll die."))
+  (set
+    (target PLACEHOLDER_4 [ 7 ])
+    (value "I know an old lady who swallowed a horse.\\nShe's dead, of course!"))
+  (set
+    (target PLACEHOLDER_5)
+    (value
+      (expand_delayed PLACEHOLDER_1)))
+  (label (label_name PLACEHOLDER_6))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) gtr
+      (operand
+        (expand_delayed PLACEHOLDER_2)))
+    (block
+      (goto (label_name PLACEHOLDER_7))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) gtr
+      (operand
+        (expand_delayed PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value
+          (expand_delayed PLACEHOLDER_3) "\\n"))))
+  (set
+    (target PLACEHOLDER_3)
+    (value
+      (expand_delayed PLACEHOLDER_3)
+      (expand_delayed PLACEHOLDER_4 [
+        (expand PLACEHOLDER_5) ])))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) + 1)
+  (goto (label_name PLACEHOLDER_6))
+  (label (label_name PLACEHOLDER_7))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

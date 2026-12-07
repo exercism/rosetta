@@ -1,0 +1,35 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (then
+    (call (label_name PLACEHOLDER_1)
+      (argument %~1))
+    (exit /b))
+  (label (label_name PLACEHOLDER_1))
+  (if
+    (compare
+      (operand "\"" %~1 "\"") ==
+      (operand "\"\""))
+    (block
+      (exit /b)))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~1))
+  (label (label_name PLACEHOLDER_3))
+  (if
+    (compare
+      (operand "\"" %~2 "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_4) "And all for the want of a "
+          (expand PLACEHOLDER_2) "."))
+      (exit /b)))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4) "For want of a " %~1 " the " %~2 " was lost.\\n"))
+  (command shift)
+  (goto (label_name PLACEHOLDER_3)))

@@ -1,0 +1,5 @@
+---
+mutation: number
+file: ResistorColor.bat
+line: 23
+change: Changes the number `1` to `2` on line 23 of ResistorColor.bat.

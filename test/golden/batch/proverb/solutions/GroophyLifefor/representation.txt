@@ -1,0 +1,97 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) += 1)))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))
+      (goto (label_name PLACEHOLDER_5))))
+  (label (label_name PLACEHOLDER_5))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (exit /b "0")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "1"))
+    (block
+      (command echo
+        (text "And all for the want of a "
+          (expand PLACEHOLDER_4) "."))
+      (exit /b "0")))
+  (set
+    (target PLACEHOLDER_6)
+    (value "1"))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))
+      (set
+        (target PLACEHOLDER_8)
+        (value "none"))
+      (set
+        (target PLACEHOLDER_9)
+        (value "0"))
+      (for (loop_variable PLACEHOLDER_10)
+        (items
+          (item
+            (expand PLACEHOLDER_1)))
+        (block
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_9)) equ
+              (operand
+                (expand_delayed PLACEHOLDER_6)))
+            (block
+              (set
+                (target PLACEHOLDER_8)
+                (value
+                  (loop_reference (loop_variable PLACEHOLDER_10))))))
+          (set_arithmetic
+            (target PLACEHOLDER_9) += 1)))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_8)) equ
+          (operand "none"))
+        (block
+          (command echo
+            (text "And all for the want of a "
+              (expand_delayed PLACEHOLDER_4) "."))
+          (exit /b "0")))
+      (command echo
+        (text "For want of a "
+          (expand_delayed PLACEHOLDER_7) " the "
+          (expand_delayed PLACEHOLDER_8) " was lost."))
+      (set_arithmetic
+        (target PLACEHOLDER_6) += 1))))

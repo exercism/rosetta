@@ -1,0 +1,3 @@
+(program
+  (command echo
+    (text "Goodbye, Mars!")))

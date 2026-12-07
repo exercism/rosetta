@@ -1,0 +1,17 @@
+{
+  "representation": {
+    "representation": "(program\n  (quiet\n    (echo off))\n  (set\n    (target PLACEHOLDER_1)\n    (value %~1))\n  (if not\n    (defined PLACEHOLDER_1)\n    (block\n      (set\n        (target PLACEHOLDER_1)\n        (value \"you\"))))\n  (if\n    (compare\n      (operand \"\\\"\"\n        (expand PLACEHOLDER_1) \"\\\"\") equ\n      (operand \"\\\"\\\"\"))\n    (block\n      (set\n        (target PLACEHOLDER_1)\n        (value \"you\"))))\n  (command echo\n    (text \"One for \"\n      (expand PLACEHOLDER_1) \", one for me.\")))",
+    "mapping": {
+      "PLACEHOLDER_1": "name"
+    },
+    "version": 2
+  },
+  "snippet": {
+    "snippet": "@echo off\n\nset \"name=%~1\"\n\nif not defined name (\n    set \"name=you\"\n)\nif \"%name%\" EQU \"\" (\n\tset \"name=you\"\n)\n\necho One for %name%, one for me.\n",
+    "version": 1
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The batch track has no analysis rules yet"
+  }
+}

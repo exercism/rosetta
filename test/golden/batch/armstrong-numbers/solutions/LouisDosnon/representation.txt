@@ -1,0 +1,109 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (label (label_name PLACEHOLDER_4))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1
+          (modifier ":~"
+            (expand PLACEHOLDER_3) ",1")) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_5))))
+  (set_arithmetic
+    (target PLACEHOLDER_3) += 1)
+  (goto (label_name PLACEHOLDER_4))
+  (label (label_name PLACEHOLDER_5))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_3)) equ
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "true"))
+      (goto (label_name PLACEHOLDER_6))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_3)) equ
+      (operand "2"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "false"))
+      (goto (label_name PLACEHOLDER_6))))
+  (set
+    (target PLACEHOLDER_7)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "0"))
+  (label (label_name PLACEHOLDER_9))
+  (set
+    (target PLACEHOLDER_10)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_8) ",1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_10) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_11))))
+  (set
+    (target PLACEHOLDER_12)
+    (value
+      (expand PLACEHOLDER_10)))
+  (for /l (loop_variable PLACEHOLDER_8)
+    (items
+      (item "2")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_3)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_12) *=
+        (name
+          (expand PLACEHOLDER_10)))))
+  (set_arithmetic
+    (target PLACEHOLDER_7) +=
+    (name
+      (expand PLACEHOLDER_12)))
+  (set_arithmetic
+    (target PLACEHOLDER_8) += 1)
+  (goto (label_name PLACEHOLDER_9))
+  (label (label_name PLACEHOLDER_11))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_7)) ==
+      (operand
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "true")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_2)
+          (value "false")))))
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

@@ -1,0 +1,130 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value %~3))
+  (label (label_name PLACEHOLDER_4))
+  (set_arithmetic
+    (target PLACEHOLDER_5) = 0)
+  (set_arithmetic
+    (target PLACEHOLDER_6) = 1)
+  (set_arithmetic
+    (target PLACEHOLDER_7) = 2)
+  (set_arithmetic
+    (target PLACEHOLDER_8) = 3)
+  (set_arithmetic
+    (target PLACEHOLDER_9) = 4)
+  (set_arithmetic
+    (target PLACEHOLDER_10) = 5)
+  (set_arithmetic
+    (target PLACEHOLDER_11) = 6)
+  (set_arithmetic
+    (target PLACEHOLDER_12) = 7)
+  (set_arithmetic
+    (target PLACEHOLDER_13) = 8)
+  (set_arithmetic
+    (target PLACEHOLDER_14) = 9)
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_3) "\"") ==
+      (operand "\"\""))
+    (block
+      (call
+        (command set
+          (argument "\"result0=%code1%%\"")))
+      (call
+        (command set
+          (argument "\"result1=%code2%%\"")))
+      (set
+        (target PLACEHOLDER_15)
+        (value
+          (expand_delayed result0)
+          (expand_delayed result1)))
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_15))))
+    (else
+      (block
+        (call
+          (command set
+            (argument "\"result0=%code1%%\"")))
+        (call
+          (command set
+            (argument "\"result1=%code2%%\"")))
+        (call
+          (command set
+            (argument "\"result2=%code3%%\"")))
+        (set
+          (target PLACEHOLDER_16)
+          (value
+            (expand_delayed result0)
+            (expand_delayed result1)))
+        (set_arithmetic
+          (target PLACEHOLDER_17) = 1)
+        (for /l (loop_variable PLACEHOLDER_18)
+          (items
+            (item "1")
+            (item "1")
+            (item
+              (expand_delayed result2)))
+          (block
+            (set_arithmetic
+              (target PLACEHOLDER_17) *= 10)))
+        (set_arithmetic
+          (target PLACEHOLDER_19) =
+          (name
+            (expand_delayed PLACEHOLDER_16)) *
+          (name
+            (expand_delayed PLACEHOLDER_17))))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_19)) geq
+      (operand "1000000000"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_20) =
+        (name PLACEHOLDER_19) / 1000000000)
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_20) " gigaohms")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_19)) geq
+          (operand "1000000"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_20) =
+            (name PLACEHOLDER_19) / 1000000)
+          (command echo
+            (text
+              (expand_delayed PLACEHOLDER_20) " megaohms")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_19)) geq
+              (operand "1000"))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_20) =
+                (name PLACEHOLDER_19) / 1000)
+              (command echo
+                (text
+                  (expand_delayed PLACEHOLDER_20) " kiloohms")))
+            (else
+              (block
+                (command echo
+                  (text
+                    (expand_delayed PLACEHOLDER_19) " ohms"))))))))))

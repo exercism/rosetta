@@ -1,0 +1,71 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (exit /b "0")))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) += 1)
+      (set
+        (target PLACEHOLDER_4
+          (expand_delayed PLACEHOLDER_2))
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (exit /b "0")))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name PLACEHOLDER_2) - 1)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) gtr
+      (operand "0"))
+    (block
+      (for /l (loop_variable PLACEHOLDER_6)
+        (items
+          (item "1")
+          (item "1")
+          (item
+            (expand PLACEHOLDER_5)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_7) =
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_6))) + 1)
+          (for (loop_variable PLACEHOLDER_8)
+            (items
+              (item
+                (expand_delayed PLACEHOLDER_7)))
+            (block
+              (command echo
+                (text "For want of a "
+                  (expand_delayed PLACEHOLDER_4
+                    (loop_reference (loop_variable PLACEHOLDER_6))) " the "
+                  (expand_delayed PLACEHOLDER_4
+                    (loop_reference (loop_variable PLACEHOLDER_8))) " was lost."))))))))
+  (command echo
+    (text "And all for the want of a "
+      (expand_delayed word_1) "."))
+  (exit /b "0"))

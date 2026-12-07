@@ -1,0 +1,18 @@
+(program
+  (quiet
+    (echo off))
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "One for you, one for me."))
+      (goto :eof)))
+  (command echo
+    (text "One for "
+      (expand PLACEHOLDER_1) ", one for me.")))

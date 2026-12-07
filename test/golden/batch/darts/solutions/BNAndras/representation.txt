@@ -1,0 +1,76 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name PLACEHOLDER_1) *
+    (name PLACEHOLDER_1) +
+    (name PLACEHOLDER_2) *
+    (name PLACEHOLDER_2))
+  (set
+    (target PLACEHOLDER_5)
+    (value "1"))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_5) *
+    (name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_7))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_6)) lss
+      (operand
+        (expand PLACEHOLDER_4)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_5) += 1)
+      (set_arithmetic
+        (target PLACEHOLDER_6) =
+        (name PLACEHOLDER_5) *
+        (name PLACEHOLDER_5))
+      (goto (label_name PLACEHOLDER_7))))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) leq
+      (operand "1"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "10")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_5)) leq
+          (operand "5"))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value "5")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand PLACEHOLDER_5)) lss
+              (operand "10"))
+            (block
+              (set
+                (target PLACEHOLDER_3)
+                (value "1"))))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

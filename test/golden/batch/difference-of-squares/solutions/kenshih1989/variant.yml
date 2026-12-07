@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: DifferenceOfSquares.bat
+line: 23
+change: Changes the operator `GEQ` to `GTR` on line 23 of DifferenceOfSquares.bat.

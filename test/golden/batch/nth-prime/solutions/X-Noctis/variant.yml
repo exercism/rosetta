@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: NthPrime.bat
+line: 31
+change: Changes the operator `EQU` to `NEQ` on line 31 of NthPrime.bat.

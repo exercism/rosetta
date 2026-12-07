@@ -1,0 +1,145 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (call (label_name PLACEHOLDER_4)
+    (argument "\""
+      (expand PLACEHOLDER_1) "\"")
+    (argument "seriesLen"))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) gtr
+      (operand
+        (expand serieslen)))
+    (block
+      (command echo
+        (text "slice length cannot be greater than series length"))
+      (exit /b)))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be zero"))
+      (exit /b)))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) lss
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be negative"))
+      (exit /b)))
+  (if
+    (compare
+      (operand "["
+        (expand PLACEHOLDER_1) "]") equ
+      (operand "[]"))
+    (block
+      (command echo
+        (text "series cannot be empty"))
+      (exit /b)))
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand serieslen)))
+    (block
+      (set
+        (target PLACEHOLDER_6)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_5)) ","
+              (expand PLACEHOLDER_2)))))
+      (call (label_name PLACEHOLDER_4)
+        (argument "\""
+          (expand_delayed PLACEHOLDER_6) "\"")
+        (argument "variationLen"))
+      (if
+        (compare
+          (operand
+            (expand_delayed variationlen)) equ
+          (operand
+            (expand_delayed PLACEHOLDER_2)))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value
+              (expand_delayed PLACEHOLDER_3) " "
+              (expand_delayed PLACEHOLDER_6)))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_3
+        (modifier ":~1"))))
+  (exit /b)
+  (label (label_name PLACEHOLDER_4))
+  (set
+    (target PLACEHOLDER_7)
+    (value "#" %~1))
+  (set
+    (target PLACEHOLDER_8)
+    (value "0"))
+  (for (loop_variable PLACEHOLDER_9)
+    (items
+      (item "4096")
+      (item "2048")
+      (item "1024")
+      (item "512")
+      (item "256")
+      (item "128")
+      (item "64")
+      (item "32")
+      (item "16")
+      (item "8")
+      (item "4")
+      (item "2")
+      (item "1"))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7
+              (modifier ":~"
+                (loop_reference (loop_variable PLACEHOLDER_9)) ",1")) "\"") neq
+          (operand "\"\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_8) +=
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_9))))
+          (set
+            (target PLACEHOLDER_7)
+            (value
+              (expand_delayed PLACEHOLDER_7
+                (modifier ":~"
+                  (loop_reference (loop_variable PLACEHOLDER_9))))))))))
+  (if
+    (compare
+      (operand "\"" %~2 "\"") neq
+      (operand "\"\""))
+    (block
+      (set
+        (target %~2)
+        (value
+          (expand PLACEHOLDER_8))))
+    (else
+      (block
+        (command echo
+          (text
+            (expand PLACEHOLDER_8))))))
+  (exit /b))

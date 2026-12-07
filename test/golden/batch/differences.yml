@@ -1,0 +1,40 @@
+# How the groups that Rosetta makes today differ from the groups
+# these solutions were in on production (groups.yml). test/golden_test.rb
+# fails on any difference that isn't listed here, and on any listed
+# difference that no longer happens. bin/regenerate-golden rewrites this
+# file, and keeps each difference's status and note.
+#
+# - split: a production group whose solutions now get different
+#   representations. The solutions are listed by their new group.
+# - merge: solutions from different production groups that now get the
+#   same representation. The solutions are listed by production group.
+# - unrepresentable: a solution that now gets no representation.
+# - near_miss_merge: a single that gets the same representation as its
+#   variant, a copy with one small change to its code (see variant.yml).
+#
+# status is undecided until iHiD decides whether the difference is right
+# (accepted) or a bug to fix (rejected), and why then says why.
+- exercise: acronym
+  kind: merge
+  solutions:
+    - [GroophyLifefor]
+    - [LouisDosnon]
+  status: accepted
+  why: "The solutions differ only in comments and whitespace."
+  note: "The solutions differ only in comments and whitespace."
+- exercise: leap
+  kind: merge
+  solutions:
+    - [Rohankapri]
+    - [moises995]
+  status: accepted
+  why: "The solutions differ only in comments and whitespace."
+  note: "The solutions differ only in comments and whitespace."
+- exercise: two-fer
+  kind: merge
+  solutions:
+    - [LouisDosnon]
+    - [kenshih1989]
+  status: accepted
+  why: "The solutions differ only in comments and whitespace."
+  note: "The solutions differ only in comments and whitespace."

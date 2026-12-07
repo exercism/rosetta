@@ -1,0 +1,83 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand PLACEHOLDER_2)) - 1)
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1
+          (modifier ":~"
+            (expand PLACEHOLDER_3) ",1")) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (goto (label_name PLACEHOLDER_5))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) lss
+      (operand "0"))
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (for /l (loop_variable PLACEHOLDER_7)
+    (items
+      (item "0")
+      (item "1")
+      (item "255"))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_7)) ","
+              (expand PLACEHOLDER_2)))))
+      (if
+        (defined PLACEHOLDER_8)
+        (block
+          (if not
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_8
+                  (modifier ":~"
+                    (expand PLACEHOLDER_3) ",1")) "\"") ==
+              (operand "\"\""))
+            (block
+              (set
+                (target PLACEHOLDER_9)
+                (value
+                  (expand_delayed PLACEHOLDER_9) " "
+                  (expand_delayed PLACEHOLDER_8)))))))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_9
+        (modifier ":~1"))))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_4))
+  (command echo
+    (text "slice length cannot be greater than series length"))
+  (exit /b "1")
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text "slice length cannot be zero"))
+  (exit /b "1")
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text "slice length cannot be negative"))
+  (exit /b "1"))

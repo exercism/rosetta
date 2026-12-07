@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ScrabbleScore.bat
+line: 66
+change: Changes the operator `neq` to `EQU` on line 66 of ScrabbleScore.bat.

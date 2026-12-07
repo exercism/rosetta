@@ -1,0 +1,104 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_4)
+    (value "0"))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_1) "]") ==
+      (operand "[]"))
+    (block
+      (if
+        (compare
+          (operand "["
+            (expand_delayed PLACEHOLDER_2) "]") ==
+          (operand "[]"))
+        (block
+          (goto (label_name PLACEHOLDER_5))))))
+  (label (label_name PLACEHOLDER_6))
+  (set
+    (target PLACEHOLDER_7)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_4) ",1"))))
+  (set
+    (target PLACEHOLDER_8)
+    (value
+      (expand_delayed PLACEHOLDER_2
+        (modifier ":~"
+          (expand PLACEHOLDER_4) ",1"))))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_7) "]") ==
+      (operand "[]"))
+    (block
+      (if
+        (compare
+          (operand "["
+            (expand_delayed PLACEHOLDER_8) "]") ==
+          (operand "[]"))
+        (block
+          (goto (label_name PLACEHOLDER_5))))))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_7) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_9))))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_8) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_9))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_7)) neq
+      (operand
+        (expand_delayed PLACEHOLDER_8)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) =
+        (name
+          (expand_delayed PLACEHOLDER_3)) + 1)))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) + 1)
+  (goto (label_name PLACEHOLDER_6))
+  (label (label_name PLACEHOLDER_5))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_4)) equ
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value "0"))))
+  (goto (label_name PLACEHOLDER_10))
+  (label (label_name PLACEHOLDER_9))
+  (set
+    (target PLACEHOLDER_3)
+    (value "left and right strands must be of equal length"))
+  (label (label_name PLACEHOLDER_10))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

@@ -1,0 +1,175 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) equ
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "0"))
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_4)
+    (value "AEIOULNRST"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "DG"))
+  (set
+    (target PLACEHOLDER_6)
+    (value "BCMP"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "FHVWY"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "K"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "JX"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "QZ"))
+  (set
+    (target PLACEHOLDER_11)
+    (value "0"))
+  (label (label_name PLACEHOLDER_12))
+  (if not
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1
+          (modifier ":~"
+            (expand PLACEHOLDER_11) ", 1")) "\"") ==
+      (operand "\"\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_11) += 1)
+      (goto (label_name PLACEHOLDER_12))))
+  (set
+    (target PLACEHOLDER_13)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_14)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_11)))
+    (block
+      (set
+        (target PLACEHOLDER_15)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_14)) ",1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_15) "\"") ==
+          (operand "\"\""))
+        (block
+          (goto (label_name PLACEHOLDER_3))))
+      (call (label_name PLACEHOLDER_16)
+        (argument
+          (expand_delayed PLACEHOLDER_15)))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_1)))
+  (label (label_name PLACEHOLDER_16))
+  (set
+    (target PLACEHOLDER_15)
+    (value %~1))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_4
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_4) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 1)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_5
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_5) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 2)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_6
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_6) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 3)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_7
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_7) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 4)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_8
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_8) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 5)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_9
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_9) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 8)))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_10
+          (modifier ":"
+            (expand PLACEHOLDER_15) "=")) "\"") neq
+      (operand "\""
+        (expand_delayed PLACEHOLDER_10) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_13) += 10)))
+  (goto :eof)
+  (label (label_name PLACEHOLDER_3))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_13)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

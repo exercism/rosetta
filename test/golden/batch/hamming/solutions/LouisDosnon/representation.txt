@@ -1,0 +1,86 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_4))))
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (label (label_name PLACEHOLDER_6))
+  (set
+    (target PLACEHOLDER_7)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_5) ",1"))))
+  (set
+    (target PLACEHOLDER_8)
+    (value
+      (expand_delayed PLACEHOLDER_2
+        (modifier ":~"
+          (expand PLACEHOLDER_5) ",1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"\""))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand PLACEHOLDER_8) "\"") ==
+          (operand "\"\""))
+        (block
+          (goto (label_name PLACEHOLDER_4)))
+        (else
+          (block
+            (command echo
+              (text "left and right strands must be of equal length"))
+            (exit "1"))))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_8) "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "left and right strands must be of equal length"))
+      (exit "1")))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") neq
+      (operand "\""
+        (expand PLACEHOLDER_8) "\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) += 1)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) += 1)
+  (goto (label_name PLACEHOLDER_6))
+  (label (label_name PLACEHOLDER_4))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

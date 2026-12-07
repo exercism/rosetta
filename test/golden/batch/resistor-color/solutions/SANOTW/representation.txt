@@ -1,0 +1,75 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_4)
+    (value "1"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "2"))
+  (set
+    (target PLACEHOLDER_6)
+    (value "3"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "4"))
+  (set
+    (target PLACEHOLDER_8)
+    (value "5"))
+  (set
+    (target PLACEHOLDER_9)
+    (value "6"))
+  (set
+    (target PLACEHOLDER_10)
+    (value "7"))
+  (set
+    (target PLACEHOLDER_11)
+    (value "8"))
+  (set
+    (target PLACEHOLDER_12)
+    (value "9"))
+  (if
+    (compare
+      (operand "\"" %* "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "black"))
+      (command echo
+        (text "brown"))
+      (command echo
+        (text "red"))
+      (command echo
+        (text "orange"))
+      (command echo
+        (text "yellow"))
+      (command echo
+        (text "green"))
+      (command echo
+        (text "blue"))
+      (command echo
+        (text "violet"))
+      (command echo
+        (text "gray"))
+      (command echo
+        (text "white")))
+    (else
+      (block
+        (for (loop_variable PLACEHOLDER_13)
+          (items
+            (item %*))
+          (block
+            (command echo
+              (text
+                (expand_delayed
+                  (loop_reference (loop_variable PLACEHOLDER_13)))))))))))

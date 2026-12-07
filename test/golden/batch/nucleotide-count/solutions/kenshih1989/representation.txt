@@ -1,0 +1,76 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_2 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_3 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_4 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_5 ])
+    (value "0"))
+  (label (label_name PLACEHOLDER_6))
+  (if
+    (defined PLACEHOLDER_1)
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand PLACEHOLDER_1
+            (modifier ":~0,1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"G\""))
+        (block
+          (goto (label_name PLACEHOLDER_8))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"A\""))
+        (block
+          (goto (label_name PLACEHOLDER_8))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"C\""))
+        (block
+          (goto (label_name PLACEHOLDER_8))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"T\""))
+        (block
+          (goto (label_name PLACEHOLDER_8))))
+      (command echo
+        (text "Invalid nucleotide in strand"))
+      (exit /b "1")
+      (label (label_name PLACEHOLDER_8))
+      (set_arithmetic
+        (target PLACEHOLDER_1 [
+          (expand_delayed PLACEHOLDER_7) ]) += 1)
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~1"))))
+      (goto (label_name PLACEHOLDER_6))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_2 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_3 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_4 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_5 ])))
+  (exit /b "0"))

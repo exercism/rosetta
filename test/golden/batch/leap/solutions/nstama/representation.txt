@@ -1,0 +1,40 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_3)
+    (value "1"))
+  (for (loop_variable PLACEHOLDER_4)
+    (items
+      (item "4")
+      (item "100")
+      (item "400"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_5) =
+        (name
+          (expand_delayed PLACEHOLDER_1)) %
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_4))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_5)) ==
+          (operand "0"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value
+              (expand_delayed PLACEHOLDER_3)))))
+      (set_arithmetic
+        (target PLACEHOLDER_3) = 1)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

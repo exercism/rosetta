@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Raindrops.bat
+line: 21
+change: Changes the operator `equ` to `NEQ` on line 21 of Raindrops.bat.

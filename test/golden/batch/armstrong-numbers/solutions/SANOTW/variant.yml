@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ArmstrongNumbers.bat
+line: 24
+change: Changes the operator `NEQ` to `EQU` on line 24 of ArmstrongNumbers.bat.

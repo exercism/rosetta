@@ -1,0 +1,68 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand PLACEHOLDER_1)) % 3)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand PLACEHOLDER_1)) % 5)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand PLACEHOLDER_1)) % 7)
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_3) "\"") ==
+      (operand "\"0\""))
+    (block
+      (set
+        (target PLACEHOLDER_6)
+        (value "Pling"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_4) "\"") ==
+      (operand "\"0\""))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "Plang"))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_5) "\"") ==
+      (operand "\"0\""))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value "Plong"))))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand PLACEHOLDER_6)
+      (expand PLACEHOLDER_7)
+      (expand PLACEHOLDER_8)))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand PLACEHOLDER_1)))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

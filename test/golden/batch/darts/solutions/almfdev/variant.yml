@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Darts.bat
+line: 30
+change: Changes the operator `*` to `/` on line 30 of Darts.bat.

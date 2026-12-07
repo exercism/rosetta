@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: NthPrime.bat
+line: 26
+change: Changes the operator `LSS` to `LEQ` on line 26 of NthPrime.bat.

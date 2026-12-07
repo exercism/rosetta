@@ -1,0 +1,63 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 4)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 100)
+  (set_arithmetic
+    (target PLACEHOLDER_5) = 400)
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name
+      (expand PLACEHOLDER_1)) % 4)
+  (set_arithmetic
+    (target PLACEHOLDER_7) =
+    (name
+      (expand PLACEHOLDER_1)) % 100)
+  (set_arithmetic
+    (target PLACEHOLDER_8) =
+    (name
+      (expand PLACEHOLDER_1)) % 400)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_6)) ==
+      (operand "0"))
+    (block
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_8)) ==
+          (operand "0"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_2) = 1))
+        (else
+          (block
+            (if
+              (compare
+                (operand
+                  (expand PLACEHOLDER_7)) ==
+                (operand "0"))
+              (block
+                (set_arithmetic
+                  (target PLACEHOLDER_2) = 0))
+              (else
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_2) = 1))))))))
+    (else
+      (block
+        (set_arithmetic
+          (target PLACEHOLDER_2) = 0))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

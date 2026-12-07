@@ -1,0 +1,93 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_2 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_3 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_4 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_1 [ PLACEHOLDER_5 ])
+    (value "0"))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (set
+    (target PLACEHOLDER_7)
+    (value "0"))
+  (label (label_name PLACEHOLDER_8))
+  (set
+    (target PLACEHOLDER_9)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_7) ",1"))))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_9) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_9) "\"") ==
+      (operand "\"A\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_1 [ PLACEHOLDER_2 ]) += 1))
+    (else
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_9) "\"") ==
+          (operand "\"C\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_1 [ PLACEHOLDER_3 ]) += 1))
+        (else
+          (if
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_9) "\"") ==
+              (operand "\"G\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_1 [ PLACEHOLDER_4 ]) += 1))
+            (else
+              (if
+                (compare
+                  (operand "\""
+                    (expand_delayed PLACEHOLDER_9) "\"") ==
+                  (operand "\"T\""))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_1 [ PLACEHOLDER_5 ]) += 1))
+                (else
+                  (block
+                    (command echo
+                      (text "\"Invalid nucleotide in strand\""))
+                    (exit "1"))))))))))
+  (set_arithmetic
+    (target PLACEHOLDER_7) += 1)
+  (goto (label_name PLACEHOLDER_8))
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_2 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_3 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_4 ]) ","
+      (expand_delayed PLACEHOLDER_1 [ PLACEHOLDER_5 ]))))

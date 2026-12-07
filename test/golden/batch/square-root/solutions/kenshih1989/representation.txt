@@ -1,0 +1,22 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3 "(" PLACEHOLDER_4 ")")
+    (value "( x=(N)/(11*1024)+40, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2, x=((N)/x+x)/2 )"))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name
+      (expand_delayed PLACEHOLDER_3 "(" PLACEHOLDER_4 ")"
+        (modifier ":n="
+          (expand PLACEHOLDER_1)))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

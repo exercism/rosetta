@@ -1,0 +1,51 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (command echo
+        (text "Please Enter a valid number"))
+      (exit /b)))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 0)
+  (set_arithmetic
+    (target PLACEHOLDER_4) = 0)
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "1")
+      (item "1")
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_3) +=
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_5))))
+      (set_arithmetic
+        (target PLACEHOLDER_4) +=
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_5))) *
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_5))))))
+  (set_arithmetic
+    (target PLACEHOLDER_6) =
+    (name PLACEHOLDER_3) *
+    (name PLACEHOLDER_3))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_6) -
+    (name PLACEHOLDER_4))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2))))

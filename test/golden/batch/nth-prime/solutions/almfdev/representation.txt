@@ -1,0 +1,139 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_1)) lss
+      (operand "1"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (goto (label_name PLACEHOLDER_4))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text "there is no zeroth prime"))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_4))
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_6)
+    (value "1"))
+  (label (label_name PLACEHOLDER_7))
+  (set_arithmetic
+    (target PLACEHOLDER_6) += 1)
+  (call (label_name PLACEHOLDER_8)
+    (argument
+      (expand PLACEHOLDER_6))
+    (argument "is_p"))
+  (if
+    (compare
+      (operand "\""
+        (expand is_p) "\"") ==
+      (operand "\"1\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_5) += 1)
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_5)) equ
+          (operand
+            (expand PLACEHOLDER_1)))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value
+              (expand PLACEHOLDER_6)))
+          (goto (label_name PLACEHOLDER_9))))))
+  (goto (label_name PLACEHOLDER_7))
+  (label (label_name PLACEHOLDER_9))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2)))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_8))
+  (set
+    (target PLACEHOLDER_10)
+    (value %~1))
+  (set
+    (target %~2)
+    (value "1"))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_10)) lss
+      (operand "2"))
+    (block
+      (set
+        (target %~2)
+        (value "0"))
+      (exit /b "0")))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_10)) equ
+      (operand "2"))
+    (block
+      (exit /b "0")))
+  (set_arithmetic
+    (target PLACEHOLDER_11) =
+    (name PLACEHOLDER_10) % 2)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_11)) equ
+      (operand "0"))
+    (block
+      (set
+        (target %~2)
+        (value "0"))
+      (exit /b "0")))
+  (set
+    (target PLACEHOLDER_12)
+    (value "3"))
+  (label (label_name PLACEHOLDER_13))
+  (set_arithmetic
+    (target PLACEHOLDER_14) =
+    (name PLACEHOLDER_12) *
+    (name PLACEHOLDER_12))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_14)) gtr
+      (operand
+        (expand PLACEHOLDER_10)))
+    (block
+      (exit /b "0")))
+  (set_arithmetic
+    (target PLACEHOLDER_11) =
+    (name PLACEHOLDER_10) %
+    (name PLACEHOLDER_12))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_11)) equ
+      (operand "0"))
+    (block
+      (set
+        (target %~2)
+        (value "0"))
+      (exit /b "0")))
+  (set_arithmetic
+    (target PLACEHOLDER_12) += 2)
+  (goto (label_name PLACEHOLDER_13)))

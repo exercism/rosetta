@@ -1,0 +1,182 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (label (label_name PLACEHOLDER_1))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_2)
+    (value "Escriba su nombre:"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (label (label_name PLACEHOLDER_3))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_4)
+    (value "Hola "
+      (expand PLACEHOLDER_2) " Escribe tu frase:"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_4) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_5)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":-= "))))
+  (set
+    (target
+      (expand_delayed PLACEHOLDER_5))
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":.="))))
+  (set
+    (target
+      (expand_delayed PLACEHOLDER_5))
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":")) "=!"))
+  (set
+    (target
+      (expand_delayed PLACEHOLDER_5))
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":?="))))
+  (for (loop_variable PLACEHOLDER_6)
+    (items
+      (item "\"a=A\"")
+      (item "\"b=B\"")
+      (item "\"c=C\"")
+      (item "\"d=D\"")
+      (item "\"e=E\"")
+      (item "\"f=F\"")
+      (item "\"g=G\"")
+      (item "\"h=H\"")
+      (item "\"i=I\"")
+      (item "\"j=J\"")
+      (item "\"k=K\"")
+      (item "\"l=L\"")
+      (item "\"m=M\"")
+      (item "\"n=N\"")
+      (item "\"o=O\"")
+      (item "\"p=P\"")
+      (item "\"q=Q\"")
+      (item "\"r=R\"")
+      (item "\"s=S\"")
+      (item "\"t=T\"")
+      (item "\"u=U\"")
+      (item "\"v=V\"")
+      (item "\"w=W\"")
+      (item "\"x=X\"")
+      (item "\"y=Y\"")
+      (item "\"z=Z\""))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand_delayed PLACEHOLDER_5
+            (modifier ":"
+              (loop_reference
+                (modifier "~") (loop_variable PLACEHOLDER_6))))))))
+  (set
+    (target PLACEHOLDER_7)
+    (value))
+  (for (loop_variable PLACEHOLDER_8)
+    (items
+      (item
+        (expand_delayed PLACEHOLDER_5)))
+    (block
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_8))))
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed PLACEHOLDER_7)
+          (expand_delayed PLACEHOLDER_9
+            (modifier ":~0,1"))))))
+  (command echo
+    (text "Tu frase es "
+      (expand PLACEHOLDER_4)))
+  (command echo
+    (text "El acronimo es: "
+      (expand_delayed PLACEHOLDER_7)))
+  (command echo.
+    (text))
+  (command echo.
+    (text))
+  (command echo.
+    (text))
+  (command echo
+    (text "Pulse una tecla para continuar"))
+  (redirect_stmt
+    (command pause)
+    (redirection > nul))
+  (label (label_name PLACEHOLDER_10))
+  (command cls)
+  (command echo
+    (text "Si quiere volver a intentarlo, escriba Si"))
+  (command echo
+    (text "Si no quiere, escriba No"))
+  (set_prompt
+    (target PLACEHOLDER_10)
+    (value "Escriba su respuesta:"))
+  (if not
+    (defined PLACEHOLDER_10)
+    (block
+      (goto (label_name PLACEHOLDER_10))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_10)) ==
+      (operand "si"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_10)) ==
+      (operand "no"))
+    (block
+      (and
+        (and
+          (and
+            (command echo
+              (text "Gracias por participar"))
+            (command echo
+              (text "pulse una tecla para salir")))
+          (redirect_stmt
+            (command pause)
+            (redirection > nul)))
+        (exit))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_10)) neq
+      (operand "si"))
+    (block
+      (and
+        (command echo
+          (text "Error, vuelva a intentarlo"))
+        (goto (label_name PLACEHOLDER_10))))
+    (else
+      (if
+        (compare /i
+          (operand
+            (expand PLACEHOLDER_10)) neq
+          (operand "no"))
+        (block
+          (and
+            (command echo
+              (text "Error, vuelva a intentarlo"))
+            (goto (label_name PLACEHOLDER_10)))))))
+  (command pause))

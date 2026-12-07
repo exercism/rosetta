@@ -1,0 +1,5 @@
+---
+mutation: number
+file: ScrabbleScore.bat
+line: 50
+change: Changes the number `1` to `2` on line 50 of ScrabbleScore.bat.

@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: EliudsEggs.bat
+line: 14
+change: Changes the operator `EQU` to `NEQ` on line 14 of EliudsEggs.bat.

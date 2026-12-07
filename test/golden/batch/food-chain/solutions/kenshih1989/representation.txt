@@ -1,0 +1,231 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value "1"))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_3)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_4)
+    (value))
+  (for /f
+    (argument "\"usebackq delims=\"") (loop_variable PLACEHOLDER_5)
+    (items
+      (item "\"lyrics.txt\""))
+    (block
+      (set
+        (target PLACEHOLDER_6)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_5))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "1"))
+        (block
+          (if
+            (defined PLACEHOLDER_7)
+            (block
+              (set
+                (target PLACEHOLDER_7)
+                (value
+                  (expand_delayed PLACEHOLDER_7) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_7)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "2"))
+        (block
+          (if
+            (defined PLACEHOLDER_8)
+            (block
+              (set
+                (target PLACEHOLDER_8)
+                (value
+                  (expand_delayed PLACEHOLDER_8) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_8)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "3"))
+        (block
+          (if
+            (defined PLACEHOLDER_9)
+            (block
+              (set
+                (target PLACEHOLDER_9)
+                (value
+                  (expand_delayed PLACEHOLDER_9) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_9)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "4"))
+        (block
+          (if
+            (defined PLACEHOLDER_10)
+            (block
+              (set
+                (target PLACEHOLDER_10)
+                (value
+                  (expand_delayed PLACEHOLDER_10) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_10)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "5"))
+        (block
+          (if
+            (defined PLACEHOLDER_11)
+            (block
+              (set
+                (target PLACEHOLDER_11)
+                (value
+                  (expand_delayed PLACEHOLDER_11) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_11)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "6"))
+        (block
+          (if
+            (defined PLACEHOLDER_12)
+            (block
+              (set
+                (target PLACEHOLDER_12)
+                (value
+                  (expand_delayed PLACEHOLDER_12) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_12)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "7"))
+        (block
+          (if
+            (defined PLACEHOLDER_13)
+            (block
+              (set
+                (target PLACEHOLDER_13)
+                (value
+                  (expand_delayed PLACEHOLDER_13) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_13)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_1)) ==
+          (operand "8"))
+        (block
+          (if
+            (defined PLACEHOLDER_14)
+            (block
+              (set
+                (target PLACEHOLDER_14)
+                (value
+                  (expand_delayed PLACEHOLDER_14) "\\n"
+                  (loop_reference (loop_variable PLACEHOLDER_5)))))
+            (else
+              (block
+                (set
+                  (target PLACEHOLDER_14)
+                  (value
+                    (loop_reference (loop_variable PLACEHOLDER_5)))))))))
+      (pipe
+        (command echo
+          (text
+            (loop_reference (loop_variable PLACEHOLDER_5))))
+        (redirect_stmt
+          (command find /i
+            (argument "\"die\""))
+          (redirection > nul)))
+      (if
+        (compare
+          (operand
+            (expand_delayed errorlevel)) ==
+          (operand "0"))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_1) += 1)))))
+  (for /l (loop_variable PLACEHOLDER_15)
+    (items
+      (item
+        (expand_delayed PLACEHOLDER_2))
+      (item "1")
+      (item
+        (expand_delayed PLACEHOLDER_3)))
+    (block
+      (call
+        (command set
+          (argument "\"temp=%verse"
+            (loop_reference (loop_variable PLACEHOLDER_15)) "%\"")))
+      (if
+        (defined PLACEHOLDER_4)
+        (block
+          (set
+            (target PLACEHOLDER_4)
+            (value
+              (expand_delayed PLACEHOLDER_4) "\\n"
+              (expand_delayed temp))))
+        (else
+          (block
+            (set
+              (target PLACEHOLDER_4)
+              (value
+                (expand_delayed temp))))))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_4)))
+  (endlocal))

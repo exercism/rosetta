@@ -1,0 +1,19 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set_prompt
+    (target PLACEHOLDER_1)
+    (value "Enter a name: "))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_1)
+        (value "You"))))
+  (command echo
+    (text "One for "
+      (expand_delayed PLACEHOLDER_1) ", One for me.")))

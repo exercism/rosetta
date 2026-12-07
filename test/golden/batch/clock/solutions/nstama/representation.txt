@@ -1,0 +1,43 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_1) * 60 +
+    (name PLACEHOLDER_2) % 1440)
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) lss
+      (operand "0"))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_2) = "("
+        (name PLACEHOLDER_2) % 1440 + 1440 ")" % 1440)))
+  (set_arithmetic
+    (target PLACEHOLDER_1) =
+    (name PLACEHOLDER_2) / 60 % 24)
+  (set_arithmetic
+    (target PLACEHOLDER_2) =
+    (name PLACEHOLDER_2) % 60)
+  (set
+    (target PLACEHOLDER_1)
+    (value "0"
+      (expand PLACEHOLDER_1)))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"
+      (expand PLACEHOLDER_2)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_1
+        (modifier ":~-2")) ":"
+      (expand PLACEHOLDER_2
+        (modifier ":~-2")))))

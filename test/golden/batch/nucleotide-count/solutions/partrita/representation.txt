@@ -1,0 +1,101 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2 [ PLACEHOLDER_3 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_2 [ PLACEHOLDER_4 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_2 [ PLACEHOLDER_5 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_2 [ PLACEHOLDER_6 ])
+    (value "0"))
+  (set
+    (target PLACEHOLDER_7)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_8)
+    (items
+      (item "0")
+      (item "1")
+      (item
+        (expand strlen)))
+    (block
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_8)) ",1"))))
+      (if
+        (compare
+          (operand "\"!"
+            (expand_delayed PLACEHOLDER_9) "!\"") equ
+          (operand "\"\""))
+        (block
+          (goto (label_name PLACEHOLDER_10))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_9) "\"") equ
+          (operand "\"A\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_2 [ PLACEHOLDER_3 ]) += 1))
+        (else
+          (if
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_9) "\"") equ
+              (operand "\"C\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_2 [ PLACEHOLDER_4 ]) += 1))
+            (else
+              (if
+                (compare
+                  (operand "\""
+                    (expand_delayed PLACEHOLDER_9) "\"") equ
+                  (operand "\"G\""))
+                (block
+                  (set_arithmetic
+                    (target PLACEHOLDER_2 [ PLACEHOLDER_5 ]) += 1))
+                (else
+                  (if
+                    (compare
+                      (operand "\""
+                        (expand_delayed PLACEHOLDER_9) "\"") equ
+                      (operand "\"T\""))
+                    (block
+                      (set_arithmetic
+                        (target PLACEHOLDER_2 [ PLACEHOLDER_6 ]) += 1))
+                    (else
+                      (block
+                        (set
+                          (target PLACEHOLDER_7)
+                          (value "1"))
+                        (goto (label_name PLACEHOLDER_10)))))))))))))
+  (label (label_name PLACEHOLDER_10))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") equ
+      (operand "\"1\""))
+    (block
+      (command echo
+        (text "Error: Invalid character in DNA sequence.")))
+    (else
+      (block
+        (command echo
+          (text "'A': "
+            (expand_delayed PLACEHOLDER_2 [ PLACEHOLDER_3 ]) ", 'C': "
+            (expand_delayed PLACEHOLDER_2 [ PLACEHOLDER_4 ]) ", 'G': "
+            (expand_delayed PLACEHOLDER_2 [ PLACEHOLDER_5 ]) ", 'T': "
+            (expand_delayed PLACEHOLDER_2 [ PLACEHOLDER_6 ]))))))
+  (endlocal))

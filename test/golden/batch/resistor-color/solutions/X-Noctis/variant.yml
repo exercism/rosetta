@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: ResistorColor.bat
+line: 45
+change: Changes the operator `GEQ` to `GTR` on line 45 of ResistorColor.bat.

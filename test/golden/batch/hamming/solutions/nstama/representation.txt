@@ -1,0 +1,63 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "255"))
+    (block
+      (set
+        (target PLACEHOLDER_5)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+      (set
+        (target PLACEHOLDER_6)
+        (value
+          (expand_delayed PLACEHOLDER_2
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+      (if not
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_5) "\"") ==
+          (operand "\""
+            (expand_delayed PLACEHOLDER_6) "\""))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_3) += 1)
+          (if
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_5) "\"") ==
+              (operand "\"\""))
+            (block
+              (goto (label_name PLACEHOLDER_7))))
+          (if
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\"\""))
+            (block
+              (goto (label_name PLACEHOLDER_7))))))))
+  (goto (label_name PLACEHOLDER_8))
+  (label (label_name PLACEHOLDER_7))
+  (command echo
+    (text "left and right strands must be of equal length"))
+  (exit /b "1")
+  (label (label_name PLACEHOLDER_8))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3))))

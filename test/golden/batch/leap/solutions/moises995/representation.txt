@@ -1,0 +1,139 @@
+(program
+  (quiet
+    (echo off))
+  (redirect_stmt
+    (command chcp
+      (argument "65001"))
+    (redirection > nul))
+  (setlocal enabledelayedexpansion)
+  (label (label_name PLACEHOLDER_1))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_2)
+    (value "\"Introduza el a\u00F1o:\""))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (pipe
+    (command echo
+      (text
+        (expand PLACEHOLDER_2)))
+    (redirect_stmt
+      (command findstr /r /x
+        (argument "\"[0-9]*$\""))
+      (redirection > nul)))
+  (if
+    (errorlevel "1")
+    (block
+      (and
+        (and
+          (command echo
+            (text "No es un a\u00F1o v\u00E1lido, vuelva a intentarlo"))
+          (command pause))
+        (goto (label_name PLACEHOLDER_1)))))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 4)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 100)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 400)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) ==
+      (operand "0"))
+    (block
+      (command echo
+        (text
+          (expand_delayed PLACEHOLDER_2) " es bisiesto")))
+    (else
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4)) ==
+          (operand "0"))
+        (block
+          (command echo
+            (text
+              (expand_delayed PLACEHOLDER_2) " NO es bisiesto")))
+        (else
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_3)) ==
+              (operand "0"))
+            (block
+              (command echo
+                (text
+                  (expand_delayed PLACEHOLDER_2) " es bisiesto")))
+            (else
+              (block
+                (command echo
+                  (text
+                    (expand_delayed PLACEHOLDER_2) " NO es bisiesto")))))))))
+  (command echo
+    (text "Pulse una tecla para continuar"))
+  (redirect_stmt
+    (command pause)
+    (redirection > nul))
+  (label (label_name PLACEHOLDER_6))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_7)
+    (value "\u00BFDesea consultar otro a\u00F1o? Conteste S\u00ED o No:"))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_7)) ==
+      (operand "Si"))
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (if
+    (compare /i
+      (operand
+        (expand PLACEHOLDER_7)) ==
+      (operand "No"))
+    (block
+      (command echo
+        (text "Gracias por participar"))
+      (command echo
+        (text "Pulse una tecla para salir"))
+      (redirect_stmt
+        (command pause)
+        (redirection > nul))
+      (exit)))
+  (if not
+    (defined PLACEHOLDER_7)
+    (block
+      (goto (label_name PLACEHOLDER_6))))
+  (if not
+    (compare /i
+      (operand "\""
+        (expand PLACEHOLDER_7) "\"") ==
+      (operand "\"Si\""))
+    (block
+      (and
+        (command echo
+          (text "Inv\u00E1lido, vuelva a intentarlo"))
+        (goto (label_name PLACEHOLDER_6))))
+    (else
+      (if not
+        (compare /i
+          (operand "\""
+            (expand PLACEHOLDER_7) "\"") ==
+          (operand "\"No\""))
+        (block
+          (and
+            (command echo
+              (text "Inv\u00E1lido, vuelva a intentarlo"))
+            (goto (label_name PLACEHOLDER_6))))))))

@@ -1,0 +1,5 @@
+---
+mutation: number
+file: ArmstrongNumbers.bat
+line: 10
+change: Changes the number `1` to `2` on line 10 of ArmstrongNumbers.bat.

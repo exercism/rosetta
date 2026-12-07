@@ -1,0 +1,107 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_4)
+    (value "black\\nbrown\\nred\\norange\\nyellow\\ngreen\\nblue\\nviolet\\ngray\\nwhite"))
+  (if
+    (compare
+      (operand "\"" %1 "\"") ==
+      (operand "\"\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_4)))
+      (goto (label_name PLACEHOLDER_5)))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_4)
+          (value
+            (expand PLACEHOLDER_4
+              (modifier ":\\n= "))))
+        (for (loop_variable PLACEHOLDER_6)
+          (items
+            (item
+              (expand_delayed PLACEHOLDER_4)))
+          (block
+            (if
+              (compare
+                (operand "\""
+                  (expand_delayed PLACEHOLDER_1) "\"") ==
+                (operand "\""
+                  (loop_reference (loop_variable PLACEHOLDER_6)) "\""))
+              (block
+                (set
+                  (target PLACEHOLDER_3)
+                  (value "1")))))))))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_3) "\"") ==
+      (operand "\"0\""))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value "Color not found: "
+          (expand_delayed PLACEHOLDER_1)))
+      (goto (label_name PLACEHOLDER_5)))
+    (else
+      (block
+        (goto "switch_case_"
+          (expand PLACEHOLDER_1)))))
+  (label (label_name PLACEHOLDER_7))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 0)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_8))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 1)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_9))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 2)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_10))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 3)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_11))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 4)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_12))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 5)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_13))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 6)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_14))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 7)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_15))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 8)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_16))
+  (set_arithmetic
+    (target PLACEHOLDER_2) = 9)
+  (goto (label_name PLACEHOLDER_5))
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

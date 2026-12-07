@@ -1,0 +1,131 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_1) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_3))))
+  (set
+    (target PLACEHOLDER_4)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_5)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_6)
+    (value))
+  (set
+    (target PLACEHOLDER_7 [ 0 ])
+    (value))
+  (label (label_name PLACEHOLDER_8))
+  (set
+    (target PLACEHOLDER_6)
+    (value))
+  (label (label_name PLACEHOLDER_9))
+  (set
+    (target PLACEHOLDER_10)
+    (value
+      (expand_delayed PLACEHOLDER_1
+        (modifier ":~"
+          (expand PLACEHOLDER_4) ",1"))))
+  (if
+    (compare
+      (operand "["
+        (expand_delayed PLACEHOLDER_10) "]") ==
+      (operand "[]"))
+    (block
+      (goto (label_name PLACEHOLDER_11))))
+  (if
+    (compare
+      (operand "\""
+        (expand_delayed PLACEHOLDER_10) "\"") ==
+      (operand "\" \""))
+    (block
+      (goto (label_name PLACEHOLDER_12))))
+  (set
+    (target PLACEHOLDER_6)
+    (value
+      (expand_delayed PLACEHOLDER_6)
+      (expand_delayed PLACEHOLDER_10)))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) + 1)
+  (goto (label_name PLACEHOLDER_9))
+  (label (label_name PLACEHOLDER_12))
+  (set
+    (target PLACEHOLDER_7 [
+      (expand PLACEHOLDER_5) ])
+    (value
+      (expand_delayed PLACEHOLDER_6)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) + 1)
+  (goto (label_name PLACEHOLDER_8))
+  (label (label_name PLACEHOLDER_11))
+  (set
+    (target PLACEHOLDER_7 [
+      (expand PLACEHOLDER_5) ])
+    (value
+      (expand_delayed PLACEHOLDER_6)))
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_5)) + 1)
+  (set
+    (target PLACEHOLDER_4)
+    (value "0"))
+  (set
+    (target PLACEHOLDER_13)
+    (value "1"))
+  (label (label_name PLACEHOLDER_14))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_13)) equ
+      (operand
+        (expand_delayed PLACEHOLDER_5)))
+    (block
+      (goto (label_name PLACEHOLDER_15))))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand_delayed PLACEHOLDER_2) "For want of a "
+      (expand_delayed PLACEHOLDER_7 [
+        (expand PLACEHOLDER_4) ]) " the "
+      (expand_delayed PLACEHOLDER_7 [
+        (expand PLACEHOLDER_13) ]) " was lost.\\n"))
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_4)) + 1)
+  (set_arithmetic
+    (target PLACEHOLDER_13) =
+    (name
+      (expand_delayed PLACEHOLDER_13)) + 1)
+  (goto (label_name PLACEHOLDER_14))
+  (label (label_name PLACEHOLDER_15))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand_delayed PLACEHOLDER_2) "And all for the want of a "
+      (expand_delayed PLACEHOLDER_7 [ 0 ]) "."))
+  (label (label_name PLACEHOLDER_3))
+  (command echo
+    (text "("
+      (expand_delayed PLACEHOLDER_2))))

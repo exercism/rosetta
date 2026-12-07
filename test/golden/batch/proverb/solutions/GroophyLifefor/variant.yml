@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Proverb.bat
+line: 40
+change: Changes the operator `EQU` to `NEQ` on line 40 of Proverb.bat.

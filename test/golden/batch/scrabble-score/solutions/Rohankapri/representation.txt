@@ -1,0 +1,160 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set_arithmetic
+    (target PLACEHOLDER_3) = 0)
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "999"))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_1
+              (modifier ":~"
+                (loop_reference (loop_variable PLACEHOLDER_4)) ",1")) "\"") ==
+          (operand "\"\""))
+        (block
+          (goto (label_name PLACEHOLDER_5))))
+      (set
+        (target PLACEHOLDER_6)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+      (set
+        (target PLACEHOLDER_7)
+        (value "A E I O U L N R S T"))
+      (set
+        (target PLACEHOLDER_8)
+        (value "D G"))
+      (set
+        (target PLACEHOLDER_9)
+        (value "B C M P"))
+      (set
+        (target PLACEHOLDER_10)
+        (value "F H V W Y"))
+      (set
+        (target PLACEHOLDER_11)
+        (value "K"))
+      (set
+        (target PLACEHOLDER_12)
+        (value "J X"))
+      (set
+        (target PLACEHOLDER_13)
+        (value "Q Z"))
+      (for (loop_variable PLACEHOLDER_14)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_7)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_14)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 1)))))
+      (for (loop_variable PLACEHOLDER_15)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_8)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_15)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 2)))))
+      (for (loop_variable PLACEHOLDER_16)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_9)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_16)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 3)))))
+      (for (loop_variable PLACEHOLDER_17)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_10)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_17)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 4)))))
+      (for (loop_variable PLACEHOLDER_18)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_11)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_18)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 5)))))
+      (for (loop_variable PLACEHOLDER_19)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_12)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_19)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 8)))))
+      (for (loop_variable PLACEHOLDER_20)
+        (items
+          (item
+            (expand_delayed PLACEHOLDER_13)))
+        (block
+          (if
+            (compare /i
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\"") ==
+              (operand "\""
+                (loop_reference (loop_variable PLACEHOLDER_20)) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 10)))))))
+  (label (label_name PLACEHOLDER_5))
+  (set
+    (target PLACEHOLDER_2)
+    (value
+      (expand_delayed PLACEHOLDER_3)))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

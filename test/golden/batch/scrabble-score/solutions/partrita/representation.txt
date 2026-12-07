@@ -1,0 +1,418 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value "0"))
+  (for /f
+    (argument "\"tokens=*\"") (loop_variable PLACEHOLDER_3)
+    (items
+      (item "\""
+        (expand PLACEHOLDER_1) "\""))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":a=A"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":b=B"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":c=C"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":d=D"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":e=E"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":f=F"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":g=G"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":h=H"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":i=I"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":j=J"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":k=K"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":l=L"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":m=M"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":n=N"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":o=O"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":p=P"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":q=Q"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":r=R"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":s=S"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":t=T"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":u=U"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":v=V"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":w=W"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":x=X"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":y=Y"))))
+  (set
+    (target PLACEHOLDER_4)
+    (value
+      (expand_delayed PLACEHOLDER_4
+        (modifier ":z=Z"))))
+  (for /l (loop_variable PLACEHOLDER_5)
+    (items
+      (item "0")
+      (item "1")
+      (item "999"))
+    (block
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_4
+              (modifier ":~"
+                (loop_reference (loop_variable PLACEHOLDER_5)) ",1")) "\"") ==
+          (operand "\"\""))
+        (block
+          (goto (label_name PLACEHOLDER_6))))
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_5)) ",1"))))
+      (set
+        (target PLACEHOLDER_8)
+        (value "0"))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"A\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"E\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"I\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"O\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"U\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"L\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"N\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"R\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"S\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"T\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "1"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"D\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "2"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"G\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "2"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"B\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "3"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"C\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "3"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"M\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "3"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"P\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "3"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"F\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "4"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"H\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "4"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"V\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "4"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"W\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "4"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"Y\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "4"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"K\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "5"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"J\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "8"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"X\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "8"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"Q\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "10"))))
+      (if
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_7) "\"") ==
+          (operand "\"Z\""))
+        (block
+          (set
+            (target PLACEHOLDER_8)
+            (value "10"))))
+      (set_arithmetic
+        (target PLACEHOLDER_2) =
+        (name
+          (expand_delayed PLACEHOLDER_2)) +
+        (name
+          (expand_delayed PLACEHOLDER_8)))))
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

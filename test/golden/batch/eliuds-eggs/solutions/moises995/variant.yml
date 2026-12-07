@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: EliudsEggs.bat
+line: 12
+change: Changes the operator `GTR` to `GEQ` on line 12 of EliudsEggs.bat.

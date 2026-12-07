@@ -1,0 +1,5 @@
+---
+mutation: operator
+file: Series.bat
+line: 9
+change: Changes the operator `EQU` to `NEQ` on line 9 of Series.bat.

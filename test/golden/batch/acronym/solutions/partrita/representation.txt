@@ -1,0 +1,136 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1 " " %~2 " " %~3 " " %~4 " " %~5 " " %~6 " " %~7 " " %~8 " " %~9))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value
+      (expand_delayed PLACEHOLDER_1)))
+  (for (loop_variable PLACEHOLDER_4)
+    (items
+      (item "^\" \"")
+      (item "^#")
+      (item "^$")
+      (item "^&")
+      (item "^(")
+      (item "^)")
+      (item "^*")
+      (item "^+")
+      (item "^")
+      (item "^.")
+      (item "^/")
+      (item "^:")
+      (item "^")
+      (item "^<")
+      (item "^")
+      (item "^>")
+      (item "^?")
+      (item "^@")
+      (item "^[")
+      (item "^\\")
+      (item "^]")
+      (item "^_")
+      (item "^{")
+      (item "^|")
+      (item "^}")
+      (item "^~"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value
+          (expand_delayed PLACEHOLDER_3
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_4)) "= "))))))
+  (set
+    (target PLACEHOLDER_3)
+    (value
+      (expand_delayed PLACEHOLDER_3
+        (modifier ":-= "))))
+  (for (loop_variable PLACEHOLDER_5)
+    (items
+      (item "A")
+      (item "B")
+      (item "C")
+      (item "D")
+      (item "E")
+      (item "F")
+      (item "G")
+      (item "H")
+      (item "I")
+      (item "J")
+      (item "K")
+      (item "L")
+      (item "M")
+      (item "N")
+      (item "O")
+      (item "P")
+      (item "Q")
+      (item "R")
+      (item "S")
+      (item "T")
+      (item "U")
+      (item "V")
+      (item "W")
+      (item "X")
+      (item "Y")
+      (item "Z"))
+    (block
+      (for (loop_variable PLACEHOLDER_6)
+        (items
+          (item "a")
+          (item "b")
+          (item "c")
+          (item "d")
+          (item "e")
+          (item "f")
+          (item "g")
+          (item "h")
+          (item "i")
+          (item "j")
+          (item "k")
+          (item "l")
+          (item "m")
+          (item "n")
+          (item "o")
+          (item "p")
+          (item "q")
+          (item "r")
+          (item "s")
+          (item "t")
+          (item "u")
+          (item "v")
+          (item "w")
+          (item "x")
+          (item "y")
+          (item "z"))
+        (block
+          (set
+            (target PLACEHOLDER_3)
+            (value
+              (expand_delayed PLACEHOLDER_3
+                (modifier ":"
+                  (loop_reference (loop_variable PLACEHOLDER_6)) "="
+                  (loop_reference (loop_variable PLACEHOLDER_5))))))))))
+  (for (loop_variable PLACEHOLDER_7)
+    (items
+      (item
+        (expand_delayed PLACEHOLDER_3)))
+    (block
+      (call
+        (command set
+          (argument "\"first_char="
+            (loop_reference (loop_variable PLACEHOLDER_7)) ":~0,1%\"")))
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2)
+          (expand_delayed first_char)))))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2))))

@@ -1,0 +1,109 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (label (label_name PLACEHOLDER_1))
+  (command cls)
+  (set_prompt
+    (target PLACEHOLDER_2)
+    (value "Introduzca un numero:"))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_2) "\"") ==
+      (operand "\"\""))
+    (block
+      (goto (label_name PLACEHOLDER_1))))
+  (pipe
+    (command echo
+      (text
+        (expand PLACEHOLDER_2)))
+    (redirect_stmt
+      (command findstr /r /x
+        (argument "\"^[0-9]*$\""))
+      (redirection > nul)))
+  (if
+    (errorlevel "1")
+    (block
+      (and
+        (and
+          (and
+            (and
+              (command echo
+                (text "No valido, vuelva a intentarlo"))
+              (command echo.
+                (text)))
+            (command echo
+              (text "Pulse una tecla para continuar")))
+          (redirect_stmt
+            (command pause)
+            (redirection > nul)))
+        (goto (label_name PLACEHOLDER_1)))))
+  (set_arithmetic
+    (target PLACEHOLDER_3) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 3)
+  (set_arithmetic
+    (target PLACEHOLDER_4) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 5)
+  (set_arithmetic
+    (target PLACEHOLDER_5) =
+    (name
+      (expand_delayed PLACEHOLDER_2)) % 7)
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_3)) ==
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_6)
+        (value "Pling"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_4)) ==
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value "Plang"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_5)) ==
+      (operand "0"))
+    (block
+      (set
+        (target PLACEHOLDER_8)
+        (value "Plong"))))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_3)) neq
+      (operand "0"))
+    (block
+      (if
+        (compare
+          (operand
+            (expand_delayed PLACEHOLDER_4)) neq
+          (operand "0"))
+        (block
+          (if
+            (compare
+              (operand
+                (expand_delayed PLACEHOLDER_5)) neq
+              (operand "0"))
+            (block
+              (set
+                (target PLACEHOLDER_9)
+                (value
+                  (expand_delayed PLACEHOLDER_2)))))))))
+  (command echo
+    (text "Resultado="
+      (expand_delayed PLACEHOLDER_6)
+      (expand_delayed PLACEHOLDER_7)
+      (expand_delayed PLACEHOLDER_8)
+      (expand_delayed PLACEHOLDER_9)))
+  (command pause))

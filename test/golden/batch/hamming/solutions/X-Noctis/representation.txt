@@ -1,0 +1,51 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value "0"))
+  (for /l (loop_variable PLACEHOLDER_4)
+    (items
+      (item "0")
+      (item "1")
+      (item "999"))
+    (block
+      (if not
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_1
+              (modifier ":~"
+                (loop_reference (loop_variable PLACEHOLDER_4)) ",1")) "\"") ==
+          (operand "\"\""))
+        (block
+          (set
+            (target PLACEHOLDER_5)
+            (value
+              (expand_delayed PLACEHOLDER_1
+                (modifier ":~"
+                  (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+          (set
+            (target PLACEHOLDER_6)
+            (value
+              (expand_delayed PLACEHOLDER_2
+                (modifier ":~"
+                  (loop_reference (loop_variable PLACEHOLDER_4)) ",1"))))
+          (if not
+            (compare
+              (operand "\""
+                (expand_delayed PLACEHOLDER_5) "\"") ==
+              (operand "\""
+                (expand_delayed PLACEHOLDER_6) "\""))
+            (block
+              (set_arithmetic
+                (target PLACEHOLDER_3) += 1)))))))
+  (command echo
+    (text "Hamming Distance = "
+      (expand_delayed PLACEHOLDER_3))))

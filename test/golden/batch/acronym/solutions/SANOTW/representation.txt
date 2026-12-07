@@ -1,0 +1,75 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1 " " %~2 " " %~3 " " %~4 " " %~5 " " %~6 " " %~7 " " %~8 " " %~9))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand PLACEHOLDER_1
+        (modifier ":-= "))))
+  (set
+    (target PLACEHOLDER_1)
+    (value
+      (expand PLACEHOLDER_1
+        (modifier ":_= "))))
+  (for (loop_variable PLACEHOLDER_3)
+    (items
+      (item
+        (expand PLACEHOLDER_1)))
+    (block
+      (set
+        (target PLACEHOLDER_4)
+        (value
+          (loop_reference (loop_variable PLACEHOLDER_3))))
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2)
+          (expand_delayed PLACEHOLDER_4
+            (modifier ":~0,1"))))))
+  (for (loop_variable PLACEHOLDER_5)
+    (items
+      (item "A")
+      (item "B")
+      (item "C")
+      (item "D")
+      (item "E")
+      (item "F")
+      (item "G")
+      (item "H")
+      (item "I")
+      (item "J")
+      (item "K")
+      (item "L")
+      (item "M")
+      (item "N")
+      (item "O")
+      (item "P")
+      (item "Q")
+      (item "R")
+      (item "S")
+      (item "T")
+      (item "U")
+      (item "V")
+      (item "W")
+      (item "X")
+      (item "Y")
+      (item "Z"))
+    (block
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_2
+            (modifier ":"
+              (loop_reference (loop_variable PLACEHOLDER_5)) "="
+              (loop_reference (loop_variable PLACEHOLDER_5))))))))
+  (label (label_name PLACEHOLDER_6))
+  (command echo
+    (text
+      (expand_delayed PLACEHOLDER_2))))

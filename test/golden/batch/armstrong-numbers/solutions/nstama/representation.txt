@@ -1,0 +1,84 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %1))
+  (for /l (loop_variable PLACEHOLDER_2)
+    (items
+      (item "0")
+      (item "1")
+      (item "255"))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~"
+              (loop_reference (loop_variable PLACEHOLDER_2)) ",1"))))
+      (if not
+        (compare
+          (operand "\""
+            (expand_delayed PLACEHOLDER_3) "\"") ==
+          (operand "\"\""))
+        (block
+          (set
+            (target PLACEHOLDER_4)
+            (value
+              (expand_delayed PLACEHOLDER_4) " "
+              (expand_delayed PLACEHOLDER_3)))
+          (set_arithmetic
+            (target PLACEHOLDER_5) += 1)))))
+  (for (loop_variable PLACEHOLDER_6)
+    (items
+      (item
+        (expand PLACEHOLDER_4)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_7) =
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_6))))
+      (for /l (loop_variable PLACEHOLDER_8)
+        (items
+          (item "2")
+          (item "1")
+          (item
+            (expand PLACEHOLDER_5)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_7) *=
+            (name
+              (loop_reference (loop_variable PLACEHOLDER_6))))))
+      (set
+        (target PLACEHOLDER_9)
+        (value
+          (expand_delayed PLACEHOLDER_9) " "
+          (expand_delayed PLACEHOLDER_7)))))
+  (for (loop_variable PLACEHOLDER_10)
+    (items
+      (item
+        (expand PLACEHOLDER_9)))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_11) +=
+        (name
+          (loop_reference (loop_variable PLACEHOLDER_10))))))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_1) "\"") ==
+      (operand "\""
+        (expand PLACEHOLDER_11) "\""))
+    (block
+      (set
+        (target PLACEHOLDER_12)
+        (value "true")))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_12)
+          (value "false")))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_12))))

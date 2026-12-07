@@ -1,0 +1,100 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value))
+  (set
+    (target PLACEHOLDER_3)
+    (value "true"))
+  (or
+    (pipe
+      (command echo
+        (text
+          (expand PLACEHOLDER_1)))
+      (redirect_stmt
+        (command findstr /r
+          (argument /c ":\"^[0-9][0-9]*$\""))
+        (redirection > nul)))
+    (set
+      (target PLACEHOLDER_3)
+      (value "false")))
+  (if
+    (compare
+      (operand "\""
+        (expand PLACEHOLDER_3) "\"") ==
+      (operand "\"true\""))
+    (block
+      (set_arithmetic
+        (target PLACEHOLDER_4) =
+        (name
+          (expand PLACEHOLDER_1)))
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_4)) lss
+          (operand "1"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "Error: Square number must be 1 or greater."))
+          (goto (label_name PLACEHOLDER_5))))
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_4)) gtr
+          (operand "64"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "Error: Square number must be 64 or less (chessboard limit)."))
+          (goto (label_name PLACEHOLDER_5))))
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_4)) equ
+          (operand "1"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "1"))
+          (goto (label_name PLACEHOLDER_5))))
+      (if
+        (compare
+          (operand
+            (expand PLACEHOLDER_4)) gtr
+          (operand "31"))
+        (block
+          (set
+            (target PLACEHOLDER_2)
+            (value "Value too large: The number of grains on square "
+              (expand PLACEHOLDER_4) " exceeds the capacity of a 32-bit integer (2^31 - 1)."))
+          (goto (label_name PLACEHOLDER_5))))
+      (set_arithmetic
+        (target PLACEHOLDER_6) = 1)
+      (for /l (loop_variable PLACEHOLDER_7)
+        (items
+          (item "2")
+          (item "1")
+          (item
+            (expand PLACEHOLDER_4)))
+        (block
+          (set_arithmetic
+            (target PLACEHOLDER_6) *= 2)))
+      (set
+        (target PLACEHOLDER_2)
+        (value
+          (expand_delayed PLACEHOLDER_6))))
+    (else
+      (block
+        (set
+          (target PLACEHOLDER_2)
+          (value "2147483647")))))
+  (label (label_name PLACEHOLDER_5))
+  (command echo
+    (text
+      (expand PLACEHOLDER_2))))

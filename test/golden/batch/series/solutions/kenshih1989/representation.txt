@@ -1,0 +1,100 @@
+(program
+  (quiet
+    (echo off))
+  (setlocal enabledelayedexpansion)
+  (set
+    (target PLACEHOLDER_1)
+    (value %~1))
+  (set
+    (target PLACEHOLDER_2)
+    (value %~2))
+  (set
+    (target PLACEHOLDER_3)
+    (value))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) equ
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be zero"))
+      (exit /b "0")))
+  (if
+    (compare
+      (operand
+        (expand_delayed PLACEHOLDER_2)) lss
+      (operand "0"))
+    (block
+      (command echo
+        (text "slice length cannot be negative"))
+      (exit /b "0")))
+  (call (label_name PLACEHOLDER_4)
+    (argument "series,")
+    (argument "length"))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_2)) gtr
+      (operand
+        (expand PLACEHOLDER_5)))
+    (block
+      (command echo
+        (text "slice length cannot be greater than series length"))
+      (exit /b "0")))
+  (label (label_name PLACEHOLDER_6))
+  (if
+    (compare
+      (operand
+        (expand PLACEHOLDER_5)) geq
+      (operand
+        (expand PLACEHOLDER_2)))
+    (block
+      (set
+        (target PLACEHOLDER_3)
+        (value
+          (expand_delayed PLACEHOLDER_3) " "
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~0,"
+              (expand PLACEHOLDER_2)))))
+      (set
+        (target PLACEHOLDER_1)
+        (value
+          (expand_delayed PLACEHOLDER_1
+            (modifier ":~1"))))
+      (set_arithmetic
+        (target PLACEHOLDER_5) -= 1)
+      (goto (label_name PLACEHOLDER_6))))
+  (set
+    (target PLACEHOLDER_3)
+    (value
+      (expand_delayed PLACEHOLDER_3
+        (modifier ":~1"))))
+  (command echo
+    (text
+      (expand PLACEHOLDER_3)))
+  (exit /b "0")
+  (label (label_name PLACEHOLDER_4))
+  (set
+    (target PLACEHOLDER_7)
+    (value
+      (expand_delayed %~1)))
+  (set_arithmetic
+    (target PLACEHOLDER_8) = 0)
+  (label (label_name PLACEHOLDER_9))
+  (if
+    (defined PLACEHOLDER_7)
+    (block
+      (set
+        (target PLACEHOLDER_7)
+        (value
+          (expand_delayed PLACEHOLDER_7
+            (modifier ":~1"))))
+      (set_arithmetic
+        (target PLACEHOLDER_8) += 1)
+      (goto (label_name PLACEHOLDER_9))))
+  (set
+    (target %~2)
+    (value
+      (expand PLACEHOLDER_8)))
+  (exit /b "0"))
