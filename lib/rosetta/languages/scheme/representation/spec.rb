@@ -1,6 +1,6 @@
 module Rosetta::Languages::Scheme::Representation
   class Spec < Rosetta::Engine::Representation
-    version 8
+    version 9
 
     # Rename symbols.
     names_are :symbol # «count»

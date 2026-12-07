@@ -1,31 +1,74 @@
-basic
-unit uRotationalCipher ;
-interface
-type
-RotationalCipher = class
-private const
-AlphabetLength = 26 ;
-ASCIIStartIndex = 65 ;
-public
-class function Rotate ( Str : string ; RotationCount : Integer ): string ;
-end ;
-implementation
-uses
-Character ;
-class function RotationalCipher . Rotate (
-Str : string ; RotationCount : Integer ): string ;
-begin
-for var Chr : Char in Str do begin
-var OldIndex : Integer := Ord ( Chr . ToUpper ) - ASCIIStartIndex ;
-var NewIndex : Integer := ( OldIndex + RotationCount ) mod AlphabetLength ;
-if NewIndex < 0 then
-NewIndex := NewIndex + AlphabetLength ;
-if Chr . IsUpper then
-Result := Result + Char ( NewIndex + ASCIIStartIndex ). ToUpper
-else if Chr . IsLower then
-Result := Result + Char ( NewIndex + ASCIIStartIndex ). ToLower
-else
-Result := Result + Chr ;
-end ;
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declConsts
+                (declConst PLACEHOLDER_3
+                  (defaultValue 26))
+                (declConst PLACEHOLDER_4
+                  (defaultValue 65))))
+            (declSection public
+              (declProc class function PLACEHOLDER_5
+                (declArgs
+                  (declArg PLACEHOLDER_6
+                    (type
+                      (declString string)))
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (typeref integer))))
+                (typeref string)))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_5)
+          (declArgs
+            (declArg PLACEHOLDER_6
+              (type
+                (declString string)))
+            (declArg PLACEHOLDER_7
+              (type
+                (typeref integer))))
+          (typeref string))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_8
+              (typeref char)) PLACEHOLDER_6
+            (block
+              (assignment
+                (varAssignDef var PLACEHOLDER_9
+                  (typeref integer))
+                (exprBinary
+                  (exprCall ord
+                    (exprArgs
+                      (exprDot PLACEHOLDER_8 toupper))) - PLACEHOLDER_4))
+              (assignment
+                (varAssignDef var PLACEHOLDER_10
+                  (typeref integer))
+                (exprBinary
+                  (exprBinary PLACEHOLDER_9 + PLACEHOLDER_7) mod PLACEHOLDER_3))
+              (if
+                (exprBinary PLACEHOLDER_10 < 0)
+                (assignment PLACEHOLDER_10
+                  (exprBinary PLACEHOLDER_10 + PLACEHOLDER_3)))
+              (ifElse
+                (exprDot PLACEHOLDER_8 isupper)
+                (assignment result
+                  (exprBinary result +
+                    (exprDot
+                      (exprCall char
+                        (exprArgs
+                          (exprBinary PLACEHOLDER_10 + PLACEHOLDER_4))) toupper)))
+                (ifElse
+                  (exprDot PLACEHOLDER_8 islower)
+                  (assignment result
+                    (exprBinary result +
+                      (exprDot
+                        (exprCall char
+                          (exprArgs
+                            (exprBinary PLACEHOLDER_10 + PLACEHOLDER_4))) tolower)))
+                  (assignment result
+                    (exprBinary result + PLACEHOLDER_8)))))))))))

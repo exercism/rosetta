@@ -1,42 +1,114 @@
-basic
-def coding_table:
-"\"az\"" | explode | .[0] as $s | .[1] as $e | [range($s; $e+1)] | implode / "\"\"" | [. ,reverse] | transpose | map({key:.[0], value:.[1]}) as $letters |
-[range(0;9)] | map({key:.|tostring, value: .|tostring}) as $numbers |
-$letters + $numbers | from_entries
-;
-def group(n):
-. as $in |
-# length | debug |
-$in |
-length / n |floor + 1 |
-[range(0;.)] | map({start: (. * n), end: ((. + 1) * (n))}) | map($in[.start:.end]) | join(" "\")" | gsub("\\s$"; "\"\")"
-;
-def code:
-coding_table as $t |
-. / "\"\"" | map($t[.]) | join("")
-;
-def encode:
-ascii_downcase | code | group(5)
-;
-def decode:
-ascii_downcase | code
-;
-def do_it:
-if .property == "\"encode\"" then
-.input.phrase | encode
-else
-.input.phrase | decode
-end
-;
-def test_me:
-{
-"\"property\":" "\"encode\","
-"\"input\":" {
-"\"phrase\":" "\"..The" quick brown fox jumps over the lazy dog..."
-}
-}
-| do_it
-;
-# test_me
-do_it
-# coding_table
+(program
+  (function_definition PLACEHOLDER_1
+    (pipeline "az"
+      (pipeline explode
+        (pipeline
+          (binding_expression
+            (subscript_expression . 0) (variable PLACEHOLDER_2))
+          (pipeline
+            (binding_expression
+              (subscript_expression . 1) (variable PLACEHOLDER_3))
+            (pipeline
+              (array
+                (call_expression range
+                  (argument_list (variable PLACEHOLDER_2)
+                    (binary_expression (variable PLACEHOLDER_3) + 1))))
+              (pipeline
+                (binary_expression implode / "")
+                (pipeline
+                  (array . reverse)
+                  (pipeline transpose
+                    (pipeline
+                      (binding_expression
+                        (call_expression map
+                          (argument_list
+                            (object
+                              (pair "key"
+                                (subscript_expression . 0))
+                              (pair "value"
+                                (subscript_expression . 1))))) (variable PLACEHOLDER_4))
+                      (pipeline
+                        (array
+                          (call_expression range
+                            (argument_list 0 9)))
+                        (pipeline
+                          (binding_expression
+                            (call_expression map
+                              (argument_list
+                                (object
+                                  (pair "key"
+                                    (pipeline . tostring))
+                                  (pair "value"
+                                    (pipeline . tostring))))) (variable PLACEHOLDER_5))
+                          (pipeline
+                            (binary_expression (variable PLACEHOLDER_4) + (variable PLACEHOLDER_5)) from_entries)))))))))))))
+  (function_definition PLACEHOLDER_6
+    (parameter_list PLACEHOLDER_7)
+    (pipeline
+      (binding_expression . (variable PLACEHOLDER_8))
+      (pipeline (variable PLACEHOLDER_8)
+        (pipeline
+          (binary_expression length / PLACEHOLDER_7)
+          (pipeline
+            (binary_expression floor + 1)
+            (pipeline
+              (array
+                (call_expression range
+                  (argument_list 0 .)))
+              (pipeline
+                (call_expression map
+                  (argument_list
+                    (object
+                      (pair "start"
+                        (binary_expression . * PLACEHOLDER_7))
+                      (pair "end"
+                        (binary_expression
+                          (binary_expression . + 1) * PLACEHOLDER_7)))))
+                (pipeline
+                  (call_expression map
+                    (argument_list
+                      (subscript_expression (variable PLACEHOLDER_8)
+                        (slice_expression
+                          (subscript_expression . "start") :
+                          (subscript_expression . "end")))))
+                  (pipeline
+                    (call_expression join
+                      (argument_list " "))
+                    (call_expression gsub
+                      (argument_list "\\s$" "")))))))))))
+  (function_definition PLACEHOLDER_9
+    (pipeline
+      (binding_expression PLACEHOLDER_1 (variable PLACEHOLDER_10))
+      (pipeline
+        (binary_expression . / "")
+        (pipeline
+          (call_expression map
+            (argument_list
+              (subscript_expression (variable PLACEHOLDER_10) .)))
+          (call_expression join
+            (argument_list ""))))))
+  (function_definition PLACEHOLDER_11
+    (pipeline ascii_downcase
+      (pipeline PLACEHOLDER_9
+        (call_expression PLACEHOLDER_6
+          (argument_list 5)))))
+  (function_definition PLACEHOLDER_12
+    (pipeline ascii_downcase PLACEHOLDER_9))
+  (function_definition PLACEHOLDER_13
+    (if_expression
+      (binary_expression
+        (subscript_expression . "property") == "encode")
+      (pipeline
+        (subscript_expression
+          (subscript_expression . "input") "phrase") PLACEHOLDER_11)
+      (else_expression
+        (pipeline
+          (subscript_expression
+            (subscript_expression . "input") "phrase") PLACEHOLDER_12))))
+  (function_definition PLACEHOLDER_14
+    (pipeline
+      (object
+        (pair "property" "encode")
+        (pair "input"
+          (object
+            (pair "phrase" "..The quick brown fox jumps over the lazy dog...")))) PLACEHOLDER_13)) PLACEHOLDER_13)

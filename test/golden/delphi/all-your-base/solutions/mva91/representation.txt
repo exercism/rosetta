@@ -1,50 +1,131 @@
-basic
-unit uAllYourBase ;
-interface
-type
-TBase = class
-class function Rebase ( oldBase : Integer ;
-digits : TArray < Integer >;
-newBase : Integer ): TArray < Integer >;
-end ;
-implementation
-uses
-System . Sysutils ,
-System . Math ;
-function BaseToDec ( base : Integer ; digits : TArray < Integer >): Integer ;
-begin
-Result := 0 ;
-for var i := High ( digits ) downto Low ( digits ) do
-begin
-Result := Result + digits [ i ] * trunc ( power ( base , High ( digits ) - i ));
-end ;
-end ;
-function DecToBase ( base , number : Integer ): TArray < Integer >;
-begin
-repeat
-Result := [ number mod base ] + Result ;
-number := number div base ;
-until number = 0 ;
-end ;
-class function TBase . Rebase ( oldBase : Integer ; digits : TArray < Integer >;
-newBase : Integer ): TArray < Integer >;
-procedure CheckBases ;
-begin
-if oldBase < 2 then
-raise EArgumentOutOfRangeException . Create ( "'input base must be >= 2'" );
-if newBase < 2 then
-raise EArgumentOutOfRangeException . Create ( "'output base must be >= 2'" );
-end ;
-procedure CheckDigits ;
-begin
-for var digit in digits do
-if ( digit >= oldBase ) or ( digit < 0 ) then
-raise EArgumentOutOfRangeException . Create (
-"'all digits must satisfy 0 <= d < input base'" );
-end ;
-begin
-CheckBases ;
-CheckDigits ;
-Result := DecToBase ( newBase , BaseToDec ( oldBase , digits ));
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (typeref integer)))
+                (declArg PLACEHOLDER_5
+                  (type
+                    (typeref
+                      (typerefTpl tarray
+                        (typerefArgs integer)))))
+                (declArg PLACEHOLDER_6
+                  (type
+                    (typeref integer))))
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs integer))))))))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_7
+          (declArgs
+            (declArg PLACEHOLDER_8
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer))))))
+          (typeref integer))
+        (block
+          (assignment result 0)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_9)
+              (exprCall high
+                (exprArgs PLACEHOLDER_5))) downto
+            (exprCall low
+              (exprArgs PLACEHOLDER_5))
+            (block
+              (assignment result
+                (exprBinary result +
+                  (exprBinary
+                    (exprSubscript PLACEHOLDER_5
+                      (exprArgs PLACEHOLDER_9)) *
+                    (exprCall trunc
+                      (exprArgs
+                        (exprCall power
+                          (exprArgs PLACEHOLDER_8
+                            (exprBinary
+                              (exprCall high
+                                (exprArgs PLACEHOLDER_5)) - PLACEHOLDER_9))))))))))))
+      (defProc
+        (declProc function PLACEHOLDER_10
+          (declArgs
+            (declArg PLACEHOLDER_8 PLACEHOLDER_11
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (block
+          (repeat
+            (statements
+              (assignment result
+                (exprBinary
+                  (exprBrackets
+                    (exprBinary PLACEHOLDER_11 mod PLACEHOLDER_8)) + result))
+              (assignment PLACEHOLDER_11
+                (exprBinary PLACEHOLDER_11 div PLACEHOLDER_8)))
+            (exprBinary PLACEHOLDER_11 = 0))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (typeref integer)))
+            (declArg PLACEHOLDER_5
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs integer)))))
+            (declArg PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs integer))))
+        (defProc
+          (declProc procedure PLACEHOLDER_12)
+          (block
+            (if
+              (exprBinary PLACEHOLDER_4 < 2)
+              (raise
+                (exprCall
+                  (exprDot eargumentoutofrangeexception create)
+                  (exprArgs "input base must be >= 2"))))
+            (if
+              (exprBinary PLACEHOLDER_6 < 2)
+              (raise
+                (exprCall
+                  (exprDot eargumentoutofrangeexception create)
+                  (exprArgs "output base must be >= 2"))))))
+        (defProc
+          (declProc procedure PLACEHOLDER_13)
+          (block
+            (foreach
+              (varAssignDef var PLACEHOLDER_14) PLACEHOLDER_5
+              (if
+                (exprBinary
+                  (exprBinary PLACEHOLDER_14 >= PLACEHOLDER_4) or
+                  (exprBinary PLACEHOLDER_14 < 0))
+                (raise
+                  (exprCall
+                    (exprDot eargumentoutofrangeexception create)
+                    (exprArgs "all digits must satisfy 0 <= d < input base")))))))
+        (block
+          (statement PLACEHOLDER_12)
+          (statement PLACEHOLDER_13)
+          (assignment result
+            (exprCall PLACEHOLDER_10
+              (exprArgs PLACEHOLDER_6
+                (exprCall PLACEHOLDER_7
+                  (exprArgs PLACEHOLDER_4 PLACEHOLDER_5))))))))))

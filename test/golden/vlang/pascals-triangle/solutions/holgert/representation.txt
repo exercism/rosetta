@@ -1,26 +1,95 @@
-basic
-module main
-pub fn rows(height int) [][]int {
-mut res := [][]int{}
-mut row := []int{}
-for line := 0; line < height; line++ {
-for i := 0; i <= line; i++ {
-row << binomial_coeff(line, i)
-}
-res << row
-row = []
-}
-return res
-}
-fn binomial_coeff(n int, m int) int {
-mut res := 1
-mut k := m
-if k > (n - k) {
-k = n - k
-}
-for i := 0; i < k; i++ {
-res *= (n - i)
-res /= (i + 1)
-}
-return res
-}
+(source_file
+  (module_clause main)
+  (function_declaration
+    (visibility_modifiers pub) PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 int))
+      (array_type
+        (array_type int)))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_4))
+        (expression_list
+          (type_initializer
+            (array_type int)
+            (type_initializer_body))))
+      (for_statement
+        (for_clause
+          (var_declaration
+            (identifier_list PLACEHOLDER_5)
+            (expression_list 0)) ;
+          (binary_expression PLACEHOLDER_5 < PLACEHOLDER_2) ;
+          (inc_expression PLACEHOLDER_5 ++))
+        (block
+          (for_statement
+            (for_clause
+              (var_declaration
+                (identifier_list PLACEHOLDER_6)
+                (expression_list 0)) ;
+              (binary_expression PLACEHOLDER_6 <= PLACEHOLDER_5) ;
+              (inc_expression PLACEHOLDER_6 ++))
+            (block
+              (append_statement PLACEHOLDER_4 <<
+                (call_expression PLACEHOLDER_7
+                  (argument_list PLACEHOLDER_5 PLACEHOLDER_6)))))
+          (append_statement PLACEHOLDER_3 << PLACEHOLDER_4)
+          (assignment_statement
+            (expression_list PLACEHOLDER_4) =
+            (expression_list
+              (array_creation)))))
+      (return_statement
+        (expression_list PLACEHOLDER_3))))
+  (function_declaration PLACEHOLDER_7
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_8 int)
+        (parameter_declaration PLACEHOLDER_9 int)) int)
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list 1))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_10))
+        (expression_list PLACEHOLDER_9))
+      (if_expression
+        (binary_expression PLACEHOLDER_10 >
+          (binary_expression PLACEHOLDER_8 - PLACEHOLDER_10))
+        (block
+          (assignment_statement
+            (expression_list PLACEHOLDER_10) =
+            (expression_list
+              (binary_expression PLACEHOLDER_8 - PLACEHOLDER_10)))))
+      (for_statement
+        (for_clause
+          (var_declaration
+            (identifier_list PLACEHOLDER_6)
+            (expression_list 0)) ;
+          (binary_expression PLACEHOLDER_6 < PLACEHOLDER_10) ;
+          (inc_expression PLACEHOLDER_6 ++))
+        (block
+          (assignment_statement
+            (expression_list PLACEHOLDER_3) *=
+            (expression_list
+              (binary_expression PLACEHOLDER_8 - PLACEHOLDER_6)))
+          (assignment_statement
+            (expression_list PLACEHOLDER_3) /=
+            (expression_list
+              (binary_expression PLACEHOLDER_6 + 1)))))
+      (return_statement
+        (expression_list PLACEHOLDER_3)))))

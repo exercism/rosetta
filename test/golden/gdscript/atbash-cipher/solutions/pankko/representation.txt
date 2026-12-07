@@ -4,89 +4,89 @@
     (body
       (variable_statement (name PLACEHOLDER_3) = "abcdefghijklmnopqrstuvwxyz1234567890")
       (variable_statement (name PLACEHOLDER_4) = "zyxwvutsrqponmlkjihgfedcba1234567890")
-      (variable_statement (name PLACEHOLDER_5) = "")))
-  (variable_statement (name PLACEHOLDER_6) = 0)
-  (expression_statement
-    (assignment PLACEHOLDER_2 =
-      (attribute PLACEHOLDER_2 .
-        (attribute_call to_lower
-          (arguments)) .
-        (attribute_call replace
-          (arguments " " "")))))
-  (for_statement PLACEHOLDER_7 in PLACEHOLDER_2 :
-    (body
-      (variable_statement (name PLACEHOLDER_8) =
-        (attribute PLACEHOLDER_3 .
-          (attribute_call find
-            (arguments PLACEHOLDER_7))))))
-  (if_statement
-    (attribute PLACEHOLDER_3 .
-      (attribute_call contains
-        (arguments PLACEHOLDER_7))) :
-    (body
+      (variable_statement (name PLACEHOLDER_5) = "")
+      (variable_statement (name PLACEHOLDER_6) = 0)
+      (expression_statement
+        (assignment PLACEHOLDER_2 =
+          (attribute PLACEHOLDER_2 .
+            (attribute_call to_lower
+              (arguments)) .
+            (attribute_call replace
+              (arguments " " "")))))
+      (for_statement PLACEHOLDER_7 in PLACEHOLDER_2 :
+        (body
+          (variable_statement (name PLACEHOLDER_8) =
+            (attribute PLACEHOLDER_3 .
+              (attribute_call find
+                (arguments PLACEHOLDER_7))))
+          (if_statement
+            (attribute PLACEHOLDER_3 .
+              (attribute_call contains
+                (arguments PLACEHOLDER_7))) :
+            (body
+              (expression_statement
+                (assignment PLACEHOLDER_5 =
+                  (attribute PLACEHOLDER_5 .
+                    (attribute_call insert
+                      (arguments
+                        (attribute PLACEHOLDER_5 .
+                          (attribute_call length
+                            (arguments)))
+                        (subscript PLACEHOLDER_4
+                          (subscript_arguments PLACEHOLDER_8)))))))
+              (expression_statement
+                (augmented_assignment PLACEHOLDER_6 += 1))
+              (if_statement
+                (binary_operator PLACEHOLDER_6 == 5) :
+                (body
+                  (expression_statement
+                    (assignment PLACEHOLDER_5 =
+                      (attribute PLACEHOLDER_5 .
+                        (attribute_call insert
+                          (arguments
+                            (attribute PLACEHOLDER_5 .
+                              (attribute_call length
+                                (arguments))) " ")))))
+                  (expression_statement
+                    (assignment PLACEHOLDER_6 = 0))))))))
       (expression_statement
         (assignment PLACEHOLDER_5 =
           (attribute PLACEHOLDER_5 .
-            (attribute_call insert
-              (arguments
-                (attribute PLACEHOLDER_5 .
-                  (attribute_call length
-                    (arguments)))
-                (subscript PLACEHOLDER_4
-                  (subscript_arguments PLACEHOLDER_8)))))))
-      (expression_statement
-        (augmented_assignment PLACEHOLDER_6 += 1))
-      (if_statement
-        (binary_operator PLACEHOLDER_6 == 5) :
-        (body
-          (expression_statement
-            (assignment PLACEHOLDER_5 =
-              (attribute PLACEHOLDER_5 .
-                (attribute_call insert
-                  (arguments
-                    (attribute PLACEHOLDER_5 .
-                      (attribute_call length
-                        (arguments))) " ")))))))
-      (expression_statement
-        (assignment PLACEHOLDER_6 = 0))))
-  (expression_statement
-    (assignment PLACEHOLDER_5 =
-      (attribute PLACEHOLDER_5 .
-        (attribute_call strip_edges
-          (arguments)))))
-  (return_statement PLACEHOLDER_5)
-  (pass_statement)
+            (attribute_call strip_edges
+              (arguments)))))
+      (return_statement PLACEHOLDER_5)
+      (pass_statement)))
   (function_definition (name PLACEHOLDER_9)
     (parameters PLACEHOLDER_10) :
     (body
       (variable_statement (name PLACEHOLDER_3) = "abcdefghijklmnopqrstuvwxyz1234567890")
-      (variable_statement (name PLACEHOLDER_4) = "zyxwvutsrqponmlkjihgfedcba1234567890")))
-  (variable_statement (name PLACEHOLDER_11) = "")
-  (for_statement PLACEHOLDER_7 in PLACEHOLDER_10 :
-    (body
-      (variable_statement (name PLACEHOLDER_12) =
-        (attribute PLACEHOLDER_4 .
-          (attribute_call find
-            (arguments PLACEHOLDER_7))))
-      (if_statement
-        (attribute PLACEHOLDER_4 .
-          (attribute_call contains
-            (arguments PLACEHOLDER_7))) :
+      (variable_statement (name PLACEHOLDER_4) = "zyxwvutsrqponmlkjihgfedcba1234567890")
+      (variable_statement (name PLACEHOLDER_11) = "")
+      (for_statement PLACEHOLDER_7 in PLACEHOLDER_10 :
         (body
-          (expression_statement
-            (assignment PLACEHOLDER_11 =
-              (attribute PLACEHOLDER_11 .
-                (attribute_call insert
-                  (arguments
-                    (attribute PLACEHOLDER_11 .
-                      (attribute_call length
-                        (arguments)))
-                    (subscript PLACEHOLDER_3
-                      (subscript_arguments PLACEHOLDER_12)))))))))))
-  (expression_statement
-    (assignment PLACEHOLDER_11 =
-      (attribute PLACEHOLDER_11 .
-        (attribute_call strip_edges
-          (arguments)))))
-  (return_statement PLACEHOLDER_11)
-  (pass_statement))
+          (variable_statement (name PLACEHOLDER_12) =
+            (attribute PLACEHOLDER_4 .
+              (attribute_call find
+                (arguments PLACEHOLDER_7))))
+          (if_statement
+            (attribute PLACEHOLDER_4 .
+              (attribute_call contains
+                (arguments PLACEHOLDER_7))) :
+            (body
+              (expression_statement
+                (assignment PLACEHOLDER_11 =
+                  (attribute PLACEHOLDER_11 .
+                    (attribute_call insert
+                      (arguments
+                        (attribute PLACEHOLDER_11 .
+                          (attribute_call length
+                            (arguments)))
+                        (subscript PLACEHOLDER_3
+                          (subscript_arguments PLACEHOLDER_12)))))))))))
+      (expression_statement
+        (assignment PLACEHOLDER_11 =
+          (attribute PLACEHOLDER_11 .
+            (attribute_call strip_edges
+              (arguments)))))
+      (return_statement PLACEHOLDER_11)
+      (pass_statement))))

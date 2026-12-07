@@ -1,10 +1,79 @@
-basic
-module RotationalCipher where
-cipherLower x n = chr ( ord 'a' + mod ( ord x - ord 'a' + n ) 26 )
-cipherUpper x n = chr ( ord 'A' + mod ( ord x - ord 'A' + n ) 26 )
-rotate :: Int -> String -> String
-rotate n [] = []
-rotate n ( x : xs )
-  | isLower x = cipherLower x n : ( rotate n xs )
-  | isUpper x = cipherUpper x n : ( rotate n xs )
-  | otherwise = x : rotate n xs
+(haskell
+  (header
+    (module_name (module_id PLACEHOLDER_1))
+    (exports
+      (export PLACEHOLDER_2)))
+  (declarations
+    (function PLACEHOLDER_3
+      (patterns
+        (variable_pattern PLACEHOLDER_4)
+        (variable_pattern PLACEHOLDER_5))
+      (match
+        (apply chr
+          (infix
+            (apply ord
+              (literal 'a')) +
+            (apply
+              (apply mod
+                (infix
+                  (apply ord PLACEHOLDER_4) -
+                  (infix
+                    (apply ord
+                      (literal 'a')) + PLACEHOLDER_5)))
+              (literal 26))))))
+    (function PLACEHOLDER_6
+      (patterns
+        (variable_pattern PLACEHOLDER_4)
+        (variable_pattern PLACEHOLDER_5))
+      (match
+        (apply chr
+          (infix
+            (apply ord
+              (literal 'A')) +
+            (apply
+              (apply mod
+                (infix
+                  (apply ord PLACEHOLDER_4) -
+                  (infix
+                    (apply ord
+                      (literal 'A')) + PLACEHOLDER_5)))
+              (literal 26))))))
+    (signature PLACEHOLDER_2
+      (function Int
+        (function String String)))
+    (function PLACEHOLDER_2
+      (patterns
+        (variable_pattern PLACEHOLDER_5)
+        (list))
+      (match
+        (list)))
+    (function PLACEHOLDER_2
+      (patterns
+        (variable_pattern PLACEHOLDER_5)
+        (infix
+          (variable_pattern PLACEHOLDER_4) :
+          (variable_pattern PLACEHOLDER_7)))
+      (match
+        (guards
+          (boolean
+            (apply isLower PLACEHOLDER_4)))
+        (infix
+          (apply
+            (apply PLACEHOLDER_3 PLACEHOLDER_4) PLACEHOLDER_5) :
+          (apply
+            (apply PLACEHOLDER_2 PLACEHOLDER_5) PLACEHOLDER_7)))
+      (match
+        (guards
+          (boolean
+            (apply isUpper PLACEHOLDER_4)))
+        (infix
+          (apply
+            (apply PLACEHOLDER_6 PLACEHOLDER_4) PLACEHOLDER_5) :
+          (apply
+            (apply PLACEHOLDER_2 PLACEHOLDER_5) PLACEHOLDER_7)))
+      (match
+        (guards
+          (boolean otherwise))
+        (infix PLACEHOLDER_4 :
+          (apply
+            (apply PLACEHOLDER_2 PLACEHOLDER_5) PLACEHOLDER_7))))))

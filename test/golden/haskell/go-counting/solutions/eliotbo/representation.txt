@@ -1,66 +1,467 @@
-basic
-module Counting (
-  Color ( .. ),
-  territories ,
-  territoryFor
-) where
-data Color = Black | White deriving ( Eq , Ord , Show )
-type Coord = ( Int , Int )
-infixl 9 !!!
-( !!! ) :: [ String ] -> Coord -> Char
-( !!! ) board c = ( board !! fst c ) !! snd c
-territoryFor :: [ String ] -> Coord -> Maybe ( Set Coord , Maybe Color )
-territoryFor board coord
-  | isValidTile board coord' && (( == "' '" ) . ( board !!! )) coord'
-    = find ( Set . member coord . fst ) ( territories board )
-  | otherwise = Nothing
-  where coord' = ( snd coord - 1 , fst coord - 1 )
-territories :: [ String ] -> [( Set Coord , Maybe Color )]
-territories board
-  | board == [] = [( Set . empty , Nothing )]
-  | otherwise = zip ( map ( Set . map ( translateAndSwitch )) ( islands board )) colors
-    where colors = map ( getIslandColor board ) ( islands board )
-      translateAndSwitch ( x , y ) = ( y + 1 , x + 1 )
-islands :: [ String ] -> [ Set Coord ]
-islands board = foldl ( analyseTile board ) [] ( coordinates board )
-coordinates :: [ String ] -> [ Coord ]
-coordinates board = let ( xm , ym ) = ( length board , length ( board !! 0 ))
-  in zip ( concat ( map ( replicate ym ) [ 0 .. ( xm - 1 )])) ( concat ( replicate xm [ 0 .. ( ym - 1 )]))
-analyseTile :: [ String ] -> [ Set Coord ] -> Coord -> [ Set Coord ]
-analyseTile board previousIslands c
-  | newIsland = island board ( Set . fromList [ c ], Set . empty ) : previousIslands
-  | otherwise = previousIslands
-  where newIsland = ( not ( Set . member c ( Set . unions previousIslands ) ))
-    && ((( "' '" == ) . ( board !!! )) c )
-island :: [ String ] -> ( Set Coord , Set Coord ) -> Set Coord
-island board ( candidates , visited )
-  | candidates == Set . empty = visited
-  | otherwise = let candidates' = Set . filter ( isValidIslandTile board visited ) ( makeNewcandidates candidates )
-    in island board ( candidates' , Set . union visited candidates )
-makeNewcandidates :: Set Coord -> Set Coord
-makeNewcandidates cs = Set . fromList $ ( Set . toList cs ) >>= neighboors
-neighboors :: Coord -> [ Coord ]
-neighboors ( x , y ) = [( x + 1 , y ),( x - 1 , y ),( x , y + 1 ),( x , y - 1 )]
-isValidIslandTile :: [ String ] -> Set Coord -> Coord -> Bool
-isValidIslandTile b visited c = and $ [ isValidTile b , not . flip Set . member visited , ( "' '" == ) . ( b !!! )] <*> [ c ]
-isValidTile :: [ String ] -> Coord -> Bool
-isValidTile b c = (( >= 0 ) . fst ) c && (( >= 0 ) . snd ) c && (( < xm ) . fst ) c && (( < ym ) . snd ) c
-  where xm = length b
-    ym = length ( b !! 0 )
-getIslandColor :: [ String ] -> Set Coord -> Maybe Color
-getIslandColor board cs
-  | cs == Set . empty = Nothing
-  | allSameColor $ Just Black = Just Black
-  | allSameColor $ Just White = Just White
-  | otherwise = Nothing
-  where allSameColor p = and ( map ( == p ) colors ) && colors /= []
-    colors = ( Set . toList cs ) >>= ( hasNeighboorColors board )
-hasNeighboorColors :: [ String ] -> Coord -> [ Maybe Color ]
-hasNeighboorColors board c = filter ( /= Nothing ) ( map ( getColor board ) ( neighboors c ))
-getColor :: [ String ] -> Coord -> Maybe Color
-getColor b ( x , y )
-  | isValidTile b ( x , y ) = case ( b !! x ) !! y of
-    'B' -> Just Black
-    'W' -> Just White
-    otherwise -> Nothing
-  | otherwise = Nothing
+(haskell
+  (header
+    (module_name (module_id PLACEHOLDER_1))
+    (exports
+      (export (name PLACEHOLDER_2)
+        (children ..))
+      (export PLACEHOLDER_3)
+      (export PLACEHOLDER_4)))
+  (declarations
+    (data_type (name PLACEHOLDER_2)
+      (data_constructors
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_5)))
+        (data_constructor
+          (prefix (constructor PLACEHOLDER_6))))
+      (deriving
+        (tuple Eq , Ord , Show)))
+    (type_synonym (name PLACEHOLDER_7)
+      (tuple Int , Int))
+    (fixity infixl 9 (operator PLACEHOLDER_8))
+    (signature (operator PLACEHOLDER_8)
+      (function
+        (list String)
+        (function (name PLACEHOLDER_7) Char)))
+    (function (operator PLACEHOLDER_8)
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (infix
+          (parens
+            (infix PLACEHOLDER_9 !!
+              (apply fst PLACEHOLDER_10))) !!
+          (apply snd PLACEHOLDER_10))))
+    (signature PLACEHOLDER_4
+      (function
+        (list String)
+        (function (name PLACEHOLDER_7)
+          (apply Maybe
+            (tuple
+              (apply Set (name PLACEHOLDER_7)) ,
+              (apply Maybe (name PLACEHOLDER_2)))))))
+    (function PLACEHOLDER_4
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_11))
+      (match
+        (guards
+          (boolean
+            (infix
+              (apply
+                (apply PLACEHOLDER_12 PLACEHOLDER_9) PLACEHOLDER_13) &&
+              (apply
+                (infix
+                  (right_section ==
+                    (literal "' '")) .
+                  (left_section PLACEHOLDER_9 (operator PLACEHOLDER_8))) PLACEHOLDER_13))))
+        (apply
+          (apply find
+            (infix
+              (apply
+                (qualified
+                  (module Set) member) PLACEHOLDER_11) . fst))
+          (apply PLACEHOLDER_3 PLACEHOLDER_9)))
+      (match
+        (guards
+          (boolean PLACEHOLDER_14)) Nothing)
+      (local_binds
+        (bind PLACEHOLDER_13
+          (match
+            (tuple
+              (infix
+                (apply snd PLACEHOLDER_11) -
+                (literal 1)) ,
+              (infix
+                (apply fst PLACEHOLDER_11) -
+                (literal 1)))))))
+    (signature PLACEHOLDER_3
+      (function
+        (list String)
+        (list
+          (tuple
+            (apply Set (name PLACEHOLDER_7)) ,
+            (apply Maybe (name PLACEHOLDER_2))))))
+    (function PLACEHOLDER_3
+      (patterns
+        (variable_pattern PLACEHOLDER_9))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_9 ==
+              (list))))
+        (list
+          (tuple
+            (qualified
+              (module Set) empty) , Nothing)))
+      (match
+        (guards
+          (boolean PLACEHOLDER_14))
+        (apply
+          (apply zip
+            (apply
+              (apply map
+                (apply
+                  (qualified
+                    (module Set) map) PLACEHOLDER_15))
+              (apply PLACEHOLDER_16 PLACEHOLDER_9))) PLACEHOLDER_17))
+      (local_binds
+        (bind PLACEHOLDER_17
+          (match
+            (apply
+              (apply map
+                (apply PLACEHOLDER_18 PLACEHOLDER_9))
+              (apply PLACEHOLDER_16 PLACEHOLDER_9))))
+        (function PLACEHOLDER_15
+          (patterns
+            (tuple
+              (variable_pattern PLACEHOLDER_19) ,
+              (variable_pattern PLACEHOLDER_20)))
+          (match
+            (tuple
+              (infix PLACEHOLDER_20 +
+                (literal 1)) ,
+              (infix PLACEHOLDER_19 +
+                (literal 1)))))))
+    (signature PLACEHOLDER_16
+      (function
+        (list String)
+        (list
+          (apply Set (name PLACEHOLDER_7)))))
+    (function PLACEHOLDER_16
+      (patterns
+        (variable_pattern PLACEHOLDER_9))
+      (match
+        (apply
+          (apply
+            (apply foldl
+              (apply PLACEHOLDER_21 PLACEHOLDER_9))
+            (list))
+          (apply PLACEHOLDER_22 PLACEHOLDER_9))))
+    (signature PLACEHOLDER_22
+      (function
+        (list String)
+        (list (name PLACEHOLDER_7))))
+    (function PLACEHOLDER_22
+      (patterns
+        (variable_pattern PLACEHOLDER_9))
+      (match
+        (let_in
+          (local_binds
+            (bind
+              (tuple
+                (variable_pattern PLACEHOLDER_23) ,
+                (variable_pattern PLACEHOLDER_24))
+              (match
+                (tuple
+                  (apply length PLACEHOLDER_9) ,
+                  (apply length
+                    (infix PLACEHOLDER_9 !!
+                      (literal 0)))))))
+          (apply
+            (apply zip
+              (apply concat
+                (apply
+                  (apply map
+                    (apply replicate PLACEHOLDER_24))
+                  (arithmetic_sequence
+                    (literal 0)
+                    (infix PLACEHOLDER_23 -
+                      (literal 1))))))
+            (apply concat
+              (apply
+                (apply replicate PLACEHOLDER_23)
+                (arithmetic_sequence
+                  (literal 0)
+                  (infix PLACEHOLDER_24 -
+                    (literal 1)))))))))
+    (signature PLACEHOLDER_21
+      (function
+        (list String)
+        (function
+          (list
+            (apply Set (name PLACEHOLDER_7)))
+          (function (name PLACEHOLDER_7)
+            (list
+              (apply Set (name PLACEHOLDER_7)))))))
+    (function PLACEHOLDER_21
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_25)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (guards
+          (boolean PLACEHOLDER_26))
+        (infix
+          (apply
+            (apply PLACEHOLDER_27 PLACEHOLDER_9)
+            (tuple
+              (apply
+                (qualified
+                  (module Set) fromList)
+                (list PLACEHOLDER_10)) ,
+              (qualified
+                (module Set) empty))) : PLACEHOLDER_25))
+      (match
+        (guards
+          (boolean PLACEHOLDER_14)) PLACEHOLDER_25)
+      (local_binds
+        (bind PLACEHOLDER_26
+          (match
+            (infix
+              (apply not
+                (apply
+                  (apply
+                    (qualified
+                      (module Set) member) PLACEHOLDER_10)
+                  (apply
+                    (qualified
+                      (module Set) unions) PLACEHOLDER_25))) &&
+              (apply
+                (infix
+                  (left_section
+                    (literal "' '") ==) .
+                  (left_section PLACEHOLDER_9 (operator PLACEHOLDER_8))) PLACEHOLDER_10))))))
+    (signature PLACEHOLDER_27
+      (function
+        (list String)
+        (function
+          (tuple
+            (apply Set (name PLACEHOLDER_7)) ,
+            (apply Set (name PLACEHOLDER_7)))
+          (apply Set (name PLACEHOLDER_7)))))
+    (function PLACEHOLDER_27
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (tuple
+          (variable_pattern PLACEHOLDER_28) ,
+          (variable_pattern PLACEHOLDER_29)))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_28 ==
+              (qualified
+                (module Set) empty)))) PLACEHOLDER_29)
+      (match
+        (guards
+          (boolean PLACEHOLDER_14))
+        (let_in
+          (local_binds
+            (bind PLACEHOLDER_30
+              (match
+                (apply
+                  (apply
+                    (qualified
+                      (module Set) filter)
+                    (apply
+                      (apply PLACEHOLDER_31 PLACEHOLDER_9) PLACEHOLDER_29))
+                  (apply PLACEHOLDER_32 PLACEHOLDER_28)))))
+          (apply
+            (apply PLACEHOLDER_27 PLACEHOLDER_9)
+            (tuple PLACEHOLDER_30 ,
+              (apply
+                (apply
+                  (qualified
+                    (module Set) union) PLACEHOLDER_29) PLACEHOLDER_28))))))
+    (signature PLACEHOLDER_32
+      (function
+        (apply Set (name PLACEHOLDER_7))
+        (apply Set (name PLACEHOLDER_7))))
+    (function PLACEHOLDER_32
+      (patterns
+        (variable_pattern PLACEHOLDER_33))
+      (match
+        (infix
+          (qualified
+            (module Set) fromList) $
+          (infix
+            (apply
+              (qualified
+                (module Set) toList) PLACEHOLDER_33) >>= PLACEHOLDER_34))))
+    (signature PLACEHOLDER_34
+      (function (name PLACEHOLDER_7)
+        (list (name PLACEHOLDER_7))))
+    (function PLACEHOLDER_34
+      (patterns
+        (tuple
+          (variable_pattern PLACEHOLDER_19) ,
+          (variable_pattern PLACEHOLDER_20)))
+      (match
+        (list
+          (tuple
+            (infix PLACEHOLDER_19 +
+              (literal 1)) , PLACEHOLDER_20)
+          (tuple
+            (infix PLACEHOLDER_19 -
+              (literal 1)) , PLACEHOLDER_20)
+          (tuple PLACEHOLDER_19 ,
+            (infix PLACEHOLDER_20 +
+              (literal 1)))
+          (tuple PLACEHOLDER_19 ,
+            (infix PLACEHOLDER_20 -
+              (literal 1))))))
+    (signature PLACEHOLDER_31
+      (function
+        (list String)
+        (function
+          (apply Set (name PLACEHOLDER_7))
+          (function (name PLACEHOLDER_7) Bool))))
+    (function PLACEHOLDER_31
+      (patterns
+        (variable_pattern PLACEHOLDER_35)
+        (variable_pattern PLACEHOLDER_29)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (infix and $
+          (infix
+            (list
+              (apply PLACEHOLDER_12 PLACEHOLDER_35)
+              (infix not .
+                (apply
+                  (apply flip
+                    (qualified
+                      (module Set) member)) PLACEHOLDER_29))
+              (infix
+                (left_section
+                  (literal "' '") ==) .
+                (left_section PLACEHOLDER_35 (operator PLACEHOLDER_8)))) <*>
+            (list PLACEHOLDER_10)))))
+    (signature PLACEHOLDER_12
+      (function
+        (list String)
+        (function (name PLACEHOLDER_7) Bool)))
+    (function PLACEHOLDER_12
+      (patterns
+        (variable_pattern PLACEHOLDER_35)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (infix
+          (apply
+            (infix
+              (right_section >=
+                (literal 0)) . fst) PLACEHOLDER_10) &&
+          (infix
+            (apply
+              (infix
+                (right_section >=
+                  (literal 0)) . snd) PLACEHOLDER_10) &&
+            (infix
+              (apply
+                (infix
+                  (right_section < PLACEHOLDER_23) . fst) PLACEHOLDER_10) &&
+              (apply
+                (infix
+                  (right_section < PLACEHOLDER_24) . snd) PLACEHOLDER_10)))))
+      (local_binds
+        (bind PLACEHOLDER_23
+          (match
+            (apply length PLACEHOLDER_35)))
+        (bind PLACEHOLDER_24
+          (match
+            (apply length
+              (infix PLACEHOLDER_35 !!
+                (literal 0)))))))
+    (signature PLACEHOLDER_18
+      (function
+        (list String)
+        (function
+          (apply Set (name PLACEHOLDER_7))
+          (apply Maybe (name PLACEHOLDER_2)))))
+    (function PLACEHOLDER_18
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_33))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_33 ==
+              (qualified
+                (module Set) empty)))) Nothing)
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_36 $
+              (apply Just (constructor PLACEHOLDER_5)))))
+        (apply Just (constructor PLACEHOLDER_5)))
+      (match
+        (guards
+          (boolean
+            (infix PLACEHOLDER_36 $
+              (apply Just (constructor PLACEHOLDER_6)))))
+        (apply Just (constructor PLACEHOLDER_6)))
+      (match
+        (guards
+          (boolean PLACEHOLDER_14)) Nothing)
+      (local_binds
+        (function PLACEHOLDER_36
+          (patterns
+            (variable_pattern PLACEHOLDER_37))
+          (match
+            (infix
+              (apply and
+                (apply
+                  (apply map
+                    (right_section == PLACEHOLDER_37)) PLACEHOLDER_17)) &&
+              (infix PLACEHOLDER_17 /=
+                (list)))))
+        (bind PLACEHOLDER_17
+          (match
+            (infix
+              (apply
+                (qualified
+                  (module Set) toList) PLACEHOLDER_33) >>=
+              (apply PLACEHOLDER_38 PLACEHOLDER_9))))))
+    (signature PLACEHOLDER_38
+      (function
+        (list String)
+        (function (name PLACEHOLDER_7)
+          (list
+            (apply Maybe (name PLACEHOLDER_2))))))
+    (function PLACEHOLDER_38
+      (patterns
+        (variable_pattern PLACEHOLDER_9)
+        (variable_pattern PLACEHOLDER_10))
+      (match
+        (apply
+          (apply filter
+            (right_section /= Nothing))
+          (apply
+            (apply map
+              (apply PLACEHOLDER_39 PLACEHOLDER_9))
+            (apply PLACEHOLDER_34 PLACEHOLDER_10)))))
+    (signature PLACEHOLDER_39
+      (function
+        (list String)
+        (function (name PLACEHOLDER_7)
+          (apply Maybe (name PLACEHOLDER_2)))))
+    (function PLACEHOLDER_39
+      (patterns
+        (variable_pattern PLACEHOLDER_35)
+        (tuple
+          (variable_pattern PLACEHOLDER_19) ,
+          (variable_pattern PLACEHOLDER_20)))
+      (match
+        (guards
+          (boolean
+            (apply
+              (apply PLACEHOLDER_12 PLACEHOLDER_35)
+              (tuple PLACEHOLDER_19 , PLACEHOLDER_20))))
+        (case
+          (infix
+            (parens
+              (infix PLACEHOLDER_35 !! PLACEHOLDER_19)) !! PLACEHOLDER_20)
+          (alternatives
+            (alternative
+              (literal 'B')
+              (match
+                (apply Just (constructor PLACEHOLDER_5))))
+            (alternative
+              (literal 'W')
+              (match
+                (apply Just (constructor PLACEHOLDER_6))))
+            (alternative
+              (variable_pattern PLACEHOLDER_14)
+              (match Nothing)))))
+      (match
+        (guards
+          (boolean PLACEHOLDER_14)) Nothing))))

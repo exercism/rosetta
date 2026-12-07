@@ -6,7 +6,7 @@
       "PLACEHOLDER_2": "name",
       "PLACEHOLDER_3": "who"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "func two_fer(name = \"you\"):\n\tvar who := name\n\treturn \"One for %s, one for me.\" % who\n",

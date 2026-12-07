@@ -1,53 +1,179 @@
-basic
-module main
-// Create a program to solve a word search puzzle.
-// Grid rows and columns are 1-indexed.
-struct Pair {
-column int
-row int
-}
-struct WordLocation {
-start Pair
-end Pair
-}
-fn search(grid []string, words_to_search_for []string) map[string]?WordLocation {
-rows := grid.len
-columns := if rows == 0 { 0 } else { grid[0].len }
-mut result := map[string]?WordLocation{}
-for word in words_to_search_for {
-last_char_index := word.len - 1
-mut word_result := ?WordLocation(none)
-for delta_row in -1 .. 2 {
-begin_row := if delta_row < 0 { last_char_index } else { 0 }
-end_row := if delta_row <= 0 { rows } else { rows - last_char_index }
-for delta_column in -1 .. 2 {
-if delta_row == 0 && delta_column == 0 {
-continue
-}
-begin_column := if delta_column < 0 { last_char_index } else { 0 }
-end_column := if delta_column <= 0 { columns } else { columns - last_char_index }
-for row in begin_row .. end_row {
-scan: for column in begin_column .. end_column {
-for i in 0 .. word.len {
-if grid[row + i * delta_row][column + i * delta_column] != word[i] {
-continue scan
-}
-}
-word_result = ?WordLocation{
-start: Pair{
-column: column + 1
-row: row + 1
-}
-end: Pair{
-column: column + 1 + last_char_index * delta_column
-row: row + 1 + last_char_index * delta_row
-}
-}
-}
-}
-}
-}
-result[word] = word_result
-}
-return result
-}
+(source_file
+  (module_clause main)
+  (struct_declaration PLACEHOLDER_1
+    (struct_field_declaration PLACEHOLDER_2 int)
+    (struct_field_declaration PLACEHOLDER_3 int))
+  (struct_declaration PLACEHOLDER_4
+    (struct_field_declaration PLACEHOLDER_5 PLACEHOLDER_1)
+    (struct_field_declaration PLACEHOLDER_6 PLACEHOLDER_1))
+  (function_declaration PLACEHOLDER_7
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_8
+          (array_type string))
+        (parameter_declaration PLACEHOLDER_9
+          (array_type string)))
+      (map_type string
+        (option_type ? PLACEHOLDER_4)))
+    (block
+      (var_declaration
+        (identifier_list PLACEHOLDER_10)
+        (expression_list
+          (selector_expression PLACEHOLDER_8 len)))
+      (var_declaration
+        (identifier_list PLACEHOLDER_11)
+        (expression_list
+          (if_expression
+            (binary_expression PLACEHOLDER_10 == 0)
+            (block 0)
+            (else_branch
+              (block
+                (selector_expression
+                  (index_expression PLACEHOLDER_8 0) len))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_12))
+        (expression_list
+          (type_initializer
+            (map_type string
+              (option_type ? PLACEHOLDER_4))
+            (type_initializer_body))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_13)) PLACEHOLDER_9)
+        (block
+          (var_declaration
+            (identifier_list PLACEHOLDER_14)
+            (expression_list
+              (binary_expression
+                (selector_expression PLACEHOLDER_13 len) - 1)))
+          (var_declaration
+            (identifier_list
+              (mutable_identifier
+                (mutability_modifiers mut) PLACEHOLDER_15))
+            (expression_list
+              (call_expression
+                (option_type ? PLACEHOLDER_4)
+                (argument_list none))))
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_16))
+              (range
+                (unary_expression - 1) .. 2))
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_17)
+                (expression_list
+                  (if_expression
+                    (binary_expression PLACEHOLDER_16 < 0)
+                    (block PLACEHOLDER_14)
+                    (else_branch
+                      (block 0)))))
+              (var_declaration
+                (identifier_list PLACEHOLDER_18)
+                (expression_list
+                  (if_expression
+                    (binary_expression PLACEHOLDER_16 <= 0)
+                    (block PLACEHOLDER_10)
+                    (else_branch
+                      (block
+                        (binary_expression PLACEHOLDER_10 - PLACEHOLDER_14))))))
+              (for_statement
+                (range_clause
+                  (var_definition_list
+                    (var_definition PLACEHOLDER_19))
+                  (range
+                    (unary_expression - 1) .. 2))
+                (block
+                  (if_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_16 == 0) &&
+                      (binary_expression PLACEHOLDER_19 == 0))
+                    (block
+                      (continue_statement)))
+                  (var_declaration
+                    (identifier_list PLACEHOLDER_20)
+                    (expression_list
+                      (if_expression
+                        (binary_expression PLACEHOLDER_19 < 0)
+                        (block PLACEHOLDER_14)
+                        (else_branch
+                          (block 0)))))
+                  (var_declaration
+                    (identifier_list PLACEHOLDER_21)
+                    (expression_list
+                      (if_expression
+                        (binary_expression PLACEHOLDER_19 <= 0)
+                        (block PLACEHOLDER_11)
+                        (else_branch
+                          (block
+                            (binary_expression PLACEHOLDER_11 - PLACEHOLDER_14))))))
+                  (for_statement
+                    (range_clause
+                      (var_definition_list
+                        (var_definition PLACEHOLDER_3))
+                      (range PLACEHOLDER_17 .. PLACEHOLDER_18))
+                    (block
+                      (labeled_statement
+                        (label_definition PLACEHOLDER_22)
+                        (for_statement
+                          (range_clause
+                            (var_definition_list
+                              (var_definition PLACEHOLDER_2))
+                            (range PLACEHOLDER_20 .. PLACEHOLDER_21))
+                          (block
+                            (for_statement
+                              (range_clause
+                                (var_definition_list
+                                  (var_definition PLACEHOLDER_23))
+                                (range 0 ..
+                                  (selector_expression PLACEHOLDER_13 len)))
+                              (block
+                                (if_expression
+                                  (binary_expression
+                                    (index_expression
+                                      (index_expression PLACEHOLDER_8
+                                        (binary_expression PLACEHOLDER_3 +
+                                          (binary_expression PLACEHOLDER_23 * PLACEHOLDER_16)))
+                                      (binary_expression PLACEHOLDER_2 +
+                                        (binary_expression PLACEHOLDER_23 * PLACEHOLDER_19))) !=
+                                    (index_expression PLACEHOLDER_13 PLACEHOLDER_23))
+                                  (block
+                                    (continue_statement
+                                      (label_reference PLACEHOLDER_22))))))
+                            (assignment_statement
+                              (expression_list PLACEHOLDER_15) =
+                              (expression_list
+                                (type_initializer
+                                  (option_type ? PLACEHOLDER_4)
+                                  (type_initializer_body
+                                    (element_list
+                                      (keyed_element PLACEHOLDER_5
+                                        (type_initializer PLACEHOLDER_1
+                                          (type_initializer_body
+                                            (element_list
+                                              (keyed_element PLACEHOLDER_2
+                                                (binary_expression PLACEHOLDER_2 + 1))
+                                              (keyed_element PLACEHOLDER_3
+                                                (binary_expression PLACEHOLDER_3 + 1))))))
+                                      (keyed_element PLACEHOLDER_6
+                                        (type_initializer PLACEHOLDER_1
+                                          (type_initializer_body
+                                            (element_list
+                                              (keyed_element PLACEHOLDER_2
+                                                (binary_expression
+                                                  (binary_expression PLACEHOLDER_2 + 1) +
+                                                  (binary_expression PLACEHOLDER_14 * PLACEHOLDER_19)))
+                                              (keyed_element PLACEHOLDER_3
+                                                (binary_expression
+                                                  (binary_expression PLACEHOLDER_3 + 1) +
+                                                  (binary_expression PLACEHOLDER_14 * PLACEHOLDER_16)))))))))))))))))))))
+          (assignment_statement
+            (expression_list
+              (index_expression PLACEHOLDER_12 PLACEHOLDER_13)) =
+            (expression_list PLACEHOLDER_15))))
+      (return_statement
+        (expression_list PLACEHOLDER_12)))))

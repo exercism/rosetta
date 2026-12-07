@@ -23,43 +23,30 @@
   why: "The code only differs in comments, formatting and spellings that mean the same (how a number is written), and both solutions pass the tests."
   note: "The code only differs in comments, formatting and the spelling of numbers: `0.8` and `.8`, and `0.77` and `.77`, are the same number."
 - exercise: bird-count
-  kind: split
-  solutions:
-    - [dbalmain, ik]
-    - [qmacro]
-  status: undecided
-  note: "These solutions don't parse with tree-sitter-jq, so they get Basic's representation, which keeps the spaces and line breaks between tokens."
-- exercise: bird-count
   kind: merge
   solutions:
     - [apoxa, hooxen, pshen]
+    - [chezwicker, tapanih, tinatong1997]
     - [siebenschlaefer]
   status: accepted
   why: "The code only differs in comments, formatting and spellings that mean the same (brackets that only group), and both solutions pass the tests."
-  note: "The code only differs in comments, formatting and brackets that only group: `last_week: (.[-2])` and `last_week: .[-2]`."
+  note: "The code only differs in comments, formatting and brackets that only group: `last_week: (.[-2])` and `last_week: .[-2]`, and `total: (.[-1] | add)` and `total: .[-1] | add`, which jq reads as the same object."
 - exercise: etl
-  kind: split
+  kind: merge
   solutions:
-    - [pshen, qmacro]
-    - [sergiobaro]
-  status: undecided
-  note: "These solutions don't parse with tree-sitter-jq, so they get Basic's representation, which keeps the spaces and line breaks between tokens."
+    - [IsaacG, rabestro, sbfaulkner]
+    - [pshen, qmacro, sergiobaro]
+  status: accepted
+  why: "The code only differs in comments, formatting and spellings that mean the same (brackets that only group), and both solutions pass the tests."
+  note: "The code only differs in formatting and brackets that only group: jq reads `key: .value[] | ascii_downcase` in an object as `key: (.value[] | ascii_downcase)`."
 - exercise: etl
-  kind: split
+  kind: merge
   solutions:
-    - [MatthijsBlom]
-    - [bentitmus]
-    - [safetyhazard]
-  status: undecided
-  note: "These solutions don't parse with tree-sitter-jq, so they get Basic's representation, which keeps the spaces and line breaks between tokens."
-- exercise: etl
-  kind: split
-  solutions:
-    - [ChradH]
-    - [Steffan153]
-    - [tunidas]
-  status: undecided
-  note: "These solutions don't parse with tree-sitter-jq, so they get Basic's representation, which keeps the spaces and line breaks between tokens."
+    - [ChradH, Steffan153, tunidas]
+    - [barisozdag, monegusta42, ricardomaps]
+  status: accepted
+  why: "The code only differs in comments, formatting and spellings that mean the same (brackets that only group), and both solutions pass the tests."
+  note: "The code only differs in formatting and brackets that only group: jq reads `key: .value[] | ascii_downcase` in an object as `key: (.value[] | ascii_downcase)`."
 - exercise: grade-stats
   kind: merge
   solutions:

@@ -7,7 +7,7 @@
       "PLACEHOLDER_3": "divisibleBy",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "leap.leap : Nat -> Boolean\nleap.leap year =\n  divisibleBy n = mod year n == 0\n  divisibleBy 4 && (not (divisibleBy 100) || divisibleBy 400)\n",

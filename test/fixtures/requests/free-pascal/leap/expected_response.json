@@ -6,7 +6,7 @@
       "PLACEHOLDER_2": "leapyear",
       "PLACEHOLDER_3": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "unit Leap;\n\ninterface\n\nfunction LeapYear(const year : integer) : boolean;\n\nimplementation\n\nuses SysUtils;\n\nfunction LeapYear(const year : integer) : boolean;\nbegin\n  result :=\n    (year mod 4 = 0) and ((year mod 100 <> 0) or (year mod 400 = 0));\nend;\n",

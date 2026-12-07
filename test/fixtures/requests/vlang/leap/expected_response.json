@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisible_by",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "fn is_leap_year(year int) bool {\n\tdivisible_by := fn [year] (n int) bool {\n\t\treturn year % n == 0\n\t}\n\treturn divisible_by(4) && (!divisible_by(100) || divisible_by(400))\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -1,48 +1,314 @@
-basic
-module BinarySearch
-dropFirst : ( n : Nat ) -> Vect n a -> ( m : Nat ** Vect m a )
-dropFirst Z Nil = ( Z ** Nil )
-dropFirst ( S k ) ( x :: xs ) = ( k ** xs )
-splitArray : ( n , m , k : Nat ) -> Vect k a -> Maybe ( Vect n a , Vect m a )
-splitArray n m k array with ( Equality . decEq ( n + m ) k )
-  splitArray n m k array | Yes prf = Just $ Vect . splitAt n $ rewrite prf in array
-  splitArray n m k array | No _ = Nothing
-export
-find : Ord a => ( n : Nat ) -> Vect n a -> a -> Maybe ( Fin n )
-find 0 Nil _ = Nothing
-find n array value =
-  let leftLen = div n 2
-    rightLen = leftLen + mod n 2
-    in
-    case natToFin leftLen n of
-    Nothing => Nothing
-    Just leftLenFin =>
-    let idxValue = Vect . index leftLenFin array
-    in if value == idxValue
-      then Just leftLenFin
-      else case splitArray leftLen rightLen n array of
-        Nothing => Nothing
-        Just ( left , right ) =>
-          if value < idxValue
-          then findLeft leftLen left value
-          else findRight leftLen rightLen right value
-    where
-      findLeft : ( leftLen : Nat )
-        -> Vect leftLen a
-        -> a
-        -> Maybe ( Fin n )
-      findLeft leftLen left value =
-      do
-      resultLeft <- find leftLen left value
-      resultLeftLTE <- Fin . maybeLTE leftLen n
-      pure $ Fin . weakenLTE resultLeft resultLeftLTE
-        findRight : ( leftLen , rightLen : Nat )
-          -> Vect rightLen a
-          -> a
-          -> Maybe ( Fin n )
-        findRight leftLen rightLen right value =
-          let ( k ** xs ) = dropFirst rightLen right
-      in case find k xs value of
-        Nothing => Nothing
-        Just resultRight =>
-        Fin . natToFin ( Fin . finToNat resultRight + leftLen + 1 ) n
+(idris
+  (module (caname PLACEHOLDER_1))
+  (signature PLACEHOLDER_2
+    (type_parens
+      (type_var PLACEHOLDER_3
+        (exp_name Nat)))
+    (arrow_separator ->)
+    (exp_name Vect)
+    (type_variable PLACEHOLDER_3)
+    (type_variable PLACEHOLDER_4)
+    (arrow_separator ->)
+    (type_parens
+      (type_var PLACEHOLDER_5
+        (exp_name Nat)) **
+      (exp_name Vect)
+      (type_variable PLACEHOLDER_5)
+      (type_variable PLACEHOLDER_4)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_2
+        (patterns
+          (pat_constructor Z)
+          (pat_constructor Nil))))
+    (rhs
+      (exp_tuple
+        (exp_name Z) **
+        (exp_name Nil))))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_2
+        (patterns
+          (pat_parens
+            (pat_constructor S)
+            (pat_name PLACEHOLDER_6))
+          (pat_parens
+            (pat_name PLACEHOLDER_7) ::
+            (pat_name PLACEHOLDER_8)))))
+    (rhs
+      (exp_tuple
+        (exp_name PLACEHOLDER_6) **
+        (exp_name PLACEHOLDER_8))))
+  (signature PLACEHOLDER_9
+    (type_parens
+      (type_var PLACEHOLDER_3 , PLACEHOLDER_5 , PLACEHOLDER_6
+        (exp_name Nat)))
+    (arrow_separator ->)
+    (exp_name Vect)
+    (type_variable PLACEHOLDER_6)
+    (type_variable PLACEHOLDER_4)
+    (arrow_separator ->)
+    (exp_name Maybe)
+    (exp_tuple
+      (exp_name Vect)
+      (type_variable PLACEHOLDER_3)
+      (type_variable PLACEHOLDER_4) ,
+      (exp_name Vect)
+      (type_variable PLACEHOLDER_5)
+      (type_variable PLACEHOLDER_4)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_9
+        (patterns
+          (pat_name PLACEHOLDER_3)
+          (pat_name PLACEHOLDER_5)
+          (pat_name PLACEHOLDER_6)
+          (pat_name PLACEHOLDER_10))))
+    (with
+      (with_arg
+        (exp_name
+          (qualified_loname Equality decEq))
+        (exp_parens
+          (exp_name PLACEHOLDER_3) +
+          (exp_name PLACEHOLDER_5))
+        (exp_name PLACEHOLDER_6))
+      (function
+        (lhs
+          (funvar PLACEHOLDER_9
+            (patterns
+              (pat_name PLACEHOLDER_3)
+              (pat_name PLACEHOLDER_5)
+              (pat_name PLACEHOLDER_6)
+              (pat_name PLACEHOLDER_10)))) |
+        (with_pat
+          (pat_constructor Yes)
+          (pat_name PLACEHOLDER_11))
+        (rhs
+          (exp_name Just) $
+          (exp_name
+            (qualified_loname Vect splitAt))
+          (exp_name PLACEHOLDER_3) $
+          (exp_rewrite_in
+            (rewrite_exp
+              (exp_name PLACEHOLDER_11))
+            (in
+              (exp_name PLACEHOLDER_10)))))
+      (function
+        (lhs
+          (funvar PLACEHOLDER_9
+            (patterns
+              (pat_name PLACEHOLDER_3)
+              (pat_name PLACEHOLDER_5)
+              (pat_name PLACEHOLDER_6)
+              (pat_name PLACEHOLDER_10)))) |
+        (with_pat
+          (pat_constructor No) _)
+        (rhs
+          (exp_name Nothing)))))
+  (signature
+    (visibility export) PLACEHOLDER_12
+    (exp_name Ord)
+    (type_variable PLACEHOLDER_4)
+    (arrow_separator =>)
+    (type_parens
+      (type_var PLACEHOLDER_3
+        (exp_name Nat)))
+    (arrow_separator ->)
+    (exp_name Vect)
+    (type_variable PLACEHOLDER_3)
+    (type_variable PLACEHOLDER_4)
+    (arrow_separator ->)
+    (type_variable PLACEHOLDER_4)
+    (arrow_separator ->)
+    (exp_name Maybe)
+    (exp_parens
+      (exp_name Fin)
+      (type_variable PLACEHOLDER_3)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_12
+        (patterns 0
+          (pat_constructor Nil) _)))
+    (rhs
+      (exp_name Nothing)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_12
+        (patterns
+          (pat_name PLACEHOLDER_3)
+          (pat_name PLACEHOLDER_10)
+          (pat_name PLACEHOLDER_13))))
+    (rhs
+      (exp_let_in
+        (declarations
+          (lhs
+            (pat_name PLACEHOLDER_14))
+          (rhs
+            (exp_name div)
+            (exp_name PLACEHOLDER_3) 2)
+          (lhs
+            (pat_name PLACEHOLDER_15))
+          (rhs
+            (exp_name PLACEHOLDER_14) +
+            (exp_name mod)
+            (exp_name PLACEHOLDER_3) 2))
+        (in
+          (exp_case
+            (exp_name natToFin)
+            (exp_name PLACEHOLDER_14)
+            (exp_name PLACEHOLDER_3)
+            (alts
+              (alt
+                (pat_constructor Nothing)
+                (exp_name Nothing))
+              (alt
+                (pat_constructor Just)
+                (pat_name PLACEHOLDER_16)
+                (exp_let_in
+                  (declarations
+                    (lhs
+                      (pat_name PLACEHOLDER_17))
+                    (rhs
+                      (exp_name
+                        (qualified_loname Vect index))
+                      (exp_name PLACEHOLDER_16)
+                      (exp_name PLACEHOLDER_10)))
+                  (in
+                    (exp_if
+                      (exp_name PLACEHOLDER_13) ==
+                      (exp_name PLACEHOLDER_17)
+                      (exp_then
+                        (exp_name Just)
+                        (exp_name PLACEHOLDER_16))
+                      (exp_else
+                        (exp_case
+                          (exp_name PLACEHOLDER_9)
+                          (exp_name PLACEHOLDER_14)
+                          (exp_name PLACEHOLDER_15)
+                          (exp_name PLACEHOLDER_3)
+                          (exp_name PLACEHOLDER_10)
+                          (alts
+                            (alt
+                              (pat_constructor Nothing)
+                              (exp_name Nothing))
+                            (alt
+                              (pat_constructor Just)
+                              (pat_parens
+                                (pat_name PLACEHOLDER_18) ,
+                                (pat_name PLACEHOLDER_19))
+                              (exp_if
+                                (exp_name PLACEHOLDER_13) <
+                                (exp_name PLACEHOLDER_17)
+                                (exp_then
+                                  (exp_name PLACEHOLDER_20)
+                                  (exp_name PLACEHOLDER_14)
+                                  (exp_name PLACEHOLDER_18)
+                                  (exp_name PLACEHOLDER_13))
+                                (exp_else
+                                  (exp_name PLACEHOLDER_21)
+                                  (exp_name PLACEHOLDER_14)
+                                  (exp_name PLACEHOLDER_15)
+                                  (exp_name PLACEHOLDER_19)
+                                  (exp_name PLACEHOLDER_13)))
+                              (declarations
+                                (signature PLACEHOLDER_20
+                                  (type_parens
+                                    (type_var PLACEHOLDER_14
+                                      (exp_name Nat)))
+                                  (arrow_separator ->)
+                                  (exp_name Vect)
+                                  (type_variable PLACEHOLDER_14)
+                                  (type_variable PLACEHOLDER_4)
+                                  (arrow_separator ->)
+                                  (type_variable PLACEHOLDER_4)
+                                  (arrow_separator ->)
+                                  (exp_name Maybe)
+                                  (exp_parens
+                                    (exp_name Fin)
+                                    (type_variable PLACEHOLDER_3)))
+                                (function
+                                  (lhs
+                                    (funvar PLACEHOLDER_20
+                                      (patterns
+                                        (pat_name PLACEHOLDER_14)
+                                        (pat_name PLACEHOLDER_18)
+                                        (pat_name PLACEHOLDER_13))))
+                                  (rhs
+                                    (exp_do
+                                      (statement
+                                        (bind_pattern
+                                          (pat_name PLACEHOLDER_22)
+                                          (bind_exp
+                                            (exp_name PLACEHOLDER_12)
+                                            (exp_name PLACEHOLDER_14)
+                                            (exp_name PLACEHOLDER_18)
+                                            (exp_name PLACEHOLDER_13))))
+                                      (statement
+                                        (bind_pattern
+                                          (pat_name PLACEHOLDER_23)
+                                          (bind_exp
+                                            (exp_name
+                                              (qualified_loname Fin maybeLTE))
+                                            (exp_name PLACEHOLDER_14)
+                                            (exp_name PLACEHOLDER_3))))
+                                      (statement
+                                        (exp_name pure) $
+                                        (exp_name
+                                          (qualified_loname Fin weakenLTE))
+                                        (exp_name PLACEHOLDER_22)
+                                        (exp_name PLACEHOLDER_23)))))
+                                (signature PLACEHOLDER_21
+                                  (type_parens
+                                    (type_var PLACEHOLDER_14 , PLACEHOLDER_15
+                                      (exp_name Nat)))
+                                  (arrow_separator ->)
+                                  (exp_name Vect)
+                                  (type_variable PLACEHOLDER_15)
+                                  (type_variable PLACEHOLDER_4)
+                                  (arrow_separator ->)
+                                  (type_variable PLACEHOLDER_4)
+                                  (arrow_separator ->)
+                                  (exp_name Maybe)
+                                  (exp_parens
+                                    (exp_name Fin)
+                                    (type_variable PLACEHOLDER_3)))
+                                (function
+                                  (lhs
+                                    (funvar PLACEHOLDER_21
+                                      (patterns
+                                        (pat_name PLACEHOLDER_14)
+                                        (pat_name PLACEHOLDER_15)
+                                        (pat_name PLACEHOLDER_19)
+                                        (pat_name PLACEHOLDER_13))))
+                                  (rhs
+                                    (exp_let_in
+                                      (declarations
+                                        (lhs
+                                          (pat_parens
+                                            (pat_name PLACEHOLDER_6) **
+                                            (pat_name PLACEHOLDER_8)))
+                                        (rhs
+                                          (exp_name PLACEHOLDER_2)
+                                          (exp_name PLACEHOLDER_15)
+                                          (exp_name PLACEHOLDER_19)))
+                                      (in
+                                        (exp_case
+                                          (exp_name PLACEHOLDER_12)
+                                          (exp_name PLACEHOLDER_6)
+                                          (exp_name PLACEHOLDER_8)
+                                          (exp_name PLACEHOLDER_13)
+                                          (alts
+                                            (alt
+                                              (pat_constructor Nothing)
+                                              (exp_name Nothing))
+                                            (alt
+                                              (pat_constructor Just)
+                                              (pat_name PLACEHOLDER_24)
+                                              (exp_name
+                                                (qualified_loname Fin natToFin))
+                                              (exp_parens
+                                                (exp_name
+                                                  (qualified_loname Fin finToNat))
+                                                (exp_name PLACEHOLDER_24) +
+                                                (exp_name PLACEHOLDER_14) + 1)
+                                              (exp_name PLACEHOLDER_3))))))))))))))))))))))))

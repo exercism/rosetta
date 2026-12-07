@@ -1,33 +1,97 @@
-basic
-CLASS zcl_crypto_square DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS encode IMPORTING plain_text TYPE string
-RETURNING VALUE ( crypto_text ) TYPE string .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_crypto_square IMPLEMENTATION .
-METHOD encode .
-DATA ( text ) = replace ( val = to_lower ( plain_text ) regex = '[^a-z0-9]' with = '' occ = 0 ).
-CHECK text IS NOT INITIAL .
-DATA ( cols ) = CONV i ( ceil ( sqrt ( strlen ( text ) ) ) ).
-DATA ( rows ) = CONV i ( round ( val = sqrt ( strlen ( text ) ) dec = 0 ) ).
-DO cols TIMES .
-DATA ( col ) = sy-index - 1 .
-DO rows TIMES .
-DATA ( offset ) = ( sy-index - 1 ) * cols + col .
-IF offset < strlen ( text ).
-crypto_text &&= text + offset ( 1 ).
-ELSE .
-crypto_text &&= "` `" .
-ENDIF .
-ENDDO .
-IF offset + 1 < cols * rows .
-crypto_text &&= "` `" .
-ENDIF .
-ENDDO .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type string))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type string)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (assignment
+          (declaration_expression data PLACEHOLDER_5) =
+          (function_call replace
+            (call_argument_list
+              (argument_list
+                (named_argument val =
+                  (function_call to_lower
+                    (call_argument_list
+                      (positional_argument PLACEHOLDER_3))))
+                (named_argument regex =
+                  (text_literal "[^a-z0-9]"))
+                (named_argument with =
+                  (text_literal ""))
+                (named_argument occ = 0)))))
+        (check_statement
+          (initial_predicate PLACEHOLDER_5 is not initial))
+        (assignment
+          (declaration_expression data PLACEHOLDER_6) =
+          (conv_expression i
+            (function_call ceil
+              (call_argument_list
+                (positional_argument
+                  (function_call sqrt
+                    (call_argument_list
+                      (positional_argument
+                        (function_call strlen
+                          (call_argument_list
+                            (positional_argument PLACEHOLDER_5)))))))))))
+        (assignment
+          (declaration_expression data PLACEHOLDER_7) =
+          (conv_expression i
+            (function_call round
+              (call_argument_list
+                (argument_list
+                  (named_argument val =
+                    (function_call sqrt
+                      (call_argument_list
+                        (positional_argument
+                          (function_call strlen
+                            (call_argument_list
+                              (positional_argument PLACEHOLDER_5)))))))
+                  (named_argument dec = 0))))))
+        (do_statement
+          (times_spec PLACEHOLDER_6)
+          (statement_block
+            (assignment
+              (declaration_expression data PLACEHOLDER_8) =
+              (arithmetic_expression
+                (component_selection sy - index) - 1))
+            (do_statement
+              (times_spec PLACEHOLDER_7)
+              (statement_block
+                (assignment
+                  (declaration_expression data PLACEHOLDER_9) =
+                  (arithmetic_expression
+                    (arithmetic_expression
+                      (arithmetic_expression
+                        (component_selection sy - index) - 1) * PLACEHOLDER_6) + PLACEHOLDER_8))
+                (if_statement
+                  (comparison_expression PLACEHOLDER_9 <
+                    (function_call strlen
+                      (call_argument_list
+                        (positional_argument PLACEHOLDER_5))))
+                  (statement_block
+                    (calculation_assignment PLACEHOLDER_4 &&=
+                      (substring_access PLACEHOLDER_5 + PLACEHOLDER_9 1)))
+                  (else_clause
+                    (statement_block
+                      (calculation_assignment PLACEHOLDER_4 &&= " "))))))
+            (if_statement
+              (comparison_expression
+                (arithmetic_expression PLACEHOLDER_9 + 1) <
+                (arithmetic_expression PLACEHOLDER_6 * PLACEHOLDER_7))
+              (statement_block
+                (calculation_assignment PLACEHOLDER_4 &&= " ")))))))))

@@ -1,70 +1,170 @@
-basic
-unit uPalindromeProducts ;
-interface
-uses
-System . SysUtils ;
-type
-TPalindromeResult = TArray < TArray < TArray < integer >>>;
-TPalindromeProduct = class
-class function Largest ( const digit1 , digit2 : integer ): TPalindromeResult ;
-class function Smallest ( const digit1 , digit2 : integer ): TPalindromeResult ;
-end ;
-implementation
-uses System . Math , System . StrUtils ;
-type
-TFunc = reference to function ( dig1 , dig2 : Int64 ): Boolean ;
-function check ( const digit : integer ): Boolean ;
-var
-chars : string ;
-begin
-chars := digit . ToString ;
-result := chars = ReverseString ( chars );
-end ;
-function main ( const digit1 , digit2 : integer ; const minmax : Int64 ; func : TFunc )
-: TPalindromeResult ;
-var
-int , tmp : Int64 ;
-mem : TArray < TArray < integer >>;
-begin
-if digit1 > digit2 then
-raise EArgumentException . Create ( "'min must be <= max'" );
-result := [];
-int := minmax ;
-for var i := digit1 to digit2 do
-for var j := i to digit2 do
-begin
-tmp := i * j ;
-if check ( tmp ) then
-begin
-if int = tmp then
-mem := mem + [[ i , j ]]
-else if func ( int , tmp ) then
-begin
-int := tmp ;
-mem := [[ i , j ]];
-result := [[[ tmp ]]];
-end ;
-end ;
-end ;
-if Length ( result ) > 0 then
-result := result + [ mem ];
-end ;
-class function TPalindromeProduct . Largest ( const digit1 , digit2 : integer )
-: TPalindromeResult ;
-begin
-result := main ( digit1 , digit2 , 0 ,
-function ( dig1 , dig2 : Int64 ): Boolean
-begin
-result := dig1 < dig2 ;
-end );
-end ;
-class function TPalindromeProduct . Smallest ( const digit1 , digit2 : integer )
-: TPalindromeResult ;
-begin
-result := main ( digit1 , digit2 , 10 _0000_0000 ,
-function ( dig1 , dig2 : Int64 ): Boolean
-begin
-result := dig1 > dig2 ;
-end );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (type
+            (typeref
+              (typerefTpl tarray
+                (typerefArgs
+                  (typerefTpl tarray
+                    (typerefArgs
+                      (typerefTpl tarray
+                        (typerefArgs integer)))))))))
+        (declType PLACEHOLDER_3
+          (declClass class
+            (declProc class function PLACEHOLDER_4
+              (declArgs
+                (declArg const PLACEHOLDER_5 PLACEHOLDER_6
+                  (type
+                    (typeref integer))))
+              (typeref PLACEHOLDER_2))
+            (declProc class function PLACEHOLDER_7
+              (declArgs
+                (declArg const PLACEHOLDER_5 PLACEHOLDER_6
+                  (type
+                    (typeref integer))))
+              (typeref PLACEHOLDER_2))))))
+    (implementation
+      (declTypes
+        (declType PLACEHOLDER_8
+          (type
+            (declProcRef reference to function
+              (declArgs
+                (declArg PLACEHOLDER_9 PLACEHOLDER_10
+                  (type
+                    (typeref int64))))
+              (typeref boolean)))))
+      (defProc
+        (declProc function PLACEHOLDER_11
+          (declArgs
+            (declArg const PLACEHOLDER_12
+              (type
+                (typeref integer))))
+          (typeref boolean))
+        (declVars
+          (declVar PLACEHOLDER_13
+            (type
+              (declString string))))
+        (block
+          (assignment PLACEHOLDER_13
+            (exprDot PLACEHOLDER_12 tostring))
+          (assignment result
+            (exprBinary PLACEHOLDER_13 =
+              (exprCall reversestring
+                (exprArgs PLACEHOLDER_13))))))
+      (defProc
+        (declProc function PLACEHOLDER_14
+          (declArgs
+            (declArg const PLACEHOLDER_5 PLACEHOLDER_6
+              (type
+                (typeref integer)))
+            (declArg const PLACEHOLDER_15
+              (type
+                (typeref int64)))
+            (declArg PLACEHOLDER_16
+              (type
+                (typeref PLACEHOLDER_8))))
+          (typeref PLACEHOLDER_2))
+        (declVars
+          (declVar PLACEHOLDER_17 PLACEHOLDER_18
+            (type
+              (typeref int64)))
+          (declVar PLACEHOLDER_19
+            (type
+              (typeref
+                (typerefTpl tarray
+                  (typerefArgs
+                    (typerefTpl tarray
+                      (typerefArgs integer))))))))
+        (block
+          (if
+            (exprBinary PLACEHOLDER_5 > PLACEHOLDER_6)
+            (raise
+              (exprCall
+                (exprDot eargumentexception create)
+                (exprArgs "min must be <= max"))))
+          (assignment result
+            (exprBrackets))
+          (assignment PLACEHOLDER_17 PLACEHOLDER_15)
+          (for
+            (assignment
+              (varAssignDef var PLACEHOLDER_20) PLACEHOLDER_5) to PLACEHOLDER_6
+            (for
+              (assignment
+                (varAssignDef var PLACEHOLDER_21) PLACEHOLDER_20) to PLACEHOLDER_6
+              (block
+                (assignment PLACEHOLDER_18
+                  (exprBinary PLACEHOLDER_20 * PLACEHOLDER_21))
+                (if
+                  (exprCall PLACEHOLDER_11
+                    (exprArgs PLACEHOLDER_18))
+                  (block
+                    (ifElse
+                      (exprBinary PLACEHOLDER_17 = PLACEHOLDER_18)
+                      (assignment PLACEHOLDER_19
+                        (exprBinary PLACEHOLDER_19 +
+                          (exprBrackets
+                            (exprBrackets PLACEHOLDER_20 PLACEHOLDER_21))))
+                      (if
+                        (exprCall PLACEHOLDER_16
+                          (exprArgs PLACEHOLDER_17 PLACEHOLDER_18))
+                        (block
+                          (assignment PLACEHOLDER_17 PLACEHOLDER_18)
+                          (assignment PLACEHOLDER_19
+                            (exprBrackets
+                              (exprBrackets PLACEHOLDER_20 PLACEHOLDER_21)))
+                          (assignment result
+                            (exprBrackets
+                              (exprBrackets
+                                (exprBrackets PLACEHOLDER_18))))))))))))
+          (if
+            (exprBinary
+              (exprCall length
+                (exprArgs result)) > 0)
+            (assignment result
+              (exprBinary result +
+                (exprBrackets PLACEHOLDER_19))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_4)
+          (declArgs
+            (declArg const PLACEHOLDER_5 PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall PLACEHOLDER_14
+              (exprArgs PLACEHOLDER_5 PLACEHOLDER_6 0
+                (lambda function
+                  (declArgs
+                    (declArg PLACEHOLDER_9 PLACEHOLDER_10
+                      (type
+                        (typeref int64))))
+                  (typeref boolean)
+                  (block
+                    (assignment result
+                      (exprBinary PLACEHOLDER_9 < PLACEHOLDER_10)))))))))
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_3 PLACEHOLDER_7)
+          (declArgs
+            (declArg const PLACEHOLDER_5 PLACEHOLDER_6
+              (type
+                (typeref integer))))
+          (typeref PLACEHOLDER_2))
+        (block
+          (assignment result
+            (exprCall PLACEHOLDER_14
+              (exprArgs PLACEHOLDER_5 PLACEHOLDER_6 1000000000
+                (lambda function
+                  (declArgs
+                    (declArg PLACEHOLDER_9 PLACEHOLDER_10
+                      (type
+                        (typeref int64))))
+                  (typeref boolean)
+                  (block
+                    (assignment result
+                      (exprBinary PLACEHOLDER_9 > PLACEHOLDER_10))))))))))))

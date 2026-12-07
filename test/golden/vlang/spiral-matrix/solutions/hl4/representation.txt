@@ -1,15 +1,84 @@
-basic
-module main
-fn spiral_matrix(n int) [][]int {
-mut x, mut y := 0, 0
-mut dx, mut dy := 1, 0
-mut matrix := [][]int{len: n, init: []int{len: n, init: 0}}
-for i in 1 .. n * n + 1 {
-matrix[y][x] = i
-if (x + dx == n || y + dy == n || y + dy < 0 || x + dx < 0) || matrix[y + dy][x + dx] != 0 {
-dx, dy = -dy, dx // magic
-}
-x, y = x + dx, y + dy
-}
-return matrix
-}
+(source_file
+  (module_clause main)
+  (function_declaration PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 int))
+      (array_type
+        (array_type int)))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3)
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_4))
+        (expression_list 0 0))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_5)
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_6))
+        (expression_list 1 0))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_7))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body
+              (element_list
+                (keyed_element len PLACEHOLDER_2)
+                (keyed_element init
+                  (type_initializer
+                    (array_type int)
+                    (type_initializer_body
+                      (element_list
+                        (keyed_element len PLACEHOLDER_2)
+                        (keyed_element init 0))))))))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_8))
+          (range 1 ..
+            (binary_expression
+              (binary_expression PLACEHOLDER_2 * PLACEHOLDER_2) + 1)))
+        (block
+          (assignment_statement
+            (expression_list
+              (index_expression
+                (index_expression PLACEHOLDER_7 PLACEHOLDER_4) PLACEHOLDER_3)) =
+            (expression_list PLACEHOLDER_8))
+          (if_expression
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (binary_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_3 + PLACEHOLDER_5) == PLACEHOLDER_2) ||
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6) == PLACEHOLDER_2)) ||
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6) < 0)) ||
+                (binary_expression
+                  (binary_expression PLACEHOLDER_3 + PLACEHOLDER_5) < 0)) ||
+              (binary_expression
+                (index_expression
+                  (index_expression PLACEHOLDER_7
+                    (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6))
+                  (binary_expression PLACEHOLDER_3 + PLACEHOLDER_5)) != 0))
+            (block
+              (assignment_statement
+                (expression_list PLACEHOLDER_5 PLACEHOLDER_6) =
+                (expression_list
+                  (unary_expression - PLACEHOLDER_6) PLACEHOLDER_5))))
+          (assignment_statement
+            (expression_list PLACEHOLDER_3 PLACEHOLDER_4) =
+            (expression_list
+              (binary_expression PLACEHOLDER_3 + PLACEHOLDER_5)
+              (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6)))))
+      (return_statement
+        (expression_list PLACEHOLDER_7)))))

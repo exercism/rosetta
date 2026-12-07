@@ -1,27 +1,56 @@
-basic
-CLASS zcl_armstrong_numbers DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS is_armstrong_number IMPORTING num TYPE i
-RETURNING VALUE ( result ) TYPE abap_bool .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_armstrong_numbers IMPLEMENTATION .
-METHOD is_armstrong_number .
-DATA ( string_num ) = CONV string ( num ).
-DATA ( offset ) = 0 .
-DATA ( sum ) = 0 .
-DATA ( number_of_digits ) = strlen ( string_num ) - 1 .
-DO number_of_digits TIMES .
-DATA ( target_digit ) = string_num + offset ( 1 ).
-DATA ( power_result ) = CONV i ( ipow ( base = target_digit
-exp = number_of_digits ) ).
-sum += power_result .
-offset += 1 .
-ENDDO .
-result = COND # ( WHEN sum = num THEN abap_true ELSE abap_false ).
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (method_spec PLACEHOLDER_2 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_4)
+              (referred_type type abap_bool)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_2
+      (method_body
+        (assignment
+          (declaration_expression data PLACEHOLDER_5) =
+          (conv_expression string PLACEHOLDER_3))
+        (assignment
+          (declaration_expression data PLACEHOLDER_6) = 0)
+        (assignment
+          (declaration_expression data PLACEHOLDER_7) = 0)
+        (assignment
+          (declaration_expression data PLACEHOLDER_8) =
+          (arithmetic_expression
+            (function_call strlen
+              (call_argument_list
+                (positional_argument PLACEHOLDER_5))) - 1))
+        (do_statement
+          (times_spec PLACEHOLDER_8)
+          (statement_block
+            (assignment
+              (declaration_expression data PLACEHOLDER_9) =
+              (substring_access PLACEHOLDER_5 + PLACEHOLDER_6 1))
+            (assignment
+              (declaration_expression data PLACEHOLDER_10) =
+              (conv_expression i
+                (function_call ipow
+                  (call_argument_list
+                    (argument_list
+                      (named_argument base = PLACEHOLDER_9)
+                      (named_argument exp = PLACEHOLDER_8))))))
+            (calculation_assignment PLACEHOLDER_7 += PLACEHOLDER_10)
+            (calculation_assignment PLACEHOLDER_6 += 1)))
+        (assignment PLACEHOLDER_4 =
+          (cond_expression #
+            (case
+              (comparison_expression PLACEHOLDER_7 = PLACEHOLDER_3) abap_true)
+            (else_case abap_false)))))))

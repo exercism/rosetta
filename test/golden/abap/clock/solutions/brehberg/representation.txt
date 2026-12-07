@@ -1,34 +1,66 @@
-basic
-CLASS zcl_clock DEFINITION PUBLIC CREATE PUBLIC .
-PUBLIC SECTION .
-METHODS constructor
-IMPORTING
-! hours TYPE i
-! minutes TYPE i DEFAULT 0 .
-METHODS get
-RETURNING
-VALUE ( result ) TYPE string .
-METHODS add
-IMPORTING
-! minutes TYPE i .
-METHODS sub
-IMPORTING
-! minutes TYPE i .
-PRIVATE SECTION .
-DATA time TYPE t .
-ENDCLASS .
-CLASS zcl_clock IMPLEMENTATION .
-METHOD add .
-time = time + minutes * 60 .
-ENDMETHOD .
-METHOD constructor .
-add ( hours * 60 ).
-add ( minutes ).
-ENDMETHOD .
-METHOD get .
-result = "|{ time+0(2) }:{ time+2(2) }|" .
-ENDMETHOD .
-METHOD sub .
-time = time - minutes * 60 .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (methods_declaration
+          (constructor_spec importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_2)
+                (referred_type type i))
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i)
+                (parameter_default_spec default 0)))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_4 returning
+            (return_value
+              (explicit_value PLACEHOLDER_5)
+              (referred_type type string))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_6 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i)))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_7 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_3)
+                (referred_type type i))))))
+      (private_section private section
+        (data_declaration data
+          (data_spec PLACEHOLDER_8
+            (referred_type type t))))))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_6
+      (method_body
+        (assignment PLACEHOLDER_8 =
+          (arithmetic_expression PLACEHOLDER_8 +
+            (arithmetic_expression PLACEHOLDER_3 * 60)))))
+    (method_implementation PLACEHOLDER_9
+      (method_body
+        (function_call PLACEHOLDER_6
+          (call_argument_list
+            (positional_argument
+              (arithmetic_expression PLACEHOLDER_2 * 60))))
+        (function_call PLACEHOLDER_6
+          (call_argument_list
+            (positional_argument PLACEHOLDER_3)))))
+    (method_implementation PLACEHOLDER_4
+      (method_body
+        (assignment PLACEHOLDER_5 =
+          (string_template
+            (embedded_expression
+              (substring_access PLACEHOLDER_8 + 0 2)) ":"
+            (embedded_expression
+              (substring_access PLACEHOLDER_8 + 2 2))))))
+    (method_implementation PLACEHOLDER_7
+      (method_body
+        (assignment PLACEHOLDER_8 =
+          (arithmetic_expression PLACEHOLDER_8 -
+            (arithmetic_expression PLACEHOLDER_3 * 60)))))))

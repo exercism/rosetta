@@ -66,6 +66,11 @@ class SchemeGenerateASTTest < Minitest::Test
     refute_same "(f #t)", "(f #f)"
   end
 
+  def test_nil_is_one_value
+    refute_same "(f #nil)", "(f #f)"
+    refute_same "(f #nil)", "(f nil)"
+  end
+
   private
   def ast(source) = write(generate_ast(source))
   def assert_same(first, second) = assert_equal(ast(first), ast(second))

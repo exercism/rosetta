@@ -1,36 +1,108 @@
-basic
-module main
-fn get_plant(c string) []string {
-return match c {
-'G' { ['grass'] }
-'C' { ['clover'] }
-'R' { ['radishes'] }
-'V' { ['violets'] }
-else { [''] }
-}
-}
-fn plants(diagram string, student string) []string {
-mut children := {
-'Alice': 1
-'Bob': 3
-'Charlie': 5
-'David': 7
-'Eve': 9
-'Fred': 11
-'Ginny': 13
-'Harriet': 15
-'Ileana': 17
-'Joseph': 19
-'Kincaid': 21
-'Larry': 23
-}
-d := diagram.split('\n')
-d1 := d[0].split('')
-d2 := d[1].split('')
-mut result := []string{}
-result << get_plant(d1[ children[student] - 1 ])
-result << get_plant(d1[ children[student] ])
-result << get_plant(d2[ children[student] - 1 ])
-result << get_plant(d2[ children[student] ])
-return result
-}
+(source_file
+  (module_clause main)
+  (function_declaration PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 string))
+      (array_type string))
+    (block
+      (return_statement
+        (expression_list
+          (match_expression PLACEHOLDER_2
+            (match_arms
+              (match_arm
+                (match_expression_list "G")
+                (block
+                  (array_creation "grass")))
+              (match_arm
+                (match_expression_list "C")
+                (block
+                  (array_creation "clover")))
+              (match_arm
+                (match_expression_list "R")
+                (block
+                  (array_creation "radishes")))
+              (match_arm
+                (match_expression_list "V")
+                (block
+                  (array_creation "violets")))
+              (match_else_arm_clause
+                (block
+                  (array_creation "")))))))))
+  (function_declaration PLACEHOLDER_3
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_4 string)
+        (parameter_declaration PLACEHOLDER_5 string))
+      (array_type string))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_6))
+        (expression_list
+          (map_init_expression
+            (map_keyed_element "Alice" 1)
+            (map_keyed_element "Bob" 3)
+            (map_keyed_element "Charlie" 5)
+            (map_keyed_element "David" 7)
+            (map_keyed_element "Eve" 9)
+            (map_keyed_element "Fred" 11)
+            (map_keyed_element "Ginny" 13)
+            (map_keyed_element "Harriet" 15)
+            (map_keyed_element "Ileana" 17)
+            (map_keyed_element "Joseph" 19)
+            (map_keyed_element "Kincaid" 21)
+            (map_keyed_element "Larry" 23))))
+      (var_declaration
+        (identifier_list PLACEHOLDER_7)
+        (expression_list
+          (call_expression
+            (selector_expression PLACEHOLDER_4 split)
+            (argument_list "\n"))))
+      (var_declaration
+        (identifier_list PLACEHOLDER_8)
+        (expression_list
+          (call_expression
+            (selector_expression
+              (index_expression PLACEHOLDER_7 0) split)
+            (argument_list ""))))
+      (var_declaration
+        (identifier_list PLACEHOLDER_9)
+        (expression_list
+          (call_expression
+            (selector_expression
+              (index_expression PLACEHOLDER_7 1) split)
+            (argument_list ""))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_10))
+        (expression_list
+          (type_initializer
+            (array_type string)
+            (type_initializer_body))))
+      (append_statement PLACEHOLDER_10 <<
+        (call_expression PLACEHOLDER_1
+          (argument_list
+            (index_expression PLACEHOLDER_8
+              (binary_expression
+                (index_expression PLACEHOLDER_6 PLACEHOLDER_5) - 1)))))
+      (append_statement PLACEHOLDER_10 <<
+        (call_expression PLACEHOLDER_1
+          (argument_list
+            (index_expression PLACEHOLDER_8
+              (index_expression PLACEHOLDER_6 PLACEHOLDER_5)))))
+      (append_statement PLACEHOLDER_10 <<
+        (call_expression PLACEHOLDER_1
+          (argument_list
+            (index_expression PLACEHOLDER_9
+              (binary_expression
+                (index_expression PLACEHOLDER_6 PLACEHOLDER_5) - 1)))))
+      (append_statement PLACEHOLDER_10 <<
+        (call_expression PLACEHOLDER_1
+          (argument_list
+            (index_expression PLACEHOLDER_9
+              (index_expression PLACEHOLDER_6 PLACEHOLDER_5)))))
+      (return_statement
+        (expression_list PLACEHOLDER_10)))))

@@ -1,30 +1,121 @@
-basic
-module main
-fn spiral_matrix(size int) [][]int {
-mut matrix := [][]int{len: size, init: []int{len: size, init: 0}}
-mut row_offset := 0
-mut column_offset := 0
-total_numbers := size * size
-mut current_number := 1
-for current_number <= total_numbers {
-for top_column := column_offset; top_column < size - column_offset; top_column++ {
-matrix[row_offset][top_column] = current_number
-current_number++
-}
-for right_row := row_offset + 1; right_row < size - row_offset; right_row++ {
-matrix[right_row][size - column_offset - 1] = current_number
-current_number++
-}
-for bottom_column := size - column_offset - 2; bottom_column >= column_offset; bottom_column-- {
-matrix[size - row_offset - 1][bottom_column] = current_number
-current_number++
-}
-for left_row := size - row_offset - 2; left_row >= row_offset + 1; left_row-- {
-matrix[left_row][column_offset] = current_number
-current_number++
-}
-row_offset++
-column_offset++
-}
-return matrix
-}
+(source_file
+  (module_clause main)
+  (function_declaration PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 int))
+      (array_type
+        (array_type int)))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body
+              (element_list
+                (keyed_element len PLACEHOLDER_2)
+                (keyed_element init
+                  (type_initializer
+                    (array_type int)
+                    (type_initializer_body
+                      (element_list
+                        (keyed_element len PLACEHOLDER_2)
+                        (keyed_element init 0))))))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_4))
+        (expression_list 0))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_5))
+        (expression_list 0))
+      (var_declaration
+        (identifier_list PLACEHOLDER_6)
+        (expression_list
+          (binary_expression PLACEHOLDER_2 * PLACEHOLDER_2)))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_7))
+        (expression_list 1))
+      (for_statement
+        (binary_expression PLACEHOLDER_7 <= PLACEHOLDER_6)
+        (block
+          (for_statement
+            (for_clause
+              (var_declaration
+                (identifier_list PLACEHOLDER_8)
+                (expression_list PLACEHOLDER_5)) ;
+              (binary_expression PLACEHOLDER_8 <
+                (binary_expression PLACEHOLDER_2 - PLACEHOLDER_5)) ;
+              (inc_expression PLACEHOLDER_8 ++))
+            (block
+              (assignment_statement
+                (expression_list
+                  (index_expression
+                    (index_expression PLACEHOLDER_3 PLACEHOLDER_4) PLACEHOLDER_8)) =
+                (expression_list PLACEHOLDER_7))
+              (inc_expression PLACEHOLDER_7 ++)))
+          (for_statement
+            (for_clause
+              (var_declaration
+                (identifier_list PLACEHOLDER_9)
+                (expression_list
+                  (binary_expression PLACEHOLDER_4 + 1))) ;
+              (binary_expression PLACEHOLDER_9 <
+                (binary_expression PLACEHOLDER_2 - PLACEHOLDER_4)) ;
+              (inc_expression PLACEHOLDER_9 ++))
+            (block
+              (assignment_statement
+                (expression_list
+                  (index_expression
+                    (index_expression PLACEHOLDER_3 PLACEHOLDER_9)
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_2 - PLACEHOLDER_5) - 1))) =
+                (expression_list PLACEHOLDER_7))
+              (inc_expression PLACEHOLDER_7 ++)))
+          (for_statement
+            (for_clause
+              (var_declaration
+                (identifier_list PLACEHOLDER_10)
+                (expression_list
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_2 - PLACEHOLDER_5) - 2))) ;
+              (binary_expression PLACEHOLDER_10 >= PLACEHOLDER_5) ;
+              (dec_expression PLACEHOLDER_10 --))
+            (block
+              (assignment_statement
+                (expression_list
+                  (index_expression
+                    (index_expression PLACEHOLDER_3
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_2 - PLACEHOLDER_4) - 1)) PLACEHOLDER_10)) =
+                (expression_list PLACEHOLDER_7))
+              (inc_expression PLACEHOLDER_7 ++)))
+          (for_statement
+            (for_clause
+              (var_declaration
+                (identifier_list PLACEHOLDER_11)
+                (expression_list
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_2 - PLACEHOLDER_4) - 2))) ;
+              (binary_expression PLACEHOLDER_11 >=
+                (binary_expression PLACEHOLDER_4 + 1)) ;
+              (dec_expression PLACEHOLDER_11 --))
+            (block
+              (assignment_statement
+                (expression_list
+                  (index_expression
+                    (index_expression PLACEHOLDER_3 PLACEHOLDER_11) PLACEHOLDER_5)) =
+                (expression_list PLACEHOLDER_7))
+              (inc_expression PLACEHOLDER_7 ++)))
+          (inc_expression PLACEHOLDER_4 ++)
+          (inc_expression PLACEHOLDER_5 ++)))
+      (return_statement
+        (expression_list PLACEHOLDER_3)))))

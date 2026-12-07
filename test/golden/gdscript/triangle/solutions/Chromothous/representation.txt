@@ -1,24 +1,143 @@
-basic
-func is_equilateral ( sides ):
-  if sides [ 0 ] + sides [ 1 ] < sides [ 2 ] or sides [ 1 ] + sides [ 2 ] < sides [ 0 ] or sides [ 0 ] + sides [ 2 ] < sides [ 1 ]:
-    return false
-  elif sides [ 0 ] == 0 or sides [ 1 ] == 0 or sides [ 2 ] == 0 :
-    return false
-    if sides . count ( sides [ 0 ]) != 3 :
-      return false
-  else :
-    return true
-func is_isosceles ( sides ):
-  if sides [ 0 ] + sides [ 1 ] < sides [ 2 ] or sides [ 1 ] + sides [ 2 ] < sides [ 0 ] or sides [ 0 ] + sides [ 2 ] < sides [ 1 ]:
-    return false
-  for i in sides :
-    if sides . count ( i ) >= 2 :
-      return true
-  return false
-func is_scalene ( sides ):
-  if sides [ 0 ] + sides [ 1 ] < sides [ 2 ] or sides [ 1 ] + sides [ 2 ] < sides [ 0 ] or sides [ 0 ] + sides [ 2 ] < sides [ 1 ]:
-    return false
-  for i in sides :
-    if sides . count ( i ) != 1 :
-      return false
-  return true
+(source
+  (function_definition (name PLACEHOLDER_1)
+    (parameters PLACEHOLDER_2) :
+    (body
+      (if_statement
+        (binary_operator
+          (binary_operator
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 0)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) or
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 2))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)))) or
+          (binary_operator
+            (binary_operator
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)) +
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) <
+            (subscript PLACEHOLDER_2
+              (subscript_arguments 1)))) :
+        (body
+          (return_statement false))
+        (elif_clause
+          (binary_operator
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 0)) == 0) or
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1)) == 0)) or
+            (binary_operator
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2)) == 0)) :
+          (body
+            (return_statement false))))
+      (if_statement
+        (binary_operator
+          (attribute PLACEHOLDER_2 .
+            (attribute_call count
+              (arguments
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 0))))) != 3) :
+        (body
+          (return_statement false))
+        (else_clause :
+          (body
+            (return_statement true))))))
+  (function_definition (name PLACEHOLDER_3)
+    (parameters PLACEHOLDER_2) :
+    (body
+      (if_statement
+        (binary_operator
+          (binary_operator
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 0)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) or
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 2))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)))) or
+          (binary_operator
+            (binary_operator
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)) +
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) <
+            (subscript PLACEHOLDER_2
+              (subscript_arguments 1)))) :
+        (body
+          (return_statement false)))
+      (for_statement PLACEHOLDER_4 in PLACEHOLDER_2 :
+        (body
+          (if_statement
+            (binary_operator
+              (attribute PLACEHOLDER_2 .
+                (attribute_call count
+                  (arguments PLACEHOLDER_4))) >= 2) :
+            (body
+              (return_statement true)))))
+      (return_statement false)))
+  (function_definition (name PLACEHOLDER_5)
+    (parameters PLACEHOLDER_2) :
+    (body
+      (if_statement
+        (binary_operator
+          (binary_operator
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 0)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) or
+            (binary_operator
+              (binary_operator
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 1)) +
+                (subscript PLACEHOLDER_2
+                  (subscript_arguments 2))) <
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)))) or
+          (binary_operator
+            (binary_operator
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 0)) +
+              (subscript PLACEHOLDER_2
+                (subscript_arguments 2))) <
+            (subscript PLACEHOLDER_2
+              (subscript_arguments 1)))) :
+        (body
+          (return_statement false)))
+      (for_statement PLACEHOLDER_4 in PLACEHOLDER_2 :
+        (body
+          (if_statement
+            (binary_operator
+              (attribute PLACEHOLDER_2 .
+                (attribute_call count
+                  (arguments PLACEHOLDER_4))) != 1) :
+            (body
+              (return_statement false)))))
+      (return_statement true))))

@@ -1,12 +1,26 @@
-basic
-func leap ( year ):
-  if year % 100 == 0 :
-    if year % 400 == 0 :
-      return true
-  else :
-    return false
-  else :
-    if year % 4 == 0 :
-      return true
-    else :
-      return false
+(source
+  (function_definition (name PLACEHOLDER_1)
+    (parameters PLACEHOLDER_2) :
+    (body
+      (if_statement
+        (binary_operator
+          (binary_operator PLACEHOLDER_2 % 100) == 0) :
+        (body
+          (if_statement
+            (binary_operator
+              (binary_operator PLACEHOLDER_2 % 400) == 0) :
+            (body
+              (return_statement true))
+            (else_clause :
+              (body
+                (return_statement false)))))
+        (else_clause :
+          (body
+            (if_statement
+              (binary_operator
+                (binary_operator PLACEHOLDER_2 % 4) == 0) :
+              (body
+                (return_statement true))
+              (else_clause :
+                (body
+                  (return_statement false))))))))))

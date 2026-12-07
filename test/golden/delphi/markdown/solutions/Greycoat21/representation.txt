@@ -1,27 +1,82 @@
-basic
-unit uMarkdown ;
-interface
-type
-TMarkdown = class
-class function Parse ( Input : string ): string ;
-end ;
-implementation
-uses
-Sysutils , RegularExpressions ;
-class function TMarkdown . Parse ( Input : string ): string ;
-begin
-for var Line in Input . Split ([ '\n' ]) do
-if Line . StartsWith ( '#' ) then begin
-Result := Result + Format (
-'<h%0:d>' + Line . TrimLeft ([ '#' , "' '" ]) + '</h%0:d>' ,
-[ Line . Length - Line . TrimLeft ([ '#' ]). Length ])
-end else if Line . StartsWith ( '*' ) then begin
-Result := Result + '<li>' + Line . TrimLeft ([ '*' , "' '" ]) + '</li>'
-end else begin
-Result := Result + '<p>' + Line + '</p>' ;
-end ;
-Result := TRegEx . Replace ( Result , '\_\_(.+)\_\_' , '<strong>$1</strong>' );
-Result := TRegEx . Replace ( Result , '\_(.+)\_' , '<em>$1</em>' );
-Result := TRegEx . Replace ( Result , '<li>.*?<\/li>(?!<li>)' , '<ul>$0</ul>' );
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declProc class function PLACEHOLDER_3
+              (declArgs
+                (declArg PLACEHOLDER_4
+                  (type
+                    (declString string))))
+              (typeref string))))))
+    (implementation
+      (defProc
+        (declProc class function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_3)
+          (declArgs
+            (declArg PLACEHOLDER_4
+              (type
+                (declString string))))
+          (typeref string))
+        (block
+          (foreach
+            (varAssignDef var PLACEHOLDER_5)
+            (exprCall
+              (exprDot PLACEHOLDER_4 split)
+              (exprArgs
+                (exprBrackets "\\n")))
+            (ifElse
+              (exprCall
+                (exprDot PLACEHOLDER_5 startswith)
+                (exprArgs "#"))
+              (block
+                (assignment result
+                  (exprBinary result +
+                    (exprCall format
+                      (exprArgs
+                        (exprBinary
+                          (exprBinary "<h%0:d>" +
+                            (exprCall
+                              (exprDot PLACEHOLDER_5 trimleft)
+                              (exprArgs
+                                (exprBrackets "#" " ")))) + "</h%0:d>")
+                        (exprBrackets
+                          (exprBinary
+                            (exprDot PLACEHOLDER_5 length) -
+                            (exprDot
+                              (exprCall
+                                (exprDot PLACEHOLDER_5 trimleft)
+                                (exprArgs
+                                  (exprBrackets "#"))) length))))))))
+              (ifElse
+                (exprCall
+                  (exprDot PLACEHOLDER_5 startswith)
+                  (exprArgs "*"))
+                (block
+                  (assignment result
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary result + "<li>") +
+                        (exprCall
+                          (exprDot PLACEHOLDER_5 trimleft)
+                          (exprArgs
+                            (exprBrackets "*" " ")))) + "</li>")))
+                (block
+                  (assignment result
+                    (exprBinary
+                      (exprBinary
+                        (exprBinary result + "<p>") + PLACEHOLDER_5) + "</p>"))))))
+          (assignment result
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs result "\\_\\_(.+)\\_\\_" "<strong>$1</strong>")))
+          (assignment result
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs result "\\_(.+)\\_" "<em>$1</em>")))
+          (assignment result
+            (exprCall
+              (exprDot tregex replace)
+              (exprArgs result "<li>.*?<\\/li>(?!<li>)" "<ul>$0</ul>"))))))))

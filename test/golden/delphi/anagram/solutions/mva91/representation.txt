@@ -1,50 +1,125 @@
-basic
-unit uAnagram ;
-interface
-uses
-System . Sysutils ;
-type
-TAnagram = class
-private
-fWord : String ;
-function isAnagram ( candidate : String ): Boolean ;
-public
-constructor Create ( input : String );
-function findAnagram ( candidates : TArray < String >): TArray < String >;
-end ;
-implementation
-constructor TAnagram . Create ( input : string );
-begin
-inherited Create ;
-fWord := input . ToLowerInvariant ;
-end ;
-function TAnagram . isAnagram ( candidate : string ): Boolean ;
-function CheckSymbol ( symbol : Char ; var text : String ): Boolean ;
-begin
-if pos ( symbol , text ) > 0 then
-begin
-delete ( text , pos ( symbol , text ), 1 );
-Result := True ;
-end
-else
-Result := False ;
-end ;
-begin
-var worker := fWord ;
-for var chr in candidate . ToLowerInvariant do
-if not CheckSymbol ( chr , worker ) then exit ( False );
-Result := True ;
-end ;
-function TAnagram . findAnagram ( candidates : TArray < System . string >): TArray < String >;
-begin
-SetLength ( Result , 0 );
-for var candidate in candidates do
-begin
-if ( candidate . ToLowerInvariant = fWord )
-or ( candidate . Length <> fWord . Length ) then
-continue ;
-if isAnagram ( candidate ) then
-Result := Result + [ candidate ];
-end ;
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declTypes
+        (declType PLACEHOLDER_2
+          (declClass class
+            (declSection private
+              (declField PLACEHOLDER_3
+                (type
+                  (declString string)))
+              (declProc function PLACEHOLDER_4
+                (declArgs
+                  (declArg PLACEHOLDER_5
+                    (type
+                      (declString string))))
+                (typeref boolean)))
+            (declSection public
+              (declProc constructor PLACEHOLDER_6
+                (declArgs
+                  (declArg PLACEHOLDER_7
+                    (type
+                      (declString string)))))
+              (declProc function PLACEHOLDER_8
+                (declArgs
+                  (declArg PLACEHOLDER_9
+                    (type
+                      (typeref
+                        (typerefTpl tarray
+                          (typerefArgs string))))))
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs string)))))))))
+    (implementation
+      (defProc
+        (declProc constructor
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_6)
+          (declArgs
+            (declArg PLACEHOLDER_7
+              (type
+                (declString string)))))
+        (block
+          (statement
+            (inherited PLACEHOLDER_6))
+          (assignment PLACEHOLDER_3
+            (exprDot PLACEHOLDER_7 tolowerinvariant))))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_4)
+          (declArgs
+            (declArg PLACEHOLDER_5
+              (type
+                (declString string))))
+          (typeref boolean))
+        (defProc
+          (declProc function PLACEHOLDER_10
+            (declArgs
+              (declArg PLACEHOLDER_11
+                (type
+                  (typeref char)))
+              (declArg var PLACEHOLDER_12
+                (type
+                  (declString string))))
+            (typeref boolean))
+          (block
+            (ifElse
+              (exprBinary
+                (exprCall pos
+                  (exprArgs PLACEHOLDER_11 PLACEHOLDER_12)) > 0)
+              (block
+                (statement
+                  (exprCall delete
+                    (exprArgs PLACEHOLDER_12
+                      (exprCall pos
+                        (exprArgs PLACEHOLDER_11 PLACEHOLDER_12)) 1)))
+                (assignment result true))
+              (assignment result false))))
+        (block
+          (assignment
+            (varAssignDef var PLACEHOLDER_13) PLACEHOLDER_3)
+          (foreach
+            (varAssignDef var PLACEHOLDER_14)
+            (exprDot PLACEHOLDER_5 tolowerinvariant)
+            (if
+              (exprUnary not
+                (exprCall PLACEHOLDER_10
+                  (exprArgs PLACEHOLDER_14 PLACEHOLDER_13)))
+              (statement
+                (exprCall exit
+                  (exprArgs false)))))
+          (assignment result true)))
+      (defProc
+        (declProc function
+          (genericDot PLACEHOLDER_2 PLACEHOLDER_8)
+          (declArgs
+            (declArg PLACEHOLDER_9
+              (type
+                (typeref
+                  (typerefTpl tarray
+                    (typerefArgs
+                      (typerefDot system string)))))))
+          (typeref
+            (typerefTpl tarray
+              (typerefArgs string))))
+        (block
+          (statement
+            (exprCall setlength
+              (exprArgs result 0)))
+          (foreach
+            (varAssignDef var PLACEHOLDER_5) PLACEHOLDER_9
+            (block
+              (if
+                (exprBinary
+                  (exprBinary
+                    (exprDot PLACEHOLDER_5 tolowerinvariant) = PLACEHOLDER_3) or
+                  (exprBinary
+                    (exprDot PLACEHOLDER_5 length) <>
+                    (exprDot PLACEHOLDER_3 length)))
+                (statement continue))
+              (if
+                (exprCall PLACEHOLDER_4
+                  (exprArgs PLACEHOLDER_5))
+                (assignment result
+                  (exprBinary result +
+                    (exprBrackets PLACEHOLDER_5)))))))))))

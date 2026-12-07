@@ -1,17 +1,57 @@
-basic
-package BinarySearch ;
-use v5 . 40 ;
-use feature ' switch ';
-use Exporter qw<import> ;
-our @EXPORT_OK = qw<binary_search> ;
-sub binary_search ( $array, $value ) {
-for ( my $lower = 0 , my $upper = @$array ; $lower < $upper ; ) {
-given ( $array -> [ my $middle = ( $lower + $upper ) >> 1 ] <=> $value ) {
-when ( 0 ) { return $middle }
-when ( - 1 ) { $lower = $middle + 1 }
-when ( 1 ) { $upper = $middle }
-}
-}
-die ' "value not in array" ';
-}
-1 ;
+(source_file
+  (package_statement (package PLACEHOLDER_1))
+  (use_version_statement use v5.40)
+  (pragma_statement use feature "switch")
+  (subroutine_declaration_statement (bareword PLACEHOLDER_2)
+    (signature
+      (mandatory_parameter
+        (scalar $ PLACEHOLDER_3))
+      (mandatory_parameter
+        (scalar $ PLACEHOLDER_4)))
+    (block
+      (cstyle_for_statement
+        (list_expression
+          (assignment_expression
+            (variable_declaration my
+              (scalar $ PLACEHOLDER_5)) = 0)
+          (assignment_expression
+            (variable_declaration my
+              (scalar $ PLACEHOLDER_6)) =
+            (array @
+              (varname
+                (scalar $ PLACEHOLDER_3))))) ;
+        (relational_expression
+          (scalar $ PLACEHOLDER_5) <
+          (scalar $ PLACEHOLDER_6)) ;
+        (block
+          (given_statement
+            (equality_expression
+              (array_element_expression
+                (scalar $ PLACEHOLDER_3)
+                (assignment_expression
+                  (variable_declaration my
+                    (scalar $ PLACEHOLDER_7)) =
+                  (binary_expression
+                    (binary_expression
+                      (scalar $ PLACEHOLDER_5) +
+                      (scalar $ PLACEHOLDER_6)) >> 1))) <=>
+              (scalar $ PLACEHOLDER_4))
+            (block
+              (when_statement 0
+                (block
+                  (return_expression
+                    (scalar $ PLACEHOLDER_7))))
+              (when_statement
+                (unary_expression - 1)
+                (block
+                  (assignment_expression
+                    (scalar $ PLACEHOLDER_5) =
+                    (binary_expression
+                      (scalar $ PLACEHOLDER_7) + 1))))
+              (when_statement 1
+                (block
+                  (assignment_expression
+                    (scalar $ PLACEHOLDER_6) =
+                    (scalar $ PLACEHOLDER_7))))))))
+      (function_call_expression
+        (function die) "value not in array"))) 1)

@@ -1,32 +1,100 @@
-basic
-module LensPerson
-public export
-record Address where
-  constructor MkAddress
-  street : String
-  houseNumber : Int
-  place : String
-  country : String
-public export
-record Born where
-  constructor MkBorn
-  bornAt : Address
-  bornOn : String
-public export
-record Person where
-  constructor MkPerson
-  name : String
-  born : Born
-  address : Address
-renameStreet : String -> Address -> Address
-renameStreet s a = { street := s } a
-export
-bornStreet : Born -> String
-bornStreet born = born . bornAt . street
-export
-setCurrentStreet : String -> Person -> Person
-setCurrentStreet s p = { address . street := s } p
-export
-renameStreets : ( String -> String ) -> Person -> Person
-renameStreets f p =
-  { born . bornAt . street $= f , address . street $= f } p
+(idris
+  (module (caname PLACEHOLDER_1))
+  (record
+    (visibility public export) (caname PLACEHOLDER_2)
+    (record_body
+      (constructor (caname PLACEHOLDER_3))
+      (record_field PLACEHOLDER_4
+        (exp_name String))
+      (record_field PLACEHOLDER_5
+        (exp_name Int))
+      (record_field PLACEHOLDER_6
+        (exp_name String))
+      (record_field PLACEHOLDER_7
+        (exp_name String))))
+  (record
+    (visibility public export) (caname PLACEHOLDER_8)
+    (record_body
+      (constructor (caname PLACEHOLDER_9))
+      (record_field PLACEHOLDER_10
+        (exp_name (caname PLACEHOLDER_2)))
+      (record_field PLACEHOLDER_11
+        (exp_name String))))
+  (record
+    (visibility public export) (caname PLACEHOLDER_12)
+    (record_body
+      (constructor (caname PLACEHOLDER_13))
+      (record_field PLACEHOLDER_14
+        (exp_name String))
+      (record_field PLACEHOLDER_15
+        (exp_name (caname PLACEHOLDER_8)))
+      (record_field PLACEHOLDER_16
+        (exp_name (caname PLACEHOLDER_2)))))
+  (signature PLACEHOLDER_17
+    (exp_name String)
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_2))
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_2)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_17
+        (patterns
+          (pat_name PLACEHOLDER_18)
+          (pat_name PLACEHOLDER_19))))
+    (rhs
+      (record_update (field_name PLACEHOLDER_4) :=
+        (exp_name PLACEHOLDER_18))
+      (exp_name PLACEHOLDER_19)))
+  (signature
+    (visibility export) PLACEHOLDER_20
+    (exp_name (caname PLACEHOLDER_8))
+    (arrow_separator ->)
+    (exp_name String))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_20
+        (patterns
+          (pat_name PLACEHOLDER_15))))
+    (rhs
+      (exp_name PLACEHOLDER_15) .
+      (exp_name PLACEHOLDER_10) .
+      (exp_name PLACEHOLDER_4)))
+  (signature
+    (visibility export) PLACEHOLDER_21
+    (exp_name String)
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_12))
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_12)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_21
+        (patterns
+          (pat_name PLACEHOLDER_18)
+          (pat_name PLACEHOLDER_22))))
+    (rhs
+      (record_update (field_name PLACEHOLDER_16) . (field_name PLACEHOLDER_4) :=
+        (exp_name PLACEHOLDER_18))
+      (exp_name PLACEHOLDER_22)))
+  (signature
+    (visibility export) PLACEHOLDER_23
+    (exp_parens
+      (exp_name String)
+      (arrow_separator ->)
+      (exp_name String))
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_12))
+    (arrow_separator ->)
+    (exp_name (caname PLACEHOLDER_12)))
+  (function
+    (lhs
+      (funvar PLACEHOLDER_23
+        (patterns
+          (pat_name PLACEHOLDER_24)
+          (pat_name PLACEHOLDER_22))))
+    (rhs
+      (record_update (field_name PLACEHOLDER_15) . (field_name PLACEHOLDER_10) . (field_name PLACEHOLDER_4) $=
+        (exp_name PLACEHOLDER_24) , (field_name PLACEHOLDER_16) . (field_name PLACEHOLDER_4) $=
+        (exp_name PLACEHOLDER_24))
+      (exp_name PLACEHOLDER_22))))

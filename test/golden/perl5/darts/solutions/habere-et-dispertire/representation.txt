@@ -1,14 +1,37 @@
-basic
-package Darts ;
-use v5 . 44 ;
-use feature "\"" switch "\";"
-use Exporter "qw < " import > ;
-our @EXPORT_OK = "qw < " score_dart > ;
-sub score_dart ( $x, $y ) {
-given ( sqrt ( $x ** 2 + $y ** 2 )) {
-when ( $_ <= 1 ) { return 10 }
-when ( $_ <= 5 ) { return 5 }
-when ( $_ <= 10 ) { return 1 }
-default { return 0 }
-}
-}
+(source_file
+  (package_statement (package PLACEHOLDER_1))
+  (use_version_statement use v5.44)
+  (pragma_statement use feature "switch")
+  (subroutine_declaration_statement (bareword PLACEHOLDER_2)
+    (signature
+      (mandatory_parameter
+        (scalar $ PLACEHOLDER_3))
+      (mandatory_parameter
+        (scalar $ PLACEHOLDER_4)))
+    (block
+      (given_statement
+        (func1op_call_expression sqrt
+          (binary_expression
+            (binary_expression
+              (scalar $ PLACEHOLDER_3) ** 2) +
+            (binary_expression
+              (scalar $ PLACEHOLDER_4) ** 2)))
+        (block
+          (when_statement
+            (relational_expression
+              (scalar $ _) <= 1)
+            (block
+              (return_expression 10)))
+          (when_statement
+            (relational_expression
+              (scalar $ _) <= 5)
+            (block
+              (return_expression 5)))
+          (when_statement
+            (relational_expression
+              (scalar $ _) <= 10)
+            (block
+              (return_expression 1)))
+          (default_statement
+            (block
+              (return_expression 0))))))))

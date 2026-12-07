@@ -1,6 +1,6 @@
 module Rosetta::Languages::Unison::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names, the type variables of a type, the names of record
     # fields, and the operations of an ability.

@@ -6,40 +6,40 @@
       (variable_statement (name PLACEHOLDER_4) =
         (attribute PLACEHOLDER_2 .
           (attribute_call replace
-            (arguments "-" " "))))))
-  (variable_statement (name PLACEHOLDER_5) =
-    (attribute PLACEHOLDER_4 .
-      (attribute_call replace
-        (arguments "_" " "))))
-  (variable_statement (name PLACEHOLDER_6) =
-    (attribute PLACEHOLDER_5 .
-      (attribute_call split
-        (arguments " "))))
-  (variable_statement (name PLACEHOLDER_7) =
-    (array))
-  (for_statement PLACEHOLDER_8 in PLACEHOLDER_6 :
-    (body
-      (if_statement
-        (binary_operator PLACEHOLDER_8 != "") :
+            (arguments "-" " "))))
+      (variable_statement (name PLACEHOLDER_5) =
+        (attribute PLACEHOLDER_4 .
+          (attribute_call replace
+            (arguments "_" " "))))
+      (variable_statement (name PLACEHOLDER_6) =
+        (attribute PLACEHOLDER_5 .
+          (attribute_call split
+            (arguments " "))))
+      (variable_statement (name PLACEHOLDER_7) =
+        (array))
+      (for_statement PLACEHOLDER_8 in PLACEHOLDER_6 :
+        (body
+          (if_statement
+            (binary_operator PLACEHOLDER_8 != "") :
+            (body
+              (expression_statement
+                (attribute PLACEHOLDER_7 .
+                  (attribute_call append
+                    (arguments PLACEHOLDER_8))))))))
+      (for_statement PLACEHOLDER_9 in
+        (call range
+          (arguments
+            (attribute PLACEHOLDER_7 .
+              (attribute_call size
+                (arguments))))) :
         (body
           (expression_statement
-            (attribute PLACEHOLDER_7 .
-              (attribute_call append
-                (arguments PLACEHOLDER_8))))))))
-  (for_statement PLACEHOLDER_9 in
-    (call range
-      (arguments
-        (attribute PLACEHOLDER_7 .
-          (attribute_call size
-            (arguments))))) :
-    (body
-      (expression_statement
-        (augmented_assignment PLACEHOLDER_3 +=
-          (attribute
-            (subscript
-              (subscript PLACEHOLDER_7
-                (subscript_arguments PLACEHOLDER_9))
-              (subscript_arguments 0)) .
-            (attribute_call to_upper
-              (arguments)))))))
-  (return_statement PLACEHOLDER_3))
+            (augmented_assignment PLACEHOLDER_3 +=
+              (attribute
+                (subscript
+                  (subscript PLACEHOLDER_7
+                    (subscript_arguments PLACEHOLDER_9))
+                  (subscript_arguments 0)) .
+                (attribute_call to_upper
+                  (arguments)))))))
+      (return_statement PLACEHOLDER_3))))

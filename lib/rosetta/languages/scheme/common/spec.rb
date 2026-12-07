@@ -9,10 +9,12 @@ module Rosetta::Languages::Scheme::Common
                  :block_comment, # «#| The answer |#» (define x 1)
                  :sexp_comment   # «#;(display x)»
 
-    # Read each string, character and boolean as one leaf that holds its
-    # source, because the grammar leaves their text out of the tree.
-    text_nodes :string,    # «"hello"»
-               :character, # «#\a»
-               :boolean    # «#t»
+    # Read each string, character, boolean and special object as one leaf
+    # that holds its source, because the grammar leaves their text out of the
+    # tree.
+    text_nodes :string,        # «"hello"»
+               :character,     # «#\a»
+               :boolean,       # «#t»
+               :special_object # «#nil»
   end
 end

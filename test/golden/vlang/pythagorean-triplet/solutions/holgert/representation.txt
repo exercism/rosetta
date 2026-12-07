@@ -1,16 +1,52 @@
-basic
-module main
-fn triplets_with_sum(n int) [][]int {
-mut triplets := [][]int{}
-for a in 1..n {
-for b in 1..n - a {
-c := n - a - b
-if a * a + b * b == c * c {
-if a < b && b < c {
-triplets << [a, b, c]
-}
-}
-}
-}
-return triplets
-}
+(source_file
+  (module_clause main)
+  (function_declaration PLACEHOLDER_1
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_2 int))
+      (array_type
+        (array_type int)))
+    (block
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_3))
+        (expression_list
+          (type_initializer
+            (array_type
+              (array_type int))
+            (type_initializer_body))))
+      (for_statement
+        (range_clause
+          (var_definition_list
+            (var_definition PLACEHOLDER_4))
+          (range 1 .. PLACEHOLDER_2))
+        (block
+          (for_statement
+            (range_clause
+              (var_definition_list
+                (var_definition PLACEHOLDER_5))
+              (range 1 ..
+                (binary_expression PLACEHOLDER_2 - PLACEHOLDER_4)))
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_6)
+                (expression_list
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_2 - PLACEHOLDER_4) - PLACEHOLDER_5)))
+              (if_expression
+                (binary_expression
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_4 * PLACEHOLDER_4) +
+                    (binary_expression PLACEHOLDER_5 * PLACEHOLDER_5)) ==
+                  (binary_expression PLACEHOLDER_6 * PLACEHOLDER_6))
+                (block
+                  (if_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_4 < PLACEHOLDER_5) &&
+                      (binary_expression PLACEHOLDER_5 < PLACEHOLDER_6))
+                    (block
+                      (append_statement PLACEHOLDER_3 <<
+                        (array_creation PLACEHOLDER_4 PLACEHOLDER_5 PLACEHOLDER_6))))))))))
+      (return_statement
+        (expression_list PLACEHOLDER_3)))))

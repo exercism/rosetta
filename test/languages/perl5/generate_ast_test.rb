@@ -12,6 +12,13 @@ class Perl5GenerateASTTest < Minitest::Test
     refute_same "for my $x (@list) { say $x }", "for $x (@list) { say $x }"
   end
 
+  def test_switch_blocks_keep_their_parts
+    assert_same "given ($x) { when (1) { say 1 } default { say 0 } }",
+                "given ($x) {\n  when (1) { say 1 }\n  default { say 0 }\n}"
+    refute_same "given ($x) { when (1) { say 1 } }", "given ($x) { when (2) { say 1 } }"
+    refute_same "given ($x) { when (1) { say 1 } }", "given ($x) { default { say 1 } }"
+  end
+
   def test_brackets_that_only_group_are_dropped
     assert_same "my $x = ($a * $b) + $c;", "my $x = $a * $b + $c;"
     assert_same "return (1);", "return 1;"

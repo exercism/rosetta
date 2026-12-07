@@ -1,6 +1,6 @@
 module Rosetta::Languages::FreePascal::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers.
     names_are :identifier # «count»

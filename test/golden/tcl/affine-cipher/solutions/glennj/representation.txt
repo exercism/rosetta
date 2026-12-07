@@ -1,55 +1,271 @@
-basic
-namespace eval Affine {
-namespace export encode decode
-namespace ensemble create
-variable alphabet { a b c d e f g h i j k l m n o p q r s t u v w x y z }
-variable m [ llength $alphabet ]
-proc encode { phrase a b } {
-variable m
-validate $a
-set coded [ code $phrase x { expr {( $a * $x + $b ) % $m }}]
-return [ join [ regexp -all -inline { . { 1,5 }} $coded ] "\" \"" ]
-}
-proc decode { phrase a b } {
-variable m
-validate $a
-set a_inv [ expr { mmi ( $a , $m )}]
-return [ code $phrase y { expr {( $a _inv * ( $y - $b )) % $m }}]
-}
-proc validate { a } {
-variable m
-assert { gcd ( $a , $m ) == 1 } "\"a and m must be coprime.\""
-}
-proc code { phrase idxVar func } {
-variable alphabet
-variable m
-upvar 1 $idxVar i
-set map {}
-for { set i 0 } { $i < $m } { incr i } {
-lappend map "\\\n" [ lindex $alphabet $i ] "\\\n" [ lindex $alphabet [ uplevel 1 $func ]]
-}
-set input [ string tolower [ regsub -all {[ ^ [ :alnum: ]]} $phrase "\"\"" ]]
-return [ string map $map $input ]
-}
-}
-proc ::tcl::mathfunc::gcd { a b } {
-if { $b == 0 } {
-return $a
-}
-set procname [ lindex [ info level 0 ] 0 ]
-tailcall $procname $b [ expr { $a % $b }]
-}
-proc ::tcl::mathfunc::mmi { a m } {
-for { set n 0 } { $n < $m } { incr n } {
-if { $a * $n % $m == 1 } {
-return $n
-}
-}
-}
-proc assert { condition errMsg } {
-if { ! [ uplevel 1 [ list expr $condition ]]} {
-error $errMsg
-}
-}
-interp alias {} affine_encode {} Affine encode
-interp alias {} affine_decode {} Affine decode
+(source_file
+  (namespace
+    (word_list eval
+      (definition PLACEHOLDER_1)
+      (braced_word
+        (namespace
+          (word_list export PLACEHOLDER_2 PLACEHOLDER_3))
+        (namespace
+          (word_list ensemble create))
+        (variable
+          (definition PLACEHOLDER_4) "a b c d e f g h i j k l m n o p q r s t u v w x y z")
+        (variable
+          (definition PLACEHOLDER_5)
+          (command_substitution
+            (command llength
+              (word_list
+                (variable_substitution (id PLACEHOLDER_4))))))
+        (procedure
+          (definition PLACEHOLDER_2)
+          (arguments
+            (argument
+              (definition PLACEHOLDER_6))
+            (argument
+              (definition PLACEHOLDER_7))
+            (argument
+              (definition PLACEHOLDER_8)))
+          (braced_word
+            (variable
+              (definition PLACEHOLDER_5))
+            (command PLACEHOLDER_9
+              (word_list
+                (variable_substitution (id PLACEHOLDER_7))))
+            (set
+              (definition (id PLACEHOLDER_10))
+              (command_substitution
+                (command PLACEHOLDER_11
+                  (word_list
+                    (variable_substitution (id PLACEHOLDER_6)) x
+                    (braced_word
+                      (expr_cmd
+                        (expr {
+                          (binop_expr
+                            (binop_expr
+                              (binop_expr
+                                (variable_substitution (id PLACEHOLDER_7)) *
+                                (variable_substitution x)) +
+                              (variable_substitution (id PLACEHOLDER_8))) %
+                            (variable_substitution (id PLACEHOLDER_5))) })))))))
+            (command return
+              (word_list
+                (command_substitution
+                  (command join
+                    (word_list
+                      (command_substitution
+                        (regexp -all -inline .
+                          (variable_substitution (id PLACEHOLDER_10)))) "")))))))
+        (procedure
+          (definition PLACEHOLDER_3)
+          (arguments
+            (argument
+              (definition PLACEHOLDER_6))
+            (argument
+              (definition PLACEHOLDER_7))
+            (argument
+              (definition PLACEHOLDER_8)))
+          (braced_word
+            (variable
+              (definition PLACEHOLDER_5))
+            (command PLACEHOLDER_9
+              (word_list
+                (variable_substitution (id PLACEHOLDER_7))))
+            (set
+              (definition (id PLACEHOLDER_12))
+              (command_substitution
+                (expr_cmd
+                  (expr {
+                    (function_call mmi
+                      (function_arguments
+                        (variable_substitution (id PLACEHOLDER_7))
+                        (variable_substitution (id PLACEHOLDER_5)))) }))))
+            (command return
+              (word_list
+                (command_substitution
+                  (command PLACEHOLDER_11
+                    (word_list
+                      (variable_substitution (id PLACEHOLDER_6)) y
+                      (braced_word
+                        (expr_cmd
+                          (expr {
+                            (binop_expr
+                              (binop_expr
+                                (variable_substitution (id PLACEHOLDER_12)) *
+                                (binop_expr
+                                  (variable_substitution y) -
+                                  (variable_substitution (id PLACEHOLDER_8)))) %
+                              (variable_substitution (id PLACEHOLDER_5))) }))))))))))
+        (procedure
+          (definition PLACEHOLDER_9)
+          (arguments
+            (argument
+              (definition PLACEHOLDER_7)))
+          (braced_word
+            (variable
+              (definition PLACEHOLDER_5))
+            (command PLACEHOLDER_13
+              (word_list
+                (braced_word
+                  (command
+                    (word "gcd"
+                      (array_index
+                        (word
+                          (variable_substitution (id PLACEHOLDER_7)) ",")
+                        (variable_substitution (id PLACEHOLDER_5))))
+                    (word_list == 1))) "a and m must be coprime."))))
+        (procedure
+          (definition PLACEHOLDER_11)
+          (arguments
+            (argument
+              (definition PLACEHOLDER_6))
+            (argument
+              (definition PLACEHOLDER_14))
+            (argument
+              (definition PLACEHOLDER_15)))
+          (braced_word
+            (variable
+              (definition PLACEHOLDER_4))
+            (variable
+              (definition PLACEHOLDER_5))
+            (command upvar
+              (word_list 1
+                (variable_substitution (id PLACEHOLDER_14))
+                (definition PLACEHOLDER_16)))
+            (set
+              (definition (id PLACEHOLDER_17)) "")
+            (for
+              (braced_word
+                (set
+                  (definition (id PLACEHOLDER_16)) 0))
+              (expr {
+                (binop_expr
+                  (variable_substitution (id PLACEHOLDER_16)) <
+                  (variable_substitution (id PLACEHOLDER_5))) })
+              (braced_word
+                (command incr
+                  (word_list
+                    (definition PLACEHOLDER_16))))
+              (braced_word
+                (command lappend
+                  (word_list
+                    (definition PLACEHOLDER_17)
+                    (command_substitution
+                      (command lindex
+                        (word_list
+                          (variable_substitution (id PLACEHOLDER_4))
+                          (variable_substitution (id PLACEHOLDER_16)))))
+                    (command_substitution
+                      (command lindex
+                        (word_list
+                          (variable_substitution (id PLACEHOLDER_4))
+                          (command_substitution
+                            (command uplevel
+                              (word_list 1
+                                (variable_substitution (id PLACEHOLDER_15))))))))))))
+            (set
+              (definition (id PLACEHOLDER_18))
+              (command_substitution
+                (command string
+                  (word_list tolower
+                    (command_substitution
+                      (regsub -all "[^[:alnum:]]"
+                        (variable_substitution (id PLACEHOLDER_6)) ""))))))
+            (command return
+              (word_list
+                (command_substitution
+                  (command string
+                    (word_list PLACEHOLDER_17
+                      (variable_substitution (id PLACEHOLDER_17))
+                      (variable_substitution (id PLACEHOLDER_18))))))))))))
+  (procedure
+    (definition PLACEHOLDER_19)
+    (arguments
+      (argument
+        (definition PLACEHOLDER_7))
+      (argument
+        (definition PLACEHOLDER_8)))
+    (braced_word
+      (if
+        (expr {
+          (binop_expr
+            (variable_substitution (id PLACEHOLDER_8)) == 0) })
+        (braced_word
+          (command return
+            (word_list
+              (variable_substitution (id PLACEHOLDER_7))))))
+      (set
+        (definition (id PLACEHOLDER_20))
+        (command_substitution
+          (command lindex
+            (word_list
+              (command_substitution
+                (command info
+                  (word_list level 0))) 0))))
+      (command tailcall
+        (word_list
+          (variable_substitution (id PLACEHOLDER_20))
+          (variable_substitution (id PLACEHOLDER_8))
+          (command_substitution
+            (expr_cmd
+              (expr {
+                (binop_expr
+                  (variable_substitution (id PLACEHOLDER_7)) %
+                  (variable_substitution (id PLACEHOLDER_8))) })))))))
+  (procedure
+    (definition PLACEHOLDER_21)
+    (arguments
+      (argument
+        (definition PLACEHOLDER_7))
+      (argument
+        (definition PLACEHOLDER_5)))
+    (braced_word
+      (for
+        (braced_word
+          (set
+            (definition (id PLACEHOLDER_22)) 0))
+        (expr {
+          (binop_expr
+            (variable_substitution (id PLACEHOLDER_22)) <
+            (variable_substitution (id PLACEHOLDER_5))) })
+        (braced_word
+          (command incr
+            (word_list
+              (definition PLACEHOLDER_22))))
+        (braced_word
+          (if
+            (expr {
+              (binop_expr
+                (binop_expr
+                  (binop_expr
+                    (variable_substitution (id PLACEHOLDER_7)) *
+                    (variable_substitution (id PLACEHOLDER_22))) %
+                  (variable_substitution (id PLACEHOLDER_5))) == 1) })
+            (braced_word
+              (command return
+                (word_list
+                  (variable_substitution (id PLACEHOLDER_22))))))))))
+  (procedure
+    (definition PLACEHOLDER_13)
+    (arguments
+      (argument
+        (definition PLACEHOLDER_23))
+      (argument
+        (definition PLACEHOLDER_24)))
+    (braced_word
+      (if
+        (expr {
+          (unary_expr !
+            (command_substitution
+              (command uplevel
+                (word_list 1
+                  (command_substitution
+                    (command list
+                      (word_list expr
+                        (variable_substitution (id PLACEHOLDER_23))))))))) })
+        (braced_word
+          (command error
+            (word_list
+              (variable_substitution (id PLACEHOLDER_24))))))))
+  (command interp
+    (word_list alias "" affine_encode "" PLACEHOLDER_1 PLACEHOLDER_2))
+  (command interp
+    (word_list alias "" affine_decode "" PLACEHOLDER_1 PLACEHOLDER_3)))

@@ -7,7 +7,7 @@
       "PLACEHOLDER_3": "isleap",
       "PLACEHOLDER_4": "ayear"
     },
-    "version": 2
+    "version": 3
   },
   "snippet": {
     "snippet": "unit uLeap;\n\ninterface\n\ntype\n  TYear = class\n  public\n    class function IsLeap(aYear: integer): Boolean; static;\n  end;\nimplementation\n\nclass function TYear.IsLeap(aYear: integer): Boolean;\nbegin\n  result := ((aYear mod 400) = 0) or (((aYear mod 4) = 0) and ((aYear mod 100) <> 0));\nend;\n",

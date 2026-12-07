@@ -1,94 +1,331 @@
-basic
-module main
-struct Game {
-pub mut:
-frames [][]int
-}
-// build a new Game
-fn Game.new() Game {
-return Game{
-frames: [][]int{}
-}
-}
-const (
-too_many_pins_msg ='Pin count exceeds pins on the lane'
-neg_roll_msg = 'Negative roll is invalid'
-gameover_msg = 'Cannot roll after game is over'
-cannot_score_msg = 'Score cannot be taken until the end of the game'
-)
-pub fn (mut g Game) roll(pins int) ! {
-if pins > 10 {
-return error(too_many_pins_msg)
-}
-if pins < 0 {
-return error(neg_roll_msg)
-}
-if g.frames.len == 0 {
-g.frames << [pins]
-return
-}
-mut last_frame := g.frames.last()
-if g.frames.len == 10 {
-if last_frame.len == 2 {
-a := last_frame[0]
-b := last_frame[1]
-if a == 10 || a + b == 10 {
-if a == 10 && b < 10 && b + pins > 10 {
-return error(too_many_pins_msg)
-}
-last_frame << pins
-g.frames[g.frames.len - 1] = last_frame
-return
-}
-return error(gameover_msg)
-}
-if last_frame.len == 3 {
-return error(gameover_msg)
-}
-last_frame << pins
-g.frames[g.frames.len - 1] = last_frame
-return
-}
-if last_frame.len == 2 || (last_frame.len == 1 && last_frame[0] == 10) {
-g.frames << [pins]
-} else {
-if last_frame[0] + pins > 10 {
-return error(too_many_pins_msg)
-}
-last_frame << pins
-g.frames[g.frames.len - 1] = last_frame
-}
-}
-pub fn (g Game) score() !int {
-if g.frames.len < 10 {
-return error(cannot_score_msg)
-}
-mut frame_scores := []int{len: 10}
-for i := g.frames.len - 1; i >= 0; i-- {
-frame := g.frames[i]
-frame_sum := sum(frame) or { 0 }
-if i == g.frames.len - 1 {
-if frame == [10, 10, 10] {
-frame_scores[i] = 30
-} else if frame == [10] || (frame.len == 2 && (frame_sum == 10 || frame_sum == 20)) {
-return error(cannot_score_msg)
-} else {
-frame_scores[i] = frame_sum
-}
-} else if frame == [10] {
-frame_p1 := g.frames[i + 1] or { [0] }
-if frame_p1.len >= 2 {
-frame_scores[i] = 10 + frame_p1[0] + frame_p1[1]
-} else {
-frame_p2 := g.frames[i + 2] or { [0] }
-frame_scores[i] = 10 + frame_p1[0] + frame_p2[0]
-}
-} else if frame_sum == 10 {
-frame_p1 := g.frames[i + 1] or { [0] }
-frame_scores[i] = 10 + frame_p1[0]
-} else {
-frame_scores[i] += frame_sum
-}
-}
-return sum(frame_scores)
-}
+(source_file
+  (module_clause main)
+  (struct_declaration PLACEHOLDER_1
+    (struct_field_scope pub mut)
+    (struct_field_declaration PLACEHOLDER_2
+      (array_type
+        (array_type int))))
+  (static_method_declaration
+    (static_receiver PLACEHOLDER_1) PLACEHOLDER_3
+    (signature
+      (parameter_list) PLACEHOLDER_1)
+    (block
+      (return_statement
+        (expression_list
+          (type_initializer PLACEHOLDER_1
+            (type_initializer_body
+              (element_list
+                (keyed_element PLACEHOLDER_2
+                  (type_initializer
+                    (array_type
+                      (array_type int))
+                    (type_initializer_body))))))))))
+  (const_declaration
+    (const_definition PLACEHOLDER_4 = "Pin count exceeds pins on the lane")
+    (const_definition PLACEHOLDER_5 = "Negative roll is invalid")
+    (const_definition PLACEHOLDER_6 = "Cannot roll after game is over")
+    (const_definition PLACEHOLDER_7 = "Score cannot be taken until the end of the game"))
+  (function_declaration
+    (visibility_modifiers pub)
+    (receiver
+      (mutability_modifiers mut) PLACEHOLDER_8 PLACEHOLDER_1) PLACEHOLDER_9
+    (signature
+      (parameter_list
+        (parameter_declaration PLACEHOLDER_10 int))
+      (result_type !))
+    (block
+      (if_expression
+        (binary_expression PLACEHOLDER_10 > 10)
+        (block
+          (return_statement
+            (expression_list
+              (call_expression error
+                (argument_list PLACEHOLDER_4))))))
+      (if_expression
+        (binary_expression PLACEHOLDER_10 < 0)
+        (block
+          (return_statement
+            (expression_list
+              (call_expression error
+                (argument_list PLACEHOLDER_5))))))
+      (if_expression
+        (binary_expression
+          (selector_expression
+            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) == 0)
+        (block
+          (append_statement
+            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) <<
+            (array_creation PLACEHOLDER_10))
+          (return_statement)))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_11))
+        (expression_list
+          (call_expression
+            (selector_expression
+              (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) last)
+            (argument_list))))
+      (if_expression
+        (binary_expression
+          (selector_expression
+            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) == 10)
+        (block
+          (if_expression
+            (binary_expression
+              (selector_expression PLACEHOLDER_11 len) == 2)
+            (block
+              (var_declaration
+                (identifier_list PLACEHOLDER_12)
+                (expression_list
+                  (index_expression PLACEHOLDER_11 0)))
+              (var_declaration
+                (identifier_list PLACEHOLDER_13)
+                (expression_list
+                  (index_expression PLACEHOLDER_11 1)))
+              (if_expression
+                (binary_expression
+                  (binary_expression PLACEHOLDER_12 == 10) ||
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_12 + PLACEHOLDER_13) == 10))
+                (block
+                  (if_expression
+                    (binary_expression
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_12 == 10) &&
+                        (binary_expression PLACEHOLDER_13 < 10)) &&
+                      (binary_expression
+                        (binary_expression PLACEHOLDER_13 + PLACEHOLDER_10) > 10))
+                    (block
+                      (return_statement
+                        (expression_list
+                          (call_expression error
+                            (argument_list PLACEHOLDER_4))))))
+                  (append_statement PLACEHOLDER_11 << PLACEHOLDER_10)
+                  (assignment_statement
+                    (expression_list
+                      (index_expression
+                        (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                        (binary_expression
+                          (selector_expression
+                            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) - 1))) =
+                    (expression_list PLACEHOLDER_11))
+                  (return_statement)))
+              (return_statement
+                (expression_list
+                  (call_expression error
+                    (argument_list PLACEHOLDER_6))))))
+          (if_expression
+            (binary_expression
+              (selector_expression PLACEHOLDER_11 len) == 3)
+            (block
+              (return_statement
+                (expression_list
+                  (call_expression error
+                    (argument_list PLACEHOLDER_6))))))
+          (append_statement PLACEHOLDER_11 << PLACEHOLDER_10)
+          (assignment_statement
+            (expression_list
+              (index_expression
+                (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                (binary_expression
+                  (selector_expression
+                    (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) - 1))) =
+            (expression_list PLACEHOLDER_11))
+          (return_statement)))
+      (if_expression
+        (binary_expression
+          (binary_expression
+            (selector_expression PLACEHOLDER_11 len) == 2) ||
+          (binary_expression
+            (binary_expression
+              (selector_expression PLACEHOLDER_11 len) == 1) &&
+            (binary_expression
+              (index_expression PLACEHOLDER_11 0) == 10)))
+        (block
+          (append_statement
+            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) <<
+            (array_creation PLACEHOLDER_10)))
+        (else_branch
+          (block
+            (if_expression
+              (binary_expression
+                (binary_expression
+                  (index_expression PLACEHOLDER_11 0) + PLACEHOLDER_10) > 10)
+              (block
+                (return_statement
+                  (expression_list
+                    (call_expression error
+                      (argument_list PLACEHOLDER_4))))))
+            (append_statement PLACEHOLDER_11 << PLACEHOLDER_10)
+            (assignment_statement
+              (expression_list
+                (index_expression
+                  (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                  (binary_expression
+                    (selector_expression
+                      (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) - 1))) =
+              (expression_list PLACEHOLDER_11)))))))
+  (function_declaration
+    (visibility_modifiers pub)
+    (receiver PLACEHOLDER_8 PLACEHOLDER_1) PLACEHOLDER_14
+    (signature
+      (parameter_list)
+      (result_type ! int))
+    (block
+      (if_expression
+        (binary_expression
+          (selector_expression
+            (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) < 10)
+        (block
+          (return_statement
+            (expression_list
+              (call_expression error
+                (argument_list PLACEHOLDER_7))))))
+      (var_declaration
+        (identifier_list
+          (mutable_identifier
+            (mutability_modifiers mut) PLACEHOLDER_15))
+        (expression_list
+          (type_initializer
+            (array_type int)
+            (type_initializer_body
+              (element_list
+                (keyed_element len 10))))))
+      (for_statement
+        (for_clause
+          (var_declaration
+            (identifier_list PLACEHOLDER_16)
+            (expression_list
+              (binary_expression
+                (selector_expression
+                  (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) - 1))) ;
+          (binary_expression PLACEHOLDER_16 >= 0) ;
+          (dec_expression PLACEHOLDER_16 --))
+        (block
+          (var_declaration
+            (identifier_list PLACEHOLDER_17)
+            (expression_list
+              (index_expression
+                (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) PLACEHOLDER_16)))
+          (var_declaration
+            (identifier_list PLACEHOLDER_18)
+            (expression_list
+              (or_block_expression
+                (call_expression sum
+                  (argument_list PLACEHOLDER_17))
+                (or_block
+                  (block 0)))))
+          (if_expression
+            (binary_expression PLACEHOLDER_16 ==
+              (binary_expression
+                (selector_expression
+                  (selector_expression PLACEHOLDER_8 PLACEHOLDER_2) len) - 1))
+            (block
+              (if_expression
+                (binary_expression PLACEHOLDER_17 ==
+                  (array_creation 10 10 10))
+                (block
+                  (assignment_statement
+                    (expression_list
+                      (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) =
+                    (expression_list 30)))
+                (else_branch
+                  (if_expression
+                    (binary_expression
+                      (binary_expression PLACEHOLDER_17 ==
+                        (array_creation 10)) ||
+                      (binary_expression
+                        (binary_expression
+                          (selector_expression PLACEHOLDER_17 len) == 2) &&
+                        (binary_expression
+                          (binary_expression PLACEHOLDER_18 == 10) ||
+                          (binary_expression PLACEHOLDER_18 == 20))))
+                    (block
+                      (return_statement
+                        (expression_list
+                          (call_expression error
+                            (argument_list PLACEHOLDER_7)))))
+                    (else_branch
+                      (block
+                        (assignment_statement
+                          (expression_list
+                            (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) =
+                          (expression_list PLACEHOLDER_18))))))))
+            (else_branch
+              (if_expression
+                (binary_expression PLACEHOLDER_17 ==
+                  (array_creation 10))
+                (block
+                  (var_declaration
+                    (identifier_list PLACEHOLDER_19)
+                    (expression_list
+                      (or_block_expression
+                        (index_expression
+                          (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                          (binary_expression PLACEHOLDER_16 + 1))
+                        (or_block
+                          (block
+                            (array_creation 0))))))
+                  (if_expression
+                    (binary_expression
+                      (selector_expression PLACEHOLDER_19 len) >= 2)
+                    (block
+                      (assignment_statement
+                        (expression_list
+                          (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) =
+                        (expression_list
+                          (binary_expression
+                            (binary_expression 10 +
+                              (index_expression PLACEHOLDER_19 0)) +
+                            (index_expression PLACEHOLDER_19 1)))))
+                    (else_branch
+                      (block
+                        (var_declaration
+                          (identifier_list PLACEHOLDER_20)
+                          (expression_list
+                            (or_block_expression
+                              (index_expression
+                                (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                                (binary_expression PLACEHOLDER_16 + 2))
+                              (or_block
+                                (block
+                                  (array_creation 0))))))
+                        (assignment_statement
+                          (expression_list
+                            (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) =
+                          (expression_list
+                            (binary_expression
+                              (binary_expression 10 +
+                                (index_expression PLACEHOLDER_19 0)) +
+                              (index_expression PLACEHOLDER_20 0))))))))
+                (else_branch
+                  (if_expression
+                    (binary_expression PLACEHOLDER_18 == 10)
+                    (block
+                      (var_declaration
+                        (identifier_list PLACEHOLDER_19)
+                        (expression_list
+                          (or_block_expression
+                            (index_expression
+                              (selector_expression PLACEHOLDER_8 PLACEHOLDER_2)
+                              (binary_expression PLACEHOLDER_16 + 1))
+                            (or_block
+                              (block
+                                (array_creation 0))))))
+                      (assignment_statement
+                        (expression_list
+                          (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) =
+                        (expression_list
+                          (binary_expression 10 +
+                            (index_expression PLACEHOLDER_19 0)))))
+                    (else_branch
+                      (block
+                        (assignment_statement
+                          (expression_list
+                            (index_expression PLACEHOLDER_15 PLACEHOLDER_16)) +=
+                          (expression_list PLACEHOLDER_18)))))))))))
+      (return_statement
+        (expression_list
+          (call_expression sum
+            (argument_list PLACEHOLDER_15)))))))

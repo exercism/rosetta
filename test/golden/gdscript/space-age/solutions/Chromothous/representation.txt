@@ -1,18 +1,51 @@
-basic
-func on_planet ( planet , seconds ):
-  if planet == "\"Mercury\"" :
-    return seconds / ( 31557600 * 0.2408467 )
-  elif planet == "\"Venus\"" :
-    return seconds / ( 31557600 * 0.61519726 )
-  elif planet == "\"Earth\"" :
-    return seconds / 31557600.0
-  elif planet == "\"Mars\"" :
-    return seconds / ( 31557600 * 1.8808158 )
-  elif planet == "\"Jupiter\"" :
-    return seconds / ( 31557600 * 11.862615 )
-  elif planet == "\"Saturn\"" :
-    return seconds / ( 31557600 * 29.447498 )
-  elif planet == "\"Uranus\"" :
-    return seconds / ( 31557600 * 84.016846 )
-  elif planet == "\"Neptune\"" :
-    return seconds / ( 31557600 * 164.79132 )
+(source
+  (function_definition (name PLACEHOLDER_1)
+    (parameters PLACEHOLDER_2 PLACEHOLDER_3) :
+    (body
+      (if_statement
+        (binary_operator PLACEHOLDER_2 == "Mercury") :
+        (body
+          (return_statement
+            (binary_operator PLACEHOLDER_3 /
+              (binary_operator 31557600 * 0.2408467))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Venus") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 0.61519726)))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Earth") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 / 31557600.0))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Mars") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 1.8808158)))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Jupiter") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 11.862615)))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Saturn") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 29.447498)))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Uranus") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 84.016846)))))
+        (elif_clause
+          (binary_operator PLACEHOLDER_2 == "Neptune") :
+          (body
+            (return_statement
+              (binary_operator PLACEHOLDER_3 /
+                (binary_operator 31557600 * 164.79132)))))))))

@@ -11,7 +11,7 @@ module Rosetta::Languages::Perl5::Common
     # `y/a/b/` as `tr/a/b/`.
     # foreach my $x (@list) { ... }  ->  (for_statement my (scalar $ x) (array @ list) (block ...))
     strip_tokens "sub", "method", "return", "package", "class", "require", "else", "elsif", "undef", "for",
-                 "foreach"
+                 "foreach", "given", "when", "default"
     strip_tokens "m", only_in: :match_regexp
     strip_tokens "s", only_in: :substitution_regexp
     strip_tokens "tr", "y", only_in: :transliteration_expression

@@ -1,41 +1,65 @@
-basic
-CLASS zcl_grains DEFINITION
-PUBLIC
-FINAL
-CREATE PUBLIC .
-PUBLIC SECTION .
-TYPES type_result TYPE p LENGTH 16 DECIMALS 0 .
-METHODS square
-IMPORTING
-input TYPE i
-RETURNING
-VALUE ( result ) TYPE type_result
-RAISING
-cx_parameter_invalid .
-METHODS total
-RETURNING
-VALUE ( result ) TYPE type_result
-RAISING
-cx_parameter_invalid .
-PROTECTED SECTION .
-PRIVATE SECTION .
-ENDCLASS .
-CLASS zcl_grains IMPLEMENTATION .
-METHOD square .
-result = 1 .
-IF input > 0 AND input < 65 .
-DO ( input - 1 ) times .
-result = result * 2 .
-ENDDO .
-ELSE .
-RAISE EXCEPTION TYPE cx_parameter_invalid .
-ENDIF .
-ENDMETHOD .
-METHOD total .
-data : iterator type i Value 1 .
-DO 63 times .
-iterator = iterator * 2 .
-result = result + iterator .
-ENDDO .
-ENDMETHOD .
-ENDCLASS .
+(source
+  (class_declaration PLACEHOLDER_1
+    (class_options
+      (public public)
+      (final final)
+      (create_visibility_spec public))
+    (class_body
+      (public_section public section
+        (types_declaration
+          (types_spec PLACEHOLDER_2
+            (builtin_type_spec type p
+              (type_length_spec 16)
+              (type_decimals_spec 0))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_3 importing
+            (parameters
+              (parameter
+                (implicit_reference PLACEHOLDER_4)
+                (referred_type type i))) returning
+            (return_value
+              (explicit_value PLACEHOLDER_5)
+              (referred_type type PLACEHOLDER_2)) raising
+            (raising_list
+              (non_resumable_exception_spec cx_parameter_invalid))))
+        (methods_declaration
+          (method_spec PLACEHOLDER_6 returning
+            (return_value
+              (explicit_value PLACEHOLDER_5)
+              (referred_type type PLACEHOLDER_2)) raising
+            (raising_list
+              (non_resumable_exception_spec cx_parameter_invalid)))))
+      (protected_section protected section)
+      (private_section private section)))
+  (class_implementation PLACEHOLDER_1
+    (method_implementation PLACEHOLDER_3
+      (method_body
+        (assignment PLACEHOLDER_5 = 1)
+        (if_statement
+          (logical_expression
+            (comparison_expression PLACEHOLDER_4 > 0) and
+            (comparison_expression PLACEHOLDER_4 < 65))
+          (statement_block
+            (do_statement
+              (times_spec
+                (arithmetic_expression PLACEHOLDER_4 - 1))
+              (statement_block
+                (assignment PLACEHOLDER_5 =
+                  (arithmetic_expression PLACEHOLDER_5 * 2)))))
+          (else_clause
+            (statement_block
+              (raise_exception_statement
+                (new_exception_spec type cx_parameter_invalid)))))))
+    (method_implementation PLACEHOLDER_6
+      (method_body
+        (data_declaration data
+          (data_spec PLACEHOLDER_7
+            (referred_type type i
+              (default_data_value_spec 1))))
+        (do_statement
+          (times_spec 63)
+          (statement_block
+            (assignment PLACEHOLDER_7 =
+              (arithmetic_expression PLACEHOLDER_7 * 2))
+            (assignment PLACEHOLDER_5 =
+              (arithmetic_expression PLACEHOLDER_5 + PLACEHOLDER_7))))))))

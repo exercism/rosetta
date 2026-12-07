@@ -1,33 +1,83 @@
-basic
-unit uAcronym ;
-interface
-function abbreviate ( aPhrase : string ): string ;
-implementation
-uses SysUtils
-, RegularExpressions
-, System . Generics . Collections ;
-function abbreviate ( aPhrase : string ): string ;
-function findWords ( inputPhrase : string ): TMatchCollection ;
-begin
-inputPhrase := inputPhrase . Replace ( '''s' , '' );
-result := TRegex . Matches ( inputPhrase , '[A-Z]+[a-z]*|[a-z]+' );
-end ;
-function makeListOfWords ( aMatches : TMatchCollection ): TList < string >;
-begin
-result := TList < string >. create ;
-for var lMatch : TMatch in aMatches do
-if lMatch . Success then
-result . Add ( lMatch . Value );
-end ;
-function ExtractAndUpcaseFirstLetters ( aWords : TList < string >): string ;
-begin
-result := '' ;
-for var _Word in aWords do
-result := result + _Word . ToUpperInvariant [ 1 ];
-end ;
-begin
-result := ExtractAndUpcaseFirstLetters (
-makeListOfWords (
-findWords ( aPhrase )));
-end ;
-end .
+(root
+  (unit
+    (moduleName PLACEHOLDER_1)
+    (interface
+      (declProc function PLACEHOLDER_2
+        (declArgs
+          (declArg PLACEHOLDER_3
+            (type
+              (declString string))))
+        (typeref string)))
+    (implementation
+      (defProc
+        (declProc function PLACEHOLDER_2
+          (declArgs
+            (declArg PLACEHOLDER_3
+              (type
+                (declString string))))
+          (typeref string))
+        (defProc
+          (declProc function PLACEHOLDER_4
+            (declArgs
+              (declArg PLACEHOLDER_5
+                (type
+                  (declString string))))
+            (typeref tmatchcollection))
+          (block
+            (assignment PLACEHOLDER_5
+              (exprCall
+                (exprDot PLACEHOLDER_5 replace)
+                (exprArgs "'s" "")))
+            (assignment result
+              (exprCall
+                (exprDot tregex matches)
+                (exprArgs PLACEHOLDER_5 "[A-Z]+[a-z]*|[a-z]+")))))
+        (defProc
+          (declProc function PLACEHOLDER_6
+            (declArgs
+              (declArg PLACEHOLDER_7
+                (type
+                  (typeref tmatchcollection))))
+            (typeref
+              (typerefTpl tlist
+                (typerefArgs string))))
+          (block
+            (assignment result
+              (exprDot
+                (exprTpl tlist string) create))
+            (foreach
+              (varAssignDef var PLACEHOLDER_8
+                (typeref tmatch)) PLACEHOLDER_7
+              (if
+                (exprDot PLACEHOLDER_8 success)
+                (statement
+                  (exprCall
+                    (exprDot result add)
+                    (exprArgs
+                      (exprDot PLACEHOLDER_8 value))))))))
+        (defProc
+          (declProc function PLACEHOLDER_9
+            (declArgs
+              (declArg PLACEHOLDER_10
+                (type
+                  (typeref
+                    (typerefTpl tlist
+                      (typerefArgs string))))))
+            (typeref string))
+          (block
+            (assignment result "")
+            (foreach
+              (varAssignDef var PLACEHOLDER_11) PLACEHOLDER_10
+              (assignment result
+                (exprBinary result +
+                  (exprSubscript
+                    (exprDot PLACEHOLDER_11 toupperinvariant)
+                    (exprArgs 1)))))))
+        (block
+          (assignment result
+            (exprCall PLACEHOLDER_9
+              (exprArgs
+                (exprCall PLACEHOLDER_6
+                  (exprArgs
+                    (exprCall PLACEHOLDER_4
+                      (exprArgs PLACEHOLDER_3))))))))))))

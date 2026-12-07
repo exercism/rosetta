@@ -1,5 +1,13 @@
-basic
-.legacy | with_entries({
-key: .value[] | ascii_downcase,
-value: .key | tonumber
-})
+(program
+  (pipeline
+    (subscript_expression . "legacy")
+    (call_expression with_entries
+      (argument_list
+        (object
+          (pair "key"
+            (pipeline
+              (subscript_expression
+                (subscript_expression . "value")) ascii_downcase))
+          (pair "value"
+            (pipeline
+              (subscript_expression . "key") tonumber)))))))
