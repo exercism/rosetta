@@ -27,12 +27,24 @@
               (dotted_name PLACEHOLDER_7 gcd) PLACEHOLDER_8)))
         (where_declaration PLACEHOLDER_5
           (by_tactic
-            (tactic_block "refine \u27E8?_, gcd_ediv_gcd_ediv_gcd_of_ne_zero_right (m.ne_of_gt hm)\u27E9" "rw [gt_iff_lt]" "exact ediv_pos_of_pos_of_dvd hm (natCast_nonneg (n.gcd m)) (gcd_dvd_right n m)"))))))
+            (tactic_block
+              (tactic refine ⟨ ? _ , gcd_ediv_gcd_ediv_gcd_of_ne_zero_right "("
+                (dotted_name PLACEHOLDER_8 ne_of_gt) PLACEHOLDER_9 ")" ⟩)
+              (tactic rw [ gt_iff_lt ])
+              (tactic exact ediv_pos_of_pos_of_dvd PLACEHOLDER_9 "(" natCast_nonneg "("
+                (dotted_name PLACEHOLDER_7 gcd) PLACEHOLDER_8 ")" ")" "(" gcd_dvd_right PLACEHOLDER_7 PLACEHOLDER_8 ")")))))))
   (declaration
     (definition def PLACEHOLDER_10
       (explicit_binder PLACEHOLDER_7 PLACEHOLDER_8 Int) PLACEHOLDER_2
       (by_tactic
-        (tactic_block "by_cases hm : m = 0" "\u00B7 exact \u27E80, 1, by decide\u27E9" "\u00B7 exact reduce (n * m.sign) m.natAbs (natCast_pos.mpr <| natAbs_pos.mpr hm)"))))
+        (tactic_block
+          (tactic by_cases PLACEHOLDER_9 : PLACEHOLDER_8 = 0)
+          (tactic · exact ⟨ 0 , 1 , by decide ⟩)
+          (tactic · exact PLACEHOLDER_6 "(" PLACEHOLDER_7 *
+            (dotted_name PLACEHOLDER_8 sign) ")"
+            (dotted_name PLACEHOLDER_8 natAbs) "("
+            (dotted_name natCast_pos mpr) < |
+            (dotted_name natAbs_pos mpr) PLACEHOLDER_9 ")")))))
   (declaration
     (definition def PLACEHOLDER_11
       (explicit_binder PLACEHOLDER_12 PLACEHOLDER_13 PLACEHOLDER_2) PLACEHOLDER_2
@@ -110,7 +122,12 @@
       (explicit_binder PLACEHOLDER_15 PLACEHOLDER_2)
       (explicit_binder PLACEHOLDER_7 Int) PLACEHOLDER_2
       (by_tactic
-        (tactic_block "by_cases n < 0" "\u00B7 exact inv <| expnat r (Int.abs n)" "\u00B7 exact expnat r (Int.abs n)"))))
+        (tactic_block
+          (tactic by_cases PLACEHOLDER_7 < 0)
+          (tactic · exact PLACEHOLDER_18 < | PLACEHOLDER_21 PLACEHOLDER_15 "("
+            (dotted_name Int PLACEHOLDER_20) PLACEHOLDER_7 ")")
+          (tactic · exact PLACEHOLDER_21 PLACEHOLDER_15 "("
+            (dotted_name Int PLACEHOLDER_20) PLACEHOLDER_7 ")")))))
   (declaration
     (definition def PLACEHOLDER_2 PLACEHOLDER_23
       (explicit_binder PLACEHOLDER_15 PLACEHOLDER_2) Float

@@ -29,12 +29,16 @@
             (binary_expression
               (index_expression PLACEHOLDER_4 PLACEHOLDER_9) <= PLACEHOLDER_3)
             (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4 PLACEHOLDER_9 PLACEHOLDER_6
-              (by_tactic omega)
-              (by_tactic omega))
+              (by_tactic
+                (tactic omega))
+              (by_tactic
+                (tactic omega)))
             (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4 PLACEHOLDER_5
               (binary_expression PLACEHOLDER_9 - 1)
-              (by_tactic omega)
-              (by_tactic omega)))))))
+              (by_tactic
+                (tactic omega))
+              (by_tactic
+                (tactic omega))))))))
   (declaration
     (definition def PLACEHOLDER_10
       (explicit_binder PLACEHOLDER_3 Int)
@@ -47,5 +51,7 @@
         (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4 0
           (binary_expression
             (dotted_name PLACEHOLDER_4 size) - 1)
-          (by_tactic omega)
-          (by_tactic omega)) none))))
+          (by_tactic
+            (tactic omega))
+          (by_tactic
+            (tactic omega))) none))))

@@ -11,43 +11,56 @@
       (array
         (tuple
           (anonymous_constructor 1000
-            (by_tactic decide)) "M")
+            (by_tactic
+              (tactic decide))) "M")
         (tuple
           (anonymous_constructor 900
-            (by_tactic decide)) "CM")
+            (by_tactic
+              (tactic decide))) "CM")
         (tuple
           (anonymous_constructor 500
-            (by_tactic decide)) "D")
+            (by_tactic
+              (tactic decide))) "D")
         (tuple
           (anonymous_constructor 400
-            (by_tactic decide)) "CD")
+            (by_tactic
+              (tactic decide))) "CD")
         (tuple
           (anonymous_constructor 100
-            (by_tactic decide)) "C")
+            (by_tactic
+              (tactic decide))) "C")
         (tuple
           (anonymous_constructor 90
-            (by_tactic decide)) "XC")
+            (by_tactic
+              (tactic decide))) "XC")
         (tuple
           (anonymous_constructor 50
-            (by_tactic decide)) "L")
+            (by_tactic
+              (tactic decide))) "L")
         (tuple
           (anonymous_constructor 40
-            (by_tactic decide)) "XL")
+            (by_tactic
+              (tactic decide))) "XL")
         (tuple
           (anonymous_constructor 10
-            (by_tactic decide)) "X")
+            (by_tactic
+              (tactic decide))) "X")
         (tuple
           (anonymous_constructor 9
-            (by_tactic decide)) "IX")
+            (by_tactic
+              (tactic decide))) "IX")
         (tuple
           (anonymous_constructor 5
-            (by_tactic decide)) "V")
+            (by_tactic
+              (tactic decide))) "V")
         (tuple
           (anonymous_constructor 4
-            (by_tactic decide)) "IV")
+            (by_tactic
+              (tactic decide))) "IV")
         (tuple
           (anonymous_constructor 1
-            (by_tactic decide)) "I"))))
+            (by_tactic
+              (tactic decide))) "I"))))
   (declaration
     (modifier private)
     (definition def PLACEHOLDER_4
@@ -80,7 +93,14 @@
         (variable_pattern PLACEHOLDER_6)
         (dotted_name PLACEHOLDER_6 val))
       (decreasing_by
-        (tactic_block "have h\u2081: v.val \u2264 n := by\n    simpa [h\u2080] using Array.find?_some h\u2080" "simpa [Fin.sub_val_of_le h\u2081]\n  using Nat.sub_lt_self v.property h\u2081"))))
+        (tactic_block
+          (tactic have h₁ :
+            (dotted_name PLACEHOLDER_8 val) ≤ PLACEHOLDER_6 : = by "\n" simpa [ PLACEHOLDER_7 ] using
+            (dotted_name Array find?_some) PLACEHOLDER_7)
+          (tactic simpa [
+            (dotted_name Fin sub_val_of_le) h₁ ] "\n" using
+            (dotted_name Nat sub_lt_self)
+            (dotted_name PLACEHOLDER_8 property) h₁)))))
   (declaration
     (definition def PLACEHOLDER_10
       (binary_expression

@@ -14,25 +14,44 @@
               (dotted_name PLACEHOLDER_5 PLACEHOLDER_3)))))))
   (macro_rules
     (match_alternatives
-      (match_alternative | "`(*[[ $colors,* ]])"
+      (match_alternative |
+        (syntax_quotation ` "(" * [ [
+          (antiquotation
+            (variable_pattern PLACEHOLDER_6)) , * ] ] ")")
         (do_expression
           (match_expression
             (match_discriminant
               (application
-                (dotted_name colors getElems take) 3))
+                (dotted_name PLACEHOLDER_6 getElems take) 3))
             (match_alternatives
               (match_alternative |
                 (array
-                  (variable_pattern PLACEHOLDER_6)
                   (variable_pattern PLACEHOLDER_7)
-                  (variable_pattern PLACEHOLDER_8))
+                  (variable_pattern PLACEHOLDER_8)
+                  (variable_pattern PLACEHOLDER_9))
                 (match_expression
-                  (match_discriminant PLACEHOLDER_6)
                   (match_discriminant PLACEHOLDER_7)
                   (match_discriminant PLACEHOLDER_8)
+                  (match_discriminant PLACEHOLDER_9)
                   (match_alternatives
-                    (match_alternative | "`(ident| $v\u2081)" , "`(ident| $v\u2082)" , "`(ident| $v\u2083)"
+                    (match_alternative |
+                      (syntax_quotation ` "(" ident |
+                        (antiquotation
+                          (variable_pattern PLACEHOLDER_10)) ")") ,
+                      (syntax_quotation ` "(" ident |
+                        (antiquotation
+                          (variable_pattern PLACEHOLDER_11)) ")") ,
+                      (syntax_quotation ` "(" ident |
+                        (antiquotation
+                          (variable_pattern PLACEHOLDER_12)) ")")
                       (block
-                        (let_statement PLACEHOLDER_9 ← "`(\n          let total := ((10 * \u2191$v\u2081) + \u2191$v\u2082) * (10 ^ \u2191$v\u2083)\n          if total >= 1_000_000_000 then\n            let resistance := total / 1_000_000_000\n            s!\"{resistance} G\u2126\"\n          else if total >= 1_000_000 then\n            let resistance := total / 1_000_000\n            s!\"{resistance} M\u2126\"\n          else if total >= 1_000 then\n            let resistance := total / 1_000\n            s!\"{resistance} k\u2126\"\n          else s!\"{total} \u2126\"\n        )") "`(ResistorValue.mk $str)")))))
+                        (let_statement PLACEHOLDER_13 ←
+                          (syntax_quotation ` "(" "\n  " let total : = "(" "(" 10 * ↑
+                            (antiquotation PLACEHOLDER_10) ")" + ↑
+                            (antiquotation PLACEHOLDER_11) ")" * "(" 10 ^ ↑
+                            (antiquotation PLACEHOLDER_12) ")" "\n  " if total > = 1_000_000_000 then "\n    " let resistance : = total / 1_000_000_000 "\n    " s! "{resistance} G\u2126" "\n  " else if total > = 1_000_000 then "\n    " let resistance : = total / 1_000_000 "\n    " s! "{resistance} M\u2126" "\n  " else if total > = 1_000 then "\n    " let resistance : = total / 1_000 "\n    " s! "{resistance} k\u2126" "\n  " else s! "{total} \u2126" "\n" ")"))
+                        (syntax_quotation ` "("
+                          (dotted_name PLACEHOLDER_2 mk)
+                          (antiquotation PLACEHOLDER_13) ")"))))))
               (match_alternative | _
                 (dotted_name Lean Macro throwUnsupported)))))))))

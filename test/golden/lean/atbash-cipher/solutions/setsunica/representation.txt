@@ -4,7 +4,8 @@
       (explicit_binder PLACEHOLDER_2 Nat)
       (explicit_binder PLACEHOLDER_3
         (binary_expression 0 < PLACEHOLDER_2)
-        (by_tactic omega))
+        (by_tactic
+          (tactic omega)))
       (explicit_binder PLACEHOLDER_4
         (application List α))
       (application List
@@ -41,7 +42,10 @@
         (variable_pattern PLACEHOLDER_7) _
         (dotted_name PLACEHOLDER_7 length))
       (decreasing_by
-        (tactic_block "simp only [List.length_drop]" grind))))
+        (tactic_block
+          (tactic simp only [
+            (dotted_name List length_drop) ])
+          (tactic grind)))))
   (namespace PLACEHOLDER_8)
   (declaration
     (definition def PLACEHOLDER_9

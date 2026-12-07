@@ -1,6 +1,6 @@
 module Rosetta::Languages::Lean::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names, and the parts of dotted names.
     names_are :identifier # «count»

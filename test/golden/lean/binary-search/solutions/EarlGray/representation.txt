@@ -41,7 +41,8 @@
                   (have_statement PLACEHOLDER_15
                     (binary_expression PLACEHOLDER_14 <
                       (dotted_name PLACEHOLDER_4 size))
-                    (by_tactic grind))
+                    (by_tactic
+                      (tactic grind)))
                   (if_expression PLACEHOLDER_16 :
                     (binary_expression
                       (index_expression PLACEHOLDER_4 PLACEHOLDER_14 ' PLACEHOLDER_15) < PLACEHOLDER_3)
@@ -49,12 +50,14 @@
                       (have_statement
                         (binary_expression
                           (dotted_name PLACEHOLDER_5 val) = PLACEHOLDER_6)
-                        (by_tactic "simp [h_bval]"))
+                        (by_tactic
+                          (tactic simp [ PLACEHOLDER_11 ])))
                       (have_statement PLACEHOLDER_17
                         (binary_expression
                           (binary_expression PLACEHOLDER_14 + 1) ≤
                           (dotted_name PLACEHOLDER_5 val))
-                        (by_tactic grind))
+                        (by_tactic
+                          (tactic grind)))
                       (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4 PLACEHOLDER_5
                         (anonymous_constructor
                           (binary_expression PLACEHOLDER_14 + 1) PLACEHOLDER_17)))
@@ -65,10 +68,12 @@
                         (have_statement PLACEHOLDER_17
                           (binary_expression PLACEHOLDER_14 ≤
                             (dotted_name PLACEHOLDER_4 size))
-                          (by_tactic grind))
+                          (by_tactic
+                            (tactic grind)))
                         (have_statement PLACEHOLDER_19
                           (binary_expression PLACEHOLDER_8 ≤ PLACEHOLDER_14)
-                          (by_tactic grind))
+                          (by_tactic
+                            (tactic grind)))
                         (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4
                           (anonymous_constructor PLACEHOLDER_14 PLACEHOLDER_17)
                           (anonymous_constructor PLACEHOLDER_8 PLACEHOLDER_19)))
@@ -76,7 +81,8 @@
                         (have_statement PLACEHOLDER_20
                           (binary_expression
                             (index_expression PLACEHOLDER_4 PLACEHOLDER_14) = PLACEHOLDER_3)
-                          (by_tactic grind))
+                          (by_tactic
+                            (tactic grind)))
                         (let_statement PLACEHOLDER_9
                           (application Fin
                             (dotted_name PLACEHOLDER_4 size)) :=
@@ -104,7 +110,9 @@
             (application PLACEHOLDER_2 PLACEHOLDER_3 PLACEHOLDER_4
               (anonymous_constructor
                 (dotted_name PLACEHOLDER_4 size)
-                (by_tactic simp))
+                (by_tactic
+                  (tactic simp)))
               (anonymous_constructor 0
-                (by_tactic simp))))
+                (by_tactic
+                  (tactic simp)))))
           (application some PLACEHOLDER_22))))))
