@@ -21,6 +21,14 @@ class ElmGottaSnatchEmAllAnalysisTest < Minitest::Test
     assert_empty analyse("import Set as S exposing (diff)\n\nextraCards a b =\n    diff a b |> S.size")
   end
 
+  def test_extra_cards_after_exposing_everything
+    assert_empty analyse("import Set exposing (..)\n\nextraCards a b =\n    diff a b |> size")
+    assert_equal ["elm.gotta-snatch-em-all.use_diff"],
+      analyse("import Set exposing (..)\n\nextraCards a b =\n    filter (\\card -> not (member card b)) a |> size")
+    assert_equal ["elm.gotta-snatch-em-all.use_diff"],
+      analyse("import Set exposing (..)\n\ndiff a b =\n    a\n\nextraCards a b =\n    diff a b |> size")
+  end
+
   def test_boring_cards_without_intersect_or_a_fold
     assert_equal ["elm.gotta-snatch-em-all.use_intersect"], analyse("boringCards collections =\n    []")
     assert_equal ["elm.gotta-snatch-em-all.boringCards_use_fold"],
