@@ -1,28 +1,84 @@
-basic
-#import "\"Triangle.h\""
-@implementation Triangle
-+ ( TriangleKind ) kindForSides :( float ) side1 : ( float ) side2 : ( float ) side3 {
-NSAssert ( side1 > 0 , "@\"sides have to be of length > 0\"" );
-NSAssert ( side2 > 0 , "@\"sides have to be of length > 0\"" );
-NSAssert ( side3 > 0 , "@\"sides have to be of length > 0\"" );
-NSAssert ( side1 + side2 > side3 , "@\"not a triangle\"" );
-NSAssert ( side1 + side3 > side2 , "@\"not a triangle\"" );
-NSAssert ( side2 + side3 > side1 , "@\"not a triangle\"" );
-if ( side1 == side2 && side2 == side3 ) {
-return TriangleKindEquilateral ;
-} else if ( side1 == side2 || side2 == side3 || side1 == side3 ) {
-return TriangleKindIsosceles ;
-} else {
-return TriangleKindScalene ;
-}
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_ENUM ( NSUInteger , TriangleKind ) {
-TriangleKindEquilateral ,
-TriangleKindIsosceles ,
-TriangleKindScalene ,
-};
-@interface Triangle : NSObject
-+ ( TriangleKind ) kindForSides :( float ) side1 : ( float ) side2 : ( float ) side3 ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_4)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_5)
+        (method_parameter
+          (method_type
+            (type_name float)) PLACEHOLDER_6)
+        (compound_statement
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression PLACEHOLDER_4 > 0)
+                (at_expression "sides have to be of length > 0"))))
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression PLACEHOLDER_5 > 0)
+                (at_expression "sides have to be of length > 0"))))
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression PLACEHOLDER_6 > 0)
+                (at_expression "sides have to be of length > 0"))))
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression
+                  (binary_expression PLACEHOLDER_4 + PLACEHOLDER_5) > PLACEHOLDER_6)
+                (at_expression "not a triangle"))))
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression
+                  (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6) > PLACEHOLDER_5)
+                (at_expression "not a triangle"))))
+          (expression_statement
+            (call_expression NSAssert
+              (argument_list
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 + PLACEHOLDER_6) > PLACEHOLDER_4)
+                (at_expression "not a triangle"))))
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_4 == PLACEHOLDER_5) &&
+              (binary_expression PLACEHOLDER_5 == PLACEHOLDER_6))
+            (compound_statement
+              (return_statement PLACEHOLDER_7))
+            (if_statement
+              (binary_expression
+                (binary_expression
+                  (binary_expression PLACEHOLDER_4 == PLACEHOLDER_5) ||
+                  (binary_expression PLACEHOLDER_5 == PLACEHOLDER_6)) ||
+                (binary_expression PLACEHOLDER_4 == PLACEHOLDER_6))
+              (compound_statement
+                (return_statement PLACEHOLDER_8))
+              (compound_statement
+                (return_statement PLACEHOLDER_9))))))))
+  (type_definition
+    (enum_specifier NS_ENUM NSUInteger (type_identifier PLACEHOLDER_2)
+      (enumerator_list
+        (enumerator PLACEHOLDER_7)
+        (enumerator PLACEHOLDER_8)
+        (enumerator PLACEHOLDER_9))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_4)
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_5)
+      (method_parameter
+        (method_type
+          (type_name float)) PLACEHOLDER_6))))

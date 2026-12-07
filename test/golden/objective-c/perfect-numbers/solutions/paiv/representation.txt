@@ -1,36 +1,72 @@
-basic
-#import "\"PerfectNumbers.h\""
-@interface NumberClassifier ()
-@property ( assign , nonatomic ) NumberClassification classification ;
-@end
-@implementation NumberClassifier
-- ( instancetype ) initWithNumber :( NSInteger ) number {
-self = [ super init ];
-int factors = 1 ;
-for ( int i = 2 ; i <= number / 2 ; ++ i ) {
-if ( number % i == 0 ) {
-factors += i ;
-}
-}
-if ( factors > number ) {
-self . classification = NumberClassificationAbundant ;
-}
-else if ( factors < number ) {
-self . classification = NumberClassificationDeficient ;
-}
-else {
-self . classification = NumberClassificationPerfect ;
-}
-return self ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_CLOSED_ENUM ( NSInteger , NumberClassification ) {
-NumberClassificationPerfect ,
-NumberClassificationDeficient ,
-NumberClassificationAbundant ,
-};
-@interface NumberClassifier : NSObject
-- ( instancetype ) initWithNumber :( NSInteger ) number ;
-@property ( assign , nonatomic , readonly ) NumberClassification classification ;
-@end
+(translation_unit
+  (class_interface PLACEHOLDER_1 "(" ")"
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration (type_identifier PLACEHOLDER_2)
+        (struct_declarator PLACEHOLDER_3))))
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_4
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_5)
+        (compound_statement
+          (expression_statement
+            (assignment_expression self =
+              (message_expression super init)))
+          (declaration int
+            (init_declarator PLACEHOLDER_6 = 1))
+          (for_statement
+            (declaration int
+              (init_declarator PLACEHOLDER_7 = 2))
+            (binary_expression PLACEHOLDER_7 <=
+              (binary_expression PLACEHOLDER_5 / 2)) ;
+            (update_expression ++ PLACEHOLDER_7)
+            (compound_statement
+              (if_statement
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 % PLACEHOLDER_7) == 0)
+                (compound_statement
+                  (expression_statement
+                    (assignment_expression PLACEHOLDER_6 += PLACEHOLDER_7))))))
+          (if_statement
+            (binary_expression PLACEHOLDER_6 > PLACEHOLDER_5)
+            (compound_statement
+              (expression_statement
+                (assignment_expression
+                  (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_8)))
+            (if_statement
+              (binary_expression PLACEHOLDER_6 < PLACEHOLDER_5)
+              (compound_statement
+                (expression_statement
+                  (assignment_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_9)))
+              (compound_statement
+                (expression_statement
+                  (assignment_expression
+                    (field_expression self . (field_identifier PLACEHOLDER_3)) = PLACEHOLDER_10)))))
+          (return_statement self)))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_2)
+      (enumerator_list
+        (enumerator PLACEHOLDER_10)
+        (enumerator PLACEHOLDER_9)
+        (enumerator PLACEHOLDER_8))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_4
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_5))
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic)
+        (property_attribute readonly))
+      (struct_declaration (type_identifier PLACEHOLDER_2)
+        (struct_declarator PLACEHOLDER_3)))))

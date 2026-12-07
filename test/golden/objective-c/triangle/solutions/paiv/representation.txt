@@ -1,25 +1,66 @@
-basic
-#import "\"Triangle.h\""
-@implementation Triangle
-+ ( TriangleKind ) kindForSides :( CGFloat ) a : ( CGFloat ) b : ( CGFloat ) c {
-if ( a + b < c || a + c < b || b + c < a || a + b + c <= 0 ) {
-@throw [ NSException exceptionWithName : NSInvalidArgumentException reason : nil userInfo : nil ];
-}
-if ( a == b && a == c ) {
-return TriangleKindEquilateral ;
-}
-if ( a == b || b == c || a == c ) {
-return TriangleKindIsosceles ;
-}
-return TriangleKindScalene ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_CLOSED_ENUM ( NSInteger , TriangleKind ) {
-TriangleKindEquilateral ,
-TriangleKindIsosceles ,
-TriangleKindScalene ,
-};
-@interface Triangle : NSObject
-+ ( TriangleKind ) kindForSides :( CGFloat ) a : ( CGFloat ) b : ( CGFloat ) c ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition +
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name CGFloat)) PLACEHOLDER_4)
+        (method_parameter
+          (method_type
+            (type_name CGFloat)) PLACEHOLDER_5)
+        (method_parameter
+          (method_type
+            (type_name CGFloat)) PLACEHOLDER_6)
+        (compound_statement
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_4 + PLACEHOLDER_5) < PLACEHOLDER_6) ||
+                  (binary_expression
+                    (binary_expression PLACEHOLDER_4 + PLACEHOLDER_6) < PLACEHOLDER_5)) ||
+                (binary_expression
+                  (binary_expression PLACEHOLDER_5 + PLACEHOLDER_6) < PLACEHOLDER_4)) ||
+              (binary_expression
+                (binary_expression
+                  (binary_expression PLACEHOLDER_4 + PLACEHOLDER_5) + PLACEHOLDER_6) <= 0))
+            (compound_statement
+              (throw_statement
+                (message_expression NSException exceptionWithName : NSInvalidArgumentException reason : nil userInfo : nil))))
+          (if_statement
+            (binary_expression
+              (binary_expression PLACEHOLDER_4 == PLACEHOLDER_5) &&
+              (binary_expression PLACEHOLDER_4 == PLACEHOLDER_6))
+            (compound_statement
+              (return_statement PLACEHOLDER_7)))
+          (if_statement
+            (binary_expression
+              (binary_expression
+                (binary_expression PLACEHOLDER_4 == PLACEHOLDER_5) ||
+                (binary_expression PLACEHOLDER_5 == PLACEHOLDER_6)) ||
+              (binary_expression PLACEHOLDER_4 == PLACEHOLDER_6))
+            (compound_statement
+              (return_statement PLACEHOLDER_8)))
+          (return_statement PLACEHOLDER_9)))))
+  (type_definition
+    (enum_specifier NS_CLOSED_ENUM NSInteger (type_identifier PLACEHOLDER_2)
+      (enumerator_list
+        (enumerator PLACEHOLDER_7)
+        (enumerator PLACEHOLDER_8)
+        (enumerator PLACEHOLDER_9))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration +
+      (method_type
+        (type_name (type_identifier PLACEHOLDER_2))) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name CGFloat)) PLACEHOLDER_4)
+      (method_parameter
+        (method_type
+          (type_name CGFloat)) PLACEHOLDER_5)
+      (method_parameter
+        (method_type
+          (type_name CGFloat)) PLACEHOLDER_6))))

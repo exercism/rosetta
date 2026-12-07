@@ -148,10 +148,9 @@ All but one of the merges are accepted. They are solutions with the same code, o
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-34 solutions get Basic's representation this way: 18 in Objective-C, 4 in AWK, 2 each in ABAP, Batch and Delphi, and 1 each in C#, Free Pascal, MIPS, Odin, Tcl and Vim script.
-Most of the Objective-C ones use Foundation's `NS_ENUM`, `NS_OPTIONS` or `NS_ASSUME_NONNULL_BEGIN` macros, which the grammar doesn't know.
+18 solutions get Basic's representation this way: 4 in AWK, 2 each in ABAP, Batch, Delphi and Objective-C, and 1 each in C#, Free Pascal, MIPS, Odin, Tcl and Vim script.
 The AWK ones put a rule on the same line as the `}` before it, or an assignment on the right of `&&`, which the grammar rejects. The Vim script one uses a Vim9 class, which the grammar doesn't parse.
-6 of the 34 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+8 of the 18 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Objective-C's pangram/menketechnologies and sublist/jaishreedhage, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
 The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own outside any block, which cmd.exe ignores and the grammar doesn't parse.
 
 ### Per track

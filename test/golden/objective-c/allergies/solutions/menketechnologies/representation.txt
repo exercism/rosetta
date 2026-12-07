@@ -1,27 +1,55 @@
-basic
-#import "\"Allergies.h\""
-@implementation Allergies
-- ( instancetype ) initWithScore :( Allergen ) score {
-_score = score ;
-return self ;
-}
-- ( BOOL ) hasAllergy :( Allergen ) allergen {
-return _score & allergen ;
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_OPTIONS ( NSInteger , Allergen ) {
-AllergenEggs = 1 ,
-AllergenPeanuts = 2 ,
-AllergenShellfish = 4 ,
-AllergenStrawberries = 8 ,
-AllergenTomatoes = 16 ,
-AllergenChocolate = 32 ,
-AllergenPollen = 64 ,
-AllergenCats = 128
-};
-@interface Allergies : NSObject
-@property ( assign , nonatomic ) Allergen score ;
-- ( instancetype ) initWithScore :( Allergen ) score ;
-- ( BOOL ) hasAllergy :( Allergen ) allergen ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_2
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_3))) PLACEHOLDER_4)
+        (compound_statement
+          (expression_statement
+            (assignment_expression _PLACEHOLDER_4 = PLACEHOLDER_4))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_3))) PLACEHOLDER_6)
+        (compound_statement
+          (return_statement
+            (binary_expression _PLACEHOLDER_4 & PLACEHOLDER_6))))))
+  (type_definition
+    (enum_specifier NS_OPTIONS NSInteger (type_identifier PLACEHOLDER_3)
+      (enumerator_list
+        (enumerator PLACEHOLDER_7 = 1)
+        (enumerator PLACEHOLDER_8 = 2)
+        (enumerator PLACEHOLDER_9 = 4)
+        (enumerator PLACEHOLDER_10 = 8)
+        (enumerator PLACEHOLDER_11 = 16)
+        (enumerator PLACEHOLDER_12 = 32)
+        (enumerator PLACEHOLDER_13 = 64)
+        (enumerator PLACEHOLDER_14 = 128))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute assign)
+        (property_attribute nonatomic))
+      (struct_declaration (type_identifier PLACEHOLDER_3)
+        (struct_declarator PLACEHOLDER_4)))
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_2
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_3))) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_3))) PLACEHOLDER_6))))

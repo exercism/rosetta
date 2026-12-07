@@ -2,14 +2,14 @@
 
 This file lists, for each of Exercism's 85 active tracks, which tree-sitter grammar exists, who owns it, whether it is actively maintained, which ABI it targets and whether nvim-treesitter ships it.
 
-All data was pulled on 2026-11-26 through the GitHub API (read only), apart from the rows for Exercism's own grammar repos, which were pulled between 2026-11-28 and 2026-12-07. "Last commit" is the last commit on the default branch, or for a fork in the Exercism org, on the branch that Rosetta pins. It is not the repo's `pushed_at` date, because many tree-sitter org repos show a push in September 2026 with no new commits on their main branch.
+All data was pulled on 2026-11-26 through the GitHub API (read only), apart from the rows for Exercism's own grammar repos, which were pulled between 2026-11-28 and 2026-12-08. "Last commit" is the last commit on the default branch, or for a fork in the Exercism org, on the branch that Rosetta pins. It is not the repo's `pushed_at` date, because many tree-sitter org repos show a push in September 2026 with no new commits on their main branch.
 
 ## Counts
 
 | Rating | Tracks |
 |---|---|
-| Active | 68 |
-| Slow but alive | 17 |
+| Active | 69 |
+| Slow but alive | 16 |
 | Stale | 0 |
 | None | 0 |
 
@@ -97,7 +97,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 | mips | omeyenburg/tree-sitter-mips | individual | 1 | 2026-03-22 | 13 | 14 | yes | no | Slow but alive | disputed (97.3% or 0%) | 1 star. 10 of 13 recent commits are by github-actions[bot]. Last human commit 2026-03. Alternative: cknacayama/tree-sitter-mips (2 stars, last commit 2024-04-30). Two parse runs disagree: 73 of 75 files passed in one and 0 of 75 in the other. The cause was not found, so rerun it before relying on either number. The failures seen in the 97.3% run were `mfhi $t1,` and one multi-line `.word` list. The failures in the 0% run were `.globl`, `.eqv`, dot-prefixed labels and `'\n'` characters. cknacayama and RosieTheGhostie parse 0%, and the generic RubixDev asm grammar parses 4.0% (3/75). |
 | moonscript | exercism/tree-sitter-moonscript (a5be2aa8cabe) | Exercism org | 0 | 2026-11-28 | 1 | 15 | yes | no | Active | 100.0% (112/112) golden, has_error | Standalone repo. `parser.c` is 51 MB. |
 | nim | alaviss/tree-sitter-nim | individual | 61 | 2026-07-03 | 7 | 14 | yes | yes (unstable) | Active | not measured | Last release 0.6.2 (2024-07-11). 7 commits in 12 months, 4 of them dependabot. Already pinned by Rosetta. |
-| objective-c | tree-sitter-grammars/tree-sitter-objc | tree-sitter-grammars org | 42 | 2025-01-31 | 0 | 14 | yes | yes (unstable) | Slow but alive | 96.5% (496/514) golden | Already pinned by Rosetta. The track's example solutions parse 92% (94/102). Last commit 2025-01-31. No commits in 12 months. All 8 failures are Foundation macros (`NS_ENUM`, `NS_OPTIONS`, `NS_ASSUME_NONNULL_BEGIN`). Four open issues describe them and nobody has replied. |
+| objective-c | exercism/tree-sitter-objc (05b2ea84ffe9) | Exercism org | 0 | 2026-12-08 | 1 | 14 | yes | yes (unstable) | Active | 99.6% (512/514) golden, has_error | Fork of tree-sitter-grammars/tree-sitter-objc, which had no commits in 12 months, and where four open issues about Foundation's macros have no replies. The fork reads `NS_ENUM`, `NS_OPTIONS` and `NS_CLOSED_ENUM` (and their `CF_` versions) as enums, and `NS_ASSUME_NONNULL_BEGIN` and `NS_ASSUME_NONNULL_END` as markers. The track's example solutions parse 100% (102/102). The two files that fail are not valid Objective-C: one declares a variable with `block` in place of `__block`, and the other sends a message with no selector (`[NSMakeRange(i, n)]`). |
 | ocaml | tree-sitter/tree-sitter-ocaml | tree-sitter org | 101 | 2026-11-07 | 26 | 15 | yes | yes (unstable) | Active | not measured | Official org. Grammar lives in `grammars/ocaml`. 26 commits in 12 months, mostly by 314eter. |
 | odin | BradLewis/tree-sitter-odin (91ecbcc509a1) | individual | 1 | 2026-10-11 | 4 | 14 | yes | yes (unstable) | Slow but alive | 99.4% (159/160) golden | Single maintainer. Alternative: tree-sitter-grammars/tree-sitter-odin (42 stars, last commit 2025-01-12, ABI 14), which fails on procedures with several return values (`-> (int, Error)`) and parsed 82% (60/73) of the track's example solutions. |
 | perl5 | exercism/tree-sitter-perl (08c35611ea62) | Exercism org | 0 | 2026-12-07 | 178 | gen (CLI ^0.26.0) | yes | yes (unstable) | Active | 100.0% (152/152) golden, has_error | Fork of tree-sitter-perl/tree-sitter-perl, which had 177 commits in 12 months. The fork adds the `switch` feature's `given`, `when` and `default` blocks. No committed parser.c, so ABI follows the CLI (^0.26) when generated. |

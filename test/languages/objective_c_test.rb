@@ -48,8 +48,20 @@ class ObjectiveCTest < RosettaTest
                                                    "LeapTest.m" => "@implementation LeapTest\n@end\n" }).representation
   end
 
-  # The grammar doesn't know Foundation's NS_ENUM macro.
+  def test_the_names_of_an_ns_enum_are_renamed
+    code = "typedef NS_ENUM(NSInteger, %s) { %s, %s };\n@interface A : NSObject\n- (%s)f;\n@end\n"
+    assert_same_representation format(code, "Kind", "KindA", "KindB", "Kind"), format(code, "Sort", "SortX", "SortY", "Sort")
+    refute_same_representation format(code, "Kind", "KindA", "KindB", "Kind"),
+      format(code, "Kind", "KindA", "KindB", "Kind").sub("NS_ENUM", "NS_OPTIONS")
+  end
+
+  def test_nonnull_regions_parse
+    assert_same_representation "NS_ASSUME_NONNULL_BEGIN\n@interface A : NSObject\n- (id)f;\n@end\nNS_ASSUME_NONNULL_END\n",
+      "NS_ASSUME_NONNULL_BEGIN\n@interface B : NSObject\n- (id)g;\n@end\nNS_ASSUME_NONNULL_END\n"
+  end
+
+  # A message needs a selector.
   def test_syntax_errors_get_a_basic_representation_with_the_objective_c_version
-    assert_basic_representation "typedef NS_ENUM(NSInteger, Kind) { KindA, KindB };"
+    assert_basic_representation "void f(void) { [a getObjects:b range:[NSMakeRange(0, 1)]]; }"
   end
 end

@@ -8,7 +8,8 @@ These are the Objective-C-specific changes from Basic:
 - **A property and the instance variable behind it are renamed together.** A property called `year` stores its value in an instance variable called `_year`, so Rosetta gives `_year` the same placeholder as `year`, written with its `_`. For example, `@property int year;` with `return _year;`, and `@property int value;` with `return _value;`, now generate the same representation. Any other name that starts with `_` is renamed the same way, if the solution defines it or the name without the `_`.
 - **Line breaks and indentation no longer matter.** For example, `- (int)f { return 1; }` on one line and the same method on three lines now generate the same representation.
 - **`#import` and `@import` lines make no difference.** Rosetta drops them, as it drops C's `#include`. For example, `#import "Leap.h"` followed by `@implementation Leap` and `@implementation Leap` on its own now generate the same representation.
-- **Every Objective-C solution will get a new representation**, because Objective-C's version goes from Basic's 5 to 6.
+- **Foundation's enum macros define names like any other enum.** `typedef NS_ENUM(NSInteger, Kind) { KindA, KindB };` renames `Kind`, `KindA` and `KindB`. `NS_OPTIONS` and `NS_CLOSED_ENUM` work the same way. Each macro stays apart from the others and from a plain `enum`, and `NS_ASSUME_NONNULL_BEGIN` and `NS_ASSUME_NONNULL_END` stay in the representation.
+- **Every Objective-C solution will get a new representation**, because Objective-C's version goes from Basic's 5 to 7.
 
 A method's name in `@selector(...)` stays as it is written, so `@selector(isLeapYear)` keeps `isLeapYear` even if the solution defines it.
 

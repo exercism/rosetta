@@ -1,30 +1,57 @@
-basic
-#import "\"Allergies.h\""
-@implementation Allergies {
-NSInteger _kScore ;
-}
-- ( instancetype ) initWithScore :( NSInteger ) score {
-if ( self = [ super init ]) {
-_kScore = score ;
-}
-return self ;
-}
-- ( BOOL ) hasAllergy :( Allergy ) allergy {
-return ( _kScore & allergy );
-}
-@end
-#import <Foundation/Foundation.h>
-typedef NS_ENUM ( NSUInteger , Allergy ) {
-AllergenEggs = 1 ,
-AllergenPeanuts = 2 ,
-AllergenShellfish = 4 ,
-AllergenStrawberries = 8 ,
-AllergenTomatoes = 16 ,
-AllergenChocolate = 32 ,
-AllergenPollen = 64 ,
-AllergenCats = 128 ,
-};
-@interface Allergies : NSObject
-- ( instancetype ) initWithScore :( NSInteger ) score ;
-- ( BOOL ) hasAllergy :( Allergy ) allergy ;
-@end
+(translation_unit
+  (class_implementation PLACEHOLDER_1
+    (instance_variables
+      (instance_variable
+        (struct_declaration NSInteger
+          (struct_declarator _PLACEHOLDER_2))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name instancetype)) PLACEHOLDER_3
+        (method_parameter
+          (method_type
+            (type_name NSInteger)) PLACEHOLDER_4)
+        (compound_statement
+          (if_statement
+            (assignment_expression self =
+              (message_expression super init))
+            (compound_statement
+              (expression_statement
+                (assignment_expression _PLACEHOLDER_2 = PLACEHOLDER_4))))
+          (return_statement self))))
+    (implementation_definition
+      (method_definition -
+        (method_type
+          (type_name
+            (typedefed_specifier BOOL))) PLACEHOLDER_5
+        (method_parameter
+          (method_type
+            (type_name (type_identifier PLACEHOLDER_6))) PLACEHOLDER_7)
+        (compound_statement
+          (return_statement
+            (binary_expression _PLACEHOLDER_2 & PLACEHOLDER_7))))))
+  (type_definition
+    (enum_specifier NS_ENUM NSUInteger (type_identifier PLACEHOLDER_6)
+      (enumerator_list
+        (enumerator PLACEHOLDER_8 = 1)
+        (enumerator PLACEHOLDER_9 = 2)
+        (enumerator PLACEHOLDER_10 = 4)
+        (enumerator PLACEHOLDER_11 = 8)
+        (enumerator PLACEHOLDER_12 = 16)
+        (enumerator PLACEHOLDER_13 = 32)
+        (enumerator PLACEHOLDER_14 = 64)
+        (enumerator PLACEHOLDER_15 = 128))))
+  (class_interface PLACEHOLDER_1 : NSObject
+    (method_declaration -
+      (method_type
+        (type_name instancetype)) PLACEHOLDER_3
+      (method_parameter
+        (method_type
+          (type_name NSInteger)) PLACEHOLDER_4))
+    (method_declaration -
+      (method_type
+        (type_name
+          (typedefed_specifier BOOL))) PLACEHOLDER_5
+      (method_parameter
+        (method_type
+          (type_name (type_identifier PLACEHOLDER_6))) PLACEHOLDER_7))))
