@@ -28,7 +28,7 @@ A comment above each declaration and method says what it does.
 The engine makes the decisions that apply to every language, and a language's stages run between its steps.
 For every language, it does these things in order:
 
-1. It ignores files without one of the language's extensions, and test and config files.
+1. It ignores files without one of the language's extensions, and test and config files. If no file is left and the language names another track's language with `other_solutions_are`, that language reads the solution instead (see [common.md](./common.md#other_solutions_are)).
 2. It turns Windows line endings into plain line breaks, then parses each file with the language's grammar. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
 3. It takes out the comments declared in `common/spec.rb`, keeping their text for the analysis, and runs the language's common stages (`GenerateAST`, then `Normalise`) on each file.
 4. It unwraps the brackets that only group (see `unwrap` in [common.md](./common.md#unwrap)), and drops the representation's imports from each file. The analysis keeps the brackets, so a rule can comment on them.

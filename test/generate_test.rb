@@ -54,6 +54,16 @@ class GenerateTest < Minitest::Test
     refute_nil outputs[:representation][:representation]
   end
 
+  def test_a_solution_read_by_another_tracks_language_keeps_its_tracks_versions
+    files = { "basics.sh" => "#!/bin/sh\n# Task 1\nawk '{ print $1 }' ./passwd\n" }
+    config = { ".meta/config.json" => '{"files": {"solution": ["basics.sh"]}}' }
+    output = Rosetta::Generate.("awk", files, outputs: %i[representation snippet analysis], exercise_files: config)
+    assert_equal Rosetta::Languages::Awk::Representation::Spec.version, output[:representation][:version]
+    assert_equal({ snippet: "awk '{ print $1 }' ./passwd\n", version: Rosetta::Languages::Awk::Snippet::Spec.version },
+      output[:snippet])
+    assert_equal "not_supported", output[:analysis][:error]
+  end
+
   def test_a_track_without_analysis_rules_gets_not_supported
     output = Rosetta::Generate.("haskell", { "a.hs" => "x = 1" }, outputs: %i[analysis])[:analysis]
     assert_equal "not_supported", output[:error]

@@ -1,5 +1,7 @@
 module Rosetta::Languages::Bash::Representation
   class Spec < Rosetta::Engine::Representation
+    # AWK reads its shell-script solutions with Bash, so bump AWK's version
+    # whenever this one changes.
     version 6
 
     # Rename variables, functions and the commands that call them. Bash's own

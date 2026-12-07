@@ -3,7 +3,14 @@
 # Basic::Snippet::Spec.
 module Rosetta::Languages
   def self.register(track_slug, language) = registry[track_slug] = language
-  def self.for(track_slug) = registry.fetch(track_slug, Basic)
+
+  # Given the solution's files, this returns the language that reads them,
+  # which can be another track's (see Engine::Language.for_solution).
+  def self.for(track_slug, solution_files = nil)
+    language = registry.fetch(track_slug, Basic)
+    solution_files && language != Basic ? language.for_solution(solution_files) : language
+  end
+
   def self.registry = @registry ||= {}
 
   # A track with no language of its own registers its snippet with
@@ -11,10 +18,11 @@ module Rosetta::Languages
   def self.register_snippet(track_slug, snippet) = snippets[track_slug] = snippet
   def self.snippets = @snippets ||= {}
 
-  # The snippet of the track's language, such as Ruby::Snippet::Spec.
-  def self.snippet_for(track_slug)
+  # The snippet of the track's language, such as Ruby::Snippet::Spec, or
+  # of the language that reads the solution's files.
+  def self.snippet_for(track_slug, solution_files = nil)
     snippets.fetch(track_slug) do
-      language = self.for(track_slug)
+      language = self.for(track_slug, solution_files)
       next Basic::Snippet::Spec if language == Basic
 
       language.snippet || Basic::Snippet::Spec

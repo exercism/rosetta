@@ -1,6 +1,6 @@
 module Rosetta::Languages::Awk::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers. AWK's own variables, such as `NR`, have a type of
     # their own, so they keep their names.

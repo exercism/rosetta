@@ -32,11 +32,17 @@ class AwkTest < RosettaTest
     refute_same_representation "{ x++ }", "{ ++x }"
   end
 
-  def test_a_shell_script_gets_basics_representation
-    script = "awk '{ print $1 }' ./passwd\n"
-    basic = Rosetta::Languages::Basic.(track, { "basics.sh" => script })
-    assert_equal Rosetta::RepresentSolution::BASIC_PREFIX + basic.representation,
-      represent(script, filename: "basics.sh").representation
+  def test_a_shell_script_gets_bashs_representation_with_awks_version
+    script = "#!/bin/sh\n# Task 1\nawk '{ print $1 }' ./passwd\n"
+    result = represent(script, filename: "basics.sh")
+    assert_equal Rosetta::Languages::Bash::Common::Spec, result.language
+    assert_equal Rosetta::RepresentSolution.("bash", { "basics.sh" => script }).representation, result.representation
+    assert_equal Rosetta::Languages::Awk::Common::Spec.version, result.version
+  end
+
+  def test_a_shell_script_beside_an_awk_file_is_ignored
+    files = { "solution.awk" => "{ print $1 }", "run.sh" => "awk -f solution.awk\n" }
+    assert_equal represent("{ print $1 }").representation, Rosetta::RepresentSolution.(track, files).representation
   end
 
   def test_a_solution_that_does_not_parse_gets_basics_representation

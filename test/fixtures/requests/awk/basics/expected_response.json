@@ -1,0 +1,15 @@
+{
+  "representation": {
+    "representation": "(program\n  (command awk -F: \"{ print $1 }\" ./passwd)\n  (command awk \"{ print NR }\" ./passwd)\n  (command awk -F: \"$6 !~ /^\\\\/(root|home)/\" ./passwd)\n  (command awk -F: \"$6 ~ /^\\\\/(root|home)/ && $7 == \\\"/bin/bash\\\"\" ./passwd))",
+    "mapping": {},
+    "version": 7
+  },
+  "snippet": {
+    "snippet": "awk -F: '{ print $1 }' ./passwd\n\nawk '{ print NR }' ./passwd\n\nawk -F: '$6 !~ /^\\/(root|home)/' ./passwd\n\nawk -F: '$6 ~ /^\\/(root|home)/ && $7 == \"/bin/bash\"' ./passwd\n",
+    "version": 3
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The awk track has no analysis rules yet"
+  }
+}

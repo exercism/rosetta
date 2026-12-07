@@ -52,13 +52,15 @@ module Rosetta
       { representation: result.representation, mapping: result.mapping, version: result.version }
     end
 
+    # If another track's language reads the solution, that language's
+    # snippet rules apply, and the snippet keeps the track's own version.
     # A bug in a snippet's rules must never fail the request, so the snippet
     # gets an error and the log says what went wrong.
     def snippet
-      rules = Languages.snippet_for(track_slug)
+      rules = Languages.snippet_for(track_slug, solution_files)
       file = Engine::FindMainFile.(solution_files, exercise_files)
       source = Engine.clean(solution_files.fetch(file))
-      { snippet: rules.(track_slug, source, parse(file, source, rules.language)), version: rules.version }
+      { snippet: rules.(track_slug, source, parse(file, source, rules.language)), version: Languages.snippet_for(track_slug).version }
     rescue StandardError => e
       warn "#{track_slug}/#{exercise_slug} snippet: #{e.class}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
       error("internal_error", "One of the snippet's rules raised an error")

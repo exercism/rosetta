@@ -9,6 +9,7 @@ These are the AWK-specific changes from Basic:
 - **Brackets around the arguments of `print` and `printf` no longer matter.** For example, `printf("%s", x)` and `printf "%s", x` now generate the same representation. AWK reads the arguments the same either way.
 - **`func` and `function` are the same, and so are `length` and `length()`.** For example, `func f(x) { return x }` and `function f(x) { return x }` now generate the same representation. `func` is gawk's syntactic sugar for `function`, and `length` without brackets means `length()`.
 - **Every number is written as its value**, because AWK stores every number as a float. For example, `x = 1.0` and `x = 1` now generate the same representation, and so do `x = 011` and `x = 9`.
+- **A shell script gets Bash's representation.** The basics exercise's solution is `basics.sh`, a shell script that runs `awk`. Rosetta reads a solution with no `.awk` file as Bash, so a variable or function defined by the script gets a placeholder, and comments and line breaks outside the quoted AWK programs make no difference. Each AWK program stays as written, as a string passed to `awk`.
 - **Every `@include` and `@load` counts as an import.** For example, `@include "lib.awk"` followed by `{ print 1 }`, and `{ print 1 }` on its own, now generate the same representation. An `@namespace` stays, because it changes the names defined by the file.
 
 ## Global changes

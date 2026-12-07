@@ -1,20 +1,5 @@
-basic
-awk '
-BEGIN { FS = "\":\"" }
-{ print $1 }
-' . / passwd
-awk ' { print NR } ' . / passwd
-awk '
-BEGIN { FS = "\":\"" }
-function startsWith ( text , prefix ) {
-return text ~ "\"^\"" prefix
-}
-! startsWith ( $6 , "\"/home\"" ) && ! startsWith ( $6 , "\"/root\"" ) { print $0 }
-' . / passwd
-awk '
-BEGIN { FS = "\":\"" }
-function startsWith ( text , prefix ) {
-return text ~ "\"^\"" prefix
-}
-( startsWith ( $6 , "\"/home\"" ) || startsWith ( $6 , "\"/root\"" )) && $7 == "\"/bin/bash\"" { print $0 }
-' . / passwd
+(program
+  (command awk "\n    BEGIN { FS = \":\" }\n    { print $1 }\n" ./passwd)
+  (command awk "{ print NR }" ./passwd)
+  (command awk "\n    BEGIN { FS = \":\" }\n    # returns true if the text starts with the prefix\n    # \n    #   startsWith(\"Hello, World!\", \"He\")   # => true\n    #   startsWith(\"Goodbye, Mars!\", \"He\")  # => false\n    #\n    function startsWith(text, prefix) {\n        return text ~ \"^\"prefix\n    }\n\n    !startsWith($6, \"/home\") && !startsWith($6, \"/root\") { print $0 }\n" ./passwd)
+  (command awk "\n    BEGIN { FS = \":\" }\n    function startsWith(text, prefix) {\n        return text ~ \"^\"prefix\n    }\n\n    (startsWith($6, \"/home\") || startsWith($6, \"/root\")) && $7 == \"/bin/bash\" { print $0 }\n" ./passwd))

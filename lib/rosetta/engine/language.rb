@@ -48,6 +48,24 @@ module Rosetta::Engine
 
       def source_file?(filename) = extensions.any? { |extension| filename.downcase.end_with?(extension) }
 
+      # The track whose language reads the solutions that have none of this
+      # language's source files (see docs/common.md). With no argument, it
+      # returns that language, or nil.
+      def other_solutions_are(track_slug = nil)
+        return @other_solutions_are = track_slug if track_slug
+
+        @other_solutions_are && Rosetta::Languages.for(@other_solutions_are)
+      end
+
+      # The language that reads these solution files: this one, unless none of
+      # them is one of its source files and other_solutions_are names another.
+      def for_solution(solution_files)
+        return self unless other_solutions_are
+        return self if solution_files.keys.any? { |name| source_file?(name) && !Rosetta::Engine.test_or_config_file?(name) }
+
+        other_solutions_are
+      end
+
       # The node types that are comments (see docs/common.md). The
       # engine drops them before GenerateAST, and the snippet removes them.
       # With no arguments, it returns the types.
