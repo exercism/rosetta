@@ -47,6 +47,11 @@ module Rosetta
     end
   end
 
+  # One of Rosetta's rules raised an error. ReportInternalError sends one of
+  # these to Sentry, with the original error's class and backtrace and
+  # without its message.
+  class InternalError < StandardError; end
+
   # The request is invalid (400).
   class BadRequest < StandardError; end
 
@@ -111,6 +116,7 @@ require_relative "rosetta/engine/analyse"
 require_relative "rosetta/engine/language"
 require_relative "rosetta/languages"
 require_relative "rosetta/report_parse_error"
+require_relative "rosetta/report_internal_error"
 require_relative "rosetta/represent_solution"
 require_relative "rosetta/generate"
 require_relative "rosetta/process_request"

@@ -1,21 +1,32 @@
 $LOAD_PATH.unshift(File.expand_path("../lib", __dir__))
 
+require "rosetta"
+require "sentry/test_helper"
+
+# Sentry is only set up in production. The tests set it up with Sentry's
+# test transport, which keeps each event in memory and sends nothing.
+# Sentry closes itself at exit, and Minitest runs the tests at exit, so
+# Sentry starts first and closes after the tests.
+Sentry.init do |config|
+  config.dsn = Sentry::TestHelper::DUMMY_DSN
+  config.transport.transport_class = Sentry::DummyTransport
+  config.background_worker_threads = 0
+end
+
 require "minitest/autorun"
 require "minitest/pride" if $stdout.tty?
-require "rosetta"
 
-# Sentry is only set up in production, so the tests replace
-# Sentry.capture_message to see what would be sent.
 module CaptureSentry
-  # Returns the [message, options] of each call made while the block runs,
-  # and the block's result.
+  include Sentry::TestHelper
+
+  # Returns the events sent to Sentry while the block runs, and the block's
+  # result.
   def capture_sentry
-    messages = []
-    original = Sentry.method(:capture_message)
-    Sentry.define_singleton_method(:capture_message) { |message, **options| messages << [message, options] }
-    [messages, yield]
+    setup_sentry_test
+    result = yield
+    [sentry_events.dup, result]
   ensure
-    Sentry.define_singleton_method(:capture_message, original)
+    teardown_sentry_test
   end
 end
 

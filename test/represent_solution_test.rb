@@ -15,17 +15,18 @@ class RepresentSolutionTest < Minitest::Test
     assert_equal Rosetta::Languages::Ruby::Representation::Spec.version, result.version
 
     assert_equal 1, reports.size
-    message, options = reports.first
-    assert_equal "A ruby solution file doesn't parse", message
-    assert_equal({ track: "ruby", exercise: "two-fer" }, options[:tags])
+    event = reports.first
+    assert_equal "A ruby solution file doesn't parse", event.message
+    assert_equal :warning, event.level
+    assert_equal({ track: "ruby", exercise: "two-fer" }, event.tags)
     assert_equal({ track: "ruby", exercise: "two-fer", file: "two_fer.rb", line: 1, column: 1, node: "ERROR",
-                   message: "The code has a syntax error" }, options[:contexts][:parse_error])
-    assert_equal %w[parse_error ruby], options[:fingerprint]
+                   message: "The code has a syntax error" }, event.contexts[:parse_error])
+    assert_equal %w[parse_error ruby], event.fingerprint
   end
 
   def test_the_report_says_where_a_token_is_missing
     reports, = capture_sentry { represent("c", { "a.c" => "int f() {\n  return 1\n}\n" }) }
-    error = reports.first.last[:contexts][:parse_error]
+    error = reports.first.contexts[:parse_error]
     assert_equal ["MISSING ;", 2, 11], error.values_at(:node, :line, :column)
   end
 

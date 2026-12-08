@@ -38,7 +38,7 @@ If Rosetta can't generate the analysis, the output holds an error with the shape
 
 - `not_supported`: the track has no analysis.
 - `parse_error`: the solution's main file doesn't parse.
-- `internal_error`: the exercise's analysis raised an error.
+- `internal_error`: the exercise's analysis raised an error. Rosetta reports it to Sentry, as it does for the representation (see [representation.md](./representation.md)).
 
 ## Versions
 

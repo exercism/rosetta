@@ -1,6 +1,8 @@
 require "test_helper"
 
 class GenerateTest < Minitest::Test
+  include CaptureSentry
+
   def generate(outputs, solution_files = { "a.rb" => "x = 1" }, **options)
     Rosetta::Generate.("ruby", solution_files, outputs:, **options)
   end
@@ -69,11 +71,56 @@ class GenerateTest < Minitest::Test
     assert_equal "not_supported", output[:error]
   end
 
+  def test_an_error_in_the_representation_is_reported_to_sentry
+    event, output = report_of_error_in(Rosetta::Engine::Represent, :representation)
+    assert_equal "internal_error", output[:error]
+    assert_report event, :representation
+  end
+
+  def test_an_error_in_the_snippet_is_reported_to_sentry
+    event, output = report_of_error_in(Rosetta::Languages::Ruby::Snippet::Spec, :snippet)
+    assert_equal "internal_error", output[:error]
+    assert_report event, :snippet
+  end
+
+  def test_an_error_in_the_analysis_is_reported_to_sentry
+    event, output = report_of_error_in(Rosetta::Engine::Analyse, :analysis)
+    assert_equal "internal_error", output[:error]
+    assert_report event, :analysis
+  end
+
   def test_unknown_outputs_raise
     assert_raises(ArgumentError) { generate(%i[summary]) }
   end
 
   def test_outputs_are_required
     assert_raises(ArgumentError) { Rosetta::Generate.("ruby", { "a.rb" => "x = 1" }) }
+  end
+
+  private
+  # Makes the command raise an error that quotes the student's code, as a
+  # KeyError's message can, and generates the output. Returns the event sent
+  # to Sentry and the output.
+  def report_of_error_in(command, output)
+    raising = Module.new { def call(*, **) = raise(KeyError, "key not found: \"secret_name\"") }
+    command.singleton_class.prepend(raising)
+    events = outputs = nil
+    _, log = capture_io do
+      events, outputs = capture_sentry { generate([output], { "leap.rb" => "secret_name = 1\n" }, exercise_slug: "leap") }
+    end
+    assert_includes log, "ruby/leap #{output}: KeyError"
+    assert_equal 1, events.size
+    [events.first, outputs[output]]
+  ensure
+    raising&.send(:remove_method, :call)
+  end
+
+  def assert_report(event, output)
+    assert_equal({ track: "ruby", exercise: "leap", output: output.to_s }, event.tags)
+    assert_equal 1, event.exception.values.size
+    exception = event.exception.values.first
+    assert_equal "Rosetta::InternalError", exception.type
+    assert_equal "KeyError in the #{output} (Rosetta::InternalError)", exception.value
+    refute_empty exception.stacktrace.frames
   end
 end
