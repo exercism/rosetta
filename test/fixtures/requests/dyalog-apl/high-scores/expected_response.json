@@ -1,0 +1,20 @@
+{
+  "representation": {
+    "representation": "(source_file\n  (namespace_script\n    (namespace_statement :namespace PLACEHOLDER_1)\n    (statement\n      (assignment\n        (assign_left PLACEHOLDER_2) ←\n        (assign_right\n          (dfn_definition\n            (statement ⊃ ⌽ ⍵)))))\n    (statement\n      (assignment\n        (assign_left PLACEHOLDER_3) ←\n        (assign_right\n          (dfn_definition\n            (statement ⌈ / ⍵)))))\n    (statement\n      (assignment\n        (assign_left PLACEHOLDER_4) ←\n        (assign_right\n          (dfn_definition\n            (statement\n              (parenthesis\n                (statement 3 ⌊ ≢ ⍵)) ↑ ⍵\n              (indices\n                (index ⍒ ⍵)))))))\n    (endnamespace_statement :endnamespace)))",
+    "mapping": {
+      "PLACEHOLDER_1": "HighScores",
+      "PLACEHOLDER_2": "Latest",
+      "PLACEHOLDER_3": "PersonalBest",
+      "PLACEHOLDER_4": "PersonalTopThree"
+    },
+    "version": 2
+  },
+  "snippet": {
+    "snippet": ":Namespace HighScores\n\n    Latest←{⊃⌽⍵}\n\n    PersonalBest←{⌈/⍵}\n\n    PersonalTopThree←{(3⌊≢⍵)↑⍵[⍒⍵]}\n\n:EndNamespace\n",
+    "version": 1
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The dyalog-apl track has no analysis rules yet"
+  }
+}

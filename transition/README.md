@@ -47,7 +47,7 @@ As a reminder, the purpose of representations is to group solutions that are mat
 
 #### Tracks that had no representer of their own
 
-62 of the 85 tracks had no representer of their own, so the website gave their solutions a basic representation.
+63 of the 86 tracks had no representer of their own, so the website gave their solutions a basic representation.
 It took each file the student submitted, apart from the exercise's test and editor files, and deleted every space, tab and line break from its code.
 The representation was each file's name followed by that code, in the order the student submitted the files.
 Everything else stayed as written, including comments, imports and names.
