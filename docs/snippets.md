@@ -15,7 +15,7 @@ The `snippet` output holds the start of the solution, which the website shows on
 { "snippet": { "snippet": "def two_fer(name = 'you')\n ...", "version": 1 } }
 ```
 
-If one of the snippet's rules raises an error, the snippet gets the error `internal_error`, with the shape described in the README's "Deployment" section.
+If one of the snippet's rules raises an error, the snippet gets the error `internal_error`, with the shape described in the README's "Deployment" section, and Rosetta reports the error to Sentry.
 
 ## Where the snippet comes from
 

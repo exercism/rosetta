@@ -59,14 +59,14 @@ module Rosetta
     # If another track's language reads the solution, that language's
     # snippet rules apply, and the snippet keeps the track's own version.
     # A bug in a snippet's rules must never fail the request, so the snippet
-    # gets an error and the log says what went wrong.
+    # gets an error, and Sentry and the log get the error.
     def snippet
       rules = Languages.snippet_for(track_slug, solution_files)
       file = Engine::FindMainFile.(solution_files, exercise_files)
       source = Engine.clean(solution_files.fetch(file))
       { snippet: rules.(source, parse(file, source, rules.language)), version: Languages.snippet_for(track_slug).version }
     rescue StandardError => e
-      warn "#{track_slug}/#{exercise_slug} snippet: #{e.class}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
+      ReportInternalError.(track_slug, exercise_slug, :snippet, e)
       error("internal_error", "One of the snippet's rules raised an error")
     end
 
@@ -87,7 +87,7 @@ module Rosetta
 
     # The comments of the exercise's analysis, for a track with one.
     # A bug in a rule must never fail the request, so the analysis gets an
-    # error and the log says what went wrong.
+    # error, and Sentry and the log get the error.
     def analysis
       analysis = language&.analysis
       return error("not_supported", "The #{track_slug} track has no analysis rules yet") unless analysis
@@ -99,7 +99,7 @@ module Rosetta
       rescue SystemStackError
         error("too_deep", "The code nests too deeply", version: analysis.version)
       rescue StandardError => e
-        warn "#{track_slug}/#{exercise_slug} analysis: #{e.class}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
+        ReportInternalError.(track_slug, exercise_slug, :analysis, e)
         error("internal_error", "One of the analysis's rules raised an error", version: analysis.version)
       end
     end

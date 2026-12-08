@@ -10,7 +10,7 @@ module Rosetta
   #
   # Every solution passes its tests, so a file that doesn't parse shows a
   # gap in the grammar. ReportParseError sends it to Sentry, so it can be
-  # fixed.
+  # fixed. ReportInternalError sends an error raised by a rule.
   class RepresentSolution
     include Mandate
 
@@ -34,8 +34,8 @@ module Rosetta
       unrepresentable("too_deep", "The code nests too deeply")
     rescue StandardError => e
       # A bug in a rule must never fail the request, so the website marks the
-      # solution as unrepresentable and the log says what went wrong.
-      warn "#{track_slug}/#{exercise_slug}: #{e.class}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
+      # solution as unrepresentable, and Sentry and the log get the error.
+      ReportInternalError.(track_slug, exercise_slug, :representation, e)
       unrepresentable("internal_error", "One of Rosetta's rules raised an error")
     end
 

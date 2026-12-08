@@ -137,7 +137,7 @@ class ProcessRequestTest < Minitest::Test
     end
     assert_equal({ "error" => "internal_error", "message" => "One of Rosetta's rules raised an error",
                    "version" => 2 }, body["representation"])
-    assert_includes log, "raising/leap: NoMethodError"
+    assert_includes log, "raising/leap representation: NoMethodError"
   ensure
     Rosetta::Languages.registry.delete("raising")
   end

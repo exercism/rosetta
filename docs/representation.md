@@ -38,7 +38,7 @@ For those, the `representation` output is an error with the language's version, 
 - `too_deep`: the code nests deeper than 1,000 levels.
 - `too_large`: the solution files hold more than 200 KB, or the exercise files more than 500 KB. The load balancer limits bodies to 1 MB.
 - `no_source_files`: none of the solution's files is a source file of the language. Rosetta ignores files in other formats, such as Rust's `Cargo.toml` or a `HELP.md`, and test and config files, such as `leap_test.go` or `babel.config.js`.
-- `internal_error`: one of Rosetta's rules raised an error. This is a bug in Rosetta, so it also writes the error to the log.
+- `internal_error`: one of Rosetta's rules raised an error. This is a bug in Rosetta, so it also writes the error to the log and reports it to Sentry, with the track, the exercise and the output. The report holds the error's class and backtrace, and never its message, which can quote the student's code.
 
 ```json
 {
