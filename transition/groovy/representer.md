@@ -1,6 +1,7 @@
 # How Rosetta differs from the original Groovy representer
 
-Groovy had no representer of its own, so the track used Basic. These are the Groovy-specific changes from Basic:
+Groovy had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Groovy-specific changes:
 
 - **A call without brackets is the same as the call with brackets.** For example, `collection.collect func` and `collection.collect(func)` used to get different representations, and now generate the same representation. Groovy's parser reads both as the same call.
 - **A closure after a call's brackets is the same as the closure inside them.** For example, `list.inject(0) { s, x -> s + x }` and `list.inject(0, { s, x -> s + x })` now generate the same representation. Groovy passes the closure as the last argument either way.
@@ -22,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Groovy's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic gave each pair two representations.
+The basic representation gave each pair two representations.
 
 - Quote style: `'you'` → `"you"`, `'''you'''` → `"you"`, `"""you"""` → `"you"`, and `/you/` → `"you"`.
 - An escape and the character it stands for: `"\u0041"` → `"A"`, `"\101"` → `"A"`, `'it\'s'` → `"it's"`, and `/a\/b/` → `"a/b"`. A slashy string reads only the escape of its own delimiter, so `/\d/` keeps its backslash.

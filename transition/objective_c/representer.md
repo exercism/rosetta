@@ -1,15 +1,13 @@
 # How Rosetta differs from the original Objective-C representer
 
-Objective-C had no representer of its own, so it used Basic, the token-based representation.
+Objective-C had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 Objective-C is C with classes and messages, so Rosetta treats the code that the two share as it treats C (see [C's changes](../c/representer.md)).
-These are the Objective-C-specific changes from Basic:
+These are the Objective-C-specific changes:
 
 - **The names defined by the solution no longer matter.** These are its classes, categories, protocols, the parts of its methods' names, method parameters, properties, instance variables and the names given by `@synthesize`, as well as everything C defines (functions, variables, types, fields, enumerators, macros and labels). A name not defined by the solution, such as `uppercaseString` or `NSObject`, keeps its name. For example, `- (BOOL)isLeapYear:(NSInteger)year` with `return year % 4 == 0;`, and `- (BOOL)check:(NSInteger)y` with `return y % 4 == 0;`, used to get different representations, and now generate the same representation.
 - **A property and the instance variable behind it are renamed together.** A property called `year` stores its value in an instance variable called `_year`, so Rosetta gives `_year` the same placeholder as `year`, written with its `_`. For example, `@property int year;` with `return _year;`, and `@property int value;` with `return _value;`, now generate the same representation. Any other name that starts with `_` is renamed the same way, if the solution defines it or the name without the `_`.
-- **Line breaks and indentation no longer matter.** For example, `- (int)f { return 1; }` on one line and the same method on three lines now generate the same representation.
 - **`#import` and `@import` lines make no difference.** Rosetta drops them, as it drops C's `#include`. For example, `#import "Leap.h"` followed by `@implementation Leap` and `@implementation Leap` on its own now generate the same representation.
 - **Foundation's enum macros define names like any other enum.** `typedef NS_ENUM(NSInteger, Kind) { KindA, KindB };` renames `Kind`, `KindA` and `KindB`. `NS_OPTIONS` and `NS_CLOSED_ENUM` work the same way. Each macro stays apart from the others and from a plain `enum`, and `NS_ASSUME_NONNULL_BEGIN` and `NS_ASSUME_NONNULL_END` stay in the representation.
-- **Every Objective-C solution will get a new representation**, because Objective-C now has a language of its own in Rosetta.
 
 A method's name in `@selector(...)` stays as it is written, so `@selector(isLeapYear)` keeps `isLeapYear` even if the solution defines it.
 
@@ -25,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 The Objective-C compiler reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as it was written.
+The basic representation kept each of them as it was written.
 
 - Everything listed for C in [C's changes](../c/representer.md#syntactic-sugar-that-generates-the-same-representation), such as `0x1F` → `31` and `"a" "b"` → `"ab"`.
 - An escape in an Objective-C string and the character it stands for: `@"a\x41"` → `@"aA"`.

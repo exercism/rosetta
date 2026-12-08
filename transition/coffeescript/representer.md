@@ -1,9 +1,9 @@
 # How Rosetta differs from the original CoffeeScript representer
 
-CoffeeScript had no representer of its own, so it used Basic, the token-based representation.
-These are the CoffeeScript-specific changes from Basic:
+CoffeeScript had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the CoffeeScript-specific changes:
 
-- **Line breaks, indentation, trailing commas and `;` between statements no longer matter.** For example, `f = (x) -> x * 2` and the same function with `x * 2` on the next line used to get different representations, and now generate the same representation. CoffeeScript compiles both to the same JavaScript.
+- **`then`, trailing commas and `;` between statements no longer matter.** For example, `if a then b` and `if a` with `b` indented on the next line used to get different representations, and now generate the same representation. CoffeeScript compiles both to the same JavaScript.
 - **The operator words and boolean words are the same as their symbols and values.** For example, `a and b` and `a && b` now generate the same representation, and so do `yes` and `true`. CoffeeScript compiles each word to its symbol or value.
 - **`@` and `this` are the same, and so are `::` and `.prototype.`.** For example, `@count` and `this.count` now generate the same representation, and so do `Array::sum = -> 1` and `Array.prototype.sum = -> 1`. `@` is CoffeeScript's shorthand for `this.`, and `::` is its shorthand for `.prototype.`.
 - **A call without brackets, and an object without braces, are the same as the bracketed forms.** For example, `g x, y` and `g(x, y)` now generate the same representation, and so do `g a: 1, b: 2` and `g({a: 1, b: 2})`. CoffeeScript adds the brackets and braces when it compiles the code.
@@ -23,6 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 CoffeeScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
+The basic representation kept each of them as written, so it gave each pair two representations.
 
 - Quote style: `'you'` → `"you"`, `'''you'''` → `"you"`, and `"""you"""` → `"you"`.
 - An escaped quote and the quote itself: `'it\'s'` → `"it's"`.
@@ -34,8 +35,7 @@ CoffeeScript's parser reads each of these pairs as the same program, so Rosetta 
 - `::` for `.prototype.`: `Array::sum` → `Array.prototype.sum`.
 - A call without brackets: `f x, y` → `f(x, y)`, and `new Error 'm'` → `new Error('m')`.
 - An object without braces: `f a: 1, b: 2` → `f({a: 1, b: 2})`, and lines of `key: value` in a row → one object.
-- A body on the same line: `if a then b` → `if a` with `b` on the next line, `(x) -> x * 2` → `(x) ->` with `x * 2` on the next line, and `else if` → `else` with `if` on the next line.
-- A value on the line after its `=` or `:`: `x =` with `1` on the next line → `x = 1`.
+- A body on the same line after `then`: `if a then b` → `if a` with `b` on the next line.
 - A condition or loop after its statement: `x if a` → `if a then x`, `x while a` → `while a then x`, and `f(x) for x in xs` → `for x in xs then f(x)`.
 - The `...` of a splat before or after it: `f(...a)` → `f(a...)`, and `(...rest) ->` → `(rest...) ->`.
 - A trailing comma after the last item: `[1, 2,]` → `[1, 2]`.

@@ -1,11 +1,10 @@
 # How Rosetta differs from the original CFML representer
 
-CFML had no representer of its own, so it used Basic, the token-based representation.
-These are the CFML-specific changes from Basic:
+CFML had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the CFML-specific changes:
 
 - **The names defined by the solution no longer matter, including the variables set on the `this`, `variables` and `local` scopes.** This covers functions, parameters, local variables, and the variables of `for ... in` loops, closures and `catch`. Built-in functions, named arguments, attributes and types keep their names. For example, `variables.total = 1` and `variables.sum = 1`, in functions with different names, used to get different representations, and now generate the same representation.
 - **The case of names, keywords and operators no longer matters.** CFML ignores it, so Rosetta does too. Strings keep their case, and the mapping gives each renamed name in lower case. For example, `return ArrayLen(Values);` and `return arraylen(values);` now generate the same representation.
-- **Line breaks and indentation no longer matter.** For example, a function written over three lines and the same function written on one line now generate the same representation.
 - **A `;` after the last statement, and an empty statement, no longer matter.** For example, `return a }` and `return a; }` now generate the same representation. CFML reads the code the same with or without them.
 - **Each word operator and its symbol are the same.** For example, `return a EQ b AND NOT a;` and `return a == b && !a;` now generate the same representation. `===` and `==` stay apart. Each word is syntactic sugar for the same operator.
 - **`=` and `:` in a struct are the same.** For example, `return {a = 1};` and `return {a: 1};` now generate the same representation. A quoted key stays apart from an unquoted one. CFML builds the same struct either way.

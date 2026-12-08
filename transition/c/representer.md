@@ -1,16 +1,15 @@
 # How Rosetta differs from the original C representer
 
-C had no representer of its own, so it used Basic, the token-based representation.
-These are the C-specific changes from Basic:
+C had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the C-specific changes:
 
 - **The names defined by the solution no longer matter.** These are its functions, variables, parameters, types, `struct` and `enum` tags, fields, enumerators, macros and labels. A name not defined by the solution, such as `strlen`, keeps its name. For example, `int add(int x)` with `int total = x + 1; return total;`, and `int plus(int y)` with `int sum = y + 1; return sum;`, used to get different representations, and now generate the same representation.
-- **Line breaks and indentation no longer matter.** For example, `int f(void) { return 1; }` on one line and the same function on three lines now generate the same representation.
 - **An integer that fits in an `int` and has no suffix is written as its value, and so is a decimal without a suffix.** For example, `return 037;` and `return 31;` now generate the same representation. A number with a suffix stays as written, so `return 1u;` and `return 1;` still get different representations. The compiler reads both as the same value.
 - **Strings written next to each other and the joined string are the same.** For example, `return "a" "b";` and `return "ab";` now generate the same representation. The compiler joins them into one string before the program runs.
 - **The brackets around an assignment used as a condition, and around the operand of `sizeof`, no longer matter.** For example, `if ((a = b))` and `if (a = b)` now generate the same representation. These brackets only group, so the compiler reads the code the same either way.
 - **A trailing comma after the last item no longer matters.** For example, `int x[] = {1, 2,};` and `int x[] = {1, 2};` now generate the same representation. The compiler ignores it.
 
-Preprocessor lines other than `#include` stay the same as in Basic, including include guards and `#pragma once`. The body of a `#define` stays as its text, so the names inside it keep their names. For example, `#define SQ(x) ((x) * (x))` and `#define SQ(y) ((y) * (y))` still get different representations.
+Preprocessor lines other than `#include` stay, including include guards and `#pragma once`. The body of a `#define` stays as its text, with its spaces, so the names inside it keep their names. For example, `#define SQ(x) ((x) * (x))` and `#define SQ(y) ((y) * (y))` still get different representations. `#define SQ(x) ((x)*(x))` and `#define SQ(x) ((x) * (x))` now get different representations too, although the basic representation gave them one.
 
 ## Global changes
 

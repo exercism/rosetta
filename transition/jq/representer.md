@@ -1,8 +1,8 @@
 # How Rosetta differs from the original jq representer
 
-jq had no representer of its own, so the track used Basic. These are the jq-specific changes from Basic:
+jq had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the jq-specific changes:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `.x` with `| .y` on the next line and `.x | .y` used to get different representations, and now generate the same representation. jq's parser reads both as the same filter.
 - **A field and an index with the same string are the same.** For example, `.["optional ingredients"]` and `."optional ingredients"` now generate the same representation, and so do `.a` and `.["a"]`. jq reads `.a` as short for `.["a"]`.
 - **An object key with and without quotes, and a key given on its own, are the same.** For example, `{a}`, `{"a": .a}` and `{a: .a}` now generate the same representation, and so do `. as {$a} | $a` and `. as {a: $a} | $a`. jq reads each of these as the same object.
 - **`x?` and `try x` are the same.** For example, `.a?` and `try .a` now generate the same representation. jq reads `x?` as short for `try x`.
@@ -21,7 +21,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 jq's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic gave each pair two representations.
+The basic representation gave each pair two representations.
 
 - A field and an index with a string: `.a` → `.["a"]`, `."a b"` → `.["a b"]`, and `.a.b` → `.a["b"]`.
 - Quotes around an object key: `{a: 1}` → `{"a": 1}`.

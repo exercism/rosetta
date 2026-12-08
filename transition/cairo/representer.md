@@ -1,10 +1,9 @@
 # How Rosetta differs from the original Cairo representer
 
-Cairo had no representer of its own, so it used Basic, the token-based representation.
-These are the Cairo-specific changes from Basic:
+Cairo had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Cairo-specific changes:
 
 - **The names defined by the solution no longer matter.** These are its modules, types and their type parameters, traits, impls, functions, constants, fields, enum variants, local variables, parameters, and the variables bound by loops, `if let` and patterns. For example, `pub fn add(x: u32)` with `let total = x + 1; total`, and `pub fn plus(y: u32)` with `let sum = y + 1; sum`, used to get different representations, and now generate the same representation. So do `struct Point { x: u32 }` and `struct Pt { y: u32 }`.
-- **Line breaks and indentation no longer matter.** For example, `fn f() -> u32 { 1 }` on one line and the same function on three lines now generate the same representation.
 - **The brackets around the condition of an `if` no longer matter.** For example, `if (a > 1) { true } else { false }` and `if a > 1 { true } else { false }` now generate the same representation. These brackets only group, so Cairo reads the condition the same either way.
 - **A trailing comma after the last item and an empty statement no longer matter.** For example, `fn f(a: u32, b: u32,)` and `fn f(a: u32, b: u32)` now generate the same representation. Cairo's parser ignores both.
 - **A shorthand field and the field written in full are the same.** For example, `P { x }` and `P { x: x }` now generate the same representation. Cairo reads `P { x }` as `P { x: x }`.

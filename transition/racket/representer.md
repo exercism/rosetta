@@ -1,11 +1,11 @@
 # How Rosetta differs from the original Racket representer
 
-Racket had no representer of its own, so it used Basic, the token-based representation.
-These are the Racket-specific changes from Basic:
+Racket had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Racket-specific changes:
 
 - **The names defined by the solution no longer matter.** These are functions and their parameters, global and local definitions, `let` and loop variables, `for/fold` accumulators, the names bound by `match` patterns, macros defined with `define-syntax-rule`, structures and their fields, and classes with their fields and methods. A name the solution doesn't define keeps its name, such as `string-upcase`. For example, `(define (leap? year) (zero? (modulo year 4)))` and `(define (f y) (zero? (modulo y 4)))` used to get different representations, and now generate the same representation. So do `(struct point (x y))` and `(struct pt (a b))`.
 - **`require` and `require/typed` count as imports.** For example, `(require racket/list)` followed by `(define x 1)` now generates the same representation as `(define x 1)` on its own. A `provide` stays, because it isn't an import. Rosetta drops these forms at the top level, and in a `module`, `module*`, `module+`, `begin` or `begin-for-syntax` there. Anywhere else, such a form is data, as in `(define (f) '(require racket/list))`, and it still counts.
-- **Line breaks, `#|...|#` blocks and forms commented out with `#;` no longer matter.** For example, `(define x 1)` and `(define x #;(old) 1)` now generate the same representation.
+- **Forms commented out with `#;` no longer matter**, as other comments don't. For example, `(define x 1)` and `(define x #;(old) 1)` now generate the same representation.
 - **The kind of bracket no longer matters**, because Racket reads `()`, `[]` and `{}` as the same list. For example, `(let ([x 1]) x)` and `(let ((x 1)) x)` used to get different representations, and now generate the same representation.
 - **A quote mark and the form it stands for are the same.** For example, `'a` and `(quote a)` now generate the same representation, and so do `` `x `` and `(quasiquote x)`.
 - **Syntactic sugar for booleans and characters no longer matters.** For example, `#true` and `#t` now generate the same representation, and so do `#\linefeed` and `#\newline`.
@@ -24,7 +24,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Racket's reader reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as written.
+The basic representation kept each of them as written.
 
 - The kind of bracket: `[name "you"]` → `(name "you")`, and `{list 1}` → `(list 1)`.
 - A quote mark and the form it stands for: `'a` → `(quote a)`, and `` `(a ,b) `` → `(quasiquote (a (unquote b)))`.

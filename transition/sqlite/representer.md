@@ -1,13 +1,13 @@
 # How Rosetta differs from the original SQLite representer
 
-SQLite had no representer of its own, so the track used Basic. These are the SQLite-specific changes from Basic:
+SQLite had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the SQLite-specific changes:
 
-- **Rosetta renames every kind of name the solution defines.** Basic renamed none. Rosetta renames the tables, views, triggers and indexes created by the solution, the columns of its tables, its common table expressions and their columns, and the aliases of columns and tables. For example, `CREATE TABLE totals (n INTEGER);` and `CREATE TABLE sums (m INTEGER);` used to get different representations, and now generate the same representation. The tables and columns of the exercise's schema keep their names.
+- **Rosetta renames every kind of name the solution defines.** Rosetta renames the tables, views, triggers and indexes created by the solution, the columns of its tables, its common table expressions and their columns, and the aliases of columns and tables. For example, `CREATE TABLE totals (n INTEGER);` and `CREATE TABLE sums (m INTEGER);` used to get different representations, and now generate the same representation. The tables and columns of the exercise's schema keep their names.
 - **The case of keywords and names makes no difference**, because SQLite reads them in any case. For example, `SELECT Upper(name) FROM people;` and `select upper(NAME) from PEOPLE;` now generate the same representation. A double-quoted name keeps its case.
 - **A double-quoted text stays apart from both a name and a string.** SQLite reads a double-quoted text as a name if a column has that name, and as a string otherwise, so Rosetta can't tell which it is. For example, `SELECT "name" FROM people;` and `SELECT name FROM people;` stay apart, and so do `SELECT "it's";` and `SELECT 'it''s';`.
 - **`AS` before an alias, `INNER` and `OUTER` in a join, and syntactic sugar for equals and not equals make no difference.** For example, `SELECT name AS n FROM people;` and `SELECT name n FROM people;` now generate the same representation, and so do `a INNER JOIN b` and `a JOIN b`, and `1 == 1` and `1 = 1`.
 - **A `;` after the last statement makes no difference.** For example, `SELECT 1;` and `SELECT 1` now generate the same representation.
-- **Every SQLite solution will get a new representation**, because SQLite now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -21,7 +21,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 SQLite's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as it was written.
+The basic representation gave each pair two representations.
 
 - The case of keywords and names: `SELECT Upper(A)` → `select upper(a)`.
 - Backticks around a name: `` `total` `` → `total`.

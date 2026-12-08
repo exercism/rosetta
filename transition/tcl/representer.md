@@ -1,15 +1,15 @@
 # How Rosetta differs from the original Tcl representer
 
-Tcl had no representer of its own, so the track used Basic. These are the Tcl-specific changes from Basic:
+Tcl had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Tcl-specific changes:
 
-- **Rosetta renames every name the solution defines, wherever it appears as a word or a variable.** Basic renamed none. Tcl passes variables by name, so Rosetta finds the names in the commands that create them: `set`, the procedures of `proc` and their parameters, the variables of `foreach`, `lmap` and `dict for`, `lappend`, `append`, `incr`, `lassign`, `scan`, `gets`, `upvar`, `array set`, the `dict` commands that change a variable, `variable` and `my variable`, the match variables of `regexp` and `regsub`, the variables of `catch` and of `try`'s handlers, `namespace eval`, and the classes, methods and constructor parameters of `oo::class`. For example, `proc isLeap {year} { expr {$year % 4 == 0} }` and `proc leap {y} { expr {$y % 4 == 0} }` used to get different representations, and now generate the same representation. A parameter called `args` keeps its name, because it takes the rest of the arguments.
-- **Line breaks, line continuations and the `;` between commands make no difference.** For example, `set a 1; set b 2` and the two commands on two lines now generate the same representation.
+- **Rosetta renames every name the solution defines, wherever it appears as a word or a variable.** Tcl passes variables by name, so Rosetta finds the names in the commands that create them: `set`, the procedures of `proc` and their parameters, the variables of `foreach`, `lmap` and `dict for`, `lappend`, `append`, `incr`, `lassign`, `scan`, `gets`, `upvar`, `array set`, the `dict` commands that change a variable, `variable` and `my variable`, the match variables of `regexp` and `regsub`, the variables of `catch` and of `try`'s handlers, `namespace eval`, and the classes, methods and constructor parameters of `oo::class`. For example, `proc isLeap {year} { expr {$year % 4 == 0} }` and `proc leap {y} { expr {$y % 4 == 0} }` used to get different representations, and now generate the same representation. A parameter called `args` keeps its name, because it takes the rest of the arguments.
+- **Line continuations, and a `;` in place of a line break between commands, make no difference.** For example, `set a 1; set b 2` and the two commands on two lines now generate the same representation.
 - **A word is written as its value wherever nothing is substituted into it.** For example, `set a "abc"` and `set a abc` now generate the same representation, and so do `set a {a b}` and `set a a\ b`. A word that holds variables or commands keeps them, with the text between them written as values, so `puts "a$b"` and `puts a$b` generate the same representation too.
 - **Rosetta reads only some escapes.** It reads `\n`, `\t` and `\r`, and a backslash before a character that isn't a letter or a digit, which stands for that character. Any other escape keeps its text. For example, `puts "\x41"` and `puts A` stay apart.
-- **A word in braces that could be a script is kept as a script**, so spacing inside it makes no difference.
+- **Spacing inside a word in braces that could be a script still makes no difference**, because Rosetta reads the word as a script.
 - **An expression in braces and one without them stay apart**, because Tcl substitutes into an unbraced expression before `expr` reads it. For example, `expr {$a + 1}` and `expr $a + 1` stay apart. Inside an expression, brackets that only group make no difference, and each number is written as its value, so `expr {0x1F}` and `expr {31}` now generate the same representation. An integer and a decimal stay apart.
 - **The `package require` and `namespace import` commands make no difference**, because Rosetta drops them as imports.
-- **Every Tcl solution will get a new representation**, because Tcl now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Tcl's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as it was written.
+The basic representation gave each pair two representations.
 
 - Quotes and braces around a word with nothing substituted into it: `"abc"` → `abc`, `{a b}` → `"a b"`, `{}` → `""`, and `{$a}` → `"\$a"`.
 - Quotes around a word with substitutions: `"a$b"` → `a$b`, and `"$b"` → `$b`.

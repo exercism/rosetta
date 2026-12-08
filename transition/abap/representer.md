@@ -1,11 +1,10 @@
 # How Rosetta differs from the original ABAP representer
 
-ABAP had no representer of its own, so it used Basic, the token-based representation.
-These are the ABAP-specific changes from Basic:
+ABAP had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the ABAP-specific changes:
 
 - **The names defined by the solution no longer matter.** These are classes, interfaces, methods, events, forms, parameters, types, structure components, variables, constants, field symbols, inline declarations such as `DATA(x)`, and the names given by `FOR`, `INDEX INTO`, `INIT`, `LET` and group keys. For example, `DATA(total) = year + 1.` and `DATA(sum) = year + 1.` used to get different representations, and now generate the same representation.
 - **The case of names and keywords no longer matters.** ABAP ignores it, so Rosetta does too. Strings keep their case. For example, `IF year MOD 4 = 0.` and `if YEAR mod 4 = 0.` now generate the same representation.
-- **Line breaks and indentation no longer matter.** For example, `IF year MOD 4 = 0. result = abap_true. ENDIF.` on one line and the same statements on three lines now generate the same representation.
 - **A chained statement and its separate statements are the same.** For example, `DATA: a TYPE i, b TYPE i.` and `DATA a TYPE i. DATA b TYPE i.` now generate the same representation. ABAP runs a chain the same as the separate statements.
 - **The comparison keywords and their symbols are the same.** `EQ`, `NE`, `LT`, `GT`, `LE` and `GE` generate the same representation as `=`, `<>`, `<`, `>`, `<=` and `>=`. For example, `xsdbool( year MOD 4 EQ 0 )` and `xsdbool( year MOD 4 = 0 )` now generate the same representation. Each keyword is syntactic sugar for the same comparison.
 - **`EXPORTING` no longer matters in a method call with only exported parameters.** For example, `check( EXPORTING year = year )` and `check( year = year )` now generate the same representation. ABAP passes the parameters the same way with or without it.

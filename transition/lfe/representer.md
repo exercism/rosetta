@@ -1,12 +1,11 @@
 # How Rosetta differs from the original Lisp Flavoured Erlang representer
 
-Lisp Flavoured Erlang had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
+Lisp Flavoured Erlang had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the LFE-specific changes:
 
-- **Line breaks and the spaces between forms no longer matter.** Basic kept each line. For example, `(defun f (x) (+ x 1))` on one line used to get a different representation from the same function with `(+ x 1)` on its own line, and now they generate the same representation. LFE's reader reads both as the same form.
 - **Square and round brackets are the same**, because LFE's reader reads them the same way. For example, `(let [(x 1)] x)` and `(let ((x 1)) x)` used to get different representations, and now generate the same representation.
 - **A quote mark is the same as the form it stands for.** For example, `'ok` and `(quote ok)` used to get different representations, and now generate the same representation. LFE's reader reads `'ok` as `(quote ok)`.
-- **`include-lib` and `include-file` at the top level make no difference**, and nor do `import` and `module-alias` inside `defmodule`, as with other imports. `export` still counts. A form inside a top-level `progn` or `eval-when-compile` is at the top level too. Anywhere else, such a form still counts, as in the quoted list `'(include-lib "x")`. For example, `(include-lib "lfe/include/clj.lfe")` followed by `(defun f () 1)` now generates the same representation as `(defun f () 1)` on its own. A solution that passes its tests has already loaded what it needs.
+- **`include-lib` and `include-file` at the top level make no difference**, and nor do `import` and `module-alias` inside `defmodule`, as with other imports. `export` counts. A form inside a top-level `progn` or `eval-when-compile` is at the top level too. Anywhere else, such a form still counts, as in the quoted list `'(include-lib "x")`. For example, `(include-lib "lfe/include/clj.lfe")` followed by `(defun f () 1)` now generates the same representation as `(defun f () 1)` on its own. A solution that passes its tests has already loaded what it needs.
 - **An atom gets the same placeholder as a function with the same name**, because we rename by text. For example, in `(defun go () (spawn 'go))`, both `go`s get the same placeholder.
 - **The functions made by a record keep their names.** For example, `make-robot` keeps its name, and the record and its fields get placeholders. LFE makes these names from the record's name, so the solution never writes them in a definition.
 
@@ -22,7 +21,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 LFE's reader reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic gave each pair two representations.
+The basic representation gave each pair two representations.
 
 - Square brackets and round brackets: `(let [(x 1)] x)` → `(let ((x 1)) x)`.
 - A quote mark and the form it stands for: `'ok` → `(quote ok)`, `'(1 2)` → `(quote (1 2))`, `` `(a ,b ,@c) `` → `(backquote (a (comma b) (comma-at c)))`, and `#'f/2` → `(function f 2)`.

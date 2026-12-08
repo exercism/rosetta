@@ -1,10 +1,10 @@
 # How Rosetta differs from the original Perl representer
 
-Perl had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+Perl had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the Perl-specific changes:
 
 - **The names chosen by the student no longer matter.** Rosetta renames the packages and classes, the subs and methods, the constants from `use constant`, the labels, and the variables declared with `my`, `our`, `state`, `field`, a `for` loop or a signature. Perl's own variables, such as `$_`, `@_`, `$a` and `@ISA`, keep their names, and so do hash keys and the functions that come from a module. For example, `my ($year) = @_; return $year % 4 == 0` and `my ($y) = @_; return $y % 4 == 0` used to get different representations, and now generate the same representation.
-- **Line breaks, the last `;` in a block and a trailing `,` no longer matter.** For example, `sub f { return "Ding!"; }` over three lines and `sub f { return "Ding!" }` on one line now generate the same representation.
+- **The last `;` in a block and a trailing `,` no longer matter.** For example, `sub f { return "Ding!"; }` and `sub f { return "Ding!" }` now generate the same representation.
 - **`use strict`, `use warnings` and the export lists no longer matter.** This also covers `no strict`, `no warnings`, `use lib`, every `use` or `require` of a module, and `our @EXPORT`, `our @EXPORT_OK` and `our %EXPORT_TAGS`. The other pragmas still count, such as `use v5.38`, `use feature`, `use experimental`, `use integer` and `use constant`, because they change how Perl reads the code. For example, a package with `use strict; use warnings; use Exporter 'import'; our @EXPORT_OK = qw(f);` before `sub f { 1 }` now generates the same representation as the same package without those lines. These lines only turn on checks and list exports, so they say nothing about the solution's approach.
 - **Brackets around a call's arguments no longer matter.** For example, `print("hi")` and `print "hi"` now generate the same representation, and so do `$obj->name()` and `$obj->name`.
 - **`foreach` and `for` are the same.** For example, `foreach my $x (@w) { print $x }` and `for my $x (@w) { print $x }` now generate the same representation. Perl reads the two words as the same keyword.

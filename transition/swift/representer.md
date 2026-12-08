@@ -1,14 +1,14 @@
 # How Rosetta differs from the original Swift representer
 
-Swift had no representer of its own, so the track used Basic. These are the Swift-specific changes from Basic:
+Swift had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Swift-specific changes:
 
-- **Rosetta renames every kind of name the solution defines.** Basic renamed none. Rosetta renames types, protocols, type aliases, generic parameters, functions, properties, enum cases, parameters and their argument labels, tuple labels, closure parameters, the variables bound by patterns and conditions, and statement labels. For example, `func isLeap(year: Int) -> Bool { year % 4 == 0 }` and `func leap(y: Int) -> Bool { y % 4 == 0 }` used to get different representations, and now generate the same representation.
+- **Rosetta renames every kind of name the solution defines.** Rosetta renames types, protocols, type aliases, generic parameters, functions, properties, enum cases, parameters and their argument labels, tuple labels, closure parameters, the variables bound by patterns and conditions, and statement labels. For example, `func isLeap(year: Int) -> Bool { year % 4 == 0 }` and `func leap(y: Int) -> Bool { y % 4 == 0 }` used to get different representations, and now generate the same representation.
 - **A name in backticks is the same name without them.** For example, ``let `count` = 1`` and `let count = 1` now generate the same representation.
 - **A raw string or a multi-line string is the same as a plain string with the same value.** For example, `#"a"#` and `"a"` now generate the same representation, and so do a `"""` string with the line `a` and `"a"`. `#"a\#(x)"#` and `"a\(x)"` are the same interpolation.
 - **An integer stays apart from a decimal.** `1_000` and `1000` now generate the same representation, and so do `0x1F` and `31`, but `1` and `1.0` stay apart.
 - **Brackets around a closure's parameters, trailing commas and semicolons make no difference.** For example, `{ (x) in x + 1 }` and `{ x in x + 1 }` now generate the same representation, and so do `[1, 2,]` and `[1, 2]`, and `return a;` and `return a`.
-- **A product written without spaces is the same as one with spaces.** The grammar reads `a*b` as one name. Rosetta reads it as a product wherever nothing next to it binds more tightly than `*`. For example, `a*b + 1` and `a * b + 1` now generate the same representation.
-- **Every Swift solution will get a new representation**, because Swift now has a language of its own in Rosetta.
+- **A product of two members written without spaces stays apart from the same product with spaces.** The grammar reads `a*b` as one name, and Rosetta reads it as a product wherever nothing next to it binds more tightly than `*`. In `cart.x*cart.x`, the `.` binds more tightly, so the grammar reads it as the member `x*cart` of `cart`, followed by `.x`. For example, `cart.x*cart.x` and `cart.x * cart.x` used to generate the same representation, and now get different ones.
 
 ## Global changes
 
@@ -22,7 +22,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Swift's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as it was written.
+The basic representation gave each pair two representations, apart from `a*b` and `a * b`, which differ only in spaces.
 
 - A raw string and the same string in plain quotes: `#"a"#` → `"a"`, and `#"a\n"#` → `"a\\n"`.
 - A multi-line string and the same string on one line: `"""` with the line `a` between the quotes → `"a"`.

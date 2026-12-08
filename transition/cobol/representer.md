@@ -1,10 +1,10 @@
 # How Rosetta differs from the original COBOL representer
 
-COBOL had no representer of its own, so it used Basic, the token-based representation.
-These are the COBOL-specific changes from Basic:
+COBOL had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the COBOL-specific changes:
 
 - **The case of names, keywords and pictures no longer matters.** COBOL ignores it, so Rosetta does too. Strings keep their case. For example, `Move Ws-A To Ws-B.` and `MOVE WS-A TO WS-B.` used to get different representations, and now generate the same representation.
-- **Line breaks, indentation and fixed-format columns no longer matter.** In fixed format, Rosetta ignores the sequence area in the first six columns, comment lines with `*` or `/` in the seventh column, and the columns after the 72nd on a line with a sequence number, as the compiler does. For example, a program with sequence numbers such as `000100` in its first six columns and the same program without them now generate the same representation.
+- **Fixed-format columns no longer matter.** In fixed format, Rosetta ignores the sequence area in the first six columns, comment lines with `*` or `/` in the seventh column, and the columns after the 72nd on a line with a sequence number, as the compiler does. For example, a program with sequence numbers such as `000100` in its first six columns and the same program without them now generate the same representation.
 - **The comment entries after `PROGRAM-ID` no longer matter.** These are `AUTHOR`, `INSTALLATION`, `DATE-WRITTEN`, `DATE-COMPILED` and `SECURITY`, which COBOL reads as comments. For example, a program with `AUTHOR. Ada.` and the same program without it now generate the same representation.
 - **Each keyword is written one way, and `IS`, `ARE` and `THEN` no longer matter**, because they never change a statement. Every other word stays, such as the `LENGTH OF` in `MOVE LENGTH OF X TO Y` or the `TRUE` in `SET X TO TRUE`. For example, `IF WS-A IS GREATER THAN WS-B` and `IF WS-A > WS-B` now generate the same representation.
 - **A comma or semicolon between words no longer matters.** For example, `MOVE 0 TO WS-A, WS-B.` and `MOVE 0 TO WS-A WS-B.` now generate the same representation. COBOL reads a comma or semicolon as a space.

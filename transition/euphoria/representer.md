@@ -1,13 +1,11 @@
 # How Rosetta differs from the original Euphoria representer
 
-Euphoria had no representer of its own, so the track used Basic. Basic split the code at whitespace and kept every word, comments included. These are the Euphoria-specific changes from Basic:
+Euphoria had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Euphoria-specific changes:
 
-- **Comments make no difference.** Basic had no way to find Euphoria's comments, so it kept them. For example, a function with a `-- note` line above it and the same function without it used to get different representations, and now generate the same representation.
-- **Line breaks and spacing make no difference.** For example, `function f(integer n) return n * 2 end function` on one line and the same function over three lines now generate the same representation. Euphoria's parser reads both as the same function.
-- **Rosetta renames every name the solution defines.** Basic renamed none. Rosetta renames routines, types, parameters, variables, constants, enum members, loop variables and the namespace a file declares. For example, `function double(integer n) return n * 2 end function` and `function twice(integer m) return m * 2 end function` now generate the same representation. The names a student picks make no difference to how the solution works.
-- **`include` lines make no difference.** Rosetta drops them, with or without `public`, `export` or `global`, as imports. Basic kept them. For example, `public include std/math.e` followed by `constant A = 1`, and `constant A = 1` on its own, now generate the same representation. A solution that passes its tests has already loaded what it needs, so its `include` lines say nothing about its approach.
+- **Rosetta renames every name the solution defines.** It renames routines, types, parameters, variables, constants, enum members, loop variables and the namespace a file declares. For example, `function double(integer n) return n * 2 end function` and `function twice(integer m) return m * 2 end function` now generate the same representation. The names a student picks make no difference to how the solution works.
+- **`include` lines make no difference.** Rosetta drops them, with or without `public`, `export` or `global`, as imports. For example, `public include std/math.e` followed by `constant A = 1`, and `constant A = 1` on its own, now generate the same representation. A solution that passes its tests has already loaded what it needs, so its `include` lines say nothing about its approach.
 - **The `$` that may end a list of constants or enum members makes no difference.** For example, `constant A = 1, B = 2, $` and `constant A = 1, B = 2` now generate the same representation. Euphoria reads the `$` as an optional end marker.
-- **Every Euphoria solution will get a new representation**, because Euphoria now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -21,7 +19,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Euphoria's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as it was written.
+The basic representation kept each of them as written.
 
 - Quote style: `` `a\d` `` → `"a\\d"`, and `"""ab"""` → `"ab"`, for a raw string on one line. A character such as `'a'` stays apart from a string such as `"a"`.
 - An escape in a string: `"a\"b"` → `` `a"b` ``.

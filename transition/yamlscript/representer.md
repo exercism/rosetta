@@ -1,11 +1,11 @@
 # How Rosetta differs from the original YAMLScript representer
 
-YAMLScript had no representer of its own, so it used Basic, the token-based representation.
+YAMLScript had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 Rosetta writes the forms that the YAMLScript compiler gives before it hands them to Clojure.
-These are the YAMLScript-specific changes from Basic:
+These are the YAMLScript-specific changes:
 
 - **The names defined by the solution no longer matter.** These are functions, parameters, the variables of assignments, the names bound by `let`, `loop`, `for` and similar forms, and the names that a vector takes apart. Names that the solution doesn't define keep their names, such as `map` and `str/join`. A name inside an interpolated string keeps its text, because the grammar gives the string as one token. For example, `defn f(total): total` and `defn g(sum): sum` used to get different representations, and now generate the same representation.
-- **Line breaks and indentation no longer matter, and nor do brackets that only group an operator expression.** For example, `(x % 4) == 0` and `x % 4 == 0` now generate the same representation.
+- **Brackets that only group an operator expression no longer matter.** For example, `(x % 4) == 0` and `x % 4 == 0` now generate the same representation.
 - **A mapping pair, a call and a list are the same call**, because the compiler turns each into the same Clojure form. For example, `die: 'a'`, `die('a')` and `(die 'a')` now generate the same representation. The list below has more of these.
 - **Every `use:` counts as an import.** For example, `use: clojure.string` followed by a function, and the same function on its own, now generate the same representation.
 - **Every string is written as its value.** For example, `'a'` and `"a"` now generate the same representation. An interpolated string such as `"One for $name"` keeps its text, and stays apart from the same text in single quotes, which doesn't interpolate.
@@ -41,3 +41,5 @@ The YAMLScript compiler turns each of these pairs into the same Clojure, so Rose
 - Quote style: `'It''s'` → `"It's"`.
 - The escapes `\\`, `\"`, `\n` and `\t`, and the characters they stand for: `"a\tb"` → the same string written with a real tab.
 - Number syntax: `0.90` → `0.9`, `1e3` → `1000.0` and `017` → `15`.
+
+The basic representation gave each pair two representations.

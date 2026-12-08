@@ -1,10 +1,9 @@
 # How Rosetta differs from the original Arturo representer
 
-Arturo had no representer of its own, so it used Basic, the token-based representation.
-These are the Arturo-specific changes from Basic:
+Arturo had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Arturo-specific changes:
 
 - **The names defined by the solution no longer matter.** These are labels such as `total: 0`, the names in `[a b]: ...`, the parameters of functions and methods, literal words such as `'x`, the names given to items by an iterator such as `loop` or `map`, and the type after `define`. For example, `total: year + 1` and `sum: year + 1`, each followed by the name, used to get different representations, and now generate the same representation. So do `map xs [x] -> x * 2` and `map xs [item] -> item * 2`.
-- **Line breaks no longer matter.** For example, `x: 1` and `y: 2` on two lines, and `x: 1 y: 2` on one line, now generate the same representation.
 - **Commas no longer matter**, because Arturo's parser skips them. For example, `x: [1, 2, 3]` and `x: [1 2 3]` now generate the same representation.
 - **A string in braces on one line and the same string in quotes are the same.** For example, `x: {ab}` and `x: "ab"` now generate the same representation. Arturo reads both as the same string.
 

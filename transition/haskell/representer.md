@@ -1,12 +1,11 @@
 # How Rosetta differs from the original Haskell representer
 
-Haskell had no representer of its own, so the track used Basic. These are the Haskell-specific changes from Basic:
+Haskell had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Haskell-specific changes:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now generate the same representation. Haskell's parser reads both as the same function.
 - **Explicit braces and semicolons are the same as layout.** For example, `case x of { 0 -> 1; _ -> 2 }` and the same two cases on separate lines now generate the same representation. Haskell's parser reads layout as another way to write the braces and semicolons.
 - **The Unicode symbols, such as `∷` and `→`, are the same as their ASCII forms.** For example, `f ∷ Int → Int` and `f :: Int -> Int` now generate the same representation. GHC reads them as the same symbols.
-- **A `package.yaml` submitted with the solution makes no difference**, because Rosetta reads only `.hs` files. For example, a solution with `package.yaml` and the same `src/Leap.hs` without it now generate the same representation.
-- **The module's export list now makes a difference.** Basic dropped the export list from a `module` line written on one line. For example, `module Leap (isLeapYear) where` and `module Leap where` used to generate the same representation, and now get different ones. The export list decides which functions other modules can use, and a mentor might comment on a module that exports its helpers.
+- **The module's export list counts**, because it isn't an import. It decides which functions other modules can use, and a mentor might comment on a module that exports its helpers.
 - **Number syntax and a string's common escapes make no difference.** The list below gives each one.
 
 ## Global changes
@@ -21,7 +20,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 GHC's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic did the same for a dot with no spaces, and gave every other pair two representations.
+The basic representation gave each pair two representations, apart from a dot with and without spaces around it, which differ only in spaces.
 
 - Unicode symbols: `∷` → `::`, `→` → `->`, `←` → `<-`, `⇒` → `=>` and `∀` → `forall`.
 - Braces and semicolons in place of layout: `do { x <- getLine; pure x }` → the two statements on separate lines, and the same for `case ... of { ... }`.

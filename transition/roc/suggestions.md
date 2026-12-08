@@ -1,6 +1,6 @@
 # Suggestions for Roc
 
-[`transition/roc/representer.md`](./representer.md) says how Rosetta treats Roc differently from Basic, which the track used before.
+[`transition/roc/representer.md`](./representer.md) says how Rosetta treats Roc differently from the website's basic representation, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Roc's own behaviour needs the maintainers to decide it.
 The counts come from 35 of the 36 golden solutions.

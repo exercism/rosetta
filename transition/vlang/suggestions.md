@@ -1,6 +1,6 @@
 # Suggestions for V
 
-[`representer.md`](./representer.md) says how Rosetta treats V differently from Basic, which V used before.
+[`representer.md`](./representer.md) says how Rosetta treats V differently from the website's basic representation, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to V's own behaviour needs the maintainers to decide it.
 

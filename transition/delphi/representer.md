@@ -1,10 +1,10 @@
 # How Rosetta differs from the original Delphi representer
 
-Delphi had no representer of its own, so the track used Basic, which splits the code into tokens, keeps line breaks and renames nothing.
+Delphi had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 Delphi's representation builds on Free Pascal's, because the two are dialects of Object Pascal and use the same grammar.
 [Free Pascal's suggestions](../free_pascal/suggestions.md) apply to Delphi too.
 
-These are the Delphi-specific changes from Basic:
+These are the Delphi-specific changes:
 
 - **The case of keywords and library names no longer matters**, because Delphi ignores it. We write them all in lower case, and strings keep their case. For example, `Result := IntToStr(Year)` and `result := inttostr(year)` used to get different representations, and now generate the same representation.
 - **Variables declared inside a block are renamed**, as other variables are. For example, `var Count := 0;` and `var N := 0;` inside a function, each followed by code that uses the variable, now generate the same representation. An inline variable stays apart from a variable declared in a `var` section before `begin`.
@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Delphi's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as written.
+The basic representation kept each of them as written, so it gave each pair two representations, apart from `-1` and `- 1`, which differ only in a space.
 
 - The case of keywords and names: `BEGIN Result := X END` → `begin result := x end`.
 - Quote style and character codes: `'it''s'` → `'it'#39's'`, `'a'#10'b'` → `'a'#$0A'b'`, and `#65` → `'A'`.
