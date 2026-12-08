@@ -19,14 +19,16 @@
   solutions:
     - [Selticq]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Delphi."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: phone-number
   kind: unrepresentable
   solutions:
     - [amoradell]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Delphi."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: two-fer
   kind: merge

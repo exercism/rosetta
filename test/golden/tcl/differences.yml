@@ -37,7 +37,8 @@
   solutions:
     - [gelbelle]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Tcl."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: grains
   kind: near_miss_merge

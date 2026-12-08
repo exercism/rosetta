@@ -19,12 +19,14 @@
   solutions:
     - [menketechnologies]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Objective-C."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: sublist
   kind: unrepresentable
   solutions:
     - [jaishreedhage]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Objective-C."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."

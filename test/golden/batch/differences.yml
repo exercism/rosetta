@@ -35,14 +35,16 @@
   solutions:
     - [partrita]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Batch: cmd.exe rejects `if %n% %% 2 EQU 0`."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: resistor-color
   kind: unrepresentable
   solutions:
     - [jrvelasquezp]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it has a `)` on a line of its own outside any block, which cmd.exe ignores."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: two-fer
   kind: merge
