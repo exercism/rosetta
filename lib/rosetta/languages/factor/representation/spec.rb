@@ -1,6 +1,6 @@
 module Rosetta::Languages::Factor::Representation
   class Spec < Rosetta::Engine::Representation
-    version 4
+    version 5
 
     # Rename words.
     names_are :symbol # «double»

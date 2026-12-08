@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "leap?",
       "PLACEHOLDER_2": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "leap?: function [year][\n    and? zero? year % 4\n         or? not? zero? year % 100\n             zero? year % 400\n]\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

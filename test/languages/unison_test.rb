@@ -30,7 +30,7 @@ class UnisonTest < RosettaTest
     refute_same_representation "f x = g (h x) 1\n", "f x = g h x 1\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "f = (\n"
   end
 end

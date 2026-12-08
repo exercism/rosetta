@@ -18,7 +18,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style and number syntax.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 One of the README's global changes doesn't apply to COBOL:
 

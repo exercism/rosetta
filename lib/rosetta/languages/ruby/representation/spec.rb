@@ -1,6 +1,6 @@
 module Rosetta::Languages::Ruby::Representation
   class Spec < Rosetta::Engine::Representation
-    version 12
+    version 13
 
     # Rename identifiers, constants and variables.
     names_are :identifier,         # «count»

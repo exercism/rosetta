@@ -13,6 +13,12 @@ module Rosetta::Languages::Cobol::Common
                  :date_compiled_section, # «DATE-COMPILED. 2024-01-01.»
                  :security_section       # «SECURITY. None.»
 
+    # Treat a line with `*` or `/` in column 7 as a comment, because the
+    # grammar gives it as an empty node. Columns 1 to 6 hold only a sequence
+    # number, if anything.
+    # «      * The answer»
+    comment_text(%r{^[ \d]{6}[*/][^\n]*})
+
     # Keep the words that the grammar leaves out of its tree, because they
     # change what the code does, such as `LENGTH OF` or `TO TRUE`.
     text_between_children :paragraph_header,          # «MAIN».

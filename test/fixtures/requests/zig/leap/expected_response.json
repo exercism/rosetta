@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "isLeapYear",
       "PLACEHOLDER_2": "year"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "pub fn isLeapYear(year: u32) bool {\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0);\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

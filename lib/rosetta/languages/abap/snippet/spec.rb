@@ -4,11 +4,11 @@
 module Rosetta::Languages::Abap::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Work on lines, because the snippet skips the class's DEFINITION as a
     # block of lines.
-    lines_only comments_from_tree: true
+    lines_only
 
     # Remove every comment, wherever it is.
     remove :comments # DATA x TYPE i. «" The answer»

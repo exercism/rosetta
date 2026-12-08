@@ -1,6 +1,5 @@
 require "json"
 require "yaml"
-require "rouge"
 require_relative "../lib/rosetta"
 
 # The golden data set in test/golden/: real published solutions for every
@@ -231,11 +230,7 @@ module Golden
     def self.split(track, difference, texts)
       first, second = difference["solutions"].first(2).map { |names| texts.fetch("#{difference['exercise']}/#{names.first}") }
       a, b = first_difference(first.lines, second.lines)
-      if Rosetta::Languages.for(track) == Rosetta::Languages::Basic
-        cause = basic_split_cause(a, b)
-      else
-        cause = split_cause(track, difference["exercise"], first, second)
-      end
+      cause = split_cause(track, difference["exercise"], first, second)
       [cause, "The representations first differ at #{quote(a)} and #{quote(b)}."].compact.join(" ")
     end
 
@@ -265,19 +260,6 @@ module Golden
       end
     end
 
-    # Basic used to delete all whitespace and keep comments. Today it keeps
-    # line breaks, indentation (in some languages) and the spaces between
-    # tokens.
-    def self.basic_split_cause(line_a, line_b)
-      if line_a.to_s.strip == line_b.to_s.strip
-        "The solutions differ in indentation."
-      elsif line_a.to_s.gsub(/\s/, "") == line_b.to_s.gsub(/\s/, "")
-        "The solutions differ in the spaces between tokens or inside strings."
-      else
-        "The solutions differ in line breaks."
-      end
-    end
-
     # Solutions from different production groups that now get the same
     # representation. The note says whether their code only differs in
     # comments or formatting, and otherwise shows the first line where it
@@ -289,7 +271,7 @@ module Golden
 
         # Rosetta ignores files in other formats, such as a HELP.md, and the
         # names of the files.
-        files = files.select { |name, _| language.source_file?(name) } if language.respond_to?(:source_file?)
+        files = files.select { |name, _| language.source_file?(name) }
         files.values.sort
       end
       return "The solutions have the same files." if first == second
@@ -297,19 +279,19 @@ module Golden
       squash = ->(sources) { sources.map { |source| source.gsub(/\s/, "") }.sort }
       return "The solutions differ only in whitespace." if squash.(first) == squash.(second)
 
-      decommented = [first, second].map { |sources| sources.map { |source| strip_comments(track, source) } }
+      decommented = [first, second].map { |sources| sources.map { |source| strip_comments(language, source) } }
       return "The solutions differ only in comments and whitespace." if decommented.map(&squash).uniq.size == 1
 
       a, b = first_difference(*[first, second].map { |sources| sources.join("\n").lines.map(&:strip).reject(&:empty?) })
       "The code first differs at #{quote(a)} and #{quote(b)}."
     end
 
-    def self.strip_comments(track, source)
-      lexer = Rouge::Lexer.find(Rosetta::Languages::Basic::LEXERS.fetch(track, track))
-      return source unless lexer
-
-      lexer.new.lex(source).reject { |token, _| token.qualname.start_with?("Comment") }.map(&:last).join
-    rescue StandardError
+    # The source without the comments found by the language's snippet, or
+    # the source as it is if it doesn't parse.
+    def self.strip_comments(language, source)
+      tree = Rosetta::Engine::Grammar[language.grammar].parse(source, spans: true, **language.parse_options)
+      Rosetta::Engine::CutRanges.(source, language.snippet.new(source, tree).send(:removed)).compact.join
+    rescue Rosetta::CannotRepresent
       source
     end
 

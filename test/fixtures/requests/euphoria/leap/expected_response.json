@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "leap",
       "PLACEHOLDER_2": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "public function leap(integer year)\n  return remainder(year, 4) = 0 and (remainder(year, 100) != 0 or remainder(year, 400) = 0)\nend function\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

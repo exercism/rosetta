@@ -34,7 +34,7 @@ class TclTest < RosettaTest
     refute_same_representation 'proc f {} { return "you" }', 'proc f {} { return "me" }'
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "proc f {x} {"
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "proc f {x} {"
   end
 end

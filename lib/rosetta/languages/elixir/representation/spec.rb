@@ -1,6 +1,6 @@
 module Rosetta::Languages::Elixir::Representation
   class Spec < Rosetta::Engine::Representation
-    version 10
+    version 11
 
     # Rename identifiers and aliases. The grammar calls each part of a module
     # name an alias, such as `Shop` and `Counter` in `Shop.Counter`.

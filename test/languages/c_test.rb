@@ -33,7 +33,7 @@ class CTest < RosettaTest
       Rosetta::RepresentSolution.("c", renamed).representation
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_c_version
-    assert_basic_representation "int f( {"
+  def test_syntax_errors_get_no_representation_with_the_c_version
+    assert_parse_error "int f( {"
   end
 end

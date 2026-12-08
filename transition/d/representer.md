@@ -7,7 +7,7 @@ D had no representer of its own, so the track used Basic. These are the D-specif
 - **A function body after `=>` is the same as the body in braces with `return`.** For example, `int f(int x) => x * 2;` and `int f(int x) { return x * 2; }` used to get different representations, and now generate the same representation. D reads both as the same function.
 - **Brackets around a function literal's single parameter make no difference.** For example, `xs.map!((x) => x * 2)` and `xs.map!(x => x * 2)` now generate the same representation. The brackets are optional around a single parameter.
 - **Brackets around a single template argument make no difference.** For example, `s.to!int` and `s.to!(int)` now generate the same representation. D reads both as the same template argument.
-- **Every D solution will get a new representation**, because D's version goes from Basic's 5 to 6.
+- **Every D solution will get a new representation**, because D now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -16,7 +16,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

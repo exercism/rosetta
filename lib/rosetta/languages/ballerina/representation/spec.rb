@@ -1,6 +1,6 @@
 module Rosetta::Languages::Ballerina::Representation
   class Spec < Rosetta::Engine::Representation
-    version 4
+    version 5
 
     # Rename identifiers.
     names_are :identifier # «count»

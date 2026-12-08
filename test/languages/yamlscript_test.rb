@@ -26,7 +26,7 @@ class YAMLScriptTest < RosettaTest
     refute_same_representation "!YS-v0\ndefn- f(x): x\n", "!YS-v0\ndefn f(x): x\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "!YS-v0\ndefn f(x): (x\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "!YS-v0\ndefn f(x): (x\n"
   end
 end

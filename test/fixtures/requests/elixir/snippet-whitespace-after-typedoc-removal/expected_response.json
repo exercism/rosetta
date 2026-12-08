@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "right",
       "PLACEHOLDER_5": "t"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "defmodule Maths do\n  @type t :: any()\n  def add(left, right) do\n    left + right\n  end\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [],

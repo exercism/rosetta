@@ -8,7 +8,7 @@ class CrystalTest < RosettaTest
   DEVIATIONS = {
     "example-syntax-error" => {
       parse_error: true,
-      why: "The solution has a syntax error, so it gets Basic's representation."
+      why: "The solution has a syntax error, so it gets no representation."
     }
   }.freeze
 
@@ -34,8 +34,8 @@ class CrystalTest < RosettaTest
     assert_same_representation "require \"big\"\nclass C\nend", "class C\nend"
   end
 
-  def test_syntax_errors_get_a_basic_representation
-    assert_basic_representation "def f(\n"
+  def test_syntax_errors_get_no_representation
+    assert_parse_error "def f(\n"
   end
 
   def test_names_are_renamed_wherever_they_appear

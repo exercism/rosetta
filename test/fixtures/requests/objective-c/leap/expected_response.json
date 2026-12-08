@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "initWithCalendarYear",
       "PLACEHOLDER_4": "isLeapYear"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "@interface Leap ()\n@property (nonatomic, assign) NSInteger year;\n@end\n\n@implementation Leap\n\n- (instancetype)initWithCalendarYear:(NSNumber *)year {\n  self = [super init];\n  if (self) {\n    _year = [year integerValue];\n  }\n  return self;\n}\n\n- (BOOL)isLeapYear {\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

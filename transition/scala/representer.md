@@ -10,7 +10,7 @@ Scala had no representer of its own, so the track used Basic. These are the Scal
 - **A string in triple quotes is the same as a string in single quotes with the same value.** For example, `"""a"""` and `"a"` now generate the same representation. A string in triple quotes has no escapes, so `"""\n"""` keeps its backslash.
 - **`$a` and `${a}` in an interpolated string are the same.** For example, `s"One for $name"` and `s"One for ${name}"` now generate the same representation. Each escape in an interpolated string keeps its text, because each interpolator reads escapes in its own way.
 - **A number with a suffix keeps its type.** `1_000` and `1000` now generate the same representation, and so do `0x1F` and `31`, but `1`, `1L`, `1.0f` and `1.0d` stay apart.
-- **Every Scala solution will get a new representation**, because Scala's version goes from Basic's 5 to 6.
+- **Every Scala solution will get a new representation**, because Scala now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -19,7 +19,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

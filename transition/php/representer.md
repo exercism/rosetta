@@ -7,7 +7,7 @@ These are the PHP-specific changes:
 - **`$this` and the superglobals keep their names.** Rosetta renames each variable set by the solution: by assignment, as a parameter, in a loop, `catch`, `global`, `static` or a closure's `use`, or by passing it to a function. The original representer renamed every variable, including `$this` and superglobals such as `$_GET`. For example, `return $this->x;` and `return $self->x;` inside a method used to generate the same representation, and now don't. `$this` is the object that the method runs on, and `$self` is an ordinary variable. A variable that is only ever read keeps its name too, which only happens in code that would warn when it runs.
 - **Numbers written in a different base are the same.** The original representer kept the base. For example, `return 0x10;` and `return 16;` now generate the same representation.
 - **An escape for a byte above 127 keeps its text.** The original representer read it as a byte. For example, `return "\xFF";` and `return "\377";` used to generate the same representation, and now don't. A byte above 127 isn't a character on its own, so Rosetta can't write it as text.
-- **A solution with a syntax error now gets Basic's representation**, which drops comments and formatting. The original representer gave it the solution's code unchanged. A file without a `<?php` tag holds no PHP code, so it gets Basic's representation too. For example, `function f() { return 1; }` with no `<?php` tag above it now gets a representation that starts `basic`.
+- **A solution with a syntax error now gets no representation.** The original representer gave it the solution's code unchanged. A file without a `<?php` tag holds no PHP code, so it gets no representation either. For example, `function f() { return 1; }` with no `<?php` tag above it now gets no representation.
 - **A function's name gets one placeholder within each file.** PHP ignores the case of function, method and class names. Rosetta gives a name defined in a file one placeholder, whatever its case, and writes a function not defined by the file in lower case. The original representer did this across all the files. So in a solution with several files, if a function is defined in one file and called from another, the call will get its placeholder when the name is all lower case, and keep its name otherwise. No golden solution is affected, and [suggestions.md](./suggestions.md) proposes doing this across all the files.
 - **The mapping writes each variable with its `$`**, as in `$year`, so that a variable and a function with the same name stay two names.
 
@@ -18,7 +18,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

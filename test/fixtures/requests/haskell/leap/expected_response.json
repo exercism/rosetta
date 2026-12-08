@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "divisibleBy",
       "PLACEHOLDER_5": "n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "isLeapYear :: Integer -> Bool\nisLeapYear year = divisibleBy 4 && (not (divisibleBy 100) || divisibleBy 400)\n  where\n    divisibleBy n = year `mod` n == 0\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

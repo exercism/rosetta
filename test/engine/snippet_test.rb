@@ -92,16 +92,21 @@ class SnippetTest < Minitest::Test
     assert_predicate result, :valid_encoding?
   end
 
-  ### Fallbacks ###
+  ### Files that don't parse ###
 
-  def test_a_file_that_does_not_parse_loses_the_comments_found_by_the_lexer
-    code = "# A comment\nrequire 'set'\n\ndef x( # Oops\n#{"y\n" * 20}"
-    assert_equal "def x(\n#{"y\n" * 14}", snippet(code)
+  def test_a_file_that_does_not_parse_gets_its_code_as_written
+    code = "\n# A comment\nrequire 'set'\n\n\ndef x( # Oops\n#{"y\n" * 20}"
+    assert_equal code.lines.first(15).join, snippet(code)
   end
 
-  def test_a_file_that_nests_too_deeply_loses_the_comments_found_by_the_lexer
+  def test_a_file_that_nests_too_deeply_gets_its_code_as_written
     code = "# A comment\n#{'[' * 2_000}#{']' * 2_000}\n"
-    assert_equal "#{'[' * 200}\n", snippet(code)
+    assert_equal "# A comment\n#{'[' * 200}\n", snippet(code)
+  end
+
+  def test_a_language_that_works_on_lines_gets_the_code_as_written_if_it_does_not_parse
+    code = "namespace Leap\n\n-- A comment\ndef x := (\n\nend Leap\n"
+    assert_equal code, snippet(code, track: "lean")
   end
 
   def test_a_file_that_is_too_large_gets_its_first_lines
@@ -115,11 +120,9 @@ class SnippetTest < Minitest::Test
 
   ### Other languages ###
 
-  def test_every_language_with_a_representation_has_a_snippet
-    languages = Rosetta::Languages.registry.values.uniq - [Rosetta::Languages::Basic]
-    languages.each do |language|
-      snippet = Rosetta::Languages.snippet_for(language.tracks.first)
-      refute_equal Rosetta::Languages::Basic::Snippet::Spec, snippet, language.name
+  def test_every_language_has_a_snippet
+    Rosetta::Languages.registry.values.uniq.each do |language|
+      refute_equal Rosetta::Engine::VerbatimSnippet, Rosetta::Languages.snippet_for(language.tracks.first), language.name
     end
   end
 
@@ -195,11 +198,11 @@ class SnippetTest < Minitest::Test
 
   def test_a_language_that_works_on_lines_skips_a_block_at_the_top
     code = "CLASS zcl_leap DEFINITION PUBLIC.\n  PUBLIC SECTION.\nENDCLASS.\n\n" \
-           "CLASS zcl_leap IMPLEMENTATION.\n  METHOD leap.\n  ENDMETHOD.\n"
-    assert_equal "  METHOD leap.\n  ENDMETHOD.\n", snippet(code, track: "abap")
+           "CLASS zcl_leap IMPLEMENTATION.\n  METHOD leap.\n  ENDMETHOD.\nENDCLASS.\n"
+    assert_equal "  METHOD leap.\n  ENDMETHOD.\nENDCLASS.\n", snippet(code, track: "abap")
   end
 
-  def test_a_language_that_works_on_lines_can_remove_the_comments_found_in_the_tree
+  def test_a_language_that_works_on_lines_removes_the_comments_found_in_the_tree
     code = "namespace Leap\n\n/-- Is it a leap year? -/\ndef x := 1 /- inline -/\n\n" \
            "/- A block\n   comment -/\ndef y := 2\n\nend Leap\n"
     assert_equal "def x := 1\n\ndef y := 2\n", snippet(code, track: "lean")
@@ -222,16 +225,19 @@ class SnippetTest < Minitest::Test
     assert_equal "f <- function(x) x\n", snippet(code, track: "r")
   end
 
-  ### Tracks with no language of their own ###
+  def test_removes_the_comments_that_the_grammar_blanks_out
+    code = "USING: math ;\n! A comment\n: answer ( -- n ) 42 ; ! The answer\n\"! a string\" drop\n"
+    assert_equal "USING: math ;\n: answer ( -- n ) 42 ;\n\"! a string\" drop\n", snippet(code, track: "factor")
+  end
 
-  def test_removes_the_comments_found_by_the_lexer
-    code = "// A comment\n#include <stdio.h>\n\nint main() { return 0; } /* The end */\n#include <math.h>\n"
-    assert_equal "int main() { return 0; }\n#include <math.h>\n", snippet(code, track: "c")
+  def test_removes_cobols_comment_lines
+    code = "       IDENTIFICATION DIVISION.\n      * A comment\n       PROGRAM-ID. LEAP.\n"
+    assert_equal "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LEAP.\n", snippet(code, track: "cobol")
   end
 
   def test_skips_the_lines_that_continue_a_skipped_line
-    code = "module Zipper (\n    BinTree(..),\n\n    fromTree\n) where\n\nimport Data.List\n  (sort)\n\nzipper = 1\n  where x = 2\n"
-    assert_equal "zipper = 1\n  where x = 2\n", snippet(code, track: "haskell")
+    code = "module Zipper (\n    zipper,\n\n    fromTree\n) where\n\nimport Data.List\n  (sort)\n\nzipper = 1\n"
+    assert_equal "zipper = 1\n", snippet(code, track: "purescript")
   end
 
   def test_removes_lines_that_start_with_a_word_wherever_they_are
@@ -243,32 +249,12 @@ class SnippetTest < Minitest::Test
     assert_equal "def x := 1\n", snippet("import Std\nnamespace Leap\n\ndef x := 1\n\nend Leap\n", track: "lean")
   end
 
-  def test_finds_comments_by_their_markers_for_a_track_with_no_lexer
-    code = <<~PHIX
-      include builtins/timedate.e
+  ### Tracks with no language of their own ###
 
-      // A comment
-      /*
-        A block
-      */
-      function is_leap(integer year) // Is it?
-        return "a // b" = "a" // Never
-      end function
-    PHIX
-    expected = <<~PHIX
-      function is_leap(integer year)
-        return "a // b" = "a"
-      end function
-    PHIX
-    assert_equal expected, snippet(code, track: "phix")
-  end
-
-  def test_keeps_a_marker_that_might_be_in_a_string
-    assert_equal "x = \"a // b\n", snippet("x = \"a // b\n", track: "phix")
-  end
-
-  def test_a_track_with_no_lexer_and_no_rules_gets_its_first_lines_with_blank_lines_tidied
-    assert_equal "# A comment\n\nx\n", snippet("\n# A comment\n\n\nx\n", track: "05ab1e")
+  def test_a_track_with_no_language_gets_its_code_as_written
+    code = "\ninclude builtins/timedate.e\n\n\n-- A comment\n#{"x\n" * 20}"
+    output = Rosetta::Generate.("phix", { "leap.ex" => code }, outputs: [:snippet])
+    assert_equal({ snippet: code.lines.first(15).join, version: Rosetta::Engine::VerbatimSnippet.version }, output[:snippet])
   end
 
   ### Rules ###
@@ -296,13 +282,15 @@ class SnippetTest < Minitest::Test
   end
 
   def test_a_bug_in_a_rule_gives_the_snippet_an_error
-    Rosetta::Languages.register_snippet("broken", Class.new(Rosetta::Engine::Snippet) { def call = raise("Oops") })
+    broken = Class.new(Rosetta::Engine::VerbatimSnippet) { def call = raise("Oops") }
+    original = Rosetta::Languages.method(:snippet_for)
+    Rosetta::Languages.define_singleton_method(:snippet_for) { |*| broken }
     output = nil
     _, log = capture_io { output = Rosetta::Generate.("broken", { "a" => "x" }, outputs: %i[snippet]) }
     assert_equal({ error: "internal_error", message: "One of the snippet's rules raised an error" }, output[:snippet])
     assert_includes log, "broken"
   ensure
-    Rosetta::Languages.snippets.delete("broken")
+    Rosetta::Languages.define_singleton_method(:snippet_for, original)
   end
 
   def test_the_snippet_has_its_own_version

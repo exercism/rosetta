@@ -1,6 +1,6 @@
 module Rosetta::Languages::Vimscript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename identifiers. Vim's own variables, such as `v:val`, have a type
     # of their own, so they keep their names.

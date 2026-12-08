@@ -45,7 +45,7 @@ class AwkTest < RosettaTest
     assert_equal represent("{ print $1 }").representation, Rosetta::RepresentSolution.(track, files).representation
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "{ x = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "{ x = (\n"
   end
 end

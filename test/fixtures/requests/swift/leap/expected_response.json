@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "calendarYear",
       "PLACEHOLDER_3": "isLeapYear"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "struct Year {\n    let calendarYear: Int\n\n    var isLeapYear: Bool {\n        calendarYear % 4 == 0 && (calendarYear % 100 != 0 || calendarYear % 400 == 0)\n    }\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "divisible_by",
       "PLACEHOLDER_2": "$n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "def divisible_by($n): . % $n == 0;\n\n.year\n| divisible_by(4) and (divisible_by(100) | not) or divisible_by(400)\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

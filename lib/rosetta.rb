@@ -1,5 +1,11 @@
+# The Docker image sets EXERCISM_ENV to production. Everywhere else,
+# Rosetta runs in development, and sends nothing to Sentry.
+ENV["EXERCISM_ENV"] ||= "development"
+
 require "json"
 require "mandate"
+require "exercism-config"
+require "sentry-ruby"
 
 module Rosetta
   # The most bytes the solution files may hold in total. Larger solutions
@@ -15,8 +21,8 @@ module Rosetta
   MAX_DEPTH = 1_000
 
   # The solution can't be represented. The reason is "parse_error",
-  # "too_deep", "too_large" or "no_source_files", and the response gives it
-  # to the website.
+  # "too_deep", "too_large", "no_source_files" or "not_supported", and the
+  # response gives it to the website.
   class CannotRepresent < StandardError
     attr_reader :reason
 
@@ -26,10 +32,37 @@ module Rosetta
     end
   end
 
+  # A file doesn't parse with its grammar. line and column (from 1) and node
+  # say where the grammar first found an error, such as "ERROR" or
+  # "MISSING )". Represent adds the file's name.
+  class ParseError < CannotRepresent
+    attr_reader :line, :column, :node
+    attr_accessor :file
+
+    def initialize(message = "The code has a syntax error", line: nil, column: nil, node: nil)
+      @line = line
+      @column = column
+      @node = node
+      super("parse_error", message)
+    end
+  end
+
   # The request is invalid (400).
   class BadRequest < StandardError; end
 
   def self.process(event:, context:) = ProcessRequest.(event, context)
+end
+
+if Exercism.env.production?
+  Sentry.init do |config|
+    config.dsn = Exercism.config.sentry_rosetta_dsn
+    config.environment = "production"
+    config.send_default_pii = false
+
+    # Lambda freezes the process between requests, so send each event before
+    # the response goes back.
+    config.background_worker_threads = 0
+  end
 end
 
 require_relative "rosetta/engine/node"
@@ -64,11 +97,11 @@ require_relative "rosetta/engine/represent"
 require_relative "rosetta/engine/find_main_file"
 require_relative "rosetta/engine/find_removed_nodes"
 require_relative "rosetta/engine/find_skipped_statements"
-require_relative "rosetta/engine/find_comments"
 require_relative "rosetta/engine/cut_ranges"
 require_relative "rosetta/engine/skip_lines"
 require_relative "rosetta/engine/tidy_lines"
 require_relative "rosetta/engine/snippet"
+require_relative "rosetta/engine/verbatim_snippet"
 require_relative "rosetta/engine/autoload_files"
 require_relative "rosetta/engine/representation"
 require_relative "rosetta/engine/indented_in_steps"
@@ -77,6 +110,7 @@ require_relative "rosetta/engine/analysis"
 require_relative "rosetta/engine/analyse"
 require_relative "rosetta/engine/language"
 require_relative "rosetta/languages"
+require_relative "rosetta/report_parse_error"
 require_relative "rosetta/represent_solution"
 require_relative "rosetta/generate"
 require_relative "rosetta/process_request"

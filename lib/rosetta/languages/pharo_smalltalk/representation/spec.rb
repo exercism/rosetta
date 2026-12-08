@@ -1,6 +1,6 @@
 module Rosetta::Languages::PharoSmalltalk::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename these names. A symbol names a selector or a class, so it gets
     # the same placeholder as the method or class it names.

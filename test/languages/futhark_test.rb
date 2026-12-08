@@ -31,7 +31,7 @@ class FutharkTest < RosettaTest
     refute_same_representation "def f = 1i32\n", "def f = 1i64\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "def f = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "def f = (\n"
   end
 end

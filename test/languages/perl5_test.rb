@@ -45,7 +45,7 @@ class Perl5Test < RosettaTest
     refute_same_representation "sub f { @x[0, 1] }", "sub f { @x{0, 1} }"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "sub f { my $x = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "sub f { my $x = (\n"
   end
 end

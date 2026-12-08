@@ -1,6 +1,6 @@
 module Rosetta::Languages::Sqlite::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names. GenerateAST writes each one in lower case.
     names_are :identifier # «total»

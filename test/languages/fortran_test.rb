@@ -71,8 +71,8 @@ class FortranTest < RosettaTest
     refute_same_representation program("x = 'a'"), program("x = 'b'")
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "module m\n  x = (\nend module\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "module m\n  x = (\nend module\n"
   end
 
   private

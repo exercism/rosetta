@@ -52,7 +52,7 @@ class SchemeTest < RosettaTest
     refute_same_representation "(define x \"you\")", "(define x \"me\")"
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "(define (f x)"
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "(define (f x)"
   end
 end

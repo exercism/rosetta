@@ -2,7 +2,7 @@
 # adds the names that classes, methods and properties define.
 module Rosetta::Languages::ObjectiveC::Representation
   class Spec < Rosetta::Languages::C::Representation::Spec
-    version 7
+    version 8
 
     # Rename an instance variable that starts with `_` as the name without
     # the `_`, because a property called `year` stores its value in `_year`.

@@ -4,7 +4,7 @@
 module Rosetta::Languages::Eighth::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # : f 1 ; «\ The answer»

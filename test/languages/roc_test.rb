@@ -33,7 +33,7 @@ class RocTest < RosettaTest
     refute_same_representation "f = |a| \"a\"\n", "f = |a| \"b\"\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f = |a| (a +\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "f = |a| (a +\n"
   end
 end

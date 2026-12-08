@@ -1,6 +1,6 @@
 module Rosetta::Languages::Futhark::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename values, functions, parameters, types, record fields, modules,
     # constructors and the operators the solution defines.

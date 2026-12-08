@@ -22,11 +22,11 @@
       "PLACEHOLDER_18": "schedule",
       "PLACEHOLDER_19": "days_of_week"
     },
-    "version": 12
+    "version": 13
   },
   "snippet": {
     "snippet": "class Meetup\n  def self.days_of_week\n    [:sunday, :monday, :tuesday, :wednesday, :thursday, :friday, :saturday]\n  end\n\n  def self.weekday_number(weekday)\n    days_of_week.index(weekday)\n  end\n\n  DAYS_IN_WEEK = 7\n  private_constant :DAYS_IN_WEEK\n\n  private\n\n  attr_reader :year,\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [],

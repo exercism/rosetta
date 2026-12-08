@@ -1,6 +1,6 @@
 module Rosetta::Languages::Zig::Representation
   class Spec < Rosetta::Engine::Representation
-    version 10
+    version 11
 
     # Rename identifiers.
     names_are :IDENTIFIER # «count»

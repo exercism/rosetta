@@ -24,7 +24,7 @@ require_relative "../lib/rosetta"
 root = File.expand_path("..", __dir__)
 only, *extra_files = ARGV
 
-languages = Rosetta::Languages.registry.reject { |_, language| language == Rosetta::Languages::Basic }
+languages = Rosetta::Languages.registry
 languages = languages.select { |slug, _| slug == only } if only
 languages.group_by { |_, language| language }.each do |language, entries|
   slugs = entries.map(&:first)

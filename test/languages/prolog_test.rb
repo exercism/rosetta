@@ -34,7 +34,7 @@ class PrologTest < RosettaTest
     refute_same_representation "f(X) :- g(X), !.\n", "f(X) :- g(X).\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f(X) :- .\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "f(X) :- .\n"
   end
 end

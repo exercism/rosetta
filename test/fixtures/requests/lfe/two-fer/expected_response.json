@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "two-fer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "(defun two-fer () (two-fer \"you\"))\n\n(defun two-fer (name)\n  (++ \"One for \" name \", one for me.\"))\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

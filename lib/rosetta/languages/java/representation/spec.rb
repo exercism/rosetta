@@ -1,6 +1,6 @@
 module Rosetta::Languages::Java::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers and the names of types.
     names_are :identifier,      # «count»

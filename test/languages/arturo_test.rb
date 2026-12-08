@@ -29,7 +29,7 @@ class ArturoTest < RosettaTest
     refute_same_representation "f: function [x][x]\n", "f: method [x][x]\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "x: [\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "x: [\n"
   end
 end

@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "leap-year",
       "PLACEHOLDER_2": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "!yamlscript/v0\n\ndefn leap-year(year):\n  (year % 4):zero? &&:\n    (year % 100):pos? ||:\n      (year % 400):zero?\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Gleam::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename names, types, constructors and labels. The grammar calls a
     # record's field a label, and the name after the dot of `p.age` too.

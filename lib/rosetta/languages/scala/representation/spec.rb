@@ -1,6 +1,6 @@
 module Rosetta::Languages::Scala::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers, operators and the names of types.
     names_are :identifier,          # «count»

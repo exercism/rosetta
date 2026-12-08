@@ -76,7 +76,7 @@ module Rosetta::Languages::PHP::Common
     def refuse_a_file_with_no_php_code!
       return unless tree.children.any? && tree.children.none? { |child| child.type == "php_tag" }
 
-      raise Rosetta::CannotRepresent.new("parse_error", "The file holds no PHP code")
+      raise Rosetta::ParseError, "The file holds no PHP code"
     end
 
     # Drop the text outside `<?php ... ?>`, and empty statements, because

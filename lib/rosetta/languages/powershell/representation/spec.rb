@@ -1,6 +1,6 @@
 module Rosetta::Languages::Powershell::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename variables without their `$`, and splatted variables without
     # their `@`, so `$count`, `@count` and `.count` share one name.

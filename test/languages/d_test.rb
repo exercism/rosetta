@@ -25,7 +25,7 @@ class DTest < RosettaTest
     assert_same_representation 'auto f() { return 1_000 ~ `a`; }', 'auto f() { return 1000 ~ "a"; }'
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_d_version
-    assert_basic_representation "int f( { return; }"
+  def test_syntax_errors_get_no_representation_with_the_d_version
+    assert_parse_error "int f( { return; }"
   end
 end

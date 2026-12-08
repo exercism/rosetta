@@ -35,7 +35,7 @@ class LuaTest < RosettaTest
     refute_same_representation wrap("return 'you'"), wrap("return 'me'")
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "local function f( "
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "local function f( "
   end
 end

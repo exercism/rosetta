@@ -16,6 +16,11 @@ class BlankCommentsTest < Minitest::Test
     assert_equal "\"a ! b\" #{' ' * 3}", blank('"a ! b" ! c')
   end
 
+  def test_finds_the_byte_range_of_each_comment_outside_strings
+    source = "\"a ! b\" ! é\nc ! d"
+    assert_equal [8...12, 15...18], Rosetta::Engine::BlankComments.ranges(source, COMMENT, outside: STRING)
+  end
+
   private
   def blank(source) = Rosetta::Engine::BlankComments.(source, COMMENT, outside: STRING)
 end

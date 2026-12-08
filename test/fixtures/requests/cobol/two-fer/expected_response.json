@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "ws-name",
       "PLACEHOLDER_3": "ws-result"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
-    "snippet": "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. TWO-FER.\n       AUTHOR. Ada.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01 WS-NAME    PIC X(16).\n       01 WS-RESULT  PIC X(64).\n       PROCEDURE DIVISION.\n       TWO-FER.\n           IF WS-NAME = SPACES\n               MOVE \"One for you, one for me.\" TO WS-RESULT\n           ELSE\n               STRING \"One for \" DELIMITED BY SIZE\n                      WS-NAME DELIMITED BY SPACE\n                      \", one for me.\" DELIMITED BY SIZE\n",
-    "version": 1
+    "snippet": "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. TWO-FER.\n       DATA DIVISION.\n       WORKING-STORAGE SECTION.\n       01 WS-NAME    PIC X(16).\n       01 WS-RESULT  PIC X(64).\n       PROCEDURE DIVISION.\n       TWO-FER.\n           IF WS-NAME = SPACES\n               MOVE \"One for you, one for me.\" TO WS-RESULT\n           ELSE\n               STRING \"One for \" DELIMITED BY SIZE\n                      WS-NAME DELIMITED BY SPACE\n                      \", one for me.\" DELIMITED BY SIZE\n                      INTO WS-RESULT\n",
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Raku::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename names, and variables with their sigil. A variable's sigil is
     # part of its name, so `$count` and a sub called `count` stay apart.

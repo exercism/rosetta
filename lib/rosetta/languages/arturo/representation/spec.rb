@@ -1,6 +1,6 @@
 module Rosetta::Languages::Arturo::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename words, and the types that the solution defines.
     names_are :identifier                # «total»

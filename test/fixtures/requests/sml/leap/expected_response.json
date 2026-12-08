@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisibleBy",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "fun isLeapYear year =\n  let\n    fun divisibleBy n = year mod n = 0\n  in\n    divisibleBy 4 andalso (not (divisibleBy 100) orelse divisibleBy 400)\n  end\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Wren::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers and fields.
     names_are :identifier,    # «count»

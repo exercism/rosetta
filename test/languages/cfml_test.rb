@@ -34,7 +34,7 @@ class CFMLTest < RosettaTest
                                "component { function f(x) { y = x; return y; } }"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "component { function f( {"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "component { function f( {"
   end
 end

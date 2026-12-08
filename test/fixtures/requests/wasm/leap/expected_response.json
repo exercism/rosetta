@@ -4,11 +4,11 @@
     "mapping": {
       "PLACEHOLDER_1": "year"
     },
-    "version": 8
+    "version": 9
   },
   "snippet": {
     "snippet": "(module\n  (func (export \"isLeap\") (param $year i32) (result i32)\n    (i32.and\n      (i32.eqz (i32.rem_s (local.get $year) (i32.const 4)))\n      (i32.or\n        (i32.ne (i32.rem_s (local.get $year) (i32.const 100)) (i32.const 0))\n        (i32.eqz (i32.rem_s (local.get $year) (i32.const 400)))))))\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

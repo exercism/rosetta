@@ -1,6 +1,6 @@
 module Rosetta::Languages::YAMLScript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename the names of functions, parameters and variables.
     names_are :identifier # «count»

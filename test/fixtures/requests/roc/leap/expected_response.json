@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "divisible_by",
       "PLACEHOLDER_5": "n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "Leap :: {}.{\n    is_leap_year : U64 -> Bool\n    is_leap_year = |year| {\n        divisible_by = |n| year % n == 0\n        divisible_by(4) and (!divisible_by(100) or divisible_by(400))\n    }\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

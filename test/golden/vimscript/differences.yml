@@ -14,6 +14,13 @@
 #
 # status is undecided until iHiD decides whether the difference is right
 # (accepted) or a bug to fix (rejected), and why then says why.
+- exercise: high-scores
+  kind: unrepresentable
+  solutions:
+    - [Skyb0rg007]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: leap
   kind: merge
   solutions:

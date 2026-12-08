@@ -1,11 +1,15 @@
 source 'https://rubygems.org'
 
 gem 'mandate'
+gem 'exercism-config', '>= 0.141.0'
+gem 'sentry-ruby'
+
+# exercism-config needs ostruct, which Ruby 4 no longer ships.
+gem 'ostruct'
 
 # The Lambda runtime's error logger calls JSON.pretty_unparse, which json 3
 # removed.
 gem 'json', '~> 2.0'
-gem 'rouge'
 gem 'ruby_tree_sitter', '2.1.1'
 
 group :development, :test do

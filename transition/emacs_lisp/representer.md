@@ -7,7 +7,7 @@ Emacs Lisp had no representer of its own, so the track used Basic. These are the
 - **`require` forms at the top level make no difference.** Rosetta drops them, as imports. Basic kept them. For example, `(require 'cl-lib)` followed by `(defun f (n) n)`, and `(defun f (n) n)` on its own, now generate the same representation. A `require` inside a top-level `progn`, `eval-when-compile` or `eval-and-compile` is at the top level too. Anywhere else, a `require` still counts, as in `(defun f () (require 'cl-lib) 1)` or the quoted list `'(require cl-lib)`.
 - **A quote mark is the same as the list the reader turns it into.** For example, `(mapcar 'car x)` and `(mapcar (quote car) x)` now generate the same representation, and so do `#'car` and `(function car)`.
 - **The empty list and `nil` are the same.** For example, `(defun f () ())` and `(defun f () nil)` now generate the same representation. The Emacs Lisp reader reads `()` as `nil`.
-- **Every Emacs Lisp solution will get a new representation**, because Emacs Lisp's version goes from Basic's 5 to 6.
+- **Every Emacs Lisp solution will get a new representation**, because Emacs Lisp now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -16,7 +16,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

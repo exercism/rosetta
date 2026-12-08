@@ -1,6 +1,6 @@
 module Rosetta::Languages::Batch::Representation
   class Spec < Rosetta::Engine::Representation
-    version 2
+    version 3
 
     # Rename variables, labels and the variables of loops.
     names_are :variable,      # echo %«name»%

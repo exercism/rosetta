@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisible_by",
       "PLACEHOLDER_4": "N"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "leap(Year) :-\n    divisible_by(Year, 4),\n    (\\+ divisible_by(Year, 100) ; divisible_by(Year, 400)).\n\ndivisible_by(Year, N) :- Year mod N =:= 0.\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

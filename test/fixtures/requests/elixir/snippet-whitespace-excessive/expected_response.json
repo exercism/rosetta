@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "left",
       "PLACEHOLDER_4": "right"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "defmodule Maths do\n\n  def add(left, right) do\n\n    left + right\n  end\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [],

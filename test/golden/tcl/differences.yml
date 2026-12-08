@@ -32,6 +32,13 @@
   status: accepted
   why: "The code only differs in spellings that mean the same (quote style, `${name}` and `$name`, and a `;` before a line break), and both solutions pass the tests."
   note: "The code first differs at `proc two-fer {{name you}} {` and `proc two-fer {{name \"you\"}} {`."
+- exercise: two-fer
+  kind: unrepresentable
+  solutions:
+    - [gelbelle]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: grains
   kind: near_miss_merge
   solutions:

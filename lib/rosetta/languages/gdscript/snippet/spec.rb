@@ -3,6 +3,9 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::GDScript::Snippet
   class Spec < Rosetta::Engine::Snippet
+    # Bump the version whenever the snippet of any solution could change.
+    version 2
+
     # Remove every comment and docstring, wherever they are.
     remove :comments,   # var x = 1 «# The answer»
            :docstrings  # «"""Says hello."""»

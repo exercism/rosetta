@@ -9,7 +9,7 @@ These are the Objective-C-specific changes from Basic:
 - **Line breaks and indentation no longer matter.** For example, `- (int)f { return 1; }` on one line and the same method on three lines now generate the same representation.
 - **`#import` and `@import` lines make no difference.** Rosetta drops them, as it drops C's `#include`. For example, `#import "Leap.h"` followed by `@implementation Leap` and `@implementation Leap` on its own now generate the same representation.
 - **Foundation's enum macros define names like any other enum.** `typedef NS_ENUM(NSInteger, Kind) { KindA, KindB };` renames `Kind`, `KindA` and `KindB`. `NS_OPTIONS` and `NS_CLOSED_ENUM` work the same way. Each macro stays apart from the others and from a plain `enum`, and `NS_ASSUME_NONNULL_BEGIN` and `NS_ASSUME_NONNULL_END` stay in the representation.
-- **Every Objective-C solution will get a new representation**, because Objective-C's version goes from Basic's 5 to 7.
+- **Every Objective-C solution will get a new representation**, because Objective-C now has a language of its own in Rosetta.
 
 A method's name in `@selector(...)` stays as it is written, so `@selector(isLeapYear)` keeps `isLeapYear` even if the solution defines it.
 
@@ -20,7 +20,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

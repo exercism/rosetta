@@ -20,6 +20,7 @@ track_slug, path = ARGV
 abort "usage: ./bin/inspect track-slug path/to/file" unless track_slug && path
 
 language = Rosetta::Languages.for(track_slug)
+abort "#{track_slug} has no language of its own, so Rosetta doesn't represent it." unless language
 source = File.read(path)
 
 # Rosetta ignores files named like tests or config files, such as
@@ -31,7 +32,7 @@ if Rosetta::Engine.test_or_config_file?(filename)
   filename = renamed
 end
 
-if language != Rosetta::Languages::Basic && !language.source_file?(filename)
+unless language.source_file?(filename)
   puts "Rosetta ignores #{filename}, because #{track_slug} only reads #{language.extensions.join(', ')} files.\n\n"
 end
 
@@ -43,17 +44,17 @@ def show(node, depth = 0)
   node.children.each { |child| show(child, depth + 1) }
 end
 
-if language == Rosetta::Languages::Basic
-  puts "#{track_slug} has no language of its own, so it uses Basic."
-else
-  puts "Parsed tree:"
+puts "Parsed tree:"
+begin
   show(Rosetta::Engine::Grammar[language.grammar].parse(Rosetta::Engine.clean(source)))
+rescue Rosetta::ParseError => e
+  puts "The file doesn't parse: #{e.node} at line #{e.line}, column #{e.column}."
 end
 
 result = Rosetta::RepresentSolution.(track_slug, { filename => source })
 language_name = result.language.name.delete_suffix("::Common::Spec").split("::").last
 puts "\nRepresentation (#{language_name}, version #{result.version}):"
-puts result.representation
+puts result.representation || "None (#{result.reason}: #{result.message})"
 puts "\nMapping: #{result.mapping}"
 
 snippet = Rosetta::Generate.(track_slug, { filename => source }, outputs: [:snippet])[:snippet]

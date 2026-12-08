@@ -1,6 +1,6 @@
 module Rosetta::Languages::Pyret::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names, both where the solution defines them and where it uses
     # them.

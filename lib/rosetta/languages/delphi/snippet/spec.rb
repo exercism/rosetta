@@ -4,6 +4,6 @@
 module Rosetta::Languages::Delphi::Snippet
   class Spec < Rosetta::Languages::FreePascal::Snippet::Spec
     # Bump the version whenever the snippet of any solution could change.
-    version 1
+    version 2
   end
 end

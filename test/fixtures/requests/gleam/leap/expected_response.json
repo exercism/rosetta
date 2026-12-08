@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisible",
       "PLACEHOLDER_4": "n"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "pub fn is_leap_year(year: Int) -> Bool {\n  let divisible = fn(n) { year % n == 0 }\n  divisible(4) && { !divisible(100) || divisible(400) }\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

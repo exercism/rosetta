@@ -4,12 +4,12 @@
 module Rosetta::Languages::Lean::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Work on lines, so that the `end` at the bottom of the file can be
     # skipped. The grammar gives `end Leap` as a statement of its own, after
     # the code inside the namespace.
-    lines_only comments_from_tree: true
+    lines_only
 
     # Remove every comment, wherever it is.
     remove :comments # def x := 1 «-- The answer»

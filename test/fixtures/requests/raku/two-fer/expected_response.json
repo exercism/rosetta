@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "$name",
       "PLACEHOLDER_4": "$who"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "sub two-fer ($name = ‘you’) is export {\n    my $who = $name;\n    “One for $who, one for me.”\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

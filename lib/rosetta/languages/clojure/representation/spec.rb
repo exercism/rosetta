@@ -1,6 +1,6 @@
 module Rosetta::Languages::Clojure::Representation
   class Spec < Rosetta::Engine::Representation
-    version 11
+    version 12
 
     # Rename symbols.
     names_are :sym # «count»

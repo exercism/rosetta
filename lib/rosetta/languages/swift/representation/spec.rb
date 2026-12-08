@@ -1,6 +1,6 @@
 module Rosetta::Languages::Swift::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers and the names of types.
     names_are :simple_identifier,  # «count»

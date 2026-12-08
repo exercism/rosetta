@@ -30,7 +30,7 @@ class ErlangTest < RosettaTest
     refute_same_representation "-module(a).\nf(X) -> X =:= 1.\n", "-module(a).\nf(X) -> X == 1.\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "-module(a).\nf( -> .\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "-module(a).\nf( -> .\n"
   end
 end

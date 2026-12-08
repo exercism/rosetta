@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "size",
       "PLACEHOLDER_5": "%1"
     },
-    "version": 11
+    "version": 12
   },
   "snippet": {
     "snippet": "(defn armstrong? [num] \n  (let [text (str num)\n        size (count text)]\n    (->> (seq text)\n         (map #(Character/digit % 10))\n         (map #(reduce * (repeat size %)))\n         (reduce +)\n         (= num))))\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

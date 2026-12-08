@@ -1,6 +1,6 @@
 module Rosetta::Languages::Wasm::Representation
   class Spec < Rosetta::Engine::Representation
-    version 8
+    version 9
 
     # Rename every name, without its `$`.
     names_are :identifier, without_prefix: "$" # local.get «$total»

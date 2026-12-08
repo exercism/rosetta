@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisible_by",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "let leap_year year =\n  let divisible_by n = year mod n = 0 in\n  divisible_by 4 && (not (divisible_by 100) || divisible_by 400)\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

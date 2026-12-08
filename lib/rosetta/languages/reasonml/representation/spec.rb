@@ -1,6 +1,6 @@
 module Rosetta::Languages::Reasonml::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename values, operators, labels, record fields, constructors, types,
     # type variables and modules.

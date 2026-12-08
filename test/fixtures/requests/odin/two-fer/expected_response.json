@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "two_fer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "two_fer :: proc(name: string = \"you\") -> string {\n\treturn fmt.tprintf(\"One for %s, one for me.\", name)\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

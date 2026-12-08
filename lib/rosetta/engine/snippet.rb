@@ -1,8 +1,8 @@
 module Rosetta::Engine
-  # The website shows the start of each solution on its card. Each track's
-  # snippet is a class called Spec in a module called Snippet, such as
-  # Ruby::Snippet::Spec. It subclasses this one, and lists what to leave
-  # out of the snippet (docs/snippets.md describes every declaration):
+  # The website shows the start of each solution on its card. Each
+  # language's snippet is a class called Spec in a module called Snippet,
+  # such as Ruby::Snippet::Spec. It subclasses this one, and lists what to
+  # leave out of the snippet (docs/snippets.md describes every declaration):
   #
   #   module Rosetta::Languages::Ruby::Snippet
   #     class Spec < Rosetta::Engine::Snippet
@@ -13,16 +13,15 @@ module Rosetta::Engine
   #
   # A language keeps its snippet in its folder (`languages/ruby/snippet/
   # spec.rb`), and the engine loads it like a stage. A track with no
-  # language of its own can have a folder holding only `snippet/spec.rb`. A
-  # track with no snippet of its own gets Languages::Basic::Snippet::Spec.
+  # language of its own gets VerbatimSnippet.
   #
   # The engine runs the snippet on the solution's main file (see
   # FindMainFile), with the tree from the language's grammar, before any
-  # stage changes it. With a tree, FindRemovedNodes and
-  # FindSkippedStatements find the code to leave out. If the track has no
-  # grammar or the file doesn't parse, the rules apply to lines instead:
-  # FindComments finds the comments, and SkipLines skips the lines at the
-  # top and the bottom.
+  # stage changes it. FindRemovedNodes and FindSkippedStatements find the
+  # code to leave out. A snippet that declares lines_only removes the
+  # comments found in the tree, and SkipLines skips the lines at the top and
+  # the bottom. If the file doesn't parse, or the track has no language, the
+  # snippet is the code as the student wrote it.
   #
   # Each removal cuts the bytes out of the original source (see CutRanges),
   # so the student's formatting stays. Then TidyLines drops the lines left
@@ -39,9 +38,9 @@ module Rosetta::Engine
 
     extend InheritDeclarations
     declarations_in :@version, :@lines_only, :@removed, :@container_types, :@container_bodies, :@skipped_words, :@skipped_blocks,
-                    :@skipped_bottom_words, :@removed_line_words, :@line_comment_markers, :@block_comment_markers
+                    :@skipped_bottom_words, :@removed_line_words
 
-    initialize_with :track_slug, :source, :tree
+    initialize_with :source, :tree
 
     class << self
       # The snippet's version. Bump it whenever the track's snippet of any
@@ -72,60 +71,39 @@ module Rosetta::Engine
       end
 
       # Words that start the statements to skip at the top of the file, such
-      # as :require or "#include". For a snippet with no grammar, a pair skips
-      # a block of lines: from a line that starts with the first word to the
+      # as :require or "#include". For a snippet that works on lines, a pair
+      # skips a block of lines: from a line that starts with the first word to the
       # next line that holds the second (such as ABAP's
       # "CLASS" => "IMPLEMENTATION.").
       def skip_at_top(*words, **blocks)
-        raise ArgumentError, "Only lines can be skipped as a block" if blocks.any? && !lines?
+        raise ArgumentError, "Only lines can be skipped as a block" if blocks.any? && !lines_only?
 
         skipped_words.concat(words.map(&:to_s))
         skipped_blocks.merge!(blocks.transform_keys(&:to_s))
       end
 
-      # For a snippet with no grammar: words that start lines to skip at the
-      # bottom of the file, such as Lean's `end`.
+      # For a snippet that works on lines: words that start lines to skip at
+      # the bottom of the file, such as Lean's `end`.
       def skip_at_bottom(*words)
-        raise ArgumentError, "Only lines can be skipped at the bottom" unless lines?
+        raise ArgumentError, "Only lines can be skipped at the bottom" unless lines_only?
 
         skipped_bottom_words.concat(words.map(&:to_s))
       end
 
-      # For a snippet with no grammar: words that start lines to remove
+      # For a snippet that works on lines: words that start lines to remove
       # wherever they are, such as MIPS's `.data`.
       def remove_lines(*words)
-        raise ArgumentError, "Only lines can be removed by the words that start them" unless lines?
+        raise ArgumentError, "Only lines can be removed by the words that start them" unless lines_only?
 
         removed_line_words.concat(words.map(&:to_s))
       end
 
-      # How the track's comments start, for a file that the track's Rouge
-      # lexer can't read (see FindComments). A string is a line comment
-      # (such as "//"), and a pair is a block comment's start and end (such
-      # as "/*" => "*/").
-      def comment_lines(*lines, **blocks)
-        line_comment_markers.concat(lines)
-        block_comment_markers.merge!(blocks.transform_keys(&:to_s))
-      end
-
-      # Applies the rules to lines, even though the language has a grammar,
-      # for a grammar with no useful tree for the code at the top of a file.
+      # Applies the rules to lines, for a grammar with no useful tree for the
+      # code at the top of a file. The comments still come from the tree.
       # Call it before the other rules.
-      #
-      # With comments_from_tree: true, the engine still parses the file, and
-      # removes the comments found in the tree, for a Rouge lexer that
-      # misreads some comments (such as Lean's `/- -/`).
-      def lines_only(comments_from_tree: false) = @lines_only = comments_from_tree ? :comments_from_tree : true
+      def lines_only = @lines_only = true
 
       def lines_only? = !!@lines_only
-
-      # For a track with no language of its own: the track slugs that use
-      # this snippet.
-      def tracks(*slugs) = slugs.each { |slug| Rosetta::Languages.register_snippet(slug, self) }
-
-      # Whether the rules apply to lines: for a track with no grammar, or
-      # one that declares lines_only.
-      def lines? = lines_only? || language.nil?
 
       def removes?(node, parent)
         (removed.include?(:comments) && comment?(node)) || (removed.include?(:docstrings) && docstring?(node, parent))
@@ -145,11 +123,8 @@ module Rosetta::Engine
       def container_body?(container, node) = container_bodies[container.type] == node.type
 
       # The language whose grammar parses the solution: the Common::Spec
-      # beside the snippet. It is nil for a track with no language of its
-      # own, and for a snippet that works on lines only.
+      # beside the snippet. It is nil for VerbatimSnippet.
       def language
-        return nil if @lines_only == true
-
         owner = Object.const_get(name.delete_suffix("::Snippet::Spec"))
         Rosetta::Engine.language_module?(owner) ? owner::Common::Spec : nil
       end
@@ -174,42 +149,40 @@ module Rosetta::Engine
       def skipped_blocks = @skipped_blocks ||= {}
       def skipped_bottom_words = @skipped_bottom_words ||= []
       def removed_line_words = @removed_line_words ||= []
-      def line_comment_markers = @line_comment_markers ||= []
-      def block_comment_markers = @block_comment_markers ||= {}
     end
 
     def call
-      return finish(source.each_line.first(MAX_LINES)) if source.bytesize > Rosetta::MAX_SOLUTION_BYTES
+      return finish(source.each_line.first(MAX_LINES)) unless tree
 
       # If skipping leaves nothing, such as a file that only holds an empty
       # namespace, keep the containers. If that leaves nothing too, skip
       # nothing.
-      lines = %i[all not_containers none].lazy.map { |skip| TidyLines.(on_tree? ? from_tree(skip) : from_lines(skip)) }
+      lines = %i[all not_containers none].lazy.map { |skip| TidyLines.(rules.lines_only? ? from_lines(skip) : from_tree(skip)) }
       finish(lines.find(&:any?) || [])
     end
 
     private
     def rules = self.class
 
-    # The rules apply to the tree if the file parses and the snippet works
-    # on the tree (it doesn't declare lines_only).
-    def on_tree? = tree && !rules.lines_only?
-
     def from_tree(skip)
       skipped = skip == :none ? [] : FindSkippedStatements.(rules, tree, source, containers: skip == :all)
-      CutRanges.(source, skipped + FindRemovedNodes.(rules, tree))
+      CutRanges.(source, skipped + removed)
     end
 
     def from_lines(skip)
-      comments = rules.removed.include?(:comments) ? found_comments : []
-      lines = remove_lines(CutRanges.(source, comments))
+      lines = remove_lines(CutRanges.(source, removed))
       skip == :none ? lines : SkipLines.(rules, lines)
     end
 
-    # The comments in a file worked on as lines: from the tree, for a
-    # snippet with lines_only(comments_from_tree: true) when the file
-    # parses, and otherwise from FindComments.
-    def found_comments = tree ? FindRemovedNodes.(rules, tree) : FindComments.(rules, track_slug, source)
+    # The comments and docstrings to remove. A language with comment_text
+    # blanks its comments out before parsing, so they aren't in the tree.
+    def removed
+      found = FindRemovedNodes.(rules, tree)
+      comment_text = rules.language.parse_options[:comment_text]
+      return found unless comment_text && rules.removed.include?(:comments)
+
+      found + BlankComments.ranges(source, comment_text[:pattern], outside: comment_text[:outside])
+    end
 
     # Removes the lines that start with one of the words given to
     # remove_lines.

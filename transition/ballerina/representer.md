@@ -15,7 +15,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 Three of the README's global changes don't apply to Ballerina. Ballerina's grammar only splits the code into tokens, so Rosetta can't tell which brackets only group, and reads only the floats:
 

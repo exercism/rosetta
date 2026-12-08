@@ -1,6 +1,6 @@
 module Rosetta::Languages::FSharp::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers and the cases of active patterns.
     names_are :identifier,             # «count»

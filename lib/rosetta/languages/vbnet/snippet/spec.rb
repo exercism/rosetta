@@ -4,7 +4,7 @@
 module Rosetta::Languages::VBNet::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 1
+    version 2
 
     # Remove every comment, wherever it is.
     remove :comments # Dim x = 1 «' The answer»

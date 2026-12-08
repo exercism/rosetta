@@ -26,7 +26,7 @@ class JavaTest < RosettaTest
     "scenario-simple" => {
       parse_error: true,
       why: "The upstream scenario has a syntax error (a missing semicolon after the return), which the " \
-           "fixture's Java compiler repaired. Rosetta gives it Basic's representation."
+           "fixture's Java compiler repaired. Rosetta gives it no representation."
     },
     "scenario-lambda-arguments" => {
       replace: { ".filter(" => ".PLACEHOLDER_02(" },
@@ -101,8 +101,8 @@ class JavaTest < RosettaTest
       "record Q(int y) { int double2() { return y * 2; } }"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_java_version
-    assert_basic_representation "class A { int f( }"
+  def test_syntax_errors_get_no_representation_with_the_java_version
+    assert_parse_error "class A { int f( }"
   end
 
   # These brackets and semicolons are the only difference between each pair.

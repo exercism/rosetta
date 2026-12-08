@@ -1,6 +1,6 @@
 module Rosetta::Languages::OCaml::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename values, labels, constructors, types, record fields, modules,
     # type variables, classes, methods and instance variables.

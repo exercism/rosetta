@@ -1,6 +1,6 @@
 module Rosetta::Languages::Fortran::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers, and the names of programs, modules, types, type
     # components, type-bound procedures and labelled constructs.

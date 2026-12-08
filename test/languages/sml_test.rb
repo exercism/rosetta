@@ -31,7 +31,7 @@ class SmlTest < RosettaTest
     refute_same_representation "fun f a b c = (a + b) * c", "fun f a b c = a + b * c"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "val f = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "val f = (\n"
   end
 end

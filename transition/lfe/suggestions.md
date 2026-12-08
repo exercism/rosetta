@@ -21,7 +21,7 @@ The counts come from a text search of the 84 golden solutions, so they are appro
 
 ## The grammar
 
-9. **Parse `case` inside `try`.** The grammar reads `case` only with a value before its clauses, so `(try (f) (case ((tuple a) a)))` doesn't parse, and the solution gets Basic's representation. No golden solution uses `try`.
+9. **Parse `case` inside `try`.** The grammar reads `case` only with a value before its clauses, so `(try (f) (case ((tuple a) a)))` doesn't parse, and the solution gets no representation. No golden solution uses `try`.
 
 ## Snippet
 

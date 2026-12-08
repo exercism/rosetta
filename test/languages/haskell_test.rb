@@ -30,7 +30,7 @@ class HaskellTest < RosettaTest
     refute_same_representation "module A (f) where\nf a b = a - b\n", "module A (f) where\nf a b = b - a\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "module A (f) where\nf = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "module A (f) where\nf = (\n"
   end
 end

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Coffeescript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers and the names of properties, including the
     # shorthand ones in objects.

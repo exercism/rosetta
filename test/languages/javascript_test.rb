@@ -79,8 +79,8 @@ class JavaScriptTest < RosettaTest
     assert_same_representation "const a = 1; export const f = () => ({ a })", "const b = 1; export const f = () => ({ b })"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_javascript_version
-    assert_basic_representation "const = ;"
+  def test_syntax_errors_get_no_representation_with_the_javascript_version
+    assert_parse_error "const = ;"
   end
 
   # The empty first or second part of a `for` shows which part is missing.

@@ -3,11 +3,11 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::Wren::Snippet
   class Spec < Rosetta::Engine::Snippet
+    # Bump the version whenever the snippet of any solution could change.
+    version 2
+
     # Remove every comment, wherever it is.
     remove :comments # var x = 1 «// The answer»
-
-    # Find the comments in a file that doesn't parse, by the way they start, because Rouge has no Wren lexer.
-    comment_lines "//" # «// A comment»
 
     # Skip the imports at the top of the file, up to the first other statement.
     skip_at_top :import # «import "random" for Random»

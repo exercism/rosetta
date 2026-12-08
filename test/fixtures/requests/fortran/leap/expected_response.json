@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "divisible_by",
       "PLACEHOLDER_5": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "module leap\n  implicit none\ncontains\n\n  logical function is_leap_year(year)\n    integer, intent(in) :: year\n\n    is_leap_year = Divisible_By(year, 4) .and. &\n                   (.not. divisible_by(year, 100) .or. divisible_by(year, 400))\n  end function is_leap_year\n\n  logical function divisible_by(year, n)\n    integer, intent(in) :: year, n\n\n    divisible_by = MOD(year, n) == 0\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -1,6 +1,6 @@
 module Rosetta::Languages::EmacsLisp::Representation
   class Spec < Rosetta::Engine::Representation
-    version 8
+    version 9
 
     # Rename symbols, including quoted ones, so `'two-fer` in `provide` gets
     # the same placeholder as the function `two-fer`.

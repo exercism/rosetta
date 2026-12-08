@@ -26,7 +26,7 @@ class X8664AssemblyTest < RosettaTest
     assert_same_representation "%include \"debug.mac\"\nf: ret", "f: ret"
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f: mov rax, [[rbx"
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "f: mov rax, [[rbx"
   end
 end

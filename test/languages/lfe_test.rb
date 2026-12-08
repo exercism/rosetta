@@ -35,7 +35,7 @@ class LfeTest < RosettaTest
     refute_same_representation "(defun f (x) (== x 1))", "(defun f (x) (=:= x 1))"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "(defun f (x)"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "(defun f (x)"
   end
 end

@@ -7,7 +7,7 @@ Two solutions with the same approach then generate the same representation, and 
 Every solution that Rosetta sees passes its tests.
 So it can throw away code such as comments, imports, brackets that only group, and the way a number or a string is written, because two solutions that differ only in such code would pass the same tests in the same way, and a mentor would give them the same feedback.
 
-This doc covers the `representation` output, Basic, versions, the golden data, and the declarations and verbs that only the representation uses.
+This doc covers the `representation` output, versions, the golden data, and the declarations and verbs that only the representation uses.
 [common.md](./common.md) covers the language folder, the declarations in `common/spec.rb` and `GenerateAST`, and [code-patterns.md](./code-patterns.md) covers code patterns. The representation shares both with the other outputs.
 [how-it-works.md](./how-it-works.md) explains the steps that turn a solution into its representation.
 
@@ -34,29 +34,26 @@ The representation doesn't use the request's `exercise_files`.
 Some solutions can't be represented.
 For those, the `representation` output is an error with the language's version, and `error` is one of these reasons:
 
+- `parse_error`: a solution file doesn't parse with the language's grammar. Every solution passes its tests, so this shows a gap in the grammar, such as syntax newer than the pinned commit. Rosetta reports each one to Sentry, with the track, the exercise, the file's name and where the grammar first found an error, so the grammar can be fixed. The report never holds the student's code.
 - `too_deep`: the code nests deeper than 1,000 levels.
 - `too_large`: the solution files hold more than 200 KB, or the exercise files more than 500 KB. The load balancer limits bodies to 1 MB.
-- `no_source_files`: none of the solution's files is a source file of the language. Rosetta ignores files in other formats, such as Rust's `Cargo.toml` or a `HELP.md`, and test and tool config files, such as `leap_test.go` or `babel.config.js`.
+- `no_source_files`: none of the solution's files is a source file of the language. Rosetta ignores files in other formats, such as Rust's `Cargo.toml` or a `HELP.md`, and test and config files, such as `leap_test.go` or `babel.config.js`.
 - `internal_error`: one of Rosetta's rules raised an error. This is a bug in Rosetta, so it also writes the error to the log.
 
-The website then marks the submission as unrepresentable.
-Basic, which serves the tracks that Rosetta has no language for, can represent any solution that isn't too large and has a source file.
-A solution that the grammar can't parse gets Basic's representation (see "Basic" below).
+```json
+{
+  "representation": {
+    "error": "parse_error",
+    "message": "The code has a syntax error",
+    "version": 12
+  }
+}
+```
 
-## Basic
+The website then marks the submission as unrepresentable.
 
 Each language with a `common/spec.rb` in its folder in [`lib/rosetta/languages/`](../lib/rosetta/languages/) has a language of its own, and Rosetta parses its solutions with [tree-sitter](https://tree-sitter.github.io/tree-sitter/).
-Every other track gets a simpler token-based representation called Basic.
-
-Basic ([`lib/rosetta/languages/basic.rb`](../lib/rosetta/languages/basic.rb)) splits the code into tokens with the track's [Rouge](https://github.com/rouge-ruby/rouge) lexer, drops comments, spacing and (in the tracks where it can find them reliably) imports, and keeps everything else, including line breaks and (in languages like Python) indentation.
-It renames nothing, so it only merges solutions that differ in nothing but comments and formatting.
-
-Basic also represents a solution that its language's grammar can't parse.
-Every solution passes its tests, so a file that doesn't parse shows a gap in the grammar, such as syntax newer than the pinned commit.
-Basic still groups those solutions with the ones that differ only in comments and formatting.
-The representation starts with a line that says `basic`, so it can never equal a tree's representation, which starts with `(`.
-It keeps the language's version, so each track has one version.
-If Basic's output changes, every language's version must change too.
+Every other track gets the error `not_supported`, with no version.
 
 ## Versions
 

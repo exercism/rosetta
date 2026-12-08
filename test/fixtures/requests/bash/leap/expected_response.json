@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "main",
       "PLACEHOLDER_2": "year"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "main() {\n  if (( $# != 1 )) || [[ ! $1 =~ ^[0-9]+$ ]]; then\n    echo \"Usage: leap.sh <year>\"\n    exit 1\n  fi\n\n  local year=$1\n  if (( year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) )); then\n    echo \"true\"\n  else\n    echo \"false\"\n  fi\n}\n\nmain \"$@\"\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [],

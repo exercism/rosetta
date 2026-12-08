@@ -9,11 +9,11 @@
       "PLACEHOLDER_5": "UKRAINIAN",
       "PLACEHOLDER_6": "solution"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": ".eqv ENGLISHMAN 69\n.eqv JAPANESE   74\n.eqv NORWEGIAN  78\n.eqv SPANIARD   83\n.eqv UKRAINIAN  85\n\nsolution:\n        li $v0, NORWEGIAN\n        li $v1, JAPANESE\n        jr $ra\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

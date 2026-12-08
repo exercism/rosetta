@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "leap",
       "PLACEHOLDER_3": "year"
     },
-    "version": 4
+    "version": 5
   },
   "snippet": {
     "snippet": "leap: function [year] [\n\tto-logic any [\n\t\tall [year % 4 = 0  year % 100 <> 0]\n\t\tyear % 400 = 0\n\t]\n]\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

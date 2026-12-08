@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "two_fer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 12
+    "version": 13
   },
   "snippet": {
     "snippet": "module TwoFer\n  def self.two_fer(name = \"you\") = \"One for #{name}, one for me.\"\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [

@@ -19,7 +19,7 @@ class CommonLispTest < RosettaTest
     "end-of-file" => {
       parse_error: true,
       why: "The fixture expects a reader error as the representation. A missing parenthesis is a " \
-           "syntax error to tree-sitter, so Rosetta gives the solution Basic's representation."
+           "syntax error to tree-sitter, so Rosetta gives the solution no representation."
     },
     "reader-error" => {
       why: "The fixture expects SBCL's reader error for `#<` as the representation. The grammar accepts " \
@@ -88,7 +88,7 @@ class CommonLispTest < RosettaTest
     refute_same_representation "(defun f (exports) (export exports))", "(defun f (exports) (export (list exports)))"
   end
 
-  def test_a_syntax_error_gets_a_basic_representation
-    assert_basic_representation "(defun f (x) (+ x 1)"
+  def test_a_syntax_error_gets_no_representation
+    assert_parse_error "(defun f (x) (+ x 1)"
   end
 end

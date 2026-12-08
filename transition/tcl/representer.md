@@ -9,7 +9,7 @@ Tcl had no representer of its own, so the track used Basic. These are the Tcl-sp
 - **A word in braces that could be a script is kept as a script**, so spacing inside it makes no difference.
 - **An expression in braces and one without them stay apart**, because Tcl substitutes into an unbraced expression before `expr` reads it. For example, `expr {$a + 1}` and `expr $a + 1` stay apart. Inside an expression, brackets that only group make no difference, and each number is written as its value, so `expr {0x1F}` and `expr {31}` now generate the same representation. An integer and a decimal stay apart.
 - **The `package require` and `namespace import` commands make no difference**, because Rosetta drops them as imports.
-- **Every Tcl solution will get a new representation**, because Tcl's version goes from Basic's 5 to 6.
+- **Every Tcl solution will get a new representation**, because Tcl now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -18,7 +18,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

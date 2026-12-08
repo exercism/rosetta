@@ -1,6 +1,6 @@
 module Rosetta::Languages::Mips::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename the names of labels, constants and macros, and the parameters
     # of macros, wherever they appear.

@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "isLeapYear",
       "PLACEHOLDER_3": "year"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "isLeapYear : Int -> Bool\nisLeapYear year =\n    (modBy 4 year == 0 && modBy 100 year /= 0) || modBy 400 year == 0\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [],

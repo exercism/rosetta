@@ -8,11 +8,11 @@
       "PLACEHOLDER_4": "divisibleby",
       "PLACEHOLDER_5": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "Public Module Leap\n    Public Function IsLeapYear(ByVal year As Integer) As Boolean\n        Return DivisibleBy(year, 4) AndAlso _\n            (Not divisibleBy(year, 100) OrElse DivisibleBy(year, 400))\n    End Function\n\n    Private Function DivisibleBy(year As Integer, n As Integer) As Boolean\n        Return year Mod n = 0\n    End Function\nEnd Module\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

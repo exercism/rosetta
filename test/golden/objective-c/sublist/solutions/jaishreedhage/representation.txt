@@ -1,18 +1,1 @@
-basic
-#import "\"SublistExample.h\""
-@implementation SublistExample
-+ ( BOOL ) classifierForFirstList :( NSArray * ) firstList andSecondList :( NSArray * ) secondList {
-NSUInteger firstLength = [ firstList count ];
-NSUInteger secondLength = [ secondList count ];
-for ( int i = 0 ; i < [ secondList count ]; i ++ ){
-NSArray * copy = [[ NSArray alloc ] init ];
-[ secondList getObjects : copy range :[ NSMakeRange ( i , secondLength )]];
-if ([ firstList isEqualToArray : copy ])
-return 1 ;
-}
-}
-@end
-#import <Foundation/Foundation.h>
-@interface SublistExample : NSObject
-+ ( BOOL ) classifierForFirstList :( NSArray * ) firstList andSecondList :( NSArray * ) secondList ;
-@end
+unrepresentable: parse_error

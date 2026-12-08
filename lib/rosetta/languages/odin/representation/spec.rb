@@ -1,6 +1,6 @@
 module Rosetta::Languages::Odin::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename identifiers.
     names_are :identifier # «count»

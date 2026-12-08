@@ -14,4 +14,17 @@
 #
 # status is undecided until iHiD decides whether the difference is right
 # (accepted) or a bug to fix (rejected), and why then says why.
-[]
+- exercise: pangram
+  kind: unrepresentable
+  solutions:
+    - [menketechnologies]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
+- exercise: sublist
+  kind: unrepresentable
+  solutions:
+    - [jaishreedhage]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."

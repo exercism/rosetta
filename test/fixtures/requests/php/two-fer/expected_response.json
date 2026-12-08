@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "twoFer",
       "PLACEHOLDER_2": "$name"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "function twoFer(?string $name = null): string\n{\n    return \"One for \" . ($name ?? \"you\") . \", one for me.\";\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

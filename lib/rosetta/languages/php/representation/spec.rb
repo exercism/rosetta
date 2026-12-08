@@ -1,6 +1,6 @@
 module Rosetta::Languages::PHP::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename names, and variables with their `$`. PHP keeps variables apart
     # from functions, so `$count` and `count()` are different names.

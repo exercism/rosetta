@@ -25,7 +25,7 @@ class PHPTest < RosettaTest
   DEVIATIONS = {
     "example-syntax-error" => {
       parse_error: true,
-      why: "The solution has a syntax error, so it gets Basic's representation."
+      why: "The solution has a syntax error, so it gets no representation."
     },
     "example-leading-trailing-empty-lines" => with_dollars("year"),
     "example-single-file" => with_dollars("year"),
@@ -135,12 +135,12 @@ class PHPTest < RosettaTest
     refute_same_representation "<?php\nfunction f($a) { $max = max($a); }", "<?php\nfunction f($a) { $max = min($a); }"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_php_version
-    assert_basic_representation "<?php\nclass !"
+  def test_syntax_errors_get_no_representation_with_the_php_version
+    assert_parse_error "<?php\nclass !"
   end
 
-  def test_a_file_with_no_php_code_gets_a_basic_representation
-    assert_basic_representation "<h1>Hello</h1>"
+  def test_a_file_with_no_php_code_gets_no_representation
+    assert_parse_error "<h1>Hello</h1>"
   end
 
   def test_imports_are_dropped

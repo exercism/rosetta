@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "twoFer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "export\ntwoFer : Maybe String -> String\ntwoFer name = \"One for \" ++ fromMaybe \"you\" name ++ \", one for me.\"\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",
