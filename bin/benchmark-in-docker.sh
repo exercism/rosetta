@@ -126,7 +126,7 @@ while IFS=$'\t' read -r name event; do
 
     echo "Running ${name}"
     started=$(date +%s.%N)
-    container_id=$(docker run --detach --publish ${container_port}:8080 exercism/rosetta)
+    container_id=$(docker run --detach --env EXERCISM_ENV=test --publish ${container_port}:8080 exercism/rosetta)
 
     # Send the real request until the container answers. The first successful
     # one is the cold request.

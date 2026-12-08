@@ -42,7 +42,7 @@ If the file doesn't parse, or the track has no language of its own, the snippet 
 Rosetta runs as an AWS Lambda function behind Exercism's internal load balancer.
 One service handles every track.
 The Docker image sets `EXERCISM_ENV` to `production`, and Rosetta then reads the Sentry DSN from Exercism's config, as `sentry_rosetta_dsn`.
-In development and in the tests, Rosetta sends nothing to Sentry.
+In development and in the tests, Rosetta sends nothing to Sentry. `bin/run-in-docker.sh` runs the image with `EXERCISM_ENV=test`, so it needs no config.
 
 ### The request
 
