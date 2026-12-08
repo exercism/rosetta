@@ -79,13 +79,13 @@ class RubyTest < RosettaTest
 
   ### Unrepresentable solutions ###
 
-  def test_syntax_errors_get_a_basic_representation_with_the_ruby_version
-    assert_basic_representation "def x("
+  def test_syntax_errors_get_no_representation_with_the_ruby_version
+    assert_parse_error "def x("
   end
 
-  def test_missing_nodes_get_a_basic_representation
+  def test_missing_nodes_get_no_representation
     # tree-sitter repairs this by inserting a MISSING "end" node.
-    assert_basic_representation "def x\n  1\n"
+    assert_parse_error "def x\n  1\n"
   end
 
   def test_large_solutions_are_unrepresentable

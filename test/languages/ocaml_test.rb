@@ -35,7 +35,7 @@ class OCamlTest < RosettaTest
     refute_same_representation "let f = `A", "let f = `B"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "let f = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "let f = (\n"
   end
 end

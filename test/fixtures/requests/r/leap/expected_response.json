@@ -7,10 +7,10 @@
       "PLACEHOLDER_3": "divisible",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "leap <- function(year) {\n  divisible <- \\(n) year %% n == 0\n  divisible(4) && (!divisible(100) || divisible(400))\n}\n",
-    "version": 3
+    "version": 4
   }
 }

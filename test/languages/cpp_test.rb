@@ -14,7 +14,7 @@ class CppTest < RosettaTest
   DEVIATIONS = {
     "syntax-error" => {
       parse_error: true,
-      why: "The solution has a syntax error, so it gets Basic's representation. The fixture's expected output is " \
+      why: "The solution has a syntax error, so it gets no representation. The fixture's expected output is " \
            "made of tokens, so it represents any text."
     }
   }.freeze
@@ -81,7 +81,7 @@ class CppTest < RosettaTest
     assert_same_representation format(code, "total"), format(code, "amount")
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_cpp_version
-    assert_basic_representation "int f( {"
+  def test_syntax_errors_get_no_representation_with_the_cpp_version
+    assert_parse_error "int f( {"
   end
 end

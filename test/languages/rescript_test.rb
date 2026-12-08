@@ -32,7 +32,7 @@ class RescriptTest < RosettaTest
     refute_same_representation "let f = x => x->g", "let f = x => g(x)"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "let f = x => \"x"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "let f = x => \"x"
   end
 end

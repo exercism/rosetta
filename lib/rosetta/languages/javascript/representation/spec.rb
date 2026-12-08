@@ -1,6 +1,6 @@
 module Rosetta::Languages::JavaScript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers, labels and the names of properties, including
     # private ones and the shorthand ones in objects and patterns.

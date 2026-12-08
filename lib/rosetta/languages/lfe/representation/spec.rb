@@ -1,6 +1,6 @@
 module Rosetta::Languages::Lfe::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename symbols. LFE names its modules, functions, variables and
     # records with symbols.

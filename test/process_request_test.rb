@@ -34,12 +34,10 @@ class ProcessRequestTest < Minitest::Test
     assert_equal({ "snippet" => "x = 1\n", "version" => Rosetta::Languages::Ruby::Snippet::Spec.version }, body["snippet"])
   end
 
-  # Almost every track has a language of its own, so the tests of Basic use
-  # a track that Rosetta doesn't know.
-  def test_tracks_with_no_snippet_of_their_own_get_the_basic_one
+  def test_tracks_with_no_language_get_their_code_as_the_snippet
     body = JSON.parse(request(track_slug: "unknown", outputs: ["snippet"],
-      solution_files: { "a.src" => "       DISPLAY 'HI'.\n" })[:body])
-    assert_equal({ "snippet" => "       DISPLAY 'HI'.\n", "version" => Rosetta::Languages::Basic::Snippet::Spec.version },
+      solution_files: { "a.src" => "-- A comment\n       DISPLAY 'HI'.\n" })[:body])
+    assert_equal({ "snippet" => "-- A comment\n       DISPLAY 'HI'.\n", "version" => Rosetta::Engine::VerbatimSnippet.version },
       body["snippet"])
   end
 
@@ -64,9 +62,10 @@ class ProcessRequestTest < Minitest::Test
     assert_equal 200, response[:statusCode]
   end
 
-  def test_unknown_tracks_get_basic
+  def test_tracks_with_no_language_are_not_supported
     body = JSON.parse(request(track_slug: "unknown", solution_files: { "a.src" => "DISPLAY 'HI'." })[:body])
-    assert_equal Rosetta::Languages::Basic::VERSION, body["representation"]["version"]
+    assert_equal({ "error" => "not_supported", "message" => "The unknown track has no representation rules yet" },
+      body["representation"])
   end
 
   def test_bad_requests
@@ -81,7 +80,7 @@ class ProcessRequestTest < Minitest::Test
   def test_solutions_with_syntax_errors
     response = request(track_slug: "ruby", solution_files: { "a.rb" => "def x(" })
     assert_equal 200, response[:statusCode]
-    assert_equal({ "representation" => { "representation" => "basic\ndef x (", "mapping" => {},
+    assert_equal({ "representation" => { "error" => "parse_error", "message" => "The code has a syntax error",
                                          "version" => Rosetta::Languages::Ruby::Representation::Spec.version } },
       JSON.parse(response[:body]))
   end
@@ -93,13 +92,11 @@ class ProcessRequestTest < Minitest::Test
 
   def test_solutions_over_the_limit
     big = "x" * (Rosetta::MAX_SOLUTION_BYTES + 1)
-    %w[ruby unknown].each do |track_slug|
-      response = request(track_slug:, solution_files: { "a" => big })
-      assert_equal 200, response[:statusCode]
-      output = JSON.parse(response[:body])["representation"]
-      assert_equal "too_large", output["error"]
-      assert_equal Rosetta::Languages.for(track_slug).version, output["version"]
-    end
+    response = request(track_slug: "ruby", solution_files: { "a" => big })
+    assert_equal 200, response[:statusCode]
+    output = JSON.parse(response[:body])["representation"]
+    assert_equal "too_large", output["error"]
+    assert_equal Rosetta::Languages::Ruby::Representation::Spec.version, output["version"]
   end
 
   def test_exercise_files_have_their_own_limit

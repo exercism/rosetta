@@ -61,7 +61,7 @@ class ObjectiveCTest < RosettaTest
   end
 
   # A message needs a selector.
-  def test_syntax_errors_get_a_basic_representation_with_the_objective_c_version
-    assert_basic_representation "void f(void) { [a getObjects:b range:[NSMakeRange(0, 1)]]; }"
+  def test_syntax_errors_get_no_representation_with_the_objective_c_version
+    assert_parse_error "void f(void) { [a getObjects:b range:[NSMakeRange(0, 1)]]; }"
   end
 end

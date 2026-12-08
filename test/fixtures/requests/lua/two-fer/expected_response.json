@@ -6,10 +6,10 @@
       "PLACEHOLDER_2": "two_fer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "local TwoFer = {}\n\nfunction TwoFer.two_fer(name)\n  return 'One for ' .. (name or 'you') .. ', one for me.'\nend\n\nreturn TwoFer\n",
-    "version": 1
+    "version": 2
   }
 }

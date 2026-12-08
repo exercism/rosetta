@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "name",
       "PLACEHOLDER_3": "who"
     },
-    "version": 11
+    "version": 12
   },
   "snippet": {
     "snippet": "func ShareWith(name string) string {\n\tvar who string\n\twho = name\n\tif who == \"\" {\n\t\twho = \"you\"\n\t}\n\treturn fmt.Sprintf(\"One for %s, one for me.\", who)\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [

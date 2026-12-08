@@ -5,10 +5,10 @@
       "PLACEHOLDER_1": "twoFer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "String twoFer([String name = 'you']) {\n  return 'One for $name, one for me.';\n}\n",
-    "version": 1
+    "version": 2
   }
 }

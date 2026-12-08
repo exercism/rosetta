@@ -47,8 +47,8 @@ class RepresentTest < Minitest::Test
     ["x = '''a\r\nb'''\r\n", "x = '''a\rb'''\r", "\uFEFFx = '''a\nb'''\n"].each do |source|
       assert_equal lf, Rosetta::RepresentSolution.("python", { "a.py" => source }).representation
     end
-    basic = Rosetta::Languages::Basic.("groovy", { "a.groovy" => "\uFEFFint x;\0" }).representation
-    assert_equal "int x ; \uFFFD", basic
+    nul = Rosetta::RepresentSolution.("python", { "a.py" => "x = 'a\0'\n" }).representation
+    assert_equal Rosetta::RepresentSolution.("python", { "a.py" => "x = 'a\uFFFD'\n" }).representation, nul
   end
 
   def test_test_and_config_files_in_the_solution_are_ignored

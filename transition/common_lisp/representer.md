@@ -12,7 +12,7 @@ These are the Common Lisp-specific changes:
 - **The options left in a `defpackage` are sorted by their code.** The original representer sorted them by their keyword. Either way, two packages with the same options in a different order generate the same representation.
 - **Every Lisp file the student submits counts.** The original representer only read `<exercise>.lisp`. For example, a solution with `leap.lisp` and an extra `helpers.lisp`, and a solution with the same `leap.lisp` and no `helpers.lisp`, used to generate the same representation. Now they're different. The extra file can hold code that the solution uses, so a mentor might comment on it.
 - **A `#.` form now gets a representation**, like any other code. The original representer refused it, because SBCL's reader would run it. For example, `(defun f () #.(+ 1 2))` used to have no representation, and now has one.
-- **A solution with a syntax error gets Basic's representation.** The original representer gave SBCL's reader error as the representation. For example, `(defun f (x) x`, with its missing bracket, used to get a reader error, and now gets a representation that starts `basic`. Basic's representation still groups the solutions that have the same code.
+- **A solution with a syntax error gets no representation.** The original representer gave SBCL's reader error as the representation. For example, `(defun f (x) x`, with its missing bracket, used to get a reader error, and now gets no representation.
 - **A keyword gets the same placeholder as a name defined by the solution with the same text.** For example, in `(defpackage :twofer (:export :twofer))` and `(defun twofer () 1)`, `:twofer` and `twofer` get one placeholder. The keyword in `:export` names the function, so the two need the same placeholder.
 
 ## Global changes
@@ -22,7 +22,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

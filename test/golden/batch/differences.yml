@@ -30,6 +30,20 @@
   status: accepted
   why: "The solutions differ only in comments and whitespace."
   note: "The solutions differ only in comments and whitespace."
+- exercise: nth-prime
+  kind: unrepresentable
+  solutions:
+    - [partrita]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
+- exercise: resistor-color
+  kind: unrepresentable
+  solutions:
+    - [jrvelasquezp]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: two-fer
   kind: merge
   solutions:

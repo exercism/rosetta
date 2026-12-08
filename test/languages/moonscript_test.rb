@@ -32,7 +32,7 @@ class MoonscriptTest < RosettaTest
     refute_same_representation "x = { __eq: f }\n", "x = { __lt: f }\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "f = (\n"
   end
 end

@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "twoFer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "class TwoFer {\n    static String twoFer(String name = \"you\") {\n        \"One for $name, one for me.\"\n    }\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

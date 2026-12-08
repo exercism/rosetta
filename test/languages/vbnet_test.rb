@@ -38,7 +38,7 @@ class VBNetTest < RosettaTest
                                "Module M\n  Function F(s As String) As String\n    Return s.ToLower()\n  End Function\nEnd Module\n"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_vbnet_version
-    assert_basic_representation "Module M\n  Function F( As\n"
+  def test_syntax_errors_get_no_representation_with_the_vbnet_version
+    assert_parse_error "Module M\n  Function F( As\n"
   end
 end

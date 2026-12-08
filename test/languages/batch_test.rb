@@ -40,7 +40,7 @@ class BatchTest < RosettaTest
     refute_same_representation "set x=%a%\n", "set x=!a!\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "if %a% %% 2 EQU 0 (\n  echo even\n)\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "if %a% %% 2 EQU 0 (\n  echo even\n)\n"
   end
 end

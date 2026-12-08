@@ -1,6 +1,6 @@
 module Rosetta::Languages::Python::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename identifiers.
     names_are :identifier # «count»

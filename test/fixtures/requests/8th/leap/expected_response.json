@@ -4,11 +4,11 @@
     "mapping": {
       "PLACEHOLDER_1": "leap-year?"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": ": leap-year?\n  dup 4 mod if drop false ;then\n  dup 100 mod if drop true ;then\n  400 mod 0 =\n;\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

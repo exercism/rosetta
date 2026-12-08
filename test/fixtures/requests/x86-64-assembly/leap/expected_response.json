@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": ".nope",
       "PLACEHOLDER_3": ".yup"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "section .text\nglobal leap_year\nleap_year:\n    mov eax, edi\n    test eax, 3\n    jnz .nope\n\n    mov ecx, 100\n    cdq\n    div ecx\n    test edx, edx\n    jnz .yup\n\n    mov eax, edi\n    mov ecx, 400\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

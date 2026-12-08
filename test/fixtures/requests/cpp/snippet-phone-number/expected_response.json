@@ -18,11 +18,11 @@
       "PLACEHOLDER_14": "c",
       "PLACEHOLDER_15": "buff"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "const int area_code_length = 3;\nconst int exchange_length = 3;\nconst int extension_length = 4;\nconst int valid_number_length =\n    area_code_length + exchange_length + extension_length;\n\nstring clean_number(const string& text) {\n    string result;\n    copy_if(text.begin(), text.end(), back_inserter(result),\n            [](char c) { return isdigit(c) != 0; });\n    if (result.length() == valid_number_length + 1) {\n        if (result[0] == '1') {\n            result.erase(result.begin());\n        } else {\n            throw std::domain_error(\"Invalid number\");\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

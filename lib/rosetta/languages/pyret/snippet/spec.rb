@@ -4,14 +4,10 @@
 module Rosetta::Languages::Pyret::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # x = 1 «# The answer»
-
-    # Find the comments by the way they start, for a file that doesn't parse,
-    # because Rouge has no Pyret lexer.
-    comment_lines "#", "#|" => "|#" # «# A comment» and «#| A comment |#»
 
     # Skip the context, provides and imports at the top of the file, up to the first other statement.
     skip_at_top "use context", # «use context essentials2020»

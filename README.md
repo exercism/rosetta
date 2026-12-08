@@ -18,8 +18,9 @@ Rosetta drops everything that makes no difference to the solution working, such 
 Two solutions with the same approach then generate the same representation, so the website can group them, and a mentor's feedback on one solution reaches every solution in its group.
 
 Each language with a `common/spec.rb` in its folder in [`lib/rosetta/languages/`](./lib/rosetta/languages/) has a language of its own in Rosetta, which parses its solutions with [tree-sitter][tree-sitter].
-Every other track gets Basic, a simpler representation that splits the code into tokens with the track's [Rouge][rouge] lexer and drops only comments, spacing and some imports.
-[docs/representation.md](./docs/representation.md) describes the output, Basic, versions, the golden data tests and the declarations each language makes.
+A track with no language of its own gets the error `not_supported`.
+If a solution file doesn't parse, the solution gets no representation, and Rosetta reports the file to Sentry, so the grammar can be fixed.
+[docs/representation.md](./docs/representation.md) describes the output, versions, the golden data tests and the declarations each language makes.
 
 ## Analysis
 
@@ -33,12 +34,15 @@ Only Ruby has an analysis so far.
 A snippet is the first 15 lines of the solution's main file, without its comments or the boilerplate at its top, such as imports.
 The website shows it on the solution's card, so the card shows the student's own code.
 Every track gets a snippet, even when its solution can't be represented.
+If the file doesn't parse, or the track has no language of its own, the snippet is the code as the student wrote it.
 [docs/snippets.md](./docs/snippets.md) describes the output and the declarations that say what to leave out.
 
 ## Deployment
 
 Rosetta runs as an AWS Lambda function behind Exercism's internal load balancer.
 One service handles every track.
+The Docker image sets `EXERCISM_ENV` to `production`, and Rosetta then reads the Sentry DSN from Exercism's config, as `sentry_rosetta_dsn`.
+In development and in the tests, Rosetta sends nothing to Sentry.
 
 ### The request
 
@@ -159,4 +163,3 @@ This repo is built and maintained by [Exercism](https://exercism.org). It's prim
 Please open an issue if you want to improve analysis, representations or code snippets. Code contributions are also welcome.
 
 [tree-sitter]: https://tree-sitter.github.io/tree-sitter/
-[rouge]: https://github.com/rouge-ruby/rouge

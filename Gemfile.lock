@@ -2,15 +2,45 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
+    aws-eventstream (1.4.1)
+    aws-partitions (1.1317.0)
+    aws-sdk-core (3.275.0)
+      aws-eventstream (~> 1, >= 1.4.1)
+      aws-partitions (~> 1, >= 1.992.0)
+      aws-sigv4 (~> 1.9)
+      base64
+      bigdecimal
+      jmespath (~> 1, >= 1.6.1)
+      logger
+      rexml (~> 3.4, >= 3.4.2)
+    aws-sdk-dynamodb (1.188.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-secretsmanager (1.150.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
+      aws-sigv4 (~> 1.5)
+    aws-sigv4 (1.12.1)
+      aws-eventstream (~> 1, >= 1.0.2)
+    base64 (0.3.0)
+    bigdecimal (4.1.3)
+    concurrent-ruby (1.3.8)
     drb (2.2.3)
+    exercism-config (0.141.0)
+      aws-sdk-dynamodb (~> 1.0)
+      aws-sdk-secretsmanager (~> 1.0)
+      mandate
+      zeitwerk
+    jmespath (1.6.2)
     json (2.21.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
+    logger (1.7.0)
     mandate (2.2.0)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     oppen (1.0.0)
+    ostruct (0.6.3)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -28,8 +58,7 @@ GEM
     rainbow (3.1.1)
     rake (13.4.2)
     regexp_parser (2.13.4)
-    rouge (5.1.0)
-      strscan (~> 3.1)
+    rexml (3.4.5)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -91,8 +120,11 @@ GEM
       oppen (~> 1.0)
       sorbet-runtime
       zeitwerk
+    sentry-ruby (7.3.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      logger
     sorbet-runtime (0.6.13729)
-    strscan (3.1.8)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
@@ -113,15 +145,17 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  exercism-config (>= 0.141.0)
   json (~> 2.0)
   mandate
   minitest
+  ostruct
   parser
   rake
-  rouge
   rubocop
   rubocop-performance
   ruby_tree_sitter (= 2.1.1)
+  sentry-ruby
 
 BUNDLED WITH
   4.0.20

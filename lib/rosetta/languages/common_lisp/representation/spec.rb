@@ -1,6 +1,6 @@
 module Rosetta::Languages::CommonLisp::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename symbols and keywords. A keyword and a symbol with the same text
     # get the same placeholder, so `:twofer` and `twofer` stay one name.

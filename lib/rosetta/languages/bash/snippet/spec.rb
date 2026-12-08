@@ -5,7 +5,7 @@ module Rosetta::Languages::Bash::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change, and
     # bump AWK's too, because AWK reads its shell-script solutions with Bash.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is, including the `#!` line.
     remove :comments # x=1 «# The answer»

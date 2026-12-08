@@ -1,6 +1,6 @@
 module Rosetta::Languages::Vlang::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename every name.
     names_are :identifier # «count»

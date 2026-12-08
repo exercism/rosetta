@@ -31,7 +31,7 @@ class PharoSmalltalkTest < RosettaTest
     refute_same_representation "Foo >> f: x [ ^ x ]", "Foo class >> f: x [ ^ x ]"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "Foo >> f [ ^ 1"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "Foo >> f [ ^ 1"
   end
 end

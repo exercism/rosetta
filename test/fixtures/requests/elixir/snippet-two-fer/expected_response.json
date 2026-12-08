@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "two_fer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "defmodule TwoFer do\n\n  @spec two_fer(String.t()) :: String.t()\n  def two_fer(name \\\\ \"you\") when is_binary(name) do\n    \"One for #{name}, one for me\"\n  end\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Kotlin::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers, the names of types and labels.
     names_are :simple_identifier,  # «count»

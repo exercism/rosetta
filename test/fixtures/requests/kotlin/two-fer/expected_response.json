@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "twofer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "fun twofer(name: String = \"you\"): String = \"One for $name, one for me.\"\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [],

@@ -18,7 +18,6 @@ class GDScriptTest < RosettaTest
     result = Rosetta::RepresentSolution.("gdscript",
       { "one.gd" => "func foo():\n\treturn 1\n", "two.gd" => "func bar():\n\treturn \"Hello\"\n" })
     assert_equal %w[bar foo], result.mapping.values.sort
-    refute_equal Rosetta::Languages::Basic, result.language
   end
 
   def test_functions_variables_and_parameters_are_renamed
@@ -49,7 +48,7 @@ class GDScriptTest < RosettaTest
     refute_same_representation "func f(a):\n\treturn str(a)", "func f(a):\n\treturn len(a)"
   end
 
-  def test_syntax_errors_get_a_basic_representation
-    assert_basic_representation "func f(:\n"
+  def test_syntax_errors_get_no_representation
+    assert_parse_error "func f(:\n"
   end
 end

@@ -4,13 +4,9 @@
 module Rosetta::Languages::Arm64Assembly::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # mov x0, #1 «// The answer»
-
-    # Find the comments in a file that doesn't parse, by the way they start,
-    # because Rouge has no ARM64 assembly lexer.
-    comment_lines "//", "/*" => "*/" # «// A comment»
   end
 end

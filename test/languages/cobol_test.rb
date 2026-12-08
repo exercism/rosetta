@@ -67,8 +67,8 @@ class CobolTest < RosettaTest
                                program("DISPLAY 1.", data: ["01 WS-X PIC 9(3)."])
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. A.\n       PROCEDURE DIVISION.\n       MOVE.\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. A.\n       PROCEDURE DIVISION.\n       MOVE.\n"
   end
 
   private
@@ -89,7 +89,7 @@ class CobolTest < RosettaTest
   # Both statements must parse, so a syntax error can't pass the test.
   def refute_parsed_same(statements, other)
     representations = [statements, other].map { |code| represent(program(code)).representation }
-    representations.each { |representation| refute representation.start_with?("basic"), representation }
+    representations.each { |representation| refute_nil representation }
     refute_equal(*representations)
   end
 end

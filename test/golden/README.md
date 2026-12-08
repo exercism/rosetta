@@ -100,8 +100,8 @@ It tries these kinds of change in order, and uses the first kind the code has:
 5. **library**: swap a library call for another from a small table for each language, such as `upcase` and `downcase`, `min` and `max`, or `map` and `filter`. A name the student defines is never swapped.
 
 Within a kind, the script shuffles the candidates with a seed made from the solution's uuid, so the choice is the same every time.
-For a language with its own class, it finds the candidates in the grammar's tree, and the variant must still parse and still get a representation, or it tries the next candidate.
-For a Basic track, it uses the track's lexer tokens (or, for a track with no lexer, a small lexer that knows the track's comments and strings).
+For a track with a language of its own at the time, it found the candidates in the grammar's tree, and the variant had to still parse and still get a representation, or it tried the next candidate.
+For the other tracks, it used the tokens of the track's syntax-highlighting lexer (or, for a track with no lexer, a small lexer that knows the track's comments and strings).
 It never changes comments, docstrings, or the names in an import or include.
 It can change other parts of an import, such as a path, an Erlang export's arity or a Haskell import list, and those variants no longer compile.
 
@@ -110,47 +110,31 @@ The other 363 have `mutation: none`. For 321 the code has nothing to change (Tcl
 
 ### The near-miss merges today
 
-The variants find 26 near-miss merges. 24 are accepted, and 2 are still `undecided`: an Elixir and a Rust variant that swap a library call (`filter` and `map`).
+The variants find 33 near-miss merges. 31 are accepted, and 2 are still `undecided`: an Elixir and a Rust variant that swap a library call (`filter` and `map`).
 
 - 3 are in Common Lisp. The Common Lisp class keeps only the variable of a `loop` clause such as `for x from 1 to n`, so `(loop for i from 1 to n ...)` and `(loop for i from 2 to n ...)` get the same representation (in `binary`, `rail-fence-cipher` and `sieve`). Every solution that Rosetta sees passes its tests, so a loop bound that the representation leaves out can't matter to a mentor.
 - 19 change only an import, which Rosetta drops: a path in Ballerina (10), Odin (3) and Ruby (2), a name in a Haskell (1) or PureScript (2) import list, and a name in a Perl `qw` list (1). Each of these variants would no longer compile or pass its tests, so no real solution can look like it.
-- 1 in ABAP and 1 in Vim script change only a comment.
+- 7 change only a comment: 2 in 8th, 1 in ABAP, 3 in Tcl and 1 in Vim script.
+- 2 are in Unison. One changes only a documentation block, and the other writes the Int `+0` as `-0`, which is the same number.
 
 ## The differences today
 
 The data holds 21,381 solutions in 85 tracks: 4,199 production groups of two or three solutions, and 8,815 singles.
 Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68).
-Compared with production, Rosetta today makes 197 splits and 252 merges, and 26 singles get the same representation as their variant.
-251 of the merges, 24 of the near-miss merges and 21 of the splits are accepted. The other splits, 1 merge and 2 near-miss merges are still `undecided`.
-
-### The 26 tracks that use Basic
-
-These tracks have 140 splits and 20 merges.
-Production's basic representer deleted all whitespace and kept comments.
-Today's Basic does the opposite: it keeps line breaks, the spaces between tokens and (in languages like Python) indentation, and it drops comments and, where it can find them reliably, imports.
-
-- Most splits come from line breaks. Others come from spaces between tokens or inside strings, or from indentation.
-  Some of these are right: in Scheme, `(1- n)` and `(1 - n)` mean different things, and so do strings with different spaces.
-- 19 merges are solutions that differ only in comments or whitespace.
-- 1 Pharo merge is of a solution that also holds a `TestResults.txt`. Basic ignores that file, and the code is the same as the other group's.
-
-### The 59 tracks with a language of their own
-
-These tracks have 57 splits and 232 merges.
+Every track has a language of its own.
+Compared with production, Rosetta today makes 53 splits and 293 merges, 33 singles get the same representation as their variant, and 9 solutions get no representation.
+All the merges, 31 of the near-miss merges and 22 of the splits are accepted. The other splits, 2 near-miss merges and the 9 solutions with no representation are still `undecided`.
 
 The main causes of splits are:
 
 - **C++ headers (7 splits).** One solution declares its functions in a header and defines them in a source file, and the other defines them in the header.
-- **Real differences (21 splits, accepted).** The solutions are different programs that the production data grouped together, such as PHP's `!==` and `!=`, JavaScript's `toUpperCase` and `toLocaleUpperCase`, or a solution with an extra file.
+- **Real differences (accepted).** The solutions are different programs that the production data grouped together, such as PHP's `!==` and `!=`, JavaScript's `toUpperCase` and `toLocaleUpperCase`, or a solution with an extra file.
 - The rest are one-off cases, such as Elm's `100` and `100.0` (an Int and a Float) or Elixir code that uses a function from an `import` without its module's name.
 
-All but one of the merges are accepted. They are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or syntactic sugar listed in the language's `transition/<language>/representer.md`.
-The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
+The merges are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or syntactic sugar listed in the language's `transition/<language>/representer.md`.
 
-If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
-9 solutions get Basic's representation this way: 2 each in Batch, Delphi and Objective-C, and 1 each in ABAP, Tcl and Vim script.
-The Vim script one uses a Vim9 class, which the grammar doesn't parse.
-8 of the 9 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Objective-C's pangram/menketechnologies and sublist/jaishreedhage, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007.
+9 solutions get no representation, because the pinned grammar can't parse them: 2 each in Batch, Delphi and Objective-C, and 1 each in ABAP, Tcl and Vim script.
+8 of the 9 are not valid code: ABAP's scrabble-score/jarzyna1312, Batch's nth-prime/partrita (`if %n% %% 2 EQU 0`, which cmd.exe rejects), Delphi's parallel-letter-frequency/Selticq and phone-number/amoradell, Objective-C's pangram/menketechnologies and sublist/jaishreedhage, Tcl's two-fer/gelbelle and Vim script's high-scores/Skyb0rg007 (a Vim9 class in a syntax that today's Vim rejects).
 The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own outside any block, which cmd.exe ignores and the grammar doesn't parse.
 
 ### Per track
@@ -160,13 +144,13 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | Track | Language | Solutions | Groups | Singles | Exercises | Variants | Splits | Merges | Unrepresentable | Near-miss merges |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 8th | Eighth | 166 | 22 | 100 | 65 | 94 | 0 | 1 | 0 | 2 |
-| abap | Abap | 400 | 100 | 100 | 45 | 94 | 1 | 14 | 0 | 1 |
+| abap | Abap | 400 | 100 | 100 | 45 | 94 | 1 | 14 | 1 | 1 |
 | arm64-assembly | Arm64Assembly | 111 | 4 | 100 | 70 | 98 | 0 | 1 | 0 | 0 |
 | arturo | Arturo | 109 | 3 | 100 | 69 | 96 | 0 | 1 | 0 | 0 |
 | awk | Awk | 202 | 34 | 100 | 69 | 100 | 3 | 6 | 0 | 0 |
 | ballerina | Ballerina | 210 | 37 | 100 | 51 | 98 | 0 | 5 | 0 | 10 |
 | bash | Bash | 379 | 93 | 100 | 60 | 93 | 0 | 2 | 0 | 0 |
-| batch | Batch | 200 | 0 | 200 | 23 | 197 | 0 | 3 | 0 | 0 |
+| batch | Batch | 200 | 0 | 200 | 23 | 197 | 0 | 3 | 2 | 0 |
 | c | C | 394 | 98 | 100 | 69 | 100 | 0 | 1 | 0 | 0 |
 | cairo | Cairo | 112 | 4 | 100 | 52 | 90 | 0 | 4 | 0 | 0 |
 | cfml | CFML | 95 | 1 | 93 | 43 | 89 | 0 | 1 | 0 | 0 |
@@ -186,7 +170,7 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | euphoria | Euphoria | 109 | 3 | 100 | 62 | 98 | 0 | 0 | 0 | 0 |
 | factor | Factor | 146 | 16 | 100 | 100 | 84 | 0 | 5 | 0 | 0 |
 | fortran | Fortran | 130 | 10 | 100 | 38 | 100 | 0 | 0 | 0 | 0 |
-| delphi | Delphi | 300 | 12 | 274 | 75 | 250 | 0 | 2 | 0 | 0 |
+| delphi | Delphi | 300 | 12 | 274 | 75 | 250 | 0 | 2 | 2 | 0 |
 | free-pascal | FreePascal | 103 | 1 | 100 | 90 | 96 | 0 | 0 | 0 | 0 |
 | fsharp | FSharp | 397 | 99 | 100 | 87 | 94 | 1 | 7 | 0 | 0 |
 | futhark | Futhark | 103 | 1 | 100 | 80 | 100 | 0 | 0 | 0 | 0 |
@@ -207,7 +191,7 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | mips | Mips | 124 | 8 | 100 | 52 | 100 | 0 | 0 | 0 | 0 |
 | moonscript | Moonscript | 100 | 0 | 100 | 99 | 98 | 0 | 0 | 0 | 0 |
 | nim | Nim | 256 | 52 | 100 | 64 | 98 | 1 | 8 | 0 | 0 |
-| objective-c | ObjectiveC | 300 | 0 | 300 | 51 | 278 | 0 | 0 | 0 | 0 |
+| objective-c | ObjectiveC | 300 | 0 | 300 | 51 | 278 | 0 | 0 | 2 | 0 |
 | ocaml | OCaml | 244 | 48 | 100 | 48 | 100 | 0 | 9 | 0 | 0 |
 | odin | Odin | 160 | 20 | 100 | 65 | 100 | 0 | 5 | 0 | 3 |
 | perl5 | Perl5 | 151 | 17 | 100 | 75 | 100 | 0 | 2 | 0 | 1 |
@@ -232,12 +216,12 @@ The other Batch one, resistor-color/jrvelasquezp, has a `)` on a line of its own
 | sml | Sml | 211 | 37 | 100 | 60 | 95 | 0 | 5 | 0 | 0 |
 | sqlite | Sqlite | 328 | 76 | 100 | 63 | 100 | 0 | 15 | 0 | 0 |
 | swift | Swift | 373 | 91 | 100 | 62 | 96 | 1 | 6 | 0 | 0 |
-| tcl | Tcl | 370 | 90 | 100 | 91 | 54 | 0 | 2 | 0 | 3 |
+| tcl | Tcl | 370 | 90 | 100 | 91 | 54 | 0 | 2 | 1 | 3 |
 | typescript | TypeScript | 387 | 96 | 100 | 63 | 95 | 0 | 2 | 0 | 0 |
 | uiua | Uiua | 217 | 39 | 100 | 76 | 91 | 1 | 4 | 0 | 0 |
 | unison | Unison | 115 | 5 | 100 | 43 | 97 | 0 | 0 | 0 | 2 |
 | vbnet | VBNet | 174 | 25 | 100 | 76 | 94 | 0 | 3 | 0 | 0 |
-| vimscript | Vimscript | 124 | 8 | 100 | 68 | 96 | 0 | 1 | 0 | 1 |
+| vimscript | Vimscript | 124 | 8 | 100 | 68 | 96 | 0 | 1 | 1 | 1 |
 | vlang | Vlang | 193 | 31 | 100 | 83 | 98 | 0 | 4 | 0 | 0 |
 | wasm | Wasm | 289 | 63 | 100 | 59 | 100 | 0 | 2 | 0 | 0 |
 | wren | Wren | 217 | 39 | 100 | 82 | 99 | 0 | 8 | 0 | 0 |

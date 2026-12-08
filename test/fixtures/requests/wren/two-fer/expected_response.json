@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "greet",
       "PLACEHOLDER_3": "person"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "class Greeter {\n    static greet() { return \"One for you, one for me.\" }\n\n    static greet(person) {\n        return \"One for %(person), one for me.\"\n    }\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

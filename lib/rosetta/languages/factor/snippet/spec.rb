@@ -3,8 +3,8 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::Factor::Snippet
   class Spec < Rosetta::Engine::Snippet
-    # Work on lines, because the grammar doesn't know Factor's comments, and Rouge's Factor lexer does.
-    lines_only
+    # Bump the version whenever the snippet of any solution could change.
+    version 2
 
     # Remove every comment, wherever it is.
     remove :comments # : answer ( -- n ) 42 ; «! The answer»

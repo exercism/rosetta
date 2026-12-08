@@ -27,7 +27,6 @@ require_relative "../test/golden"
 def git(*args) = Open3.capture2("git", *args).first
 
 staged = git("diff", "--cached", "--name-only").lines(chomp: true)
-languages_dir = "lib/rosetta/languages/"
 languages = Rosetta::Languages.registry.values.uniq
 
 # The Ruby files in a language's folder, such as `lib/rosetta/languages/ruby/`.
@@ -53,11 +52,7 @@ changed = languages.select do |language|
   (staged & sources).any? || changed_grammars.include?(language.grammar)
 end
 
-basic_changed = staged.any? { |file| file == "#{languages_dir}basic.rb" || file.start_with?("#{languages_dir}basic/") }
-tracks = Golden.tracks.select do |track|
-  language = Rosetta::Languages.for(track)
-  changed.include?(language) || (language == Rosetta::Languages::Basic && basic_changed)
-end
+tracks = Golden.tracks.select { |track| changed.include?(Rosetta::Languages.for(track)) }
 exit 0 if tracks.empty?
 
 system("bin/build-grammars", *changed_grammars, exception: true, out: File::NULL) if changed_grammars.any?

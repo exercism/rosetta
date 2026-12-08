@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "leapYear",
       "PLACEHOLDER_3": "year"
     },
-    "version": 7
+    "version": 8
   },
   "snippet": {
     "snippet": "def leapYear (year : UInt16) : Bool :=\n  year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

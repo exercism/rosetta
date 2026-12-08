@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "twofer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "object Twofer:\n  def twofer(name: String = \"you\"): String =\n    s\"One for ${name}, one for me.\"\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [],

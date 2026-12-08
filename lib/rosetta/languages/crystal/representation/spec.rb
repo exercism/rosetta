@@ -1,6 +1,6 @@
 module Rosetta::Languages::Crystal::Representation
   class Spec < Rosetta::Engine::Representation
-    version 11
+    version 12
 
     # Rename identifiers and constants.
     names_are :identifier,  # «count»

@@ -31,7 +31,7 @@ class AbapTest < RosettaTest
                                "CLASS c IMPLEMENTATION.\n  METHOD m.\n    r = |a{ 7 }|.\n  ENDMETHOD.\nENDCLASS.\n"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_abap_version
-    assert_basic_representation "CLASS c IMPLEMENTATION.\n  METHOD m.\n    r = ( .\n"
+  def test_syntax_errors_get_no_representation_with_the_abap_version
+    assert_parse_error "CLASS c IMPLEMENTATION.\n  METHOD m.\n    r = ( .\n"
   end
 end

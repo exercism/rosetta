@@ -276,7 +276,7 @@ class ClojureTest < RosettaTest
 
   ### Syntax errors ###
 
-  def test_unbalanced_code_gets_a_basic_representation
-    assert_basic_representation "(defn f [x] (inc x)"
+  def test_unbalanced_code_gets_no_representation
+    assert_parse_error "(defn f [x] (inc x)"
   end
 end

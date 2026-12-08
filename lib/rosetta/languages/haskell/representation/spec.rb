@@ -1,6 +1,6 @@
 module Rosetta::Languages::Haskell::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename names that start with a lower case letter or a capital, and
     # operators.

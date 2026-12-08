@@ -6,7 +6,7 @@
 - **Line breaks and the spaces between words make no difference.** Basic kept the line breaks. For example, `: f 2 n:* ;` on one line and the same definition over three lines now generate the same representation.
 - **Rosetta renames every word the solution defines.** Basic renamed none. Rosetta renames every word defined with `:`, `constant` or `var`, wherever it appears, including after `'`. For example, `: double 2 n:* ; ' double w:exec` and `: twice 2 n:* ; ' twice w:exec` now generate the same representation, and `w:exec` keeps its name.
 - **`needs` lines make no difference.** Rosetta drops each `needs` line, as an import. For example, `needs types/set` followed by `: f 1 ;` and `: f 1 ;` on its own now generate the same representation.
-- **Every 8th solution will get a new representation**, because 8th's version goes from Basic's 5 to 6.
+- **Every 8th solution will get a new representation**, because 8th now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -15,7 +15,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

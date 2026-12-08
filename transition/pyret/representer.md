@@ -10,7 +10,7 @@ These are the Pyret-specific changes:
 - **A lambda in braces is the same as `lam`.** For example, `xs.map({(x): x * 2})` and `xs.map(lam(x): x * 2 end)` now generate the same representation.
 - **Strings written in different ways are the same.** Rosetta reads the `\n`, `\t`, `\r`, `\\`, `\"`, `\'` and `` \` `` escapes, and strips the blanks at the ends of a string in triple backticks, as Pyret does. Any other escape stays as written. For example, `'a"b'` and `"a\"b"` now generate the same representation, and so do ```` ```  a  ``` ```` and `"a"`.
 - **Numbers written in different ways are the same.** Pyret reads every number as an exact number, so `1.0` and `1` now generate the same representation, and so do `1e3` and `1000`, and `0.50` and `0.5`. A fraction such as `1/2` keeps its text.
-- **A solution with a rough number, such as `~0.5`, gets Basic's representation**, because the grammar can't parse it. For example, `x = ~0.5` now gets a representation that starts `basic`.
+- **A solution with a rough number, such as `~0.5`, gets no representation**, because the grammar can't parse it.
 
 ## Global changes
 
@@ -19,7 +19,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

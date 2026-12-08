@@ -4,11 +4,7 @@
 module Rosetta::Languages::Cobol::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 1
-
-    # Work on lines, because the grammar leaves the comment lines out of its
-    # tree.
-    lines_only
+    version 2
 
     # Remove every comment, wherever it is.
     remove :comments # «      * The answer»

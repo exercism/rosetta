@@ -1,6 +1,6 @@
 module Rosetta::Languages::Elm::Representation
   class Spec < Rosetta::Engine::Representation
-    version 9
+    version 10
 
     # Rename names that start with a lower case letter, and names that
     # start with a capital.

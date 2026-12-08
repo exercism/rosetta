@@ -17,10 +17,12 @@ module Rosetta
   # If an output can't be generated, its key holds an error with a reason
   # (error) and a message. The other outputs still come back. A solution that
   # can't be represented gets an error with one of the reasons listed in
-  # docs/representation.md, and the language's version. An analysis whose main file doesn't parse
-  # gets an error with the analysis's version. An output that the track
-  # doesn't support yet gets the error "not_supported", and a bug in the
-  # snippet's rules or in an exercise's analysis gets "internal_error".
+  # docs/representation.md, and the language's version. An analysis whose
+  # main file doesn't parse gets an error with the analysis's version. An
+  # output that the track doesn't support yet, such as the representation
+  # of a track with no language, gets the error "not_supported", and a bug
+  # in the snippet's rules or in an exercise's analysis gets
+  # "internal_error".
   class Generate
     include Mandate
 
@@ -42,6 +44,8 @@ module Rosetta
     # Exercise files over their limit make the solution too large too, as the
     # whole request has to fit under the load balancer's limit.
     def representation
+      return error("not_supported", "The #{track_slug} track has no representation rules yet") unless language
+
       if bytes(exercise_files) > MAX_EXERCISE_BYTES
         return error("too_large", "The exercise files are over #{MAX_EXERCISE_BYTES} bytes", version: language.version)
       end
@@ -60,7 +64,7 @@ module Rosetta
       rules = Languages.snippet_for(track_slug, solution_files)
       file = Engine::FindMainFile.(solution_files, exercise_files)
       source = Engine.clean(solution_files.fetch(file))
-      { snippet: rules.(track_slug, source, parse(file, source, rules.language)), version: Languages.snippet_for(track_slug).version }
+      { snippet: rules.(source, parse(file, source, rules.language)), version: Languages.snippet_for(track_slug).version }
     rescue StandardError => e
       warn "#{track_slug}/#{exercise_slug} snippet: #{e.class}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
       error("internal_error", "One of the snippet's rules raised an error")
@@ -68,7 +72,8 @@ module Rosetta
 
     # Parses the file with the language's grammar and options, as PrepareFile
     # would, and keeps the tree for the representation. Returns nil if the
-    # track has no grammar, or the file is too large or doesn't parse.
+    # track has no language, or the file is too large or doesn't parse. The
+    # snippet is then the code as the student wrote it.
     def parse(file, source, language)
       return nil unless language && source.bytesize <= MAX_SOLUTION_BYTES
 
@@ -84,7 +89,7 @@ module Rosetta
     # A bug in a rule must never fail the request, so the analysis gets an
     # error and the log says what went wrong.
     def analysis
-      analysis = language.respond_to?(:analysis) && language.analysis
+      analysis = language&.analysis
       return error("not_supported", "The #{track_slug} track has no analysis rules yet") unless analysis
 
       begin

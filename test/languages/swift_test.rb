@@ -39,7 +39,7 @@ class SwiftTest < RosettaTest
       "import Foundation\nfunc f() -> Double { cbrt(2) }"
   end
 
-  def test_a_syntax_error_gets_a_basic_representation
-    assert_basic_representation "func f( {"
+  def test_a_syntax_error_gets_no_representation
+    assert_parse_error "func f( {"
   end
 end

@@ -1,12 +1,12 @@
 {
   "representation": {
-    "representation": "basic\nmodule TwoFer\ndef self . two_fer ( name = \"\\\"you\\\"\"\nend",
-    "mapping": {},
-    "version": 12
+    "error": "parse_error",
+    "message": "The code has a syntax error",
+    "version": 13
   },
   "snippet": {
     "snippet": "module TwoFer\n  def self.two_fer(name = \"you\"\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "parse_error",

@@ -5,10 +5,10 @@
       "PLACEHOLDER_1": "is_leap_year",
       "PLACEHOLDER_2": "year"
     },
-    "version": 5
+    "version": 6
   },
   "snippet": {
     "snippet": "pub fn is_leap_year(year: u64) -> bool {\n    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0\n}\n",
-    "version": 1
+    "version": 2
   }
 }

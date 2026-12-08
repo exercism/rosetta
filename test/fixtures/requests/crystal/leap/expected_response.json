@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "leap_year?",
       "PLACEHOLDER_3": "year"
     },
-    "version": 11
+    "version": 12
   },
   "snippet": {
     "snippet": "module Leap\n  def self.leap_year?(year : Int32) : Bool\n    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0\n  end\nend\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [

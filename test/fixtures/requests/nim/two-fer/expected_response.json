@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "twofer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "proc twoFer*(name = \"you\"): string =\n  fmt\"One for {name}, one for me.\"\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

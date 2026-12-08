@@ -2,7 +2,7 @@
 # and adds the names that TypeScript's types define.
 module Rosetta::Languages::TypeScript::Representation
   class Spec < Rosetta::Languages::JavaScript::Representation::Spec
-    version 10
+    version 11
 
     # Rename the names of types.
     names_are :type_identifier # «Shape»

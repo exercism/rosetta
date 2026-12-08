@@ -4,14 +4,10 @@
 module Rosetta::Languages::Futhark::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # def x = 1 «-- The answer»
-
-    # Find the comments by the way they start in a file that doesn't parse,
-    # because Rouge has no Futhark lexer.
-    comment_lines "--" # «-- A comment»
 
     # Skip the imports and opens at the top of the file, up to the first
     # other declaration.

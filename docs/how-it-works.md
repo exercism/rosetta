@@ -8,7 +8,7 @@ The representation takes the most steps, so it comes first, and the analysis and
 
 For a language with a folder of its own, Rosetta:
 
-1. Parses each file with the language's tree-sitter grammar. It skips files without one of the language's extensions, and test and config files, and turns Windows line endings into plain line breaks. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
+1. Parses each file with the language's tree-sitter grammar. It skips files without one of the language's extensions, and test and config files, and turns Windows line endings into plain line breaks. If a file doesn't parse, the solution gets no representation (see "Files that don't parse" below).
 2. Drops what makes no difference to the solution working, such as comments, brackets that only group, and imports. Every solution that Rosetta sees passes its tests, so this code can't change what a mentor says about it.
 3. Rewrites each piece of syntactic sugar into one form, such as Ruby's `x if y` into a block `if`, or `1_000` into `1000`.
 4. Joins the files into one tree, in an order that depends only on their code. A file's name is never part of the representation, so renaming or reordering files doesn't change it.
@@ -29,7 +29,7 @@ The engine makes the decisions that apply to every language, and a language's st
 For every language, it does these things in order:
 
 1. It ignores files without one of the language's extensions, and test and config files. If no file is left and the language names another track's language with `other_solutions_are`, that language reads the solution instead (see [common.md](./common.md#other_solutions_are)).
-2. It turns Windows line endings into plain line breaks, then parses each file with the language's grammar. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
+2. It turns Windows line endings into plain line breaks, then parses each file with the language's grammar. If a file doesn't parse, the solution gets no representation (see "Files that don't parse" below).
 3. It takes out the comments declared in `common/spec.rb`, keeping their text for the analysis, and runs the language's common stages (`GenerateAST`, then `Normalise`) on each file.
 4. It unwraps the brackets that only group (see `unwrap` in [common.md](./common.md#unwrap)), and drops the representation's imports from each file. The analysis keeps the brackets, so a rule can comment on them.
 5. It runs the representation's `Normalise` stage on each file.
@@ -40,11 +40,12 @@ For every language, it does these things in order:
 
 The snippet works on the grammar's own tree, before step 3.
 
-## Basic
+## Files that don't parse
 
-Every track that Rosetta has no language for gets Basic, which splits the code into tokens with the track's Rouge lexer, drops comments, spacing and some imports, and renames nothing.
-Basic also represents a solution that its language's grammar can't parse, and its representation starts with a line that says `basic`.
-[representation.md](./representation.md#basic) describes Basic in full.
+Every solution passes its tests, so a file that doesn't parse shows a gap in the grammar, such as syntax newer than the pinned commit.
+The solution gets no representation, with the reason `parse_error`, and Rosetta reports the file to Sentry, so the grammar can be fixed.
+The solution's snippet is then the code as the student wrote it.
+A track that Rosetta has no language for gets the error `not_supported` for its representation.
 
 ## The analysis
 

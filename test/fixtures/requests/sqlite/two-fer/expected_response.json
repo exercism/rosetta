@@ -2,11 +2,11 @@
   "representation": {
     "representation": "(program\n  (statement\n    (update\n      (relation\n        (object_reference twofer))\n      (assignment\n        (field response)\n        (binary_expression\n          (binary_expression \"One for \" ||\n            (invocation\n              (object_reference coalesce)\n              (term\n                (invocation\n                  (object_reference nullif)\n                  (term\n                    (field input))\n                  (term \"\")))\n              (term \"you\"))) || \", one for me.\")))))",
     "mapping": {},
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "UPDATE twofer\nSET response = 'One for ' || COALESCE(NULLIF(input, ''), 'you') || ', one for me.';\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

@@ -52,8 +52,8 @@ class DelphiTest < RosettaTest
       unit("function F: Integer; var X: Integer; begin X := 1; Result := X end;")
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation unit("function F: Integer; begin Result := (1 end;")
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error unit("function F: Integer; begin Result := (1 end;")
   end
 
   private

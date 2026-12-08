@@ -130,6 +130,13 @@
   status: accepted
   why: "The code is the same apart from comments and formatting, which Rosetta drops."
   note: "The solutions differ only in comments and whitespace."
+- exercise: scrabble-score
+  kind: unrepresentable
+  solutions:
+    - [jarzyna1312]
+  reason: "unrepresentable: parse_error"
+  status: undecided
+  note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: state-of-tic-tac-toe
   kind: merge
   solutions:

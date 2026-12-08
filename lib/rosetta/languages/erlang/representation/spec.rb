@@ -1,6 +1,6 @@
 module Rosetta::Languages::Erlang::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename variables and atoms. Erlang names its modules, functions,
     # records, fields, types and macros with atoms, and some macros with

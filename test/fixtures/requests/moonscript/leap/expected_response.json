@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "n",
       "PLACEHOLDER_4": "is_leap"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "divisible_by = (year, n) -> year % n == 0\n\nis_leap = (year) ->\n  divisible_by(year, 4) and (not divisible_by(year, 100) or divisible_by year, 400)\n\nis_leap\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

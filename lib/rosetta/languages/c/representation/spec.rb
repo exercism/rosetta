@@ -1,6 +1,6 @@
 module Rosetta::Languages::C::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers, and the names of types, fields and labels.
     names_are :identifier,           # «count»

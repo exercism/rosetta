@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "year",
       "PLACEHOLDER_3": "LEAP_H"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "bool leap_year(int year)\n{\n   return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

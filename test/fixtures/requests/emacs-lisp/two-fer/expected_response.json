@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "two-fer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 8
+    "version": 9
   },
   "snippet": {
     "snippet": "(defun two-fer (&optional name)\n  \"Say who the one is for.\"\n  (format \"One for %s, one for me.\" (or name \"you\")))\n\n(provide 'two-fer)\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

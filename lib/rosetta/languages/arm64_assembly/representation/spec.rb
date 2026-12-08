@@ -1,6 +1,6 @@
 module Rosetta::Languages::Arm64Assembly::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename the names of labels, constants, register aliases and macros,
     # and the parameters of macros, wherever they appear.

@@ -27,6 +27,8 @@ WORKDIR ${LAMBDA_TASK_ROOT}
 COPY --from=build ${LAMBDA_TASK_ROOT}/ ${LAMBDA_TASK_ROOT}/
 COPY lib/ lib/
 
+ENV EXERCISM_ENV=production
+
 ENV RUBY_YJIT_ENABLE=1
 
 CMD [ "lib/rosetta.Rosetta.process" ]

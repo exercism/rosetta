@@ -25,7 +25,7 @@ class IdrisTest < RosettaTest
     assert_same_representation "f : Int\nf = 1_000\ng : String\ng = \"a\\tb\"\n", "f : Int\nf = 1000\ng : String\ng = \"a\tb\"\n"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_idris_version
-    assert_basic_representation "f : Int\nf = (\n"
+  def test_syntax_errors_get_no_representation_with_the_idris_version
+    assert_parse_error "f : Int\nf = (\n"
   end
 end

@@ -42,15 +42,16 @@ module Rosetta::Engine
     # doesn't know, and the pattern of the code they can't be inside (see
     # BlankComments).
     #
-    # Raises CannotRepresent if the source has a syntax error (which
-    # includes code too new for the grammar), or nests deeper than
-    # max_depth.
+    # Raises ParseError if the source has a syntax error (which includes
+    # code too new for the grammar), and CannotRepresent if it nests deeper
+    # than max_depth.
     def parse(source, text_types: Set.new, max_depth: Rosetta::MAX_DEPTH, gap_types: Set.new, spans: false,
               comment_text: nil)
       source = BlankComments.(source, comment_text[:pattern], outside: comment_text[:outside]) if comment_text
       tree = @parser.parse_string(nil, source)
-      raise Rosetta::CannotRepresent.new("parse_error", "The parser gave up") unless tree
-      raise Rosetta::CannotRepresent.new("parse_error", "The code has a syntax error") if tree.root_node.has_error?
+      raise Rosetta::ParseError, "The parser gave up" unless tree
+
+      raise_parse_error(tree.root_node) if tree.root_node.has_error?
 
       @with_spans = spans
       build(tree.root_node, source, text_types, max_depth, gap_types)
@@ -69,6 +70,21 @@ module Rosetta::Engine
     end
 
     private
+    # Finds the first ERROR or MISSING node, so the error says where the
+    # grammar gave up. It follows the first child with an error, and stops
+    # if no child has one.
+    def raise_parse_error(node)
+      until node.error? || node.missing?
+        child = (0...node.child_count).map { |index| node.child(index) }.find(&:has_error?)
+        break unless child
+
+        node = child
+      end
+      point = node.start_point
+      raise Rosetta::ParseError.new(line: point.row + 1, column: point.column + 1,
+        node: node.missing? ? "MISSING #{node.type}" : node.type.to_s)
+    end
+
     # Walks the tree with a cursor, without recursion, so deep nesting can't
     # overflow the stack.
     def build(ts_root, source, text_types, max_depth, gap_types)

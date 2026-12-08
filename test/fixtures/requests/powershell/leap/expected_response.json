@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "test-divisibleby",
       "PLACEHOLDER_4": "divisor"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "function Test-LeapYear {\n    [CmdletBinding()]\n    Param(\n        [int]$Year\n    )\n\n    return (Test-DivisibleBy $Year 4) -and (-not (Test-DivisibleBy $Year 100) -or (Test-DivisibleBy $Year 400))\n}\n\nfunction Test-DivisibleBy([int]$Year, [int]$Divisor) {\n    $Year % $Divisor -eq 0\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

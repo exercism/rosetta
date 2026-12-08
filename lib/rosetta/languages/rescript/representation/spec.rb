@@ -1,6 +1,6 @@
 module Rosetta::Languages::Rescript::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename values, record fields, types, type variables, constructors,
     # polymorphic variants and modules.

@@ -3,6 +3,9 @@
 # shows the student's own code. docs/snippets.md explains each declaration.
 module Rosetta::Languages::Clojure::Snippet
   class Spec < Rosetta::Engine::Snippet
+    # Bump the version whenever the snippet of any solution could change.
+    version 2
+
     # Remove every comment, including each `#_` form, wherever it is.
     remove :comments # (def x 1) «; The answer»
 

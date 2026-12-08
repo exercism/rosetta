@@ -10,9 +10,21 @@ module Rosetta::Engine
 
     initialize_with :source, :pattern, outside: nil
 
+    # The byte ranges of the comments in the source, for the snippet to cut
+    # out.
+    def self.ranges(source, pattern, outside: nil)
+      ranges = []
+      source.scan(matcher(pattern, outside)) do
+        match = Regexp.last_match
+        ranges << Range.new(*match.byteoffset(0), true) unless outside && match[1]
+      end
+      ranges
+    end
+
+    def self.matcher(pattern, outside) = outside ? Regexp.new("(#{outside})|#{pattern}") : pattern
+
     def call
-      matcher = outside ? Regexp.new("(#{outside})|#{pattern}") : pattern
-      source.gsub(matcher) do |match|
+      source.gsub(self.class.matcher(pattern, outside)) do |match|
         next match if outside && Regexp.last_match(1)
 
         match.gsub(/[^\n]/) { |char| " " * char.bytesize }

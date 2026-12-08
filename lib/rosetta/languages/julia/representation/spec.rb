@@ -1,6 +1,6 @@
 module Rosetta::Languages::Julia::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers, including the names of macros and symbols.
     names_are :identifier # «count», @«assert», :«count»

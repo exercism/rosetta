@@ -1,6 +1,6 @@
 module Rosetta::Languages::Sml::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename values, functions, constructors, exceptions, record labels,
     # types, type variables, structures, signatures and functors.

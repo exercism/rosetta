@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "twofer",
       "PLACEHOLDER_3": "name"
     },
-    "version": 9
+    "version": 10
   },
   "snippet": {
     "snippet": "public class Twofer {\n    public String twofer(String name) {\n        return \"One for \" + (name == null ? \"you\" : name) + \", one for me.\";\n    }\n}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "comments": [],

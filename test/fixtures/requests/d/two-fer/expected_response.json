@@ -7,10 +7,10 @@
       "PLACEHOLDER_3": "name",
       "PLACEHOLDER_4": "allTestsEnabled"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "pure string twoFer(immutable string name = \"you\")\n{\n    return \"One for %s, one for me.\".format(name);\n}\n\nunittest\n{\n    immutable int allTestsEnabled = 0;\n\n    assert(twoFer() == \"One for you, one for me.\");\n\n    static if (allTestsEnabled)\n    {\n        assert(twoFer(\"Alice\") == \"One for Alice, one for me.\");\n",
-    "version": 2
+    "version": 3
   }
 }

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Racket::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename symbols.
     names_are :symbol # «total»

@@ -7,7 +7,7 @@ SQLite had no representer of its own, so the track used Basic. These are the SQL
 - **A double-quoted text stays apart from both a name and a string.** SQLite reads a double-quoted text as a name if a column has that name, and as a string otherwise, so Rosetta can't tell which it is. For example, `SELECT "name" FROM people;` and `SELECT name FROM people;` stay apart, and so do `SELECT "it's";` and `SELECT 'it''s';`.
 - **`AS` before an alias, `INNER` and `OUTER` in a join, and syntactic sugar for equals and not equals make no difference.** For example, `SELECT name AS n FROM people;` and `SELECT name n FROM people;` now generate the same representation, and so do `a INNER JOIN b` and `a JOIN b`, and `1 == 1` and `1 = 1`.
 - **A `;` after the last statement makes no difference.** For example, `SELECT 1;` and `SELECT 1` now generate the same representation.
-- **Every SQLite solution will get a new representation**, because SQLite's version goes from Basic's 5 to 6.
+- **Every SQLite solution will get a new representation**, because SQLite now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -16,7 +16,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

@@ -8,7 +8,7 @@ Swift had no representer of its own, so the track used Basic. These are the Swif
 - **An integer stays apart from a decimal.** `1_000` and `1000` now generate the same representation, and so do `0x1F` and `31`, but `1` and `1.0` stay apart.
 - **Brackets around a closure's parameters, trailing commas and semicolons make no difference.** For example, `{ (x) in x + 1 }` and `{ x in x + 1 }` now generate the same representation, and so do `[1, 2,]` and `[1, 2]`, and `return a;` and `return a`.
 - **A product written without spaces is the same as one with spaces.** The grammar reads `a*b` as one name. Rosetta reads it as a product wherever nothing next to it binds more tightly than `*`. For example, `a*b + 1` and `a * b + 1` now generate the same representation.
-- **Every Swift solution will get a new representation**, because Swift's version goes from Basic's 5 to 6.
+- **Every Swift solution will get a new representation**, because Swift now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -17,7 +17,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

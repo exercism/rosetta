@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "Divides",
       "PLACEHOLDER_2": "Leap"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "Divides ← =0◿\nLeap ← |1 /≠ Divides 4_100_400\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

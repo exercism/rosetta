@@ -11,7 +11,7 @@ Scheme had no representer of its own, so the track used Basic. These are the Sch
 - **A string keeps its text if it has a rare escape.** Rosetta reads `\n`, `\\` and `\"`, so `"a\nb"` and a string with a real line break generate the same representation. A string with any other escape keeps its text.
 - **A datum commented out with `#;` makes no difference**, as other comments don't. For example, `(define (f x) #;(display x) x)` and `(define (f x) x)` now generate the same representation.
 - **`import`, `use-modules`, `define-module` and `export` forms make no difference at the top level**, because Rosetta drops them as imports. The same goes for these forms in a `library` or `define-library`, and in a top-level `begin`. Anywhere else, such a form still counts, as in `(define (f) '(import (rnrs)))`.
-- **Every Scheme solution will get a new representation**, because Scheme's version goes from Basic's 5 to 7.
+- **Every Scheme solution will get a new representation**, because Scheme now has a language of its own in Rosetta.
 
 ## Global changes
 
@@ -20,7 +20,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

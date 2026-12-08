@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "no_leap",
       "PLACEHOLDER_3": "leap"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": ".text\n.globl leap_year\n\nleap_year:\n    mov    x9, #4\n    udiv   x1, x0, x9\n    msub   x1, x1, x9, x0\n    cbnz   x1, no_leap\n\n    mov    x9, #400\n    udiv   x1, x0, x9\n    msub   x1, x1, x9, x0\n    cbz    x1, leap\n\n    mov    x9, #100\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

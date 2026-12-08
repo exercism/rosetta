@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "divisibleby",
       "PLACEHOLDER_4": "n"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "component {\n\n\tfunction leapYear( year ) {\n\t\tvar divisibleBy = ( n ) => year MOD n EQ 0;\n\t\treturn divisibleBy( 4 ) && ( !divisibleBy( 100 ) || divisibleBy( 400 ) );\n\t}\n\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

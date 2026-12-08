@@ -4,11 +4,11 @@
     "mapping": {
       "PLACEHOLDER_1": "name"
     },
-    "version": 2
+    "version": 3
   },
   "snippet": {
     "snippet": "@echo off\n\nset \"name=%~1\"\n\nif not defined name (\n    set \"name=you\"\n)\nif \"%name%\" EQU \"\" (\n\tset \"name=you\"\n)\n\necho One for %name%, one for me.\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

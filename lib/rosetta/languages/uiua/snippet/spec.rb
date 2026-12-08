@@ -4,13 +4,9 @@
 module Rosetta::Languages::Uiua::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # X ← 1 «# The answer»
-
-    # Find the comments by the way they start in a file that doesn't parse,
-    # because Rouge has no Uiua lexer.
-    comment_lines "#" # «# A comment»
   end
 end

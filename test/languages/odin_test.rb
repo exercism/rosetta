@@ -27,7 +27,7 @@ class OdinTest < RosettaTest
     assert_same_representation "package a\nX :: 1_000\nS :: `a`\n", "package a\nX :: 1000\nS :: \"a\"\n"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_odin_version
-    assert_basic_representation "package a\nf :: proc( {\n"
+  def test_syntax_errors_get_no_representation_with_the_odin_version
+    assert_parse_error "package a\nf :: proc( {\n"
   end
 end

@@ -38,7 +38,7 @@ class DartTest < RosettaTest
     refute_same_representation "String f() => 'you';", "String f() => 'me';"
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "int f( {"
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "int f( {"
   end
 end

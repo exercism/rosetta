@@ -6,11 +6,11 @@
       "PLACEHOLDER_2": "name",
       "PLACEHOLDER_3": "who"
     },
-    "version": 10
+    "version": 11
   },
   "snippet": {
     "snippet": "func two_fer(name = \"you\"):\n\tvar who := name\n\treturn \"One for %s, one for me.\" % who\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": "not_supported",

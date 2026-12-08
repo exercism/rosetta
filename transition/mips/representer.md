@@ -7,7 +7,7 @@ These are the MIPS-specific changes:
 - **Operands split by spaces are the same as operands split by commas**, because the assembler reads them the same way. For example, `addi $t0 $zero 400` and `addi $t0, $zero, 400` now generate the same representation.
 - **A macro call is the same with or without empty brackets, and with or without a space before its brackets.** For example, `clear()` and `clear` used to get different representations, and now generate the same representation, and so do `store ('A')` and `store('A')`. The assembler reads each pair as the same call.
 - **Labels, `.eqv` constants, macros and the parameters of macros get placeholders.** Registers and instructions keep their names. For example, `loop:` with `j loop` and `again:` with `j again` now generate the same representation. The names a student picks make no difference to how the solution works.
-- **We only read `.mips` files.** Basic also read `.asm` and `.s` files, so a solution with no `.mips` file now gets no representation. For example, a solution in `impl.asm` used to get Basic's representation, and is now unrepresentable, with the reason `no_source_files`. The test runner only runs `impl.mips`, so every solution that passes its tests has a `.mips` file.
+- **We only read `.mips` files.** Basic also read `.asm` and `.s` files, so a solution with no `.mips` file now gets no representation. For example, a solution in `impl.asm` used to get a representation, and is now unrepresentable, with the reason `no_source_files`. The test runner only runs `impl.mips`, so every solution that passes its tests has a `.mips` file.
 
 ## Global changes
 
@@ -16,7 +16,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

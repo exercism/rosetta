@@ -21,7 +21,7 @@ The counts come from a text search of the 193 golden solutions, so they are appr
 ## The grammar
 
 8. **Nest the statements inside `IF`, `EVALUATE` and inline `PERFORM`.** The grammar gives each `IF`, `ELSE`, `WHEN` and `END-IF` as a statement of its own in one flat list. The tree keeps the order and the scope terminators, so different programs stay apart, but a nested tree would make rules about these statements much simpler to write.
-9. **Parse `REPOSITORY. FUNCTION TRIM REVERSE INTRINSIC.`** The grammar reads only `FUNCTION ALL INTRINSIC`, so a solution that names its functions gets Basic's representation. No golden solution names its functions.
+9. **Parse `REPOSITORY. FUNCTION TRIM REVERSE INTRINSIC.`** The grammar reads only `FUNCTION ALL INTRINSIC`, so a solution that names its functions gets no representation. No golden solution names its functions.
 
 ## Snippet
 

@@ -38,7 +38,7 @@ class CSharpTest < RosettaTest
     "Identifiers-CombinationOfEverything" => {
       parse_error: true,
       why: "The input has syntax errors (two missing semicolons). Roslyn represents it anyway, but tree-sitter " \
-           "reports the errors, so the solution gets Basic's representation."
+           "reports the errors, so the solution gets no representation."
     }
   }.freeze
 
@@ -83,8 +83,8 @@ class CSharpTest < RosettaTest
     refute_same_representation wrap("var (a, b) = (1, 2); return a - b;"), wrap("var (a, b) = (1, 2); return b - a;")
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_csharp_version
-    assert_basic_representation "public class {"
+  def test_syntax_errors_get_no_representation_with_the_csharp_version
+    assert_parse_error "public class {"
   end
 
   # These keywords and punctuation are the only difference between each pair.

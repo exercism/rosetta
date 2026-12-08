@@ -39,13 +39,11 @@ As a reminder, the purpose of representations is to group solutions that are mat
 - **File names and order.** We read every source file the student submits (apart from tests and config), and join them in an order based on their code. So the same code split into `leap.rb` and `helper.rb`, or into `leap.rb` and `utils.rb`, is the same.
 - **Line endings.** Windows (`\r\n`) and Unix (`\n`) line endings are the same.
 
-#### Solutions that now get a representation
-
-- If a solution doesn't parse, it gets a representation from our "Basic" representation. This is a fallback in case our parsers are buggy or out of date. It's a rare case, as solutions pass the tests to get to this point.
-
 #### Solutions that get no representation
 
 - We don't represent very large or unusual solutions: more than 200 KB of solution files, more than 500 KB of exercise files, code nested more than 1,000 levels deep, or no source files in the track's language. The website marks these as unrepresentable.
+- We don't represent a solution with a file that doesn't parse. Solutions pass the tests to get to this point, so such a file shows a gap in our grammar, and we fix the grammar.
+- Tracks that Rosetta has no language for get the error `not_supported`.
 
 ### Analyzer
 
@@ -70,4 +68,5 @@ As a reminder, the analyzer comments on a student's solution. Every solution it 
 ### Snippet
 
 - **We remove every comment**, wherever it is, including at the end of a line. Snippet-extractor's rules for 25 of its 66 tracks only removed the comments above the first line of code. For example, in Ruby, `"One for #{name}, one for me." # interpolation` now shows as `"One for #{name}, one for me."`.
+- **A file that doesn't parse keeps its code as written.** Its snippet is its first lines, unchanged, because without a tree we can't tell its comments and imports apart from its code. Tracks that Rosetta has no language for get the same snippet.
 - **Tracks without their own rules lose their comments too.** Snippet-extractor showed these tracks' first lines unchanged. For example, a D snippet used to start with `// Leap years.` and `module leap;`. Now it starts at the first function.

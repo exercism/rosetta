@@ -2,8 +2,8 @@
 
 These are the Java-specific changes:
 
-- **A solution with a syntax error, such as a missing semicolon, now gets Basic's representation.** The original representer's compiler repaired small errors and represented the result. Every solution that Rosetta sees passes its tests, so this only affects code that doesn't compile. For example, `class A { int x = 1 }` and `class A { int x = 1; }` used to generate the same representation, and now get different ones.
-- **A character literal keeps the escape it is written with.** The original representer read its value. No golden solution writes a character with a Unicode or octal escape. For example, `char c = 'A';` and `char c = 'A';` used to generate the same representation, and now get different ones.
+- **A solution with a syntax error, such as a missing semicolon, now gets no representation.** The original representer's compiler repaired small errors and represented the result. Every solution that Rosetta sees passes its tests, so this only affects code that doesn't compile. For example, `class A { int x = 1 }` and `class A { int x = 1; }` used to generate the same representation, and now the first one gets none.
+- **A character literal keeps the escape it is written with.** The original representer read its value. No golden solution writes a character with a Unicode or octal escape. For example, `char c = 'A';` and `char c = 'A';` used to generate the same representation, and now the first one gets none.
 - **An `if` inside an `else` block and an `else if` still generate the same representation, but Rosetta writes both as an `else` whose block holds the `if`.** The original representer wrote both as an `else if`. For example, `else { if (a) b(); }` and `else if (a) b();` get one representation, as before.
 
 ## Global changes
@@ -13,7 +13,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - We strip comments and imports.
 - We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
-- A solution that doesn't parse gets a representation from Basic.
+- A solution that doesn't parse gets no representation.
 
 ## Syntactic sugar that generates the same representation
 

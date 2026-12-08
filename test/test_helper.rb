@@ -4,6 +4,21 @@ require "minitest/autorun"
 require "minitest/pride" if $stdout.tty?
 require "rosetta"
 
+# Sentry is only set up in production, so the tests replace
+# Sentry.capture_message to see what would be sent.
+module CaptureSentry
+  # Returns the [message, options] of each call made while the block runs,
+  # and the block's result.
+  def capture_sentry
+    messages = []
+    original = Sentry.method(:capture_message)
+    Sentry.define_singleton_method(:capture_message) { |message, **options| messages << [message, options] }
+    [messages, yield]
+  ensure
+    Sentry.define_singleton_method(:capture_message, original)
+  end
+end
+
 class RosettaTest < Minitest::Test
   # Every language's test sets this, and the helpers below use it.
   def self.track(slug = nil) = slug ? @track = slug : @track
@@ -39,14 +54,8 @@ class RosettaTest < Minitest::Test
     assert_equal Rosetta::Languages.for(track).version, result.version
   end
 
-  # Checks that the solution doesn't parse, so it gets Basic's representation
-  # with the language's version.
-  def assert_basic_representation(code)
-    result = represent(code)
-    basic = Rosetta::Languages::Basic.(track, { default_filename => code })
-    assert_equal Rosetta::RepresentSolution::BASIC_PREFIX + basic.representation, result.representation
-    assert_equal Rosetta::Languages.for(track).version, result.version
-  end
+  # Checks that the solution doesn't parse, so it gets no representation.
+  def assert_parse_error(code) = assert_unrepresentable(code, "parse_error")
 end
 
 # Runs the golden tests of a track. Each test lives in
@@ -72,7 +81,7 @@ end
 # - replace: text in equivalent.<ext> to replace with other text, for names
 #   that Rosetta renames and the fixture keeps.
 # - add / remove: names to add to or remove from the expected mapping.
-# - parse_error: the input has a syntax error, so it gets Basic's
+# - parse_error: the input has a syntax error, so it gets no
 #   representation. The test checks that, and nothing else.
 # - merges_with: the names of other tests that Rosetta gives the
 #   same representation, although their expected outputs differ (such as two
@@ -101,10 +110,10 @@ module UpstreamTests
       raise ArgumentError, "The deviation for #{test_case.name} must say why" if test_case.deviation.any? && !test_case.deviation[:why]
 
       if test_case.deviation[:parse_error]
-        define_method("test_upstream_#{test_case.name}_gets_a_basic_representation") do
+        define_method("test_upstream_#{test_case.name}_does_not_parse") do
           result = Rosetta::RepresentSolution.(track, test_case.solution_files)
-          assert_equal Rosetta::Languages::Basic, result.language
-          assert result.representation.start_with?(Rosetta::RepresentSolution::BASIC_PREFIX)
+          assert_nil result.representation
+          assert_equal "parse_error", result.reason
         end
         next
       end

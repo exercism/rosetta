@@ -16,8 +16,8 @@ module Rosetta::Engine
   # 5. NumberPlaceholders numbers the marked names, and Serialize writes
   #    the tree out.
   #
-  # Raises CannotRepresent if the solution has no source file, or if a file
-  # doesn't parse (RepresentSolution then falls back to Basic).
+  # Raises CannotRepresent if the solution has no source file, and
+  # ParseError, with the file's name, if a file doesn't parse.
   class Represent
     include Mandate
 
@@ -31,7 +31,7 @@ module Rosetta::Engine
           "No solution file has one of the extensions #{language.extensions.join(', ')}")
       end
 
-      prepared = sources.map { |filename, source| PrepareFile.(language, source, tree: trees[filename]) }
+      prepared = sources.map { |filename, source| prepare(filename, source) }
       representation = language.representation
       RenameUserDefinedNodes.(prepared, representation)
       tree = JoinFiles.(prepared, prepared.first.type)
@@ -41,6 +41,13 @@ module Rosetta::Engine
     end
 
     private
+    def prepare(filename, source)
+      PrepareFile.(language, source, tree: trees[filename])
+    rescue Rosetta::ParseError => e
+      e.file = filename
+      raise
+    end
+
     memoize
     def sources
       solution_files.select do |filename, _|

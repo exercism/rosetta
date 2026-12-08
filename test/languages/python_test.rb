@@ -71,7 +71,7 @@ class PythonTest < RosettaTest
     refute_same_representation "import math\nx = math.pi", "import cmath\nx = cmath.pi"
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_python_version
-    assert_basic_representation "def (:"
+  def test_syntax_errors_get_no_representation_with_the_python_version
+    assert_parse_error "def (:"
   end
 end

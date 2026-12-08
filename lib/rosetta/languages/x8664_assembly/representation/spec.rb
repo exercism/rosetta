@@ -1,6 +1,6 @@
 module Rosetta::Languages::X8664Assembly::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Treat these as imports.
     imports '%include "{{_}}"' # «%include "debug.mac"»

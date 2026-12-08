@@ -20,7 +20,7 @@ class Arm64AssemblyTest < RosettaTest
     refute_same_representation "f: bl printf", "f: bl puts"
   end
 
-  def test_code_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "f: mov x0, [[x1"
+  def test_code_that_does_not_parse_gets_no_representation
+    assert_parse_error "f: mov x0, [[x1"
   end
 end

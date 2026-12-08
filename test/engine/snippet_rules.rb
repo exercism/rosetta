@@ -1,7 +1,7 @@
 require "test_helper"
 
-# Snippets for the snippet commands' tests. RubySnippet has Ruby's grammar,
-# and LinesSnippet has none.
+# Snippets for the snippet commands' tests. RubySnippet works on Ruby's
+# tree, and LinesSnippet works on lines.
 module SnippetRules
   module Toy
     module Common
@@ -23,8 +23,8 @@ module SnippetRules
   module Lines
     module Snippet
       class Spec < Rosetta::Engine::Snippet
+        lines_only
         remove :comments
-        comment_lines "//", "/*" => "*/"
         skip_at_top :import, "BEGIN" => "END"
         skip_at_bottom :end
       end

@@ -49,7 +49,7 @@ class VimscriptTest < RosettaTest
     refute_same_representation "function! F()\n  return 1\nendfunction\n", "def g:F()\n  return 1\nenddef\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "let x = (\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "let x = (\n"
   end
 end

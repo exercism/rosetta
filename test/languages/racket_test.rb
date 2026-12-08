@@ -43,7 +43,7 @@ class RacketTest < RosettaTest
     refute_same_representation "#lang racket\n(define (f x) (list 1 require x))\n", "#lang racket\n(define (f x) (list 1 x))\n"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "#lang racket\n(define (f x) \"x)\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "#lang racket\n(define (f x) \"x)\n"
   end
 end

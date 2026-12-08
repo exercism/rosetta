@@ -1,6 +1,6 @@
 module Rosetta::Languages::Uiua::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename names. A name starts with a capital letter, so a primitive's
     # name, such as `reverse`, is never one.

@@ -1,6 +1,6 @@
 module Rosetta::Languages::Prolog::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename variables and atoms. Prolog names its predicates with atoms.
     names_are :variable_term, # «Year»

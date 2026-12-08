@@ -5,11 +5,11 @@
       "PLACEHOLDER_1": "twofer",
       "PLACEHOLDER_2": "name"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "twofer(name = \"you\") = \"One for $name, one for me.\"\n",
-    "version": 3
+    "version": 4
   },
   "analysis": {
     "error": "not_supported",

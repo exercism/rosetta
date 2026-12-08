@@ -7,11 +7,11 @@
       "PLACEHOLDER_3": "who:",
       "PLACEHOLDER_4": "aName"
     },
-    "version": 6
+    "version": 7
   },
   "snippet": {
     "snippet": "Class {\n\t#name : #TwoFer,\n\t#superclass : #Object,\n\t#category : #'Exercise@TwoFer'\n}\n\n{ #category : #accessing }\nTwoFer >> who [\n\t^ self who: 'you'\n]\n\n{ #category : #accessing }\nTwoFer >> who: aName [\n\t^ 'One for ', aName, ', one for me.'\n]\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "error": "not_supported",

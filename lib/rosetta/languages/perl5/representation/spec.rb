@@ -1,6 +1,6 @@
 module Rosetta::Languages::Perl5::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename the names of variables, functions, methods, packages and labels.
     # A sigil stays outside the name, so `$count`, `@count` and `$count[0]`

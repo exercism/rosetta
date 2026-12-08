@@ -1,6 +1,6 @@
 module Rosetta::Languages::CFML::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename identifiers and the names of properties and struct keys.
     names_are :identifier,         # «count»

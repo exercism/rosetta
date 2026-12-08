@@ -25,7 +25,7 @@ class ScalaTest < RosettaTest
     assert_same_representation 'object A { val x = 1_000; val y = """a""" }', 'object A { val x = 1000; val y = "a" }'
   end
 
-  def test_syntax_errors_get_a_basic_representation_with_the_scala_version
-    assert_basic_representation "object A { def f( = }"
+  def test_syntax_errors_get_no_representation_with_the_scala_version
+    assert_parse_error "object A { def f( = }"
   end
 end

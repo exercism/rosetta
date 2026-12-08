@@ -1,6 +1,6 @@
 module Rosetta::Languages::Eighth::Representation
   class Spec < Rosetta::Engine::Representation
-    version 6
+    version 7
 
     # Rename words.
     names_are :identifier, # : «double» 2 * ;

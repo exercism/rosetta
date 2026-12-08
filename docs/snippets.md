@@ -19,10 +19,9 @@ If one of the snippet's rules raises an error, the snippet gets the error `inter
 
 ## Where the snippet comes from
 
-Each track's `Snippet::Spec` class says what to leave out of the snippet.
+Each language's `Snippet::Spec` class says what to leave out of the snippet.
 A language keeps it in its folder, as `snippet/spec.rb`, and its snippet reads the comments and docstrings declared in `common/spec.rb`.
-A track with no language of its own can have a folder holding only `snippet/spec.rb`, such as `lib/rosetta/languages/phix/snippet/spec.rb`, which starts with `tracks`.
-A track with no snippet of its own gets Basic's, which removes the comments found by the track's Rouge lexer.
+A track with no language of its own gets the code as the student wrote it, cut to the length below.
 
 ```ruby
 module Rosetta::Languages::Ruby::Snippet
@@ -38,11 +37,12 @@ The snippet comes from the solution's main file.
 This is the first file listed in `files.solution` in the exercise's `.meta/config.json` that the student submitted, or else the student's first file.
 The snippet reads `.meta/config.json` from the request's `exercise_files`.
 The engine runs the snippet on the tree from the language's grammar, before `GenerateAST` or any other stage changes it.
-If the track has no grammar, or the file doesn't parse, the rules apply to lines instead.
+If the file doesn't parse, the snippet is the code as the student wrote it: nothing is removed or skipped, and only the length limits below apply.
+Without a tree, the engine can't tell comments and imports apart from code reliably.
 
 Each removal cuts the bytes out of the original source, so the student's formatting stays.
 The engine then drops the lines left empty by a removal and the blank lines at the top, turns each run of blank lines into one, keeps the first 15 lines and cuts each line after 200 characters.
-If the main file is over 200 KB, the snippet is its first 15 lines.
+If the main file is over 200 KB, or doesn't parse, the snippet is its first 15 lines, cut after 200 characters.
 
 ## Versions
 
@@ -52,8 +52,7 @@ The snippet has its own version, separate from the representation's, so a change
 ## remove
 
 `remove :comments` removes every comment, wherever it is.
-With a tree, a comment is any node with `comment` in its type, or a type listed in the Spec's `comments_are`.
-Without one, the engine finds the comments with the track's Rouge lexer, or with the markers given to `comment_lines`.
+A comment is any node with `comment` in its type, or a type listed in the Spec's `comments_are`, or text that matches the language's `comment_text` (see [common.md](./common.md#comment_text)).
 
 `remove :docstrings` removes every docstring. A language says which code is a docstring in its Spec, with `docstrings_are`.
 If a code pattern can't describe a language's docstrings, its snippet defines `self.docstring?(node, parent)` instead, as Python's does.
@@ -88,7 +87,7 @@ The engine then goes on with the statements inside that node.
 containers module_definition: :block
 ```
 
-Without a tree, `skip_at_top` skips lines.
+With `lines_only`, `skip_at_top` skips lines.
 It also skips the lines after a skipped line that are indented or start with a closing bracket, such as the names in a multi-line import.
 A pair skips a block of lines, from a line that starts with the first word to the next line that holds the second:
 
@@ -98,19 +97,15 @@ skip_at_top "CLASS" => "IMPLEMENTATION."
 
 ## Rules for lines
 
-These declarations only work without a tree:
+These declarations only work with `lines_only`:
 
 - `skip_at_bottom :end` skips the lines at the bottom that start with one of the words.
 - `remove_lines ".data"` removes the lines that start with one of the words, wherever they are.
-- `comment_lines "//", "/*" => "*/"` finds comments by the way they start, for a track with no Rouge lexer. A string is a line comment, and a pair is a block comment's start and end. A block comment must start its line. A line comment may also follow code after a space, unless it might be inside a string.
 
-`lines_only` makes a language with a grammar apply its rules to lines, for a grammar with no useful tree for the code at the top of a file.
-
-On lines, the engine finds the comments with the track's Rouge lexer, which can miss some of them (Rouge's Lean lexer only knows `--` comments).
-If the grammar finds every comment, add `comments_from_tree: true`.
-The engine then parses the file, removes the comments found in the tree, and applies the other rules to lines.
-If the file doesn't parse, the engine finds the comments with Rouge.
+`lines_only` makes a language apply its rules to lines, for a grammar with no useful tree for the code at the top of a file.
+Call it before the other rules.
+The engine still parses the file, and removes the comments and docstrings found in the tree.
 
 ```ruby
-lines_only comments_from_tree: true
+lines_only
 ```

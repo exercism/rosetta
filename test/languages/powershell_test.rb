@@ -48,7 +48,7 @@ class PowershellTest < RosettaTest
     refute_same_representation "function f { 'a' }", "function f { 'b' }"
   end
 
-  def test_a_solution_that_does_not_parse_gets_basics_representation
-    assert_basic_representation "function f { $x = ( }\n"
+  def test_a_solution_that_does_not_parse_gets_no_representation
+    assert_parse_error "function f { $x = ( }\n"
   end
 end

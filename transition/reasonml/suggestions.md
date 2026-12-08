@@ -20,4 +20,4 @@ The counts come from the 178 golden solution files.
 
 ## Parsing
 
-8. **Parse a type with one constructor and no `|`.** tree-sitter-reasonml can't parse `type t = Circle(float);`, so such a solution gets Basic's representation. `type t = | Circle(float);` parses. No golden solution is affected.
+8. **Parse a type with one constructor and no `|`.** tree-sitter-reasonml can't parse `type t = Circle(float);`, so such a solution gets no representation. `type t = | Circle(float);` parses. No golden solution is affected.

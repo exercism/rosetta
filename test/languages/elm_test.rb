@@ -46,7 +46,7 @@ class ElmTest < RosettaTest
     "pattern-uncons" => {
       parse_error: true,
       why: "`f x :: xs = ...` isn't valid Elm. The old parser accepted it, but tree-sitter rejects it, so Rosetta " \
-           " gives it Basic's representation."
+           " gives it no representation."
     }
   }.freeze
 
@@ -121,8 +121,8 @@ class ElmTest < RosettaTest
     assert_same_representation wrap("f : a -> a\nf x =\n    x"), wrap("f : b -> b\nf x =\n    x")
   end
 
-  def test_syntax_errors_get_a_basic_representation
-    assert_basic_representation "module M exposing (..)\n\nf =\n"
+  def test_syntax_errors_get_no_representation
+    assert_parse_error "module M exposing (..)\n\nf =\n"
   end
 
   # A field named like a library function is renamed, like any other field.
