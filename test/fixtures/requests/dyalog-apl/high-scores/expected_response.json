@@ -10,7 +10,7 @@
     "version": 2
   },
   "snippet": {
-    "snippet": ":Namespace HighScores\n\n    Latest←{⊃⌽⍵}\n\n    PersonalBest←{⌈/⍵}\n\n    PersonalTopThree←{(3⌊≢⍵)↑⍵[⍒⍵]}\n\n:EndNamespace\n",
+    "snippet": "Latest←{⊃⌽⍵}\n\nPersonalBest←{⌈/⍵}\n\nPersonalTopThree←{(3⌊≢⍵)↑⍵[⍒⍵]}\n",
     "version": 1
   },
   "analysis": {

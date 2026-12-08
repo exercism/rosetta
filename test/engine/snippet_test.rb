@@ -188,6 +188,17 @@ class SnippetTest < Minitest::Test
     assert_equal "namespace list_ops {\n\n}\n", snippet(code, track: "cpp")
   end
 
+  def test_skips_the_closing_line_of_a_container_and_removes_the_indentation_inside_it
+    code = ":Namespace HighScores\n\n    ⍝ The last score\n    Latest←{\n        ⊃⌽⍵\n    }\n\n    Best←{⌈/⍵}\n\n:EndNamespace\n"
+    assert_equal "Latest←{\n    ⊃⌽⍵\n}\n\nBest←{⌈/⍵}\n", snippet(code, track: "dyalog-apl")
+    assert_equal "Best←{⌈/⍵}\n", snippet(":namespace Scores\n  Best←{⌈/⍵}\n:end\n", track: "dyalog-apl")
+  end
+
+  def test_keeps_a_container_with_a_closing_line_if_skipping_leaves_nothing
+    code = ":Namespace HighScores\n    ⍝ Your code goes here\n:EndNamespace\n"
+    assert_equal ":Namespace HighScores\n:EndNamespace\n", snippet(code, track: "dyalog-apl")
+  end
+
   def test_skips_the_punctuation_between_skipped_statements
     assert_equal "sub f { }\n", snippet("unit module Leap;\nuse Test;\n\nsub f { }\n", track: "raku")
   end
