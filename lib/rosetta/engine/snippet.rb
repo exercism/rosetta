@@ -37,8 +37,8 @@ module Rosetta::Engine
     REMOVABLE = %i[comments docstrings].freeze
 
     extend InheritDeclarations
-    declarations_in :@version, :@lines_only, :@removed, :@container_types, :@container_bodies, :@skipped_words, :@skipped_blocks,
-                    :@skipped_bottom_words, :@removed_line_words
+    declarations_in :@version, :@lines_only, :@removed, :@container_types, :@container_bodies, :@container_end_types,
+                    :@unindent, :@skipped_words, :@skipped_blocks, :@skipped_bottom_words, :@removed_line_words
 
     initialize_with :source, :tree
 
@@ -69,6 +69,18 @@ module Rosetta::Engine
         container_types.concat((types + bodies.keys).map(&:to_s))
         container_bodies.merge!(bodies.to_h { |type, body| [type.to_s, body.to_s] })
       end
+
+      # Node types that close a container, for a grammar that gives the
+      # closing line a node of its own, such as Dyalog APL's `:EndNamespace`.
+      # It goes with the container's header, as a closing bracket does.
+      def container_ends(*types) = container_end_types.concat(types.map(&:to_s))
+
+      # Removes the indentation that every line of the snippet has, for a
+      # language that indents the code inside a container, such as Dyalog
+      # APL's `:Namespace`.
+      def unindent = @unindent = true
+
+      def unindent? = !!@unindent
 
       # Words that start the statements to skip at the top of the file, such
       # as :require or "#include". For a snippet that works on lines, a pair
@@ -121,6 +133,7 @@ module Rosetta::Engine
 
       def container?(node) = container_types.include?(node.type)
       def container_body?(container, node) = container_bodies[container.type] == node.type
+      def container_end?(node) = container_end_types.include?(node.type)
 
       # The language whose grammar parses the solution: the Common::Spec
       # beside the snippet. It is nil for VerbatimSnippet.
@@ -145,6 +158,7 @@ module Rosetta::Engine
       def removed = @removed ||= []
       def container_types = @container_types ||= []
       def container_bodies = @container_bodies ||= {}
+      def container_end_types = @container_end_types ||= []
       def skipped_words = @skipped_words ||= []
       def skipped_blocks = @skipped_blocks ||= {}
       def skipped_bottom_words = @skipped_bottom_words ||= []
@@ -166,7 +180,8 @@ module Rosetta::Engine
 
     def from_tree(skip)
       skipped = skip == :none ? [] : FindSkippedStatements.(rules, tree, source, containers: skip == :all)
-      CutRanges.(source, skipped + removed)
+      lines = CutRanges.(source, skipped + removed)
+      rules.unindent? ? Unindent.(lines) : lines
     end
 
     def from_lines(skip)

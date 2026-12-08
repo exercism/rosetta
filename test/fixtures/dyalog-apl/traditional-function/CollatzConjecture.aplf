@@ -1,0 +1,14 @@
+ steps←CollatzConjecture number
+ ⍝ Counts the steps that the Collatz process takes to reach 1.
+ :If number<1
+     'Only positive integers are allowed'⎕SIGNAL 11
+ :EndIf
+ steps←0
+ :While number≠1
+     :If 0=2|number
+         number÷←2
+     :Else
+         number←1+3×number
+     :EndIf
+     steps+←1
+ :EndWhile

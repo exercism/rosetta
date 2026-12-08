@@ -1,0 +1,9 @@
+ count←Collatz n
+ :if n<1 ⋄ 'Only positive integers are allowed'⎕signal 11 ⋄ :end
+ count←0
+ :while n≠1
+     :if 0=2|n ⋄ n÷←2
+     :else ⋄ n←1+3×n
+     :end
+     count+←1
+ :end

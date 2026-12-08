@@ -87,6 +87,20 @@ The engine then goes on with the statements inside that node.
 containers module_definition: :block
 ```
 
+If the grammar gives the container's closing line a node of its own, as Dyalog APL's grammar does with `:EndNamespace`, list that node's type in `container_ends`.
+The engine then skips it with the header line, as it does a closing bracket.
+
+```ruby
+container_ends :endnamespace_statement
+```
+
+If the language indents the code inside a container, as Dyalog APL does inside a `:Namespace`, add `unindent`.
+The engine then removes the indentation that every line of the snippet has, so the code starts at the left.
+
+```ruby
+unindent
+```
+
 With `lines_only`, `skip_at_top` skips lines.
 It also skips the lines after a skipped line that are indented or start with a closing bracket, such as the names in a multi-line import.
 A pair skips a block of lines, from a line that starts with the first word to the next line that holds the second:

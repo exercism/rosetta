@@ -23,7 +23,7 @@ module Rosetta::Engine
     def skip(nodes, parent)
       skipped = []
       nodes.each_with_index do |node, index|
-        next skipped << node.span if rules.removes?(node, parent) || (!node.named? && !node.type.match?(/\w/))
+        next skipped << node.span if rules.removes?(node, parent) || punctuation?(node)
         return skipped unless rules.starts_with_skipped_word?(source.byteslice(node.span))
         return skipped if rules.container?(node) && !containers
 
@@ -31,10 +31,21 @@ module Rosetta::Engine
         next skipped << with_separator(node.span, nodes[index + 1]) unless body
 
         first, holder = body
-        return skipped + [node.span.begin...first.span.begin] + closing(holder, first) +
+        return skipped + [node.span.begin...start_of(first)] + closing(holder, first) +
                skip(statements_inside(node, first, holder), holder)
       end
       skipped
+    end
+
+    # Where the container's header ends: at the first statement inside it.
+    # If the snippet removes the lines' shared indentation (see
+    # Snippet.unindent), the header ends at the start of that statement's
+    # line, so the statement keeps the same indentation as the lines after it.
+    def start_of(first)
+      return first.span.begin unless rules.unindent?
+
+      before = source.byteslice(0, first.span.begin)
+      before.bytesize - before[/[ \t]*\z/].bytesize
     end
 
     # The statements inside the container, from the first one. If the
@@ -53,12 +64,15 @@ module Rosetta::Engine
       after ? span.begin...(span.end + after.bytesize) : span
     end
 
-    # The container's closing bracket (such as the `}` of `namespace x {`),
-    # which goes with its header, so it doesn't dangle at the end.
+    # The container's closing bracket (such as the `}` of `namespace x {`)
+    # or closing line (see Snippet.container_ends), which goes with its
+    # header, so it doesn't dangle at the end.
     def closing(holder, first)
       last = holder.children.last
-      last && !last.named? && !last.equal?(first) ? [last.span] : []
+      last && (!last.named? || rules.container_end?(last)) && !last.equal?(first) ? [last.span] : []
     end
+
+    def punctuation?(node) = rules.container_end?(node) || (!node.named? && !node.type.match?(/\w/))
 
     # The first node inside the container that starts on a later line than
     # the container, with its parent. It looks inside a last child that

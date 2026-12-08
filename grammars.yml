@@ -367,3 +367,7 @@ objc:
 batch:
   repo: https://github.com/exercism/tree-sitter-batch
   commit: c1c66479e3cc2ca8d04b50469758c24552ba2d99
+
+apl:
+  repo: https://github.com/dyalog-labs/tree-sitter-apl
+  commit: 224ec28ad6b736cb3b041720a81fe369456166ea
