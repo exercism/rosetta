@@ -123,7 +123,7 @@ The data holds 21,381 solutions in 85 tracks: 4,199 production groups of two or 
 Each track has between 33 and 300 singles (the median is 100), from between 22 and 100 exercises (the median is 68).
 Every track has a language of its own.
 Compared with production, Rosetta today makes 53 splits and 293 merges, 33 singles get the same representation as their variant, and 9 solutions get no representation.
-All the merges, 31 of the near-miss merges and 22 of the splits are accepted. The other splits, 2 near-miss merges and the 9 solutions with no representation are still `undecided`.
+All the merges, 31 of the near-miss merges, 22 of the splits and the 9 solutions with no representation are accepted. The other splits and 2 near-miss merges are still `undecided`.
 
 The main causes of splits are:
 

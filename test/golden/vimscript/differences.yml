@@ -19,7 +19,8 @@
   solutions:
     - [Skyb0rg007]
   reason: "unrepresentable: parse_error"
-  status: undecided
+  status: accepted
+  why: "The code doesn't parse, because it isn't valid Vim script: today's Vim rejects the syntax of its Vim9 class."
   note: "Rosetta gives this solution no representation (unrepresentable: parse_error)."
 - exercise: leap
   kind: merge
