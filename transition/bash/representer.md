@@ -1,10 +1,10 @@
 # How Rosetta differs from the original Bash representer
 
-Bash had no representer of its own, so it used Basic, the token-based representation.
-These are the Bash-specific changes from Basic:
+Bash had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Bash-specific changes:
 
 - **The names defined by the solution no longer matter.** These are functions and the commands that call them, and the variables that the solution assigns to, declares with `local`, `declare`, `export` or `readonly`, loops over, changes in arithmetic (`(( n++ ))`), assigns an item of (`seen[$w]=1`), or fills with `read`, `mapfile`, `readarray`, `printf -v` or `getopts`. Bash's own variables, such as `IFS`, `REPLY` and `BASH_REMATCH`, keep their names, and so do the positional and special parameters (`$1`, `$@`) and the commands not defined by the solution, such as `tr` or a `die` from a sourced `utils.bash`. For example, `while read -r line; do echo "$line"; done` and `while read -r row; do echo "$row"; done` used to get different representations, and now generate the same representation.
-- **Line breaks and `;` no longer matter.** This covers the `;` between commands, a `;` or line break before `then` and `do`, and the `;;` that ends a `case` item. For example, `if a; then` and `if a` with `then` on the next line now generate the same representation.
+- **A `;` that ends a command no longer matters.** This covers the `;` between commands, a `;` before `then` and `do`, and the `;;` that ends a `case` item. For example, `if a; then` and `if a` with `then` on the next line now generate the same representation.
 - **The three ways to write a function are the same.** `function f { ... }`, `function f() { ... }` and `f() { ... }` generate the same representation. For example, `function f { echo 1; }` and `f() { echo 1; }` now generate the same representation.
 - **Backquotes and `$(...)` are the same, and so are `$[...]` and `$((...))`.** For example, ``x=`date` `` and `x=$(date)` now generate the same representation.
 - **The `(` before a `case` pattern no longer matters.** For example, `(a) b ;;` and `a) b ;;` now generate the same representation.

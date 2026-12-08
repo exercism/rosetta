@@ -1,10 +1,9 @@
 # How Rosetta differs from the original PureScript representer
 
-PureScript had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+PureScript had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the PureScript-specific changes:
 
 - **The names chosen by the student no longer matter.** Rosetta renames the module, functions, operators, values, parameters, the variables in patterns, types, classes, instances, constructors, record labels and type variables. The methods in an instance keep their names, because the class defines them. If the solution defines the class too, its methods get placeholders. For example, `isLeap year = mod year 4 == 0` and `isLeapYear y = mod y 4 == 0`, each with its signature, used to get different representations, and now generate the same representation.
-- **Line breaks and indentation no longer matter.** For example, `f = 1` on one line and `f =` with `1` indented on the next line now generate the same representation.
 - **The Unicode symbols are the same as the ASCII ones**, because the compiler reads them the same. This covers `∷`, `→`, `←`, `⇒` and `∀`. For example, `f :: Int → Int` and `f :: Int -> Int` now generate the same representation.
 - **Brackets around an operator expression still count**, because the grammar reads every chain of operators from the left, whatever the operators' fixity. Other brackets that only group no longer matter. For example, `f x = g ((h x))` and `f x = g (h x)` now generate the same representation, and `(a + b) * c` and `a + b * c` are still different.
 - **A record pun is the same as the field written in full**, in a record and in a pattern. For example, `f x = { x }` and `f x = { x: x }` now generate the same representation.

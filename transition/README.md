@@ -9,7 +9,7 @@ This `transition` folder explains any student-facing differences from those tool
 - Fixing bugs
 - Making global uncontroversial improvements
 
-Each language has a subfolder here, which contains `representer.md` and `snippet.md`, and `analyzer.md` if the track had an analyzer or has an analysis now. If a track had no representer of its own, its `representer.md` compares Rosetta with Basic, the token-based representation that the track used before.
+Each language has a subfolder here, which contains `representer.md` and `snippet.md`, and `analyzer.md` if the track had an analyzer or has an analysis now. If a track had no representer of its own, its `representer.md` compares Rosetta with the website's basic representation, which the track used before (see [Tracks that had no representer of their own](#tracks-that-had-no-representer-of-their-own)).
 
 This file lists the differences that apply to every language.
 Each language's files list only that language's own differences.
@@ -44,6 +44,21 @@ As a reminder, the purpose of representations is to group solutions that are mat
 - We don't represent very large or unusual solutions: more than 200 KB of solution files, more than 500 KB of exercise files, code nested more than 1,000 levels deep, or no source files in the track's language. The website marks these as unrepresentable.
 - We don't represent a solution with a file that doesn't parse. Solutions pass the tests to get to this point, so such a file shows a gap in our grammar, and we fix the grammar.
 - Tracks that Rosetta has no language for get the error `not_supported`.
+
+#### Tracks that had no representer of their own
+
+62 of the 85 tracks had no representer of their own, so the website gave their solutions a basic representation.
+It took each file the student submitted, apart from the exercise's test and editor files, and deleted every space, tab and line break from its code.
+The representation was each file's name followed by that code, in the order the student submitted the files.
+Everything else stayed as written, including comments, imports and names.
+
+The spaces and line breaks between tokens made no difference to the basic representation, and they still make none.
+The changes listed above apply to these tracks, and so do these:
+
+- **Spaces inside strings count.** The basic representation deleted them, so `"a b"` and `"ab"` used to get the same representation. Now they get different ones, because they're different strings.
+- **Spaces between tokens count where they change the code.** For example, in Scheme, `(list a b)` and `(list ab)` used to get the same representation. Now they get different ones.
+- **Indentation counts where it changes the code.** For example, in CoffeeScript, a line indented under an `if` runs only when the condition holds, and the same line without the indent always runs. These used to get the same representation, and now get different ones.
+- **Only the track's source files count.** A file in another format, such as a `README.md` submitted with the solution, makes no difference.
 
 ### Analyzer
 

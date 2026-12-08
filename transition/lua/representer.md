@@ -1,9 +1,8 @@
 # How Rosetta differs from the original Lua representer
 
-Lua had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
+Lua had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the Lua-specific changes:
 
-- **Line breaks no longer matter.** Basic kept each line. For example, `local x = 1` and `local y = 2` on two lines used to get a different representation from the same code on one line, and now they generate the same representation. Lua's parser reads both as the same code.
 - **A function declaration is the same as assigning a function.** For example, `function M.f(x) return x end` and `M.f = function(x) return x end` used to get different representations, and now generate the same representation. `function M:f(x)` and `M.f = function(self, x)` now generate the same representation too. Lua's manual defines the declaration as short for the assignment.
 - **A call with one string or table argument is the same with or without brackets.** For example, `print "x"` and `print("x")` used to get different representations, and now generate the same representation. Lua reads both as the same call.
 - **`,` and `;` between table fields are the same.** For example, `{1, 2; 3}` and `{1, 2, 3}` now generate the same representation. Lua accepts either one as a separator.
@@ -24,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Lua's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic gave each pair two representations.
+The basic representation gave each pair two representations, apart from a line break straight after the opening brackets of a long string, which it deleted.
 
 - Quote style: `'you'` → `"you"`, `[[you]]` → `"you"`, and `[==[you]==]` → `"you"`.
 - A line break straight after the opening brackets of a long string: `[[` followed by a new line and `you]]` → `[[you]]`.

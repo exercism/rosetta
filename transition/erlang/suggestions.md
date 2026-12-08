@@ -1,6 +1,6 @@
 # Suggestions for Erlang
 
-[`representer.md`](./representer.md) says how Rosetta treats Erlang differently from Basic, which Erlang used before.
+[`representer.md`](./representer.md) says how Rosetta treats Erlang differently from the website's basic representation, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Erlang's own behaviour needs the maintainers to decide it.
 
@@ -14,7 +14,7 @@ None of them is made, because a change to Erlang's own behaviour needs the maint
 
 ## Equivalences for the maintainers to decide
 
-6. **Drop the export lists.** Every solution exports what the tests use, so `-export([leap_year/1]).` and `-export([leap_year/1, helper/1]).` pass the same tests. Basic dropped `-export` and `-export_type`. Mentors do comment on `-compile(export_all)`, so that attribute would have to stay.
+6. **Drop the export lists.** Every solution exports what the tests use, so `-export([leap_year/1]).` and `-export([leap_year/1, helper/1]).` pass the same tests. Mentors do comment on `-compile(export_all)`, so that attribute would have to stay.
 7. **Drop the attributes that can't change what a passing solution does.** `-spec`, `-type` used only in specs, `-doc`, `-moduledoc`, `-author` and `-vsn` make no difference to the tests. Mentors do sometimes comment on specs.
 8. **Write an underscore variable used once as `_`.** `f(_Name) -> ok` and `f(_) -> ok` do the same. Today `_Name` is renamed and `_` stays, so the two stay apart.
 9. **Sort a binary's type specifiers.** `<<X:8/integer-unsigned>>` and `<<X:8/unsigned-integer>>` mean the same, and so does leaving out a default such as `integer` or `unsigned`.

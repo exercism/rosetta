@@ -1,9 +1,8 @@
 # How Rosetta differs from the original Odin representer
 
-Odin had no representer of its own, so the track used Basic. Rouge has no Odin lexer, so Basic split the code at whitespace, dropped the `import` lines and renamed nothing.
+Odin had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the Odin-specific changes:
 
-- **Comments and layout no longer matter.** Basic kept comments, line breaks, semicolons, trailing commas and the placing of braces. For example, `x :: 1` with a `// hi` comment above it used to get a different representation from `x :: 1` on its own, and now they generate the same representation. The same goes for a procedure with its body on one line and on three lines.
 - **A `do` is the same as braces.** For example, `if x > 1 do return 1` and `if x > 1 { return 1 }` used to get different representations, and now generate the same representation. Odin's parser reads both as the same block.
 - **The two ternaries are the same.** For example, `return 1 if b > 0 else 2` and `return b > 0 ? 1 : 2` now generate the same representation. Both pick the same value in the same way.
 - **A single result in brackets is the same as one without.** For example, `proc() -> (int)` and `proc() -> int` now generate the same representation. The brackets of a type assertion such as `v.(int)` still count.
@@ -22,7 +21,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Odin's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic gave each pair two representations.
+The basic representation gave each pair two representations.
 
 - Quote style: `` `you` `` → `"you"`.
 - An escape and the character it stands for: `"\x41"` → `"A"`, `"\u0041"` → `"A"` and `"\101"` → `"A"`.

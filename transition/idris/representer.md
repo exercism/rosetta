@@ -1,8 +1,8 @@
 # How Rosetta differs from the original Idris representer
 
-Idris had no representer of its own, so the track used Basic. These are the Idris-specific changes from Basic:
+Idris had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the Idris-specific changes:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now generate the same representation. Idris's parser reads both as the same function.
 - **Explicit braces and semicolons are the same as layout.** For example, `case x of { Z => 0; _ => 1 }` and the same two cases on separate lines now generate the same representation. Idris's parser reads layout as another way to write the braces and semicolons.
 - **An implementation with and without the `implementation` keyword is the same.** For example, `Show A where` and `implementation Show A where`, with the same `show`, now generate the same representation. Idris reads the keyword as optional.
 - **The Unicode arrows `←` and `⇒` are the same as `<-` and `=>`.** Idris reads them as the same symbols.
@@ -22,7 +22,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Idris's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic did the same for `\ case` and `\case`, and gave every other pair two representations.
+The basic representation gave each pair two representations, apart from `\ case` and `\case`, which differ only in a space.
 
 - Unicode arrows: `←` → `<-`, and `⇒` → `=>`.
 - Braces and semicolons in place of layout: `case x of { Z => 0; _ => 1 }` → the two cases on separate lines.

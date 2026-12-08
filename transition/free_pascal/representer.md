@@ -1,9 +1,9 @@
 # How Rosetta differs from the original Free Pascal representer
 
-Free Pascal had no representer of its own, so the track used Basic, which splits the code into tokens, keeps line breaks and renames nothing.
+Free Pascal had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 [suggestions.md](./suggestions.md) lists further changes for the maintainers to discuss.
 
-These are the Free Pascal-specific changes from Basic:
+These are the Free Pascal-specific changes:
 
 - **The case of keywords and library names no longer matters**, because Free Pascal ignores it. We write them all in lower case, and strings keep their case. For example, `Result := IntToStr(Year)` and `result := inttostr(year)` used to get different representations, and now generate the same representation.
 - **`otherwise` and `else` in a `case` are the same.** For example, `case x of 1: a; otherwise b end` and `case x of 1: a; else b end` now generate the same representation. Free Pascal reads `otherwise` as syntactic sugar for `else`.
@@ -22,7 +22,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Free Pascal's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as written.
+The basic representation kept each of them as written, apart from `-1` and `- 1`, which differ only in a space.
 
 - The case of keywords and names: `BEGIN Result := X END` → `begin result := x end`.
 - Quote style and character codes: `'it''s'` → `'it'#39's'`, `'a'#10'b'` → `'a'#$0A'b'`, and `#65` → `'A'`.

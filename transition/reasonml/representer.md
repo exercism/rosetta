@@ -1,15 +1,15 @@
 # How Rosetta differs from the original ReasonML representer
 
-ReasonML had no representer of its own, so it used Basic, the token-based representation.
-These are the ReasonML-specific changes from Basic:
+ReasonML had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the ReasonML-specific changes:
 
 - **The names defined by the solution no longer matter.** These are values, functions, operators, parameters and their labels, the variables in patterns and loops, types, constructors, exceptions, record fields, type variables, modules, module types and functor parameters. For example, `let f = (a, b) => a + b;` and `let g = (x, y) => x + y;` used to get different representations, and now generate the same representation.
-- **Line breaks, `;`, trailing commas and the `|` before the first constructor of a type no longer matter.** For example, `type t = | A | B` and `type t = A | B` now generate the same representation.
+- **A `;`, a trailing comma and the `|` before the first constructor of a type no longer matter.** For example, `type t = | A | B` and `type t = A | B` now generate the same representation.
 - **The ways to write a function's parameters no longer matter.** Reason's parser reads `x => e` as `(x) => e`, and `a => b => e` as `(a, b) => e`. For example, `let f = a => b => a + b;` and `let f = (a, b) => a + b;` now generate the same representation.
 - **Braces around one expression no longer matter**, and nor do the braces around the body of a `switch` case. For example, `x => { x + 1 }` and `x => x + 1` now generate the same representation, and so do `| A => { 1 }` and `| A => 1`.
 - **A punned label or record field is the same as the one written in full.** For example, `f(~n)` and `f(~n=n)` now generate the same representation, and so do `{name}` and `{name: name}`.
 - **The fast pipe is the same as its older syntax.** For example, `x->f` and `x |. f` now generate the same representation.
-- **A local open stays, although we drop the `open` statements**, because it changes which names the code uses. For example, `List.(rev(xs))` and `rev(xs)` get different representations. Basic dropped the `open` statements too.
+- **A local open stays, although we drop the `open` statements**, because it changes which names the code uses. For example, `List.(rev(xs))` and `rev(xs)` get different representations.
 - **A string is written as its value, apart from Unicode strings.** Its `\n`, `\t`, `\r`, `\b`, `\\`, `\"`, `\'` and `\ ` escapes are read, so `{|say "hi"|}` and `"say \"hi\""` now generate the same representation. Any other escape stays as it is written. A `{j|...|j}` or `{js|...|js}` string keeps its delimiter, because BuckleScript reads those as Unicode strings and reads the `$` in a `{j|...|j}` string as a variable. A character keeps its text, so `'a'` and `"a"` stay apart.
 - **A number is written as its value, apart from a number with a type suffix.** For example, `0x1F` and `31` now generate the same representation. An integer stays apart from a float, and a number with a type suffix such as `10L` keeps its text.
 - **Only `.re` files count.** We ignore any `.rei` interface file. An interface file only lists what the `.re` file defines, so it says nothing about the approach.
@@ -26,7 +26,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 Reason's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-Basic kept each of them as written.
+The basic representation kept each of them as written, apart from spaces inside an operator in brackets, which it deleted.
 
 - Quote style: `{|you|}` → `"you"`.
 - A backslash at the end of a line inside a string: `"a\` followed by a new line and `b"` → `"ab"`.

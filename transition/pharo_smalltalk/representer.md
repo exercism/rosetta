@@ -1,11 +1,11 @@
 # How Rosetta differs from the original Pharo representer
 
-Pharo had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+Pharo had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
 These are the Pharo-specific changes:
 
 - **The names chosen by the student no longer matter.** Rosetta renames the classes and traits named in a `Class { }` or `Trait { }` header, the variables declared there, the selectors of the methods (a keyword selector such as `at:put:` is one name), and the parameters and temporaries of methods and blocks. Names not defined by the solution keep their names, such as `Object`, `inject:into:` and `asUppercase`, and so do the class named in an `Extension { }` header and binary selectors such as `+`. For example, `TwoFer >> who: name [ ^ 'One for ', name ]` and `TwoFer >> who: aName [ ^ 'One for ', aName ]` used to get different representations, and now generate the same representation.
 - **A symbol gets the same placeholder as a method with the same name.** For example, `TwoFer >> move [ ^ #move ]` and `TwoFer >> go [ ^ #go ]` now generate the same representation. A symbol names a method or a class, as in `perform: #move`, so it gets the placeholder of the name it refers to.
-- **Line breaks and extra `.` between statements no longer matter.** For example, `who: name [ | t | t := name. ^ t ]` on one line and the same method over four lines now generate the same representation, and so do `self foo.. ^ 1.` and `self foo. ^ 1`.
+- **Extra `.` between statements no longer matter.** For example, `self foo.. ^ 1.` and `self foo. ^ 1` now generate the same representation.
 - **A trailing `,` in a class header or method category no longer matters.** For example, a class header that ends with `#category : #'Exercise@TwoFer',` now generates the same representation as one that ends with `#category : #'Exercise@TwoFer'`.
 - **A symbol in quotes is the same as the symbol without them.** For example, `^ #'foo'` and `^ #foo` now generate the same representation.
 - **Syntactic sugar in a literal array makes no difference.** A word in a literal array is the same as the word as a symbol, and a nested array is the same with or without its `#`. For example, `^ #(foo at:put: +)` and `^ #(#foo #at:put: #+)` now generate the same representation, and so do `^ #((1 2))` and `^ #(#(1 2))`.

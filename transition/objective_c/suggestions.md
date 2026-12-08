@@ -1,6 +1,6 @@
 # Suggestions for Objective-C
 
-[`representer.md`](./representer.md) says how Rosetta treats Objective-C differently from Basic, which Objective-C used before.
+[`representer.md`](./representer.md) says how Rosetta treats Objective-C differently from the website's basic representation, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Objective-C's own behaviour needs the maintainers to decide it.
 

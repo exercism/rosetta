@@ -1,6 +1,6 @@
 # Suggestions for Prolog
 
-[`representer.md`](./representer.md) says how Rosetta treats Prolog differently from Basic, which Prolog used before.
+[`representer.md`](./representer.md) says how Rosetta treats Prolog differently from the website's basic representation, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Prolog's own behaviour needs the maintainers to decide it.
 
@@ -13,7 +13,7 @@ None of them is made, because a change to Prolog's own behaviour needs the maint
 
 ## Equivalences for the maintainers to decide
 
-5. **Drop the module declaration.** Every solution exports what the tests use, so `:- module(leap, [leap/1]).` makes no difference to the tests. Basic dropped it. Two golden solutions (acronym and yacht) have one.
+5. **Drop the module declaration.** Every solution exports what the tests use, so `:- module(leap, [leap/1]).` makes no difference to the tests. Two golden solutions (acronym and yacht) have one.
 6. **Read double-quoted strings by the `double_quotes` flag.** After `:- set_prolog_flag(double_quotes, chars).`, `"abc"` is the list `[a, b, c]`. Today the string stays a string, and the directive stays in the representation. Four golden solutions (matching-brackets) set the flag.
 7. **Write an underscore variable used once as `_`.** `f(_Name) :- true.` and `f(_) :- true.` do the same. Today `_Name` is renamed and `_` stays, so the two stay apart.
 8. **Treat `not/1` and `\+` as the same.** `not(g(X))` and `\+ g(X)` do the same in SWI-Prolog. Mentors do sometimes comment on the choice.

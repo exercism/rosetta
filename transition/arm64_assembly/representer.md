@@ -1,7 +1,7 @@
 # How Rosetta differs from the original ARM64 Assembly representer
 
-ARM64 Assembly had no representer of its own, so it used Basic, the token-based representation.
-These are the ARM64 Assembly-specific changes from Basic:
+ARM64 Assembly had no representer of its own, so the track used the website's basic representation, which deleted every space and line break and kept everything else as written. The [transition README](../README.md#tracks-that-had-no-representer-of-their-own) lists the changes that apply to every such track.
+These are the ARM64 Assembly-specific changes:
 
 - **The names defined by the solution no longer matter.** These are labels, numbered local labels such as `1:` with their references such as `1b` and `2f`, constants defined with `.equ`, `.set`, `.eqv`, `.equiv` or `=`, register aliases defined with `.req`, macros and their parameters. Registers and instructions keep their names. For example, `cbz x0, done` with the label `done:`, and `cbz x0, finish` with the label `finish:`, used to get different representations, and now generate the same representation. So do `1:` with `b.ne 1b`, and `2:` with `b.ne 2b`.
 - **A `;` between two statements on one line and a line break are the same.** For example, `mov x0, #1; mov x1, #2` and the two statements on two lines now generate the same representation. The assembler reads both as the end of a statement.
