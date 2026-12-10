@@ -199,6 +199,11 @@ class SnippetTest < Minitest::Test
     assert_equal ":Namespace HighScores\n:EndNamespace\n", snippet(code, track: "dyalog-apl")
   end
 
+  def test_removes_a_comment_that_spans_several_lines
+    code = "#!/usr/bin/ijconsole\nrequire 'strings'\n\nNote 'leap'\nA year divides by 4.\n)\nleapYear =: 0 = 4&| NB. Not quite\n"
+    assert_equal "leapYear =: 0 = 4&|\n", snippet(code, track: "j")
+  end
+
   def test_skips_the_punctuation_between_skipped_statements
     assert_equal "sub f { }\n", snippet("unit module Leap;\nuse Test;\n\nsub f { }\n", track: "raku")
   end

@@ -1,0 +1,17 @@
+{
+  "representation": {
+    "representation": "(source_file\n  (assignment PLACEHOLDER_1 =:\n    (expression [: -. @ -: / 0 =\n      (numbers 4 100 400) & |)))",
+    "mapping": {
+      "PLACEHOLDER_1": "leapYear"
+    },
+    "version": 2
+  },
+  "snippet": {
+    "snippet": "leapYear=: [: -.@-:/ 0 = 4 100 400&|\n",
+    "version": 1
+  },
+  "analysis": {
+    "error": "not_supported",
+    "message": "The j track has no analysis rules yet"
+  }
+}

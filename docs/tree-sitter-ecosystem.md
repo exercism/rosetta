@@ -1,14 +1,14 @@
 # The tree-sitter ecosystem for Exercism's tracks
 
-This file lists, for each of Exercism's 85 active tracks and for Dyalog APL, which isn't live yet, which tree-sitter grammar exists, who owns it, whether it is actively maintained, which ABI it targets and whether nvim-treesitter ships it.
+This file lists, for each of Exercism's 85 active tracks and for Dyalog APL and J, which aren't live yet, which tree-sitter grammar exists, who owns it, whether it is actively maintained, which ABI it targets and whether nvim-treesitter ships it.
 
-All data was pulled on 2026-11-26 through the GitHub API (read only), apart from the rows for Exercism's own grammar repos, which were pulled between 2026-11-28 and 2026-12-08, and the dyalog-apl row, which was pulled on 2026-12-08. "Last commit" is the last commit on the default branch, or for a fork in the Exercism org, on the branch that Rosetta pins. It is not the repo's `pushed_at` date, because many tree-sitter org repos show a push in September 2026 with no new commits on their main branch.
+All data was pulled on 2026-11-26 through the GitHub API (read only), apart from the rows for Exercism's own grammar repos, which were pulled between 2026-11-28 and 2026-12-08, the dyalog-apl row, which was pulled on 2026-12-08, and the j row, which was pulled on 2026-12-10. "Last commit" is the last commit on the default branch, or for a fork in the Exercism org, on the branch that Rosetta pins. It is not the repo's `pushed_at` date, because many tree-sitter org repos show a push in September 2026 with no new commits on their main branch.
 
 ## Counts
 
 | Rating | Tracks |
 |---|---|
-| Active | 70 |
+| Active | 71 |
 | Slow but alive | 16 |
 | Stale | 0 |
 | None | 0 |
@@ -36,11 +36,11 @@ Tracks whose grammar is not in the Exercism org and has 2 stars or fewer: factor
 
 ## Summary of the data
 
-These counts cover the 86 rows of the table. Two rows (cairo and factor) have no checked `highlights.scm` entry.
+These counts cover the 87 rows of the table. Two rows (cairo and factor) have no checked `highlights.scm` entry.
 
-- 72 rows ship `queries/highlights.scm` and 12 do not.
-- 53 of the 86 languages are in nvim-treesitter's main branch (not always the grammar Rosetta pins). The master branch is frozen at 2026-03-23, and main was last updated on 2026-11-21. In main every parser has a tier (stable, unstable, unmaintained). Only three of the languages are marked unmaintained: gdscript, roc and unison. Only csharp and python are marked stable.
-- 19 grammars have a committed `parser.c` at ABI 14 and 61 have one at ABI 15. libtree-sitter 0.25 loads ABI 13 to 15. Rosetta's own requirement is ABI 15 (libtree-sitter 0.25), so ABI 14 grammars load, and the ones that need regenerating are easy to spot in the ABI column.
+- 73 rows ship `queries/highlights.scm` and 12 do not.
+- 53 of the 87 languages are in nvim-treesitter's main branch (not always the grammar Rosetta pins). The master branch is frozen at 2026-03-23, and main was last updated on 2026-11-21. In main every parser has a tier (stable, unstable, unmaintained). Only three of the languages are marked unmaintained: gdscript, roc and unison. Only csharp and python are marked stable.
+- 19 grammars have a committed `parser.c` at ABI 14 and 62 have one at ABI 15. libtree-sitter 0.25 loads ABI 13 to 15. Rosetta's own requirement is ABI 15 (libtree-sitter 0.25), so ABI 14 grammars load, and the ones that need regenerating are easy to spot in the ABI column.
 - 6 grammars do not commit `parser.c` and need `tree-sitter generate` at build time: abap, cfml, perl5, raku, sqlite and swift. For these the ABI column shows "gen", and the CLI version named in `package.json` decides the ABI.
 
 ## One row per track
@@ -87,6 +87,7 @@ The ABI column shows the `LANGUAGE_VERSION` in the committed `src/parser.c` (in 
 | groovy | exercism/tree-sitter-groovy (a780a4d77313) | Exercism org | 0 | 2026-11-28 | 554 | 15 | no | yes (unstable) | Active | 100.0% (237/237) golden | Fork of dekobon/tree-sitter-groovy. |
 | haskell | exercism/tree-sitter-haskell (a44b413909c6) | Exercism org | 0 | 2026-12-07 | 13 | 15 | yes | yes (unstable), but uses tree-sitter-grammars/tree-sitter-haskell | Active | 100.0% (399/399) golden, has_error | Fork of tree-sitter/tree-sitter-haskell, which had 12 commits in 12 months, mostly by amaanq. The fork reads tabs as whitespace, and reads `[x|x<-xs]` as a list comprehension when no `|]` closes it as a quasiquote. |
 | idris | exercism/tree-sitter-idris (33e0b2a26e3f) | Exercism org | 0 | 2026-12-07 | 11 | 15 | yes | yes (unstable) | Active | 100.0% (134/134) golden, has_error | Fork of kayhide/tree-sitter-idris, which has a single maintainer. The fork reads tabs as whitespace, and field paths in record updates (`{address.street := s}`). |
+| j | exercism/tree-sitter-j (788363b5296d) | Exercism org | 0 | 2026-12-10 | 1 | 15 | yes | no | Active | 100% (51/51) | Written for Rosetta, as no J grammar existed. It gives each sentence as a flat run of words, because J can't tell a verb from a noun until it runs. The track isn't live yet, so it has no golden data. The grammar also parses all 51 stubs and 50 of the 51 test files. The test file for allergies leaves a bracket open on 9 lines. |
 | java | tree-sitter/tree-sitter-java | tree-sitter org | 279 | 2025-09-15 | 0 | 14 | yes | yes (unstable) | Slow but alive | 100% (232/232) | Official org. Last commit 2025-09-15, release v0.23.5 (2024-12-21). ABI 14. Already pinned by Rosetta. Missing syntax: `import module` and statements before `super()` (both Java 25). |
 | javascript | tree-sitter/tree-sitter-javascript | tree-sitter org | 497 | 2025-09-15 | 0 | 15 | yes | yes (unstable) | Slow but alive | 100% (171/171) | Official org. Last commit 2025-09-15, release v0.25.0 (2025-09-01). Already pinned by Rosetta. Missing syntax: a `using` declaration in a `for (;;)` initialiser. |
 | jq | exercism/tree-sitter-jq (cd60921e24ab) | Exercism org | 0 | 2026-12-07 | 1 | 15 | yes | no (nvim-treesitter uses flurie) | Active | 100.0% (401/401) golden, has_error | Fork of nverno/tree-sitter-jq, which had no commits in the 12 months before the fork. The fork reads a pipe in an object's value (`{key: .a \| f}`) and keywords after a dot (`.end`). Alternative: flurie/tree-sitter-jq (34 stars, last commit 2025-05-10, ABI 13, in nvim-treesitter), which fails on function definitions that end in `;`, multi-line strings and quoted object keys. |
@@ -183,8 +184,8 @@ Other risks:
 
 - Three grammars have many recent commits authored by an account named "claude" (cfml, perl5 and emacs-lisp). Their activity numbers are high, and the grammar may change a lot between pins.
 - Two grammars are generic and do not match the track: sqlite (general SQL) and delphi (Pascal). A tree-sitter grammar for these tracks will parse more than the track teaches, or fail on the track's dialect.
-- Few grammars belong to the language's own organisation. Of the 86 repos, 46 belong to the Exercism org, 14 to individuals, 15 to the tree-sitter or tree-sitter-grammars orgs, 4 to community orgs, 5 to a language org (elixir-lang, gleam-lang, rescript-lang, red, dyalog-labs) and 2 to a company.
-- 12 of the 86 grammars have no `queries/highlights.scm`. Rosetta's tree-sitter prototype relies on each grammar's own `highlights.scm` and `locals.scm`, so these tracks need their queries written.
+- Few grammars belong to the language's own organisation. Of the 87 repos, 47 belong to the Exercism org, 14 to individuals, 15 to the tree-sitter or tree-sitter-grammars orgs, 4 to community orgs, 5 to a language org (elixir-lang, gleam-lang, rescript-lang, red, dyalog-labs) and 2 to a company.
+- 12 of the 87 grammars have no `queries/highlights.scm`. Rosetta's tree-sitter prototype relies on each grammar's own `highlights.scm` and `locals.scm`, so these tracks need their queries written.
 - Release tags are rare, so Rosetta pins every grammar to a commit.
 
 ## Sources
