@@ -9,7 +9,8 @@ These are the J-specific changes:
 - **Other brackets still count.** For example, `(+/ % #) y` makes a train, and `+/ % # y` doesn't. A list of numbers is one word in J, so `13!:8 (55)` and `13!:8 55` also get different representations.
 - **The way a decimal number is written no longer matters.** J compares numbers by value, so `1`, `1.0` and `1e0` generate the same representation. Numbers with other letters, such as `2x`, `1r2` and `1j2`, keep their form, because the letters give them another type.
 - **The words for the type of an explicit definition are the same as its number.** For example, `monad define`, `verb define` and `3 : 0` now generate the same representation, and so do `dyad define` and `4 : 0`, and `noun define` and `0 : 0`.
-- **`Note` blocks and a first line starting `#!` no longer matter**, because they do nothing in a script.
+- **A direct definition and an explicit definition with the same body generate the same representation.** J turns `{{ }}` into the explicit definition of the type it works out from the arguments the body uses, so `{{ x + y }}` and `4 : 0` with the body `x + y` generate the same representation.
+- **`Note` blocks, a first line starting `#!` and a `0 : 0` text block that isn't assigned to a name no longer matter.** J programmers use such a text block as a comment of several lines, as they do `Note`.
 
 ## Global changes
 
@@ -29,3 +30,4 @@ The basic representation kept each of them as written, apart from their spaces.
 - Brackets around a whole sentence that isn't an assignment: `mean =: (+/ % #)` → `mean =: +/ % #`.
 - Decimal number syntax: `1.0` → `1` and `1e3` → `1000`.
 - The words for a definition's type: `monad define` → `3 : 0` and `noun define` → `0 : 0`.
+- A direct definition: `{{ y + 1 }}` → `3 : 0` with the body `y + 1`, and `{{ x + y }}` → `4 : 0` with the body `x + y`.

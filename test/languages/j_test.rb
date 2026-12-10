@@ -39,13 +39,24 @@ class JTest < RosettaTest
     assert_same_representation "f =: monad define\n  y + 1\n)\n", "f =: 3 : 0\n  y + 1\n)\n"
   end
 
+  def test_direct_and_explicit_definitions_with_the_same_body_are_the_same
+    assert_same_representation "f =: 3 : 0\n  y + 1\n)\n", "f =: {{ y + 1 }}\n"
+    assert_same_representation "f =: dyad define\n  x + y\n)\n", "f =: {{\n  x + y\n}}\n"
+  end
+
+  def test_a_text_block_that_is_not_assigned_is_ignored
+    assert_same_representation "0 : 0\nCounts the steps.\n)\nf =: +/\n", "f =: +/\n"
+    refute_same_representation "t =: 0 : 0\nCounts the steps.\n)\nf =: +/\n", "f =: +/\n"
+  end
+
   def test_things_that_must_stay_apart
     refute_same_representation "f =: +/\n", "f =: */\n"
     refute_same_representation "f =: x - y\n", "f =: y - x\n"
     refute_same_representation "f =: 'One for ' , y\n", "f =: 'Two for ' , y\n"
     refute_same_representation "f =: 4 100 400&|\n", "f =: 4 100 401&|\n"
     refute_same_representation "f =: (+/ % #) y\n", "f =: +/ % # y\n"
-    refute_same_representation "f =: 3 : 0\n  y + 1\n)\n", "f =: {{ y + 1 }}\n"
+    refute_same_representation "f =: 3 : 0\n  x + y\n)\n", "f =: {{ x + y }}\n"
+    refute_same_representation "f =: 1\n", "f =. 1\n"
     refute_same_representation "f =: {{ a =: y }}\n", "f =: {{ a =. y }}\n"
   end
 

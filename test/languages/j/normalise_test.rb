@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests J's representation Normalise stage, which removes the brackets that
-# make no difference to what J runs.
+# Tests J's representation Normalise stage, which removes text blocks used as
+# comments, and the brackets that make no difference to what J runs.
 class JNormaliseTest < Minitest::Test
   include JStages
 
@@ -29,6 +29,12 @@ class JNormaliseTest < Minitest::Test
     refute_same "(x) =: 1\n", "x =: 1\n"
     refute_same "k =: (a =. 1) + a\n", "k =: a =. 1 + a\n"
     refute_same "x =: 13!:8 (55)\n", "x =: 13!:8 55\n"
+  end
+
+  def test_drops_a_text_block_that_is_not_assigned
+    assert_same "0 : 0\nCounts the steps.\n)\nf =: +/\n", "f =: +/\n"
+    assert_same "noun define\nCounts the steps.\n)\nf =: +/\n", "f =: +/\n"
+    refute_same "t =: 0 : 0\nCounts the steps.\n)\nf =: +/\n", "f =: +/\n"
   end
 
   private

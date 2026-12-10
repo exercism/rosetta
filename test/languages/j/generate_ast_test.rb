@@ -20,7 +20,22 @@ class JGenerateASTTest < Minitest::Test
     assert_same "f =: 1 : 0\n  u y\n)\n", "f =: adverb define\n  u y\n)\n"
     assert_same "t =: 0 : 0\nsome text\n)\n", "t =: noun define\nsome text\n)\n"
     refute_same "f =: 3 : 0#{body}", "f =: 4 : 0#{body}"
-    refute_same "f =: 3 : 0#{body}", "f =: {{ y + 1 }}\n"
+  end
+
+  def test_a_direct_definition_is_the_explicit_definition_j_makes_of_it
+    assert_same "f =: 3 : 0\n  y + 1\n)\n", "f =: {{ y + 1 }}\n"
+    assert_same "f =: 4 : 0\n  x + y\n)\n", "f =: {{ x + y }}\n"
+    assert_same "f =: 1 : 0\n  u y\n)\n", "f =: {{ u y }}\n"
+    assert_same "f =: 1 : 0\n  m + y\n)\n", "f =: {{ m + y }}\n"
+    assert_same "f =: 2 : 0\n  u v y\n)\n", "f =: {{ u v y }}\n"
+    assert_same "f =: 2 : 0\n  n + y\n)\n", "f =: {{ n + y }}\n"
+    assert_same "f =: 3 : 0\n  y\n:\n  x\n)\n", "f =: {{\n  y\n:\n  x\n}}\n"
+    assert_same "f =: 3 : 0\n  x + y\n)\n", "f =: {{)v x + y }}\n"
+    assert_same "f =: 4 : 0\n  y\n)\n", "f =: {{)d y }}\n"
+    assert_same "f =: 3 : 0\n  x =. 1\n  y\n)\n", "f =: {{\n  x =. 1\n  y\n}}\n"
+    assert_same "f =: 3 : 0\n  {{ x + y }} y\n)\n", "f =: {{ {{ x + y }} y }}\n"
+    refute_same "f =: 3 : 0\n  x + y\n)\n", "f =: {{ x + y }}\n"
+    refute_same "f =: {{ y\n:\n}}\n", "f =: 3 : 0\n  y\n:\n)\n"
   end
 
   def test_the_dyadic_body_stays_apart_from_the_monadic_one

@@ -2,17 +2,29 @@
 # docs/writing-generate-ast.md defines the helpers.
 # Remember that all solutions pass the tests and we don't need to run the code,
 # so normalising only has to keep what a mentor would comment on. This stage
-# removes the brackets that make no difference to what J runs.
+# removes text blocks used as comments, and the brackets that make no
+# difference to what J runs.
 module Rosetta::Languages::J::Representation
   class Normalise < Rosetta::Engine::Normalise
     def call
       super.tap do |root|
+        drop_each_text_block_that_is_not_assigned!(root)
         unwrap_brackets_around_one_item!(root)
         unwrap_brackets_around_a_whole_sentence!(root)
       end
     end
 
     private
+    # Drop each `0 : 0` text block that a script doesn't assign to a name,
+    # because J programmers use it as a comment of several lines, like
+    # `Note`.
+    # 0 : 0 ... )  ->  (nothing)
+    def drop_each_text_block_that_is_not_assigned!(root)
+      root.children.reject! do |statement|
+        statement.type == "expression" && statement.children.one? && statement.children.first.type == "explicit_noun"
+      end
+    end
+
     # Unwrap brackets that hold one name, literal, primitive, definition or
     # pair of brackets, because one item is the same with or without them.
     # Brackets around several items stay, because they make a train or

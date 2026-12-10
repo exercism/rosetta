@@ -27,11 +27,15 @@ module Rosetta::Languages::J::Common
     # J gives the arguments and operands of a definition these names.
     ARGUMENTS = ["x", "y", "u", "v", "m", "n"].freeze
 
+    # The types that `{{)v ... }}` and the like give a direct definition.
+    DIRECT_TYPES = { ")a" => "1", ")c" => "2", ")m" => "3", ")v" => "3", ")d" => "4" }.freeze
+
     def call
       tree.tap do
         write_each_definition_header_the_same_way!
         mark_the_names_in_each_assignment_to_a_string!
         mark_the_arguments_of_each_definition!
+        write_each_direct_definition_as_an_explicit_one!
         mark_each_loop_index!
         write_each_string_and_text_as_its_value!
         write_each_number_as_its_value!
@@ -68,6 +72,55 @@ module Rosetta::Languages::J::Common
           inner.type = "argument" if inner.type == "identifier" && ARGUMENTS.include?(inner.text)
         end
       end
+    end
+
+    # Write each direct definition as the explicit definition that J makes of
+    # it. J gives it the type set after `{{)`, or else works out the type from
+    # the arguments it uses: a conjunction if it uses `v` or `n`, an adverb if
+    # it uses `u` or `m`, a dyad if it uses `x` and has no `:` line, and
+    # otherwise a verb. A `:` line on its own, other than the last line,
+    # splits the monadic body from the dyadic one.
+    # {{ x + y }}  ->  (explicit_definition 4 (body (expression x + y)))
+    def write_each_direct_definition_as_an_explicit_one!
+      each_node(tree) do |node, _|
+        next unless node.type == "direct_definition"
+
+        lines = node[:body]&.children || []
+        split = lines[0...-1].index { |line| colon_line?(line) }
+        type = node[:type] ? DIRECT_TYPES.fetch(node[:type].text) : direct_type(node, split)
+        node.type = "explicit_definition"
+        node.children = [leaf(:explicit_type, type, field: :type)]
+        if split
+          node.children.push(body(lines[0...split], :monad), token(":"), body(lines[(split + 1)..], :dyad))
+        elsif lines.any?
+          node.children.push(body(lines, :monad))
+        end
+      end
+    end
+
+    def direct_type(node, split)
+      used = arguments_used_by(node)
+      return "2" if used.intersect?(["v", "n", "v."])
+      return "1" if used.intersect?(["u", "m", "u."])
+      return "4" if !split && used.include?("x")
+
+      "3"
+    end
+
+    # The arguments a definition reads, leaving out those of the definitions
+    # inside it, and the ones it only assigns to.
+    def arguments_used_by(definition)
+      used = Set.new
+      stack = definition.children.dup
+      until stack.empty?
+        node = stack.pop
+        next if ["explicit_definition", "direct_definition"].include?(node.type)
+        next if node.field == "left"
+
+        used << node.text if node.type == "argument" || (node.type == "primitive" && ["u.", "v."].include?(node.text))
+        stack.concat(node.children)
+      end
+      used
     end
 
     # Write each `name_index` inside a `for_name.` loop as the loop's name in
@@ -144,6 +197,8 @@ module Rosetta::Languages::J::Common
       end
     end
 
+    def body(lines, field) = build(:body, *lines).tap { |body| body.field = field.to_s }
+    def colon_line?(line) = line.type == "expression" && line.children.one? && line.children.first.text == ":"
     def number?(node) = node.type == "number" && node.field.nil?
   end
 end
