@@ -371,3 +371,7 @@ batch:
 apl:
   repo: https://github.com/dyalog-labs/tree-sitter-apl
   commit: 224ec28ad6b736cb3b041720a81fe369456166ea
+
+j:
+  repo: https://github.com/exercism/tree-sitter-j
+  commit: 788363b5296d799e12850b0392c3099fe224fe19

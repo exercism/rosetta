@@ -1,6 +1,6 @@
 # Golden data
 
-This folder holds real solutions that students published on Exercism, for every track apart from Dyalog APL, which isn't live yet.
+This folder holds real solutions that students published on Exercism, for every track apart from Dyalog APL and J, which aren't live yet.
 For each track there are up to 100 groups of solutions that production gave the same representation (usually three solutions each), and up to 100 solutions that production gave a representation of their own (the singles).
 All of them passed the tests, apart from Delphi's, Objective-C's and Batch's.
 The Delphi and Objective-C tracks have no test runner, so their solutions are the ones their students published, and nothing checked them against the tests. Production grouped few of them, so each of these tracks has up to 300 singles.
