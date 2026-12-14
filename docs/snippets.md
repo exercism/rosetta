@@ -15,22 +15,29 @@ The `snippet` output holds the start of the solution, which the website shows on
 { "snippet": { "snippet": "def two_fer(name = 'you')\n ...", "version": 1 } }
 ```
 
-If the main file doesn't parse, the snippet is the code as the student wrote it, and `parse_error` says where the grammar first found an error:
+A snippet can come with an `error`.
+If the main file doesn't parse, the snippet is the code as the student wrote it, and the `error` says where the grammar first found an error:
 
 ```json
 {
   "snippet": {
     "snippet": "def two_fer(name = 'you')\n ...",
-    "parse_error": { "file": "two_fer.rb", "line": 2, "column": 9 },
-    "version": 1
+    "version": 1,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
   }
 }
 ```
 
-A snippet has no `parse_error` if Rosetta didn't parse the file, because its track has no language of its own or the file is over 200 KB, or if the code nests too deeply.
+If the track has no language of its own, the file is over 200 KB or the code nests too deeply, the snippet is also the code as the student wrote it, with no `error`.
 
-If one of the snippet's rules raises an error, the snippet gets the error `internal_error`.
-The README's ["The response"](../README.md#the-response) section describes both fields and the shape of an error.
+If one of the snippet's rules raises an error, the output has no `snippet`, and its error's type is `internal_error`.
+The README's ["The response"](../README.md#the-response) section describes the shape of an error.
 
 ## Where the snippet comes from
 

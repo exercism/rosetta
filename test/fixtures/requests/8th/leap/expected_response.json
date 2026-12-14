@@ -11,7 +11,9 @@
     "version": 3
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The 8th track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The 8th track has no analysis rules yet"
+    }
   }
 }

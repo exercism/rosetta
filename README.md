@@ -83,48 +83,49 @@ Rosetta responds with `200` and one key for each output asked for:
 Each output's doc lists its fields: [representation](./docs/representation.md#the-representation-output), [analysis](./docs/analysis.md#the-analysis-output) and [snippet](./docs/snippets.md#the-snippet-output).
 Each output has its own version, so a change to one output never makes the website generate the others again.
 
-If Rosetta can't generate an output, that output holds an error instead, and the other outputs still come back.
-An error has the same shape for every output: `error` gives the reason, `message` says what went wrong, and `version` is the output's version for the track, if it has one.
-If a track doesn't support an output yet, the error is `not_supported`.
-Each output's doc lists its other reasons.
-
-If one of Rosetta's rules raises an error, the output's error is `internal_error`.
-This is a bug in Rosetta, so the output also gives the error's class, in `error_class`.
-The error's message can quote the student's code, so only Rosetta's log gets the message and the backtrace.
-
-```json
-{
-  "snippet": {
-    "error": "internal_error",
-    "message": "One of the snippet's rules raised an error",
-    "error_class": "KeyError"
-  }
-}
-```
-
-If a file doesn't parse, the output has a `parse_error` field, which says where the grammar first found an error:
+If something goes wrong with an output, that output has an `error` key, and the other outputs still come back.
+An error has the same shape for every output:
 
 ```json
 {
   "representation": {
-    "error": "parse_error",
-    "message": "The code has a syntax error",
-    "parse_error": { "file": "two_fer.rb", "line": 2, "column": 9 },
-    "version": 12
+    "version": 12,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
   },
   "snippet": {
     "snippet": "def two_fer(name = 'you')\n ...",
-    "parse_error": { "file": "two_fer.rb", "line": 2, "column": 9 },
-    "version": 1
+    "version": 1,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
   }
 }
 ```
 
-- `file` is the file's name in `solution_files`.
-- `line` and `column` count from 1, and the column counts bytes. Both are `null` if the error has no one place, such as a PHP file that holds no PHP code.
+- `type` says what kind of error it is, and `message` says what went wrong. Every error has both.
+- `file`, `line` and `column` are in a `parse_error`, and say where the grammar first found an error. `file` is the file's name in `solution_files`. The line and the column count from 1, and the column counts bytes. An error that has no one place, such as a PHP file that holds no PHP code, has only the `file`.
+- `class` is in an `internal_error`, and gives the class of the error raised by one of Rosetta's rules, such as `KeyError`.
 
-The representation and the analysis give the error `parse_error`.
-The snippet is still the student's code, so it has no `error`.
+An output can have an `error` and still hold its result.
+If the main file doesn't parse, the snippet is the code as the student wrote it, with the `parse_error` beside it.
+A representation or an analysis with an `error` holds no result.
+
+The output's `version` is beside the `error`, if the track has a version for that output.
+If a track doesn't support an output yet, the error's type is `not_supported`.
+Each output's doc lists its other types.
+
+The website reports the whole `error`, so nothing in it ever holds the student's code.
+The message of an error raised by a rule can quote that code, so an `internal_error` has a fixed `message`, and Rosetta's log gets the original message and the backtrace.
 
 The response is a `400` if the request is invalid, including when `outputs` is missing or empty.
 

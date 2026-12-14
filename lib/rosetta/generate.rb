@@ -14,17 +14,15 @@ module Rosetta
   # stage changes it. The representation then starts from the same tree, so
   # the engine parses each file only once.
   #
-  # If an output can't be generated, its key holds an error with a reason
-  # (error) and a message. The other outputs still come back. A solution that
-  # can't be represented gets an error with one of the reasons listed in
-  # docs/representation.md, and the language's version. An analysis whose
-  # main file doesn't parse gets an error with the analysis's version. A
-  # snippet whose main file doesn't parse is the code as the student wrote
-  # it. All three say where the file doesn't parse, in parse_error. An
-  # output that the track doesn't support yet, such as the representation
-  # of a track with no language, gets the error "not_supported", and a bug
-  # in the snippet's rules or in an exercise's analysis gets
-  # "internal_error", with the error's class.
+  # If something goes wrong with an output, its key holds an error, with a
+  # type, a message and any details (see README.md). The other outputs still
+  # come back. A solution that can't be represented gets one of the types
+  # listed in docs/representation.md. If the main file doesn't parse, the
+  # snippet is the code as the student wrote it, and comes with an error. An
+  # output that the track doesn't support yet, such as the representation of
+  # a track with no language, gets the type "not_supported", and a bug in the
+  # snippet's rules or in an exercise's analysis gets "internal_error", with
+  # the error's class.
   class Generate
     include Mandate
 
@@ -53,7 +51,7 @@ module Rosetta
       end
 
       result = RepresentSolution.(track_slug, solution_files, exercise_slug:, trees:)
-      return error(result.reason, result.message, **result.details, version: result.version) if result.reason
+      return { version: result.version, error: result.error }.compact if result.error
 
       { representation: result.representation, mapping: result.mapping, version: result.version }
     end
@@ -66,18 +64,20 @@ module Rosetta
       rules = Languages.snippet_for(track_slug, solution_files)
       file = Engine::FindMainFile.(solution_files, exercise_files)
       source = Engine.clean(solution_files.fetch(file))
-      tree, parse_error = parse(file, source, rules.language)
-      { snippet: rules.(source, tree), parse_error:, version: Languages.snippet_for(track_slug).version }.compact
+      tree, error = parse(file, source, rules.language)
+      { snippet: rules.(source, tree), version: snippet_version, error: }.compact
     rescue StandardError => e
       LogInternalError.(track_slug, exercise_slug, :snippet, e)
-      error("internal_error", "One of the snippet's rules raised an error", error_class: e.class.name)
+      error("internal_error", "One of the snippet's rules raised an error", class: e.class.name, version: snippet_version)
     end
+
+    def snippet_version = Languages.snippet_for(track_slug).version
 
     # Parses the file with the language's grammar and options, as PrepareFile
     # would, and keeps the tree for the representation. Returns no tree if
     # the track has no language, or the file is too large or doesn't parse.
     # The snippet is then the code as the student wrote it. If the file
-    # doesn't parse, it also returns where.
+    # doesn't parse, it also returns the snippet's error.
     def parse(file, source, language)
       return nil unless language && source.bytesize <= MAX_SOLUTION_BYTES
 
@@ -85,7 +85,7 @@ module Rosetta
       [trees[file], nil]
     rescue ParseError => e
       e.file = file
-      [nil, e.location]
+      [nil, e.details]
     rescue CannotRepresent
       nil
     end
@@ -102,20 +102,18 @@ module Rosetta
 
       begin
         { comments: Engine::Analyse.(analysis, exercise_slug, solution_files, exercise_files), version: analysis.version }
-      rescue ParseError => e
-        error(e.reason, e.message, parse_error: e.location, version: analysis.version)
       rescue CannotRepresent => e
-        error(e.reason, e.message, version: analysis.version)
+        { version: analysis.version, error: e.details }
       rescue SystemStackError
         error("too_deep", "The code nests too deeply", version: analysis.version)
       rescue StandardError => e
         LogInternalError.(track_slug, exercise_slug, :analysis, e)
-        error("internal_error", "One of the analysis's rules raised an error", error_class: e.class.name,
+        error("internal_error", "One of the analysis's rules raised an error", class: e.class.name,
           version: analysis.version)
       end
     end
 
-    def error(reason, message, **details) = { error: reason, message:, **details }
+    def error(type, message, version: nil, **details) = { version:, error: { type:, message:, **details } }.compact
 
     def language = Languages.for(track_slug)
     def bytes(files) = files.sum { |name, source| name.bytesize + source.bytesize }

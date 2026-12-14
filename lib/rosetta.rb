@@ -24,6 +24,10 @@ module Rosetta
       @reason = reason
       super(message)
     end
+
+    # The output's error (see README.md). The website reports all of it, so
+    # nothing in it may hold the student's code.
+    def details = { type: reason, message: }
   end
 
   # A file doesn't parse with its grammar. line and column (from 1, and the
@@ -41,10 +45,9 @@ module Rosetta
       super("parse_error", message)
     end
 
-    # The details for the website, in every output. They never hold the
-    # student's code. The file's name may hold invalid bytes, as a file's
-    # code can (see Engine.clean), and JSON can't.
-    def location = { file: file&.scrub, line:, column: }
+    # The file's name may hold invalid bytes, as a file's code can (see
+    # Engine.clean), and JSON can't.
+    def details = super.merge({ file: file&.scrub, line:, column: }.compact)
   end
 
   # The request is invalid (400).

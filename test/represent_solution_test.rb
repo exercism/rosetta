@@ -8,24 +8,21 @@ class RepresentSolutionTest < Minitest::Test
 
     assert_nil result.representation
     assert_empty result.mapping
-    assert_equal "parse_error", result.reason
-    assert_equal "The code has a syntax error", result.message
-    assert_equal({ parse_error: { file: "two_fer.rb", line: 1, column: 1 } }, result.details)
+    assert_equal({ type: "parse_error", message: "The code has a syntax error", file: "two_fer.rb", line: 1, column: 1 },
+      result.error)
     assert_equal Rosetta::Languages::Ruby::Representation::Spec.version, result.version
   end
 
   def test_a_file_with_no_place_for_the_error_still_gives_its_name
     result = represent("php", { "a.php" => "just text\n" })
-    assert_equal "The file holds no PHP code", result.message
-    assert_equal({ parse_error: { file: "a.php", line: nil, column: nil } }, result.details)
+    assert_equal({ type: "parse_error", message: "The file holds no PHP code", file: "a.php" }, result.error)
   end
 
   def test_a_track_with_no_language_is_not_supported
     result = represent("phix", { "a.e" => "x" })
 
     assert_nil result.representation
-    assert_equal "not_supported", result.reason
-    assert_empty result.details
+    assert_equal({ type: "not_supported", message: "The phix track has no representation rules yet" }, result.error)
     assert_nil result.version
   end
 

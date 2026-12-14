@@ -44,7 +44,7 @@ class ProcessRequestTest < Minitest::Test
   def test_a_solution_that_cant_be_represented_still_gets_a_snippet
     code = ("[" * 2_000) + ("]" * 2_000)
     body = JSON.parse(request(track_slug: "ruby", outputs: %w[representation snippet], solution_files: { "a.rb" => code })[:body])
-    assert_equal "too_deep", body["representation"]["error"]
+    assert_equal "too_deep", body["representation"]["error"]["type"]
     assert body["snippet"]["snippet"].start_with?("[[[")
   end
 
@@ -64,7 +64,7 @@ class ProcessRequestTest < Minitest::Test
 
   def test_tracks_with_no_language_are_not_supported
     body = JSON.parse(request(track_slug: "unknown", solution_files: { "a.src" => "DISPLAY 'HI'." })[:body])
-    assert_equal({ "error" => "not_supported", "message" => "The unknown track has no representation rules yet" },
+    assert_equal({ "error" => { "type" => "not_supported", "message" => "The unknown track has no representation rules yet" } },
       body["representation"])
   end
 
@@ -80,8 +80,8 @@ class ProcessRequestTest < Minitest::Test
   def test_solutions_with_syntax_errors
     response = request(track_slug: "ruby", solution_files: { "a.rb" => "def x(" })
     assert_equal 200, response[:statusCode]
-    assert_equal({ "representation" => { "error" => "parse_error", "message" => "The code has a syntax error",
-                                         "parse_error" => { "file" => "a.rb", "line" => 1, "column" => 1 },
+    assert_equal({ "representation" => { "error" => { "type" => "parse_error", "message" => "The code has a syntax error",
+                                                      "file" => "a.rb", "line" => 1, "column" => 1 },
                                          "version" => Rosetta::Languages::Ruby::Representation::Spec.version } },
       JSON.parse(response[:body]))
   end
@@ -96,7 +96,7 @@ class ProcessRequestTest < Minitest::Test
     response = request(track_slug: "ruby", solution_files: { "a" => big })
     assert_equal 200, response[:statusCode]
     output = JSON.parse(response[:body])["representation"]
-    assert_equal "too_large", output["error"]
+    assert_equal "too_large", output["error"]["type"]
     assert_equal Rosetta::Languages::Ruby::Representation::Spec.version, output["version"]
   end
 
@@ -107,7 +107,7 @@ class ProcessRequestTest < Minitest::Test
 
     tests = "x" * (Rosetta::MAX_EXERCISE_BYTES + 1)
     body = JSON.parse(request(track_slug: "ruby", solution_files: { "a.rb" => "x" }, exercise_files: { "t.rb" => tests })[:body])
-    assert_equal "too_large", body["representation"]["error"]
+    assert_equal "too_large", body["representation"]["error"]["type"]
   end
 
   # A language with a bug in a stage.
@@ -136,8 +136,8 @@ class ProcessRequestTest < Minitest::Test
     _, log = capture_io do
       body = JSON.parse(request(track_slug: "raising", exercise_slug: "leap", solution_files: { "a.rb" => "x = 1" })[:body])
     end
-    assert_equal({ "error" => "internal_error", "message" => "One of Rosetta's rules raised an error",
-                   "error_class" => "NoMethodError", "version" => 2 }, body["representation"])
+    assert_equal({ "error" => { "type" => "internal_error", "message" => "One of Rosetta's rules raised an error",
+                                "class" => "NoMethodError" }, "version" => 2 }, body["representation"])
     assert_includes log, "raising/leap representation: NoMethodError"
   ensure
     Rosetta::Languages.registry.delete("raising")

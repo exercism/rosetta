@@ -103,7 +103,7 @@ class FuzzTest < Minitest::Test
 
     assert_equal 200, first[:statusCode], "#{track} #{name}: #{first[:body]}"
     output = JSON.parse(first[:body])["representation"]
-    assert output["representation"] || REASONS.include?(output["error"]), "#{track} #{name}: #{first[:body]}"
+    assert output["representation"] || REASONS.include?(output["error"]["type"]), "#{track} #{name}: #{first[:body]}"
     assert_equal first[:body], second[:body], "#{track} #{name} got a different response the second time"
     first[:body]
   end

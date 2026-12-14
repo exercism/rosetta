@@ -13,7 +13,9 @@
     "version": 4
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The vimscript track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The vimscript track has no analysis rules yet"
+    }
   }
 }

@@ -1,31 +1,33 @@
 {
   "representation": {
-    "error": "parse_error",
-    "message": "The code has a syntax error",
-    "parse_error": {
+    "version": 13,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
       "file": "two_fer.rb",
       "line": 1,
       "column": 1
-    },
-    "version": 13
+    }
   },
   "snippet": {
     "snippet": "module TwoFer\n  def self.two_fer(name = \"you\"\nend\n",
-    "parse_error": {
+    "version": 2,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
       "file": "two_fer.rb",
       "line": 1,
       "column": 1
-    },
-    "version": 2
+    }
   },
   "analysis": {
-    "error": "parse_error",
-    "message": "The code has a syntax error",
-    "parse_error": {
+    "version": 3,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
       "file": "two_fer.rb",
       "line": 1,
       "column": 1
-    },
-    "version": 3
+    }
   }
 }

@@ -11,7 +11,9 @@
     "version": 2
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The batch track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The batch track has no analysis rules yet"
+    }
   }
 }

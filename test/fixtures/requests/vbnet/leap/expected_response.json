@@ -15,7 +15,9 @@
     "version": 2
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The vbnet track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The vbnet track has no analysis rules yet"
+    }
   }
 }
