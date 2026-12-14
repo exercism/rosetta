@@ -62,13 +62,6 @@ jobs:
             echo "::notice::main has a newer commit, so this run doesn't push its image"
           fi
 
-      - name: Login to DockerHub
-        if: steps.commit.outputs.newest == 'true'
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_PASSWORD }}
-
       - name: Login to ECR
         if: steps.commit.outputs.newest == 'true'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
@@ -84,8 +77,6 @@ jobs:
         if: steps.commit.outputs.newest == 'true'
         run: |
           for tag in \
-            "exercism/rosetta:${GITHUB_SHA}" \
-            "exercism/rosetta:latest" \
             "${ECR_REGISTRY}/rosetta:${GITHUB_SHA}" \
             "${ECR_REGISTRY}/rosetta:production"
           do
