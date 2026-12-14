@@ -1,34 +1,8 @@
 $LOAD_PATH.unshift(File.expand_path("../lib", __dir__))
 
 require "rosetta"
-require "sentry/test_helper"
-
-# Sentry is only set up in production. The tests set it up with Sentry's
-# test transport, which keeps each event in memory and sends nothing.
-# Sentry closes itself at exit, and Minitest runs the tests at exit, so
-# Sentry starts first and closes after the tests.
-Sentry.init do |config|
-  config.dsn = Sentry::TestHelper::DUMMY_DSN
-  config.transport.transport_class = Sentry::DummyTransport
-  config.background_worker_threads = 0
-end
-
 require "minitest/autorun"
 require "minitest/pride" if $stdout.tty?
-
-module CaptureSentry
-  include Sentry::TestHelper
-
-  # Returns the events sent to Sentry while the block runs, and the block's
-  # result.
-  def capture_sentry
-    setup_sentry_test
-    result = yield
-    [sentry_events.dup, result]
-  ensure
-    teardown_sentry_test
-  end
-end
 
 class RosettaTest < Minitest::Test
   # Every language's test sets this, and the helpers below use it.

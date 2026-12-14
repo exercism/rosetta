@@ -9,8 +9,9 @@ module Rosetta
   # no language of its own gets the reason "not_supported" and no version.
   #
   # Every solution passes its tests, so a file that doesn't parse shows a
-  # gap in the grammar. ReportParseError sends it to Sentry, so it can be
-  # fixed. ReportInternalError sends an error raised by a rule.
+  # gap in the grammar. The result's details hold the file's name and where
+  # the grammar first found an error, so it can be fixed. For an error raised
+  # by a rule, they hold the error's class.
   class RepresentSolution
     include Mandate
 
@@ -24,8 +25,7 @@ module Rosetta
 
       represent
     rescue ParseError => e
-      ReportParseError.(track_slug, exercise_slug, e)
-      unrepresentable(e.reason, e.message)
+      unrepresentable(e.reason, e.message, parse_error: e.location)
     rescue CannotRepresent => e
       unrepresentable(e.reason, e.message)
     rescue SystemStackError
@@ -34,9 +34,9 @@ module Rosetta
       unrepresentable("too_deep", "The code nests too deeply")
     rescue StandardError => e
       # A bug in a rule must never fail the request, so the website marks the
-      # solution as unrepresentable, and Sentry and the log get the error.
-      ReportInternalError.(track_slug, exercise_slug, :representation, e)
-      unrepresentable("internal_error", "One of Rosetta's rules raised an error")
+      # solution as unrepresentable, and the log gets the error.
+      LogInternalError.(track_slug, exercise_slug, :representation, e)
+      unrepresentable("internal_error", "One of Rosetta's rules raised an error", error_class: e.class.name)
     end
 
     private
@@ -49,9 +49,9 @@ module Rosetta
       Languages.for(track_slug, solution_files).(solution_files, trees:).tap { |result| result.version = language.version }
     end
 
-    def unrepresentable(reason, message)
+    def unrepresentable(reason, message, **details)
       Engine::Result.new(representation: nil, mapping: {}, version: language&.version, language: language, reason:,
-        message:)
+        message:, details:)
     end
   end
 end

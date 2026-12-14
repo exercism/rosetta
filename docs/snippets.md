@@ -15,7 +15,22 @@ The `snippet` output holds the start of the solution, which the website shows on
 { "snippet": { "snippet": "def two_fer(name = 'you')\n ...", "version": 1 } }
 ```
 
-If one of the snippet's rules raises an error, the snippet gets the error `internal_error`, with the shape described in the README's "Deployment" section, and Rosetta reports the error to Sentry.
+If the main file doesn't parse, the snippet is the code as the student wrote it, and `parse_error` says where the grammar first found an error:
+
+```json
+{
+  "snippet": {
+    "snippet": "def two_fer(name = 'you')\n ...",
+    "parse_error": { "file": "two_fer.rb", "line": 2, "column": 9 },
+    "version": 1
+  }
+}
+```
+
+A snippet has no `parse_error` if Rosetta didn't parse the file, because its track has no language of its own or the file is over 200 KB, or if the code nests too deeply.
+
+If one of the snippet's rules raises an error, the snippet gets the error `internal_error`.
+The README's ["The response"](../README.md#the-response) section describes both fields and the shape of an error.
 
 ## Where the snippet comes from
 

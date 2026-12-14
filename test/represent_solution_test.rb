@@ -1,41 +1,31 @@
 require "test_helper"
 
 class RepresentSolutionTest < Minitest::Test
-  include CaptureSentry
-
   def represent(track_slug, files) = Rosetta::RepresentSolution.(track_slug, files)
 
-  def test_a_solution_that_does_not_parse_gets_no_representation_and_is_reported_to_sentry
-    files = { "helper.rb" => "x = 1\n", "two_fer.rb" => "def two_fer(name)\n  name +\nend\n" }
-    reports, result = capture_sentry { Rosetta::RepresentSolution.("ruby", files, exercise_slug: "two-fer") }
+  def test_a_solution_that_does_not_parse_gets_no_representation_and_says_where
+    result = represent("ruby", { "helper.rb" => "x = 1\n", "two_fer.rb" => "def two_fer(name)\n  name +\nend\n" })
 
     assert_nil result.representation
     assert_empty result.mapping
     assert_equal "parse_error", result.reason
+    assert_equal "The code has a syntax error", result.message
+    assert_equal({ parse_error: { file: "two_fer.rb", line: 1, column: 1 } }, result.details)
     assert_equal Rosetta::Languages::Ruby::Representation::Spec.version, result.version
-
-    assert_equal 1, reports.size
-    event = reports.first
-    assert_equal "A ruby solution file doesn't parse", event.message
-    assert_equal :warning, event.level
-    assert_equal({ track: "ruby", exercise: "two-fer" }, event.tags)
-    assert_equal({ track: "ruby", exercise: "two-fer", file: "two_fer.rb", line: 1, column: 1, node: "ERROR",
-                   message: "The code has a syntax error" }, event.contexts[:parse_error])
-    assert_equal %w[parse_error ruby], event.fingerprint
   end
 
-  def test_the_report_says_where_a_token_is_missing
-    reports, = capture_sentry { represent("c", { "a.c" => "int f() {\n  return 1\n}\n" }) }
-    error = reports.first.contexts[:parse_error]
-    assert_equal ["MISSING ;", 2, 11], error.values_at(:node, :line, :column)
+  def test_a_file_with_no_place_for_the_error_still_gives_its_name
+    result = represent("php", { "a.php" => "just text\n" })
+    assert_equal "The file holds no PHP code", result.message
+    assert_equal({ parse_error: { file: "a.php", line: nil, column: nil } }, result.details)
   end
 
-  def test_a_track_with_no_language_is_not_supported_and_is_not_reported
-    reports, result = capture_sentry { represent("phix", { "a.e" => "x" }) }
+  def test_a_track_with_no_language_is_not_supported
+    result = represent("phix", { "a.e" => "x" })
 
-    assert_empty reports
     assert_nil result.representation
     assert_equal "not_supported", result.reason
+    assert_empty result.details
     assert_nil result.version
   end
 

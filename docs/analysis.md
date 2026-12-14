@@ -37,8 +37,8 @@ The main file is the first file listed in `files.solution` that the student subm
 If Rosetta can't generate the analysis, the output holds an error with the shape described in the README's "Deployment" section, and `error` is one of these reasons:
 
 - `not_supported`: the track has no analysis.
-- `parse_error`: the solution's main file doesn't parse.
-- `internal_error`: the exercise's analysis raised an error. Rosetta reports it to Sentry, as it does for the representation (see [representation.md](./representation.md)).
+- `parse_error`: the solution's main file doesn't parse. The output's `parse_error` says where.
+- `internal_error`: the exercise's analysis raised an error. The output's `error_class` gives the error's class.
 
 ## Versions
 

@@ -81,6 +81,7 @@ class ProcessRequestTest < Minitest::Test
     response = request(track_slug: "ruby", solution_files: { "a.rb" => "def x(" })
     assert_equal 200, response[:statusCode]
     assert_equal({ "representation" => { "error" => "parse_error", "message" => "The code has a syntax error",
+                                         "parse_error" => { "file" => "a.rb", "line" => 1, "column" => 1 },
                                          "version" => Rosetta::Languages::Ruby::Representation::Spec.version } },
       JSON.parse(response[:body]))
   end
@@ -136,7 +137,7 @@ class ProcessRequestTest < Minitest::Test
       body = JSON.parse(request(track_slug: "raising", exercise_slug: "leap", solution_files: { "a.rb" => "x = 1" })[:body])
     end
     assert_equal({ "error" => "internal_error", "message" => "One of Rosetta's rules raised an error",
-                   "version" => 2 }, body["representation"])
+                   "error_class" => "NoMethodError", "version" => 2 }, body["representation"])
     assert_includes log, "raising/leap representation: NoMethodError"
   ensure
     Rosetta::Languages.registry.delete("raising")

@@ -303,7 +303,8 @@ class SnippetTest < Minitest::Test
     Rosetta::Languages.define_singleton_method(:snippet_for) { |*| broken }
     output = nil
     _, log = capture_io { output = Rosetta::Generate.("broken", { "a" => "x" }, outputs: %i[snippet]) }
-    assert_equal({ error: "internal_error", message: "One of the snippet's rules raised an error" }, output[:snippet])
+    assert_equal({ error: "internal_error", message: "One of the snippet's rules raised an error",
+                   error_class: "RuntimeError" }, output[:snippet])
     assert_includes log, "broken"
   ensure
     Rosetta::Languages.define_singleton_method(:snippet_for, original)
