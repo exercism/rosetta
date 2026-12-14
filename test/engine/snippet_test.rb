@@ -204,6 +204,11 @@ class SnippetTest < Minitest::Test
     assert_equal "leapYear =: 0 = 4&|\n", snippet(code, track: "j")
   end
 
+  def test_skips_a_hash_bang_line_that_the_grammar_reads_as_code
+    code = "#!/usr/bin/env lua\n-- Leap\nlocal M = {}\n\nfunction M.size(x) return #x end\n\nreturn M\n"
+    assert_equal "local M = {}\n\nfunction M.size(x) return #x end\n\nreturn M\n", snippet(code, track: "lua")
+  end
+
   def test_skips_the_punctuation_between_skipped_statements
     assert_equal "sub f { }\n", snippet("unit module Leap;\nuse Test;\n\nsub f { }\n", track: "raku")
   end
