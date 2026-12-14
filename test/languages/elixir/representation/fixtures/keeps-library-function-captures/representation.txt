@@ -1,0 +1,18 @@
+(source
+  (list
+    (unary_operator &
+      (binary_operator is_integer / 1))
+    (unary_operator &
+      (binary_operator
+        (call
+          (dot
+            (aliases Kernel) . is_integer)) / 1))
+    (unary_operator &
+      (binary_operator
+        (operator_identifier +) / 2))
+    (unary_operator &
+      (binary_operator
+        (call
+          (dot
+            (aliases Kernel) .
+            (operator_identifier +))) / 2))))

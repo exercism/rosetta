@@ -1,0 +1,24 @@
+(source
+  (unary_operator @
+    (call type
+      (arguments
+        (type_definition PLACEHOLDER_1 :: integer))))
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_2
+        (arguments
+          (variable PLACEHOLDER_3)
+          (variable PLACEHOLDER_4))))
+    (do_block
+      (binary_operator PLACEHOLDER_3 + PLACEHOLDER_4))
+    (unary_operator @
+      (call spec
+        (arguments
+          (binary_operator
+            (call PLACEHOLDER_2
+              (arguments integer integer)) :: PLACEHOLDER_1))))))
+
+PLACEHOLDER_1: total
+PLACEHOLDER_2: add
+PLACEHOLDER_3: left
+PLACEHOLDER_4: right

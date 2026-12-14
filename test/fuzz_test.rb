@@ -1,5 +1,6 @@
 require "test_helper"
 require "golden"
+require "fixture_case"
 
 # Runs every track over its golden solutions and its fixtures, with simple
 # changes to each file, and checks two things:
@@ -54,9 +55,9 @@ class FuzzTest < Minitest::Test
     golden = golden.sample(SAMPLE, random:)
     solutions = golden.map { |solution| [solution.id, solution.files, Golden.exercise_files(track, solution.exercise)] }
 
-    fixtures = fixture_dirs(track)
-    fixtures = fixtures.sample(SAMPLE, random:)
-    solutions + fixtures.map { |dir| ["fixture #{File.basename(dir)}", fixture_files(dir), {}] }
+    fixtures = fixture_dirs(track).map { |dir| ["fixture #{File.basename(dir)}", fixture_files(dir), {}] }
+    fixtures += FixtureCase.all.select { |fixture| fixture.track == track }.map { |fixture| [fixture.path, fixture.solution, {}] }
+    solutions + fixtures.sample(SAMPLE, random:)
   end
 
   def self.fixture_dirs(track)

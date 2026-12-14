@@ -1,0 +1,38 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (map
+            (struct
+              (aliases (alias PLACEHOLDER_1)))
+            (map_content
+              (binary_operator PLACEHOLDER_3 |
+                (map_update
+                  (tuple :color "red")))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_4
+            (arguments
+              (variable PLACEHOLDER_5))))
+        (do_block
+          (map
+            (struct __MODULE__)
+            (map_content
+              (tuple :color PLACEHOLDER_5)
+              (tuple :wheels 4)))))
+      (call defstruct
+        (arguments
+          (list :wheels :color))))))
+
+PLACEHOLDER_1: Car
+PLACEHOLDER_2: repaint
+PLACEHOLDER_3: car
+PLACEHOLDER_4: new
+PLACEHOLDER_5: color

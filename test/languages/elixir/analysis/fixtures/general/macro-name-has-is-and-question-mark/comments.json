@@ -1,0 +1,11 @@
+[
+  {
+    "comment": "elixir.solution.defmacro_with_is_and_question_mark",
+    "params": {
+      "actual": "defmacro is_polite?",
+      "option1": "defmacro polite?",
+      "option2": "defmacro is_polite"
+    },
+    "type": "actionable"
+  }
+]

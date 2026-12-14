@@ -1,0 +1,13 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (call
+        (dot registry .)
+        (arguments PLACEHOLDER_2 :counter)))))
+
+PLACEHOLDER_1: start
+PLACEHOLDER_2: name

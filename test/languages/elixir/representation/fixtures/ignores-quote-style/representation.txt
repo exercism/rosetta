@@ -1,0 +1,11 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) = "one\n  two\n")
+  (binary_operator
+    (variable PLACEHOLDER_2) = "")
+  (binary_operator
+    (variable PLACEHOLDER_3) = :name))
+
+PLACEHOLDER_1: text
+PLACEHOLDER_2: empty
+PLACEHOLDER_3: key

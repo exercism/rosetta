@@ -1,0 +1,14 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1))
+    (do_block
+      (map
+        (struct
+          (aliases Time))
+        (map_content
+          (tuple :hour 0)
+          (tuple :minute 0)
+          (tuple :second 0))))))
+
+PLACEHOLDER_1: midnight

@@ -1,0 +1,16 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (map
+        (map_content
+          (binary_operator PLACEHOLDER_2 |
+            (map_update
+              (tuple :color "red")
+              (tuple :wheels 4))))))))
+
+PLACEHOLDER_1: repaint
+PLACEHOLDER_2: car

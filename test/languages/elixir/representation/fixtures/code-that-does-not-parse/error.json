@@ -1,0 +1,7 @@
+{
+  "type": "parse_error",
+  "message": "The code has a syntax error",
+  "file": "solution.ex",
+  "line": 1,
+  "column": 17
+}

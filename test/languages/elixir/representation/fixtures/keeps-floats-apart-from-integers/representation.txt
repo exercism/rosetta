@@ -1,0 +1,5 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) = 1))
+
+PLACEHOLDER_1: number

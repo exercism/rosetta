@@ -1,0 +1,45 @@
+#!/usr/bin/env ruby
+
+# Synopsis:
+# Write what Rosetta returns for a fixture case into the case's folder. Read
+# the files before you commit them, because the tests will then expect them.
+
+# Arguments:
+# $@: one or more case folders, or folders that hold cases
+
+# Output:
+# Each case gets its snippet, representation.txt or comments.json. It prints
+# each file that changes. If Rosetta returns an error, the case gets an
+# error.json if it already has one, even an empty one. Otherwise the script
+# prints the error and stops, because the solution may have a typo.
+
+# Example:
+# ./bin/write-expected test/languages/elixir/representation/fixtures/sorts-maps
+# ./bin/write-expected test/languages/elixir
+
+require_relative "../test/fixture_case"
+
+abort "usage: ./bin/write-expected path/to/case..." if ARGV.empty?
+
+ARGV.each do |folder|
+  folder = File.expand_path(folder).delete_prefix("#{FixtureCase::ROOT}/")
+  cases = FixtureCase.all.select { |fixture| "#{fixture.path}/".start_with?("#{folder}/") }
+  abort "#{folder} holds no cases" if cases.empty?
+
+  cases.each do |fixture|
+    actual = fixture.actual
+    expected = fixture.expected
+    if actual["error.json"] && !expected["error.json"]
+      abort "Rosetta returned an error for #{fixture.path}, which has no error.json:\n#{actual['error.json']}"
+    end
+
+    actual.reject { |file, text| expected[file] == text }.each do |file, text|
+      File.binwrite(fixture.full(file), text)
+      puts "wrote #{fixture.path}/#{file}"
+    end
+    (expected.keys - actual.keys).each do |file|
+      File.delete(fixture.full(file))
+      puts "deleted #{fixture.path}/#{file}"
+    end
+  end
+end

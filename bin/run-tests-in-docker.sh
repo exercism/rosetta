@@ -53,6 +53,12 @@ done
 
 for track_slug in "${@:-*}"; do
     for test_dir in test/fixtures/requests/${track_slug}/*/; do
+        if [[ ! -f "${test_dir}request.json" ]]; then
+            [[ "${track_slug}" == "*" ]] && continue
+            echo "${track_slug} has no request tests"
+            exit_code=1
+            continue
+        fi
         test_dir="${test_dir%/}"
         response_file="${test_dir}/response.json"
         expected_response_file="${test_dir}/expected_response.json"

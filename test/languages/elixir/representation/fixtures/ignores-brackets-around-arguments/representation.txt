@@ -1,0 +1,17 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (call
+        (dot
+          (aliases IO) . puts)
+        (arguments PLACEHOLDER_2))
+      (call
+        (dot
+          (aliases Greeter) . wave)))))
+
+PLACEHOLDER_1: greet
+PLACEHOLDER_2: name

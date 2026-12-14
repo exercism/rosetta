@@ -1,0 +1,30 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3)
+              (variable PLACEHOLDER_4))))
+        (do_block
+          (tuple PLACEHOLDER_4 PLACEHOLDER_3))
+        (unary_operator @
+          (call spec
+            (arguments
+              (binary_operator
+                (binary_operator
+                  (call PLACEHOLDER_2
+                    (arguments
+                      (binary_operator left :: item) other)) ::
+                  (tuple other item)) when
+                (list
+                  (tuple :item var)
+                  (tuple :other var))))))))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: swap
+PLACEHOLDER_3: a
+PLACEHOLDER_4: b

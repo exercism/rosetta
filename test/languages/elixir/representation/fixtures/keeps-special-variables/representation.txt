@@ -1,0 +1,20 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2))
+        (do_block
+          (tuple __MODULE__ __DIR__ __ENV__)))
+      (call defmacro
+        (arguments
+          (function_head PLACEHOLDER_3
+            (arguments _)))
+        (do_block
+          (tuple __CALLER__ __STACKTRACE__))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: place
+PLACEHOLDER_3: caller

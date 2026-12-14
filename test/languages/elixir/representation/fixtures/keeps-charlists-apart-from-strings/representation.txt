@@ -1,0 +1,5 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) = "one"))
+
+PLACEHOLDER_1: text

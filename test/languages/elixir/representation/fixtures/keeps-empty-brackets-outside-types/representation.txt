@@ -1,0 +1,7 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) =
+    (call integer
+      (arguments))))
+
+PLACEHOLDER_1: total

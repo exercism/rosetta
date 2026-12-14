@@ -33,6 +33,9 @@ languages.group_by { |_, language| language }.each do |language, entries|
     Dir[File.join(root, "test/fixtures", slug, "**/*")].each do |path|
       sources << File.read(path) if File.file?(path) && language.source_file?(path)
     end
+    Dir[File.join(root, "test/languages", slug.tr("-", "_"), "*/fixtures/**/{solution,same,different}{.*,/**/*}")].each do |path|
+      sources << File.read(path) if File.file?(path) && language.source_file?(path)
+    end
     Dir[File.join(root, "test/fixtures/requests", slug, "*/request.json")].each do |path|
       request = JSON.parse(File.read(path))
       request.fetch("solution_files", {}).each { |name, source| sources << source if language.source_file?(name) }

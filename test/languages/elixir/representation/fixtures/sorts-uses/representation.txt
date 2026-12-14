@@ -1,0 +1,13 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call use
+        (arguments
+          (aliases Agent)))
+      (call use
+        (arguments
+          (aliases GenServer))))))
+
+PLACEHOLDER_1: Counter

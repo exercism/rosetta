@@ -1,0 +1,25 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2))
+        (do_block
+          (call
+            (dot
+              (aliases (alias PLACEHOLDER_1) (alias PLACEHOLDER_3)) . PLACEHOLDER_4))))
+      (call defmodule
+        (arguments
+          (module_name (alias PLACEHOLDER_3)))
+        (module_body
+          (call def
+            (arguments
+              (function_head PLACEHOLDER_4))
+            (do_block 1)))))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: total
+PLACEHOLDER_3: Counter
+PLACEHOLDER_4: count

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.function_name_snake_case",
+    "params": {
+      "expected": "greet_all?",
+      "actual": "greetAll?"
+    },
+    "type": "actionable"
+  }
+]

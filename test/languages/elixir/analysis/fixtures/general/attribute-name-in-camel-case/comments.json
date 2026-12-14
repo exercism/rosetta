@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.module_attribute_name_snake_case",
+    "params": {
+      "expected": "max_length",
+      "actual": "maxLength"
+    },
+    "type": "actionable"
+  }
+]

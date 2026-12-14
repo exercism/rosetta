@@ -1,0 +1,38 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block PLACEHOLDER_3))
+      (unary_operator @
+        (call behaviour
+          (arguments
+            (aliases Shape))))
+      (unary_operator @
+        (call compile
+          (arguments
+            (tuple :inline
+              (list
+                (tuple :area 1))))))
+      (unary_operator @
+        (call deprecated
+          (arguments "Use size/1"))
+        (unary_operator @
+          (call impl
+            (arguments
+              (boolean true)))))
+      (unary_operator @
+        (call dialyzer
+          (arguments
+            (tuple :nowarn_function
+              (list
+                (tuple :area 1)))))))))
+
+PLACEHOLDER_1: Counter
+PLACEHOLDER_2: area
+PLACEHOLDER_3: size

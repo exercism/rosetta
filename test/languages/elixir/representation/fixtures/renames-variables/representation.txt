@@ -1,0 +1,52 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (list
+                (binary_operator
+                  (variable PLACEHOLDER_3) |
+                  (variable PLACEHOLDER_4)))
+              (tuple
+                (variable PLACEHOLDER_5)
+                (variable PLACEHOLDER_6))
+              (variable PLACEHOLDER_7))))
+        (do_block
+          (binary_operator
+            (variable PLACEHOLDER_8) =
+            (binary_operator
+              (call
+                (dot PLACEHOLDER_7 .)
+                (arguments PLACEHOLDER_3)) + PLACEHOLDER_6))
+          (call case
+            (arguments PLACEHOLDER_4)
+            (do_block
+              (stab_clause
+                (arguments
+                  (list)) ->
+                (body PLACEHOLDER_8))
+              (stab_clause
+                (arguments
+                  (variable PLACEHOLDER_9)) ->
+                (body
+                  (call for
+                    (arguments
+                      (binary_operator
+                        (variable PLACEHOLDER_10) <- PLACEHOLDER_9))
+                    (do_block
+                      (binary_operator PLACEHOLDER_10 + PLACEHOLDER_8))))))))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: total
+PLACEHOLDER_3: first
+PLACEHOLDER_4: rest
+PLACEHOLDER_5: _ignored
+PLACEHOLDER_6: start
+PLACEHOLDER_7: fun
+PLACEHOLDER_8: sum
+PLACEHOLDER_9: others
+PLACEHOLDER_10: number

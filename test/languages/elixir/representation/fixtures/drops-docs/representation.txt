@@ -1,0 +1,32 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3)
+              (variable PLACEHOLDER_4))))
+        (do_block
+          (binary_operator PLACEHOLDER_3 + PLACEHOLDER_4)))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_5
+            (arguments
+              (variable PLACEHOLDER_6))))
+        (do_block
+          (binary_operator PLACEHOLDER_6 * 2)))
+      (unary_operator @
+        (call type
+          (arguments
+            (type_definition PLACEHOLDER_7 :: integer)))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: add
+PLACEHOLDER_3: left
+PLACEHOLDER_4: right
+PLACEHOLDER_5: double
+PLACEHOLDER_6: number
+PLACEHOLDER_7: total

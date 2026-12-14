@@ -1,0 +1,29 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (unary_operator @
+        (call callback
+          (arguments
+            (binary_operator
+              (call area
+                (arguments
+                  (binary_operator shape :: term))) :: number))))
+      (unary_operator @
+        (call macrocallback
+          (arguments
+            (binary_operator
+              (call sides
+                (arguments
+                  (binary_operator shape :: term))) ::
+              (call
+                (dot
+                  (aliases Macro) . t))))))
+      (unary_operator @
+        (call optional_callbacks
+          (arguments
+            (list
+              (tuple :sides 1))))))))
+
+PLACEHOLDER_1: Shape

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.use_function_capture",
+    "params": {
+      "expected": "&String.upcase/1",
+      "actual": "fn name -> String.upcase(name) end"
+    },
+    "type": "informative"
+  }
+]

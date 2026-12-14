@@ -1,0 +1,44 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (call length
+            (arguments PLACEHOLDER_3)))
+        (unary_operator @
+          (call spec
+            (arguments
+              (binary_operator
+                (call PLACEHOLDER_2
+                  (arguments
+                    (list PLACEHOLDER_4
+                      (identifier ...)))) :: PLACEHOLDER_5)))))
+      (unary_operator @
+        (call opaque
+          (arguments
+            (type_definition PLACEHOLDER_4 ::
+              (tuple PLACEHOLDER_6 PLACEHOLDER_5)))))
+      (unary_operator @
+        (call type
+          (arguments
+            (type_definition PLACEHOLDER_5 :: integer))))
+      (unary_operator @
+        (call typep
+          (arguments
+            (type_definition PLACEHOLDER_6 ::
+              (call
+                (dot
+                  (aliases String) . t)))))))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: total
+PLACEHOLDER_3: items
+PLACEHOLDER_4: item
+PLACEHOLDER_5: price
+PLACEHOLDER_6: name

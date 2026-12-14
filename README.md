@@ -185,9 +185,14 @@ To see how Rosetta parses and represents a file, and the file's snippet, run:
 
 To run only one language's tests, give its track slug: `./bin/run-tests.sh ruby` (see "Running the tests" in [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
-With no slug, this runs the unit tests in `test/` (including every golden test ported from the old per-track representers, and the snippet tests), and then the request tests in `test/fixtures/requests/`.
+With no slug, this runs the tests in `test/`, and then the request tests in `test/fixtures/requests/`.
+
+The quickest way to see what Rosetta does with a language is to read its fixture cases, such as [Elixir's](./test/languages/elixir/).
+Each case is a folder that holds some code and the snippet, representation or comments that Rosetta gives for it.
+[docs/fixtures.md](./docs/fixtures.md) explains how to read and write them.
+
 Each request test runs `test/fixtures/requests/<track>/<name>/request.json` and compares the response's body with `expected_response.json`.
-Each snippet test is a folder, `test/languages/<language>/snippet/fixtures/<what it checks>/`, which holds a solution and its expected snippet (see [docs/snippets.md](./docs/snippets.md#snippet-tests)).
+There are only a few, because they test the format of requests and responses.
 
 The unit tests also include the golden data tests in [`test/golden/`](./test/golden/), which run over about 20,000 real published solutions.
 They check that every solution keeps its representation, and that the solutions stay in the same groups as on production, apart from the differences listed for each track.

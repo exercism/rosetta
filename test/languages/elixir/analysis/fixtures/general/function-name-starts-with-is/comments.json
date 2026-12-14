@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.def_with_is",
+    "params": {
+      "expected": "def polite?",
+      "actual": "def is_polite?"
+    },
+    "type": "actionable"
+  }
+]

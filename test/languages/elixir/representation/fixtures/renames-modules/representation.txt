@@ -1,0 +1,22 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1) (alias PLACEHOLDER_2)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_3))
+        (do_block
+          (binary_operator
+            (call
+              (dot
+                (aliases (alias PLACEHOLDER_1) (alias PLACEHOLDER_2)) . PLACEHOLDER_4)) * 2)))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_4))
+        (do_block 1)))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: Counter
+PLACEHOLDER_3: twice
+PLACEHOLDER_4: count

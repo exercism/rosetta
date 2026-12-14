@@ -1,0 +1,14 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (unary_operator @
+        (call type
+          (arguments
+            (type_definition
+              (call pair
+                (arguments item)) ::
+              (tuple item item))))))))
+
+PLACEHOLDER_1: Shop

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.defguard_with_question_mark",
+    "params": {
+      "expected": "defguard is_polite",
+      "actual": "defguard polite?"
+    },
+    "type": "actionable"
+  }
+]

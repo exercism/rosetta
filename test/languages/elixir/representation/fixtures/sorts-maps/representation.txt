@@ -1,0 +1,14 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (map
+        (map_content
+          (tuple :color PLACEHOLDER_2)
+          (tuple :wheels 4))))))
+
+PLACEHOLDER_1: new
+PLACEHOLDER_2: color

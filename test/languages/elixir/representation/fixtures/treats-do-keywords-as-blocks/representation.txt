@@ -1,0 +1,15 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (call if
+        (arguments
+          (binary_operator PLACEHOLDER_2 > 9))
+        (do_block :big
+          (else_block :small))))))
+
+PLACEHOLDER_1: size
+PLACEHOLDER_2: number

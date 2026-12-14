@@ -1,0 +1,55 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (call
+            (dot
+              (aliases Enum) . map)
+            (arguments PLACEHOLDER_3
+              (anonymous_function
+                (stab_clause
+                  (arguments
+                    (variable PLACEHOLDER_4)) ->
+                  (body
+                    (call
+                      (dot
+                        (aliases (alias PLACEHOLDER_1)) . PLACEHOLDER_5)
+                      (arguments PLACEHOLDER_4)))))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_5
+            (arguments
+              (variable PLACEHOLDER_4))))
+        (do_block
+          (call PLACEHOLDER_6
+            (arguments PLACEHOLDER_4))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_7))
+        (do_block
+          (call
+            (dot __MODULE__ . PLACEHOLDER_5)
+            (arguments "world"))))
+      (call defp
+        (arguments
+          (function_head PLACEHOLDER_6
+            (arguments
+              (variable PLACEHOLDER_4))))
+        (do_block
+          (string "Hello, "
+            (interpolation PLACEHOLDER_4)))))))
+
+PLACEHOLDER_1: Greeter
+PLACEHOLDER_2: greet_all
+PLACEHOLDER_3: names
+PLACEHOLDER_4: name
+PLACEHOLDER_5: greet
+PLACEHOLDER_6: hello
+PLACEHOLDER_7: greet_world

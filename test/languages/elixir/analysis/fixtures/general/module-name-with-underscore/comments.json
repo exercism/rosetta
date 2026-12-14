@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.module_pascal_case",
+    "params": {
+      "expected": "Greeter.PoliteGreeter",
+      "actual": "Greeter.Polite_greeter"
+    },
+    "type": "actionable"
+  }
+]

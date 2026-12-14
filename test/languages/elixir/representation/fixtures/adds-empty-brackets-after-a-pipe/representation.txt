@@ -1,0 +1,19 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3))))
+    (do_block
+      (binary_operator
+        (binary_operator PLACEHOLDER_2 |>
+          (call
+            (dot
+              (aliases String) . trim))) |>
+        (call PLACEHOLDER_3
+          (arguments))))))
+
+PLACEHOLDER_1: shout
+PLACEHOLDER_2: name
+PLACEHOLDER_3: ending

@@ -1,0 +1,21 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (binary_operator
+            (call length
+              (arguments PLACEHOLDER_3)) == 3)))
+      (unary_operator @
+        (call limit
+          (arguments 3))))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: full?
+PLACEHOLDER_3: items

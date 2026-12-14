@@ -1,0 +1,6 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) =
+    (list 1 2)))
+
+PLACEHOLDER_1: numbers

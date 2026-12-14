@@ -12,7 +12,7 @@ AllCops:
     - "vendor/**/*"
     - "grammars/**/*"
     - "test/fixtures/**/*"
-    - "test/languages/*/snippet/fixtures/**/*"
+    - "test/languages/*/*/fixtures/**/*"
     - "test/golden/**/*"
 
 Bundler/OrderedGems:

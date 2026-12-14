@@ -1,0 +1,63 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_2
+              (arguments
+                (variable PLACEHOLDER_3))) when
+            (call PLACEHOLDER_4
+              (arguments PLACEHOLDER_3))))
+        (do_block
+          (boolean false)))
+      (call def
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_2
+              (arguments
+                (variable PLACEHOLDER_3))) when
+            (call PLACEHOLDER_5
+              (arguments PLACEHOLDER_3))))
+        (do_block
+          (boolean true)))
+      (call defguard
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_5
+              (arguments
+                (variable PLACEHOLDER_3))) when
+            (binary_operator
+              (call rem
+                (arguments PLACEHOLDER_3 2)) == 0))))
+      (call defguardp
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_4
+              (arguments
+                (variable PLACEHOLDER_3))) when
+            (binary_operator
+              (call rem
+                (arguments PLACEHOLDER_3 2)) == 1))))
+      (call defmacro
+        (arguments
+          (function_head PLACEHOLDER_6
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block PLACEHOLDER_3))
+      (call defmacrop
+        (arguments
+          (function_head PLACEHOLDER_7
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block PLACEHOLDER_3)))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: even?
+PLACEHOLDER_3: number
+PLACEHOLDER_4: is_odd
+PLACEHOLDER_5: is_even
+PLACEHOLDER_6: double
+PLACEHOLDER_7: triple

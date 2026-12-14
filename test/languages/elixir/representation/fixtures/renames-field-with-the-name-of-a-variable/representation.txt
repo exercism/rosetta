@@ -1,0 +1,21 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2))))
+    (do_block
+      (binary_operator
+        (variable PLACEHOLDER_3) =
+        (binary_operator
+          (call
+            (dot PLACEHOLDER_2 . PLACEHOLDER_3)) + 1))
+      (map
+        (map_content
+          (binary_operator PLACEHOLDER_2 |
+            (map_update
+              (tuple :minute PLACEHOLDER_3))))))))
+
+PLACEHOLDER_1: tick
+PLACEHOLDER_2: clock
+PLACEHOLDER_3: minute

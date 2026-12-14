@@ -1,0 +1,8 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) =
+    (map
+      (map_content
+        (tuple :width 1)))))
+
+PLACEHOLDER_1: size

@@ -5,7 +5,7 @@
 # each request in test/fixtures/requests/ and compare its response with the
 # expected one.
 # With a track slug, run only that track's tests: its language tests, its
-# golden tests, its snippet tests, its fuzz test and its request tests.
+# golden tests, its fixture cases, its fuzz test and its request tests.
 
 # Arguments:
 # $1: track slug (optional, limits every test to that track)
@@ -29,7 +29,7 @@ if [ -z "${1:-}" ]; then
 else
     # Test names and files use underscores where track slugs use hyphens.
     name="${1//-/_}"
-    language_tests=$(ls "test/languages/${name}_test.rb" test/languages/"${name}"/*_test.rb 2>/dev/null || true)
+    language_tests=$(ls "test/languages/${name}_test.rb" test/languages/"${name}"/{,*/}*_test.rb 2>/dev/null || true)
     for test_file in ${language_tests}; do
         bundle exec ruby -Itest "${test_file}"
     done
@@ -37,13 +37,15 @@ else
     if [ -d "test/golden/$1" ]; then
         bundle exec ruby -Itest test/golden_test.rb -n "/\Atest_${name}_/"
     fi
-    if [ -d "test/languages/${name}/snippet/fixtures" ]; then
-        bundle exec ruby -Itest test/snippet_fixtures_test.rb -n "/\Atest_${name}_/"
+    if ls -d "test/languages/${name}"/*/fixtures > /dev/null 2>&1; then
+        bundle exec ruby -Itest test/fixtures_test.rb -n "/\Atest_${name}_/"
     fi
     FUZZ_TRACKS="$1" bundle exec ruby -Itest test/fuzz_test.rb
 fi
 
 for test_dir in test/fixtures/requests/${track_slug}/*/; do
+    # Only a few tracks have request tests.
+    [ -f "${test_dir}request.json" ] || continue
     test_dir="${test_dir%/}"
     response_file="${test_dir}/response.json"
     expected_response_file="${test_dir}/expected_response.json"

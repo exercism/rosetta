@@ -1,0 +1,16 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (binary_operator PLACEHOLDER_3 * 2))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: double
+PLACEHOLDER_3: number

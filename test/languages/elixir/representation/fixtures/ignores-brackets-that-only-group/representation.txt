@@ -1,0 +1,14 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3))))
+    (do_block
+      (binary_operator
+        (binary_operator PLACEHOLDER_2 * PLACEHOLDER_3) + 1))))
+
+PLACEHOLDER_1: area
+PLACEHOLDER_2: width
+PLACEHOLDER_3: height

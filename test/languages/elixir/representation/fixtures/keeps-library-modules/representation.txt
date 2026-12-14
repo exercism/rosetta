@@ -1,0 +1,36 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (call
+            (dot
+              (aliases Enum) . map)
+            (arguments PLACEHOLDER_3
+              (unary_operator &
+                (binary_operator
+                  (call
+                    (dot
+                      (aliases String) . upcase)) / 1))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_4
+            (arguments
+              (variable PLACEHOLDER_5))))
+        (do_block
+          (call
+            (dot
+              (aliases (alias PLACEHOLDER_1) Prices) . find)
+            (arguments PLACEHOLDER_5)))))))
+
+PLACEHOLDER_1: Shop
+PLACEHOLDER_2: names
+PLACEHOLDER_3: items
+PLACEHOLDER_4: price
+PLACEHOLDER_5: item

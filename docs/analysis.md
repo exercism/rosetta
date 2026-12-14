@@ -107,7 +107,7 @@ end
 ```
 
 Each `check_…!` method gives comments with the comment methods below, and asks the solution questions, which are small methods with names such as `uses_string_concatenation?`.
-Give each exercise's analysis a test file in `test/languages/<track>/`, such as `two_fer_analysis_test.rb`, with a solution that triggers each comment and one that doesn't.
+Give each exercise's analysis fixture cases, with a solution that triggers each comment and an expected solution that gets none ([fixtures.md](./fixtures.md#analysis-cases) explains how).
 
 ## The engine's guards
 

@@ -1,0 +1,18 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) =
+    (list
+      (tuple :width 1)
+      (tuple :height 2)))
+  (binary_operator
+    (variable PLACEHOLDER_2) =
+    (map
+      (map_content
+        (tuple :width 1))))
+  (call draw
+    (arguments PLACEHOLDER_2
+      (list
+        (tuple :color :red)))))
+
+PLACEHOLDER_1: options
+PLACEHOLDER_2: size

@@ -1,0 +1,16 @@
+(source
+  (call def
+    (arguments
+      (function_head PLACEHOLDER_1
+        (arguments
+          (variable PLACEHOLDER_2)
+          (variable PLACEHOLDER_3))))
+    (do_block
+      (binary_operator
+        (variable PLACEHOLDER_4) =
+        (binary_operator PLACEHOLDER_2 + PLACEHOLDER_3)) PLACEHOLDER_4)))
+
+PLACEHOLDER_1: add
+PLACEHOLDER_2: left
+PLACEHOLDER_3: right
+PLACEHOLDER_4: sum

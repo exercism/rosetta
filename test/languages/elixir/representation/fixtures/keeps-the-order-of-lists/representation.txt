@@ -1,0 +1,8 @@
+(source
+  (binary_operator
+    (variable PLACEHOLDER_1) =
+    (list
+      (tuple :wheels 4)
+      (tuple :color "red"))))
+
+PLACEHOLDER_1: options

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.use_function_capture",
+    "params": {
+      "expected": "&add/2",
+      "actual": "&add(&1, &2)"
+    },
+    "type": "informative"
+  }
+]

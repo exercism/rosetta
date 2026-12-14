@@ -47,22 +47,12 @@ docker history --no-trunc=false --format '{{.Size}}\t{{.CreatedBy}}' exercism/ro
 scenarios_file="${work_dir}/scenarios.tsv"
 : > "${scenarios_file}"
 
-make_event() { jq -n --rawfile b "${1}" '{body: $b}' > "${2}"; }
-
-# Realistic requests: one per track listed here
-tracks=(clojure common-lisp cpp crystal csharp elixir elm fsharp gdscript gleam go java javascript nim php python ruby rust typescript wasm wren zig haskell)
-for track in "${tracks[@]}"; do
-    request=$(ls test/fixtures/requests/${track}/*/request.json | grep -v 'syntax-error' | head -n 1)
-    name="${track}"
-    make_event "${request}" "${work_dir}/event-${track}.json"
-    printf '%s\t%s\n' "${name}" "${work_dir}/event-${track}.json" >> "${scenarios_file}"
-done
-
-# Worst cases: a 200 KB solution and deeply nested input
 python3 - "${work_dir}" <<'PY'
-import json, sys, glob
+import json, sys
+from pathlib import Path
 
 work = sys.argv[1]
+tracks = "clojure common-lisp cpp crystal csharp elixir elm fsharp gdscript gleam go java javascript nim php python ruby rust typescript wasm wren zig haskell".split()
 
 methods = {
     "ruby": ("rb", "def method_{i}(a, b = 2)\n  # a comment\n  if a > b\n    result = a * b + {i}\n  else\n    result = [a, b].map {{ |x| x + 1 }}.sum\n  end\n  result\nend\n\n"),
@@ -80,11 +70,15 @@ nested = {
     "python": ("x = ", "1", "py"),
 }
 
-def request(track, files):
-    base = sorted(p for p in glob.glob(f"test/fixtures/requests/{track}/*/request.json") if "syntax-error" not in p)[0]
-    req = json.load(open(base))
-    req["solution_files"] = files
-    return req
+def read_files(folder):
+    return {str(p.relative_to(folder)): p.read_text(errors="replace") for p in sorted(folder.rglob("*")) if p.is_file()}
+
+# The track's first golden solution, or the files given, with its exercise.
+def request(track, files=None):
+    solution = sorted(Path("test/golden", track).glob("*/solutions/*/solution"))[0]
+    exercise = solution.parents[2]
+    return {"track_slug": track, "exercise_slug": exercise.name, "outputs": ["representation", "snippet", "analysis"],
+            "solution_files": files or read_files(solution), "exercise_files": read_files(exercise / "exercise")}
 
 def write(name, req):
     body = json.dumps(req)
@@ -93,6 +87,11 @@ def write(name, req):
     with open(f"{work}/scenarios.tsv", "a") as f:
         f.write(f"{name}\t{work}/event-{name}.json\n")
 
+# Realistic requests
+for track in tracks:
+    write(track, request(track))
+
+# Worst cases: a 200 KB solution and deeply nested input
 for track, (ext, tmpl) in methods.items():
     head, tail = wrappers.get(track, ("", ""))
     for target, label in [(2_000, "2KB"), (10_000, "10KB"), (50_000, "50KB"), (100_000, "100KB"), (195_000, "200KB")]:

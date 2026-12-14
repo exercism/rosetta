@@ -10,6 +10,7 @@ So it can throw away code such as comments, imports, brackets that only group, a
 This doc covers the `representation` output, versions, the golden data, and the declarations and verbs that only the representation uses.
 [common.md](./common.md) covers the language folder, the declarations in `common/spec.rb` and `GenerateAST`, and [code-patterns.md](./code-patterns.md) covers code patterns. The representation shares both with the other outputs.
 [how-it-works.md](./how-it-works.md) explains the steps that turn a solution into its representation.
+[fixtures.md](./fixtures.md#representation-cases) explains how to test the representation's rules.
 
 ## The `representation` output
 

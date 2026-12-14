@@ -1,0 +1,25 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3)
+              (variable PLACEHOLDER_4))))
+        (do_block
+          (call min
+            (arguments
+              (binary_operator PLACEHOLDER_3 + PLACEHOLDER_4)
+              (attribute PLACEHOLDER_5)))))
+      (unary_operator @
+        (call PLACEHOLDER_5
+          (arguments 10))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: add
+PLACEHOLDER_3: left
+PLACEHOLDER_4: right
+PLACEHOLDER_5: limit

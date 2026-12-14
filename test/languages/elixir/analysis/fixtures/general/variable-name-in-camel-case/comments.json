@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "elixir.solution.variable_name_snake_case",
+    "params": {
+      "expected": "first_name",
+      "actual": "firstName"
+    },
+    "type": "actionable"
+  }
+]

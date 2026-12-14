@@ -1,0 +1,46 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (binary_operator PLACEHOLDER_3 * 2)))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_4
+            (arguments
+              (variable PLACEHOLDER_5))))
+        (do_block
+          (call
+            (dot
+              (aliases Enum) . map)
+            (arguments PLACEHOLDER_5
+              (unary_operator &
+                (binary_operator
+                  (call
+                    (dot
+                      (aliases (alias PLACEHOLDER_1)) . PLACEHOLDER_2)) / 1))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_6
+            (arguments
+              (variable PLACEHOLDER_5))))
+        (do_block
+          (call
+            (dot
+              (aliases Enum) . map)
+            (arguments PLACEHOLDER_5
+              (unary_operator &
+                (binary_operator PLACEHOLDER_2 / 1)))))))))
+
+PLACEHOLDER_1: Maths
+PLACEHOLDER_2: double
+PLACEHOLDER_3: number
+PLACEHOLDER_4: double_each
+PLACEHOLDER_5: numbers
+PLACEHOLDER_6: double_all

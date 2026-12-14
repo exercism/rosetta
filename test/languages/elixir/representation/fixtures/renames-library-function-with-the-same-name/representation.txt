@@ -1,0 +1,19 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (call
+            (dot
+              (aliases Enum) . PLACEHOLDER_2)
+            (arguments PLACEHOLDER_3)))))))
+
+PLACEHOLDER_1: Lists
+PLACEHOLDER_2: reverse
+PLACEHOLDER_3: list
