@@ -17,8 +17,8 @@ module Rosetta::Engine
   #
   # The engine runs the snippet on the solution's main file (see
   # FindMainFile), with the tree from the language's grammar, before any
-  # stage changes it. FindRemovedNodes and FindSkippedStatements find the
-  # code to leave out. A snippet that declares lines_only removes the
+  # stage changes it. FindRemovedNodes, FindSkippedStatements and FindWrapper
+  # find the code to leave out. A snippet that declares lines_only removes the
   # comments found in the tree, and SkipLines skips the lines at the top and
   # the bottom. If the file doesn't parse, or the track has no language, the
   # snippet is the code as the student wrote it.
@@ -38,7 +38,7 @@ module Rosetta::Engine
 
     extend InheritDeclarations
     declarations_in :@version, :@lines_only, :@removed, :@container_types, :@container_bodies, :@container_end_types,
-                    :@unindent, :@skipped_words, :@skipped_blocks, :@skipped_bottom_words, :@removed_line_words
+                    :@wrapper_bodies, :@unindent, :@skipped_words, :@skipped_blocks, :@skipped_bottom_words, :@removed_line_words
 
     initialize_with :source, :tree
 
@@ -74,6 +74,13 @@ module Rosetta::Engine
       # closing line a node of its own, such as Dyalog APL's `:EndNamespace`.
       # It goes with the container's header, as a closing bracket does.
       def container_ends(*types) = container_end_types.concat(types.map(&:to_s))
+
+      # Node types that wrap a whole solution, each with the type of the node
+      # that holds its brackets and the code inside, as in Java's
+      # `wrapped_in class_declaration: :class_body`. If one is the only
+      # statement left in the file after the skipped ones, the snippet shows
+      # the code inside it (see FindWrapper).
+      def wrapped_in(**bodies) = wrapper_bodies.merge!(bodies.to_h { |type, body| [type.to_s, body.to_s] })
 
       # Removes the indentation that every line of the snippet has, for a
       # language that indents the code inside a container, such as Dyalog
@@ -134,6 +141,7 @@ module Rosetta::Engine
       def container?(node) = container_types.include?(node.type)
       def container_body?(container, node) = container_bodies[container.type] == node.type
       def container_end?(node) = container_end_types.include?(node.type)
+      def wrapper_body?(wrapper, node) = wrapper_bodies[wrapper.type] == node.type
 
       # The language whose grammar parses the solution: the Common::Spec
       # beside the snippet. It is nil for VerbatimSnippet.
@@ -159,6 +167,7 @@ module Rosetta::Engine
       def container_types = @container_types ||= []
       def container_bodies = @container_bodies ||= {}
       def container_end_types = @container_end_types ||= []
+      def wrapper_bodies = @wrapper_bodies ||= {}
       def skipped_words = @skipped_words ||= []
       def skipped_blocks = @skipped_blocks ||= {}
       def skipped_bottom_words = @skipped_bottom_words ||= []
@@ -169,10 +178,11 @@ module Rosetta::Engine
       return finish(source.each_line.first(MAX_LINES)) unless tree
 
       # If skipping leaves nothing, such as a file that only holds an empty
-      # namespace, keep the containers. If that leaves nothing too, skip
-      # nothing.
+      # namespace, keep the containers and the wrapper. If that leaves
+      # nothing too, skip nothing.
       lines = %i[all not_containers none].lazy.map { |skip| TidyLines.(rules.lines_only? ? from_lines(skip) : from_tree(skip)) }
-      finish(lines.find(&:any?) || [])
+      shown = (lines.find(&:any?) || []).first(MAX_LINES)
+      finish(rules.unindent? ? Unindent.(shown) : shown)
     end
 
     private
@@ -180,8 +190,8 @@ module Rosetta::Engine
 
     def from_tree(skip)
       skipped = skip == :none ? [] : FindSkippedStatements.(rules, tree, source, containers: skip == :all)
-      lines = CutRanges.(source, skipped + removed)
-      rules.unindent? ? Unindent.(lines) : lines
+      wrapper = skip == :all ? FindWrapper.(rules, tree, source) : []
+      CutRanges.(source, skipped + wrapper + removed)
     end
 
     def from_lines(skip)

@@ -11,7 +11,7 @@
   },
   "snippet": {
     "snippet": "Latest←{⊃⌽⍵}\n\nPersonalBest←{⌈/⍵}\n\nPersonalTopThree←{(3⌊≢⍵)↑⍵[⍒⍵]}\n",
-    "version": 1
+    "version": 2
   },
   "analysis": {
     "error": {

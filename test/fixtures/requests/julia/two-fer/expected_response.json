@@ -9,7 +9,7 @@
   },
   "snippet": {
     "snippet": "twofer(name = \"you\") = \"One for $name, one for me.\"\n",
-    "version": 4
+    "version": 5
   },
   "analysis": {
     "error": {

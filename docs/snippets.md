@@ -77,7 +77,7 @@ The snippet has its own version, separate from the representation's, so a change
 A comment is any node with `comment` in its type, or a type listed in the Spec's `comments_are`, or text that matches the language's `comment_text` (see [common.md](./common.md#comment_text)).
 
 `remove :docstrings` removes every docstring. A language says which code is a docstring in its Spec, with `docstrings_are`.
-If a code pattern can't describe a language's docstrings, its snippet defines `self.docstring?(node, parent)` instead, as Python's does.
+If a code pattern can't describe a language's docstrings, its snippet defines `self.docstring?(node, parent)` instead, as Python's and Julia's do.
 
 ```ruby
 remove :comments, :docstrings
@@ -123,6 +123,9 @@ The engine then removes the indentation that every line of the snippet has, so t
 unindent
 ```
 
+The lines that the snippet shows are the only ones that count, so a line further down the file makes no difference.
+If the lines mix tabs and spaces, the engine removes only the characters that all of them start with, so the lines stay aligned with each other.
+
 With `lines_only`, `skip_at_top` skips lines.
 It also skips the lines after a skipped line that are indented or start with a closing bracket, such as the names in a multi-line import.
 A pair skips a block of lines, from a line that starts with the first word to the next line that holds the second:
@@ -130,6 +133,23 @@ A pair skips a block of lines, from a line that starts with the first word to th
 ```ruby
 skip_at_top "CLASS" => "IMPLEMENTATION."
 ```
+
+## wrapped_in
+
+Some languages wrap every solution in a statement of its own, as Java does with `class Leap { ... }`.
+This declaration shows the code inside it.
+It gives the wrapper's node type, and the type of the node that holds its brackets and the code inside:
+
+```ruby
+wrapped_in class_declaration: :class_body
+```
+
+The engine skips the wrapper's header, from its modifiers to its opening bracket, and its closing bracket.
+It does this if the wrapper is the only statement left in the file after the ones skipped by `skip_at_top`.
+If the file has several classes, or a class and an enum, the snippet keeps every header, so the reader can tell which type each method belongs to.
+The words in `skip_at_top` don't apply to the code inside a wrapper.
+If the wrapper is empty, the snippet keeps it.
+Add `unindent` as well, so the code inside starts at the left.
 
 ## Rules for lines
 
