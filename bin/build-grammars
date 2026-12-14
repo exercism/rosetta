@@ -11,8 +11,8 @@
 # grammars/build/<name>.dylib on macOS. The source is kept in
 # grammars/src/<name>, so a rebuild at the same commit needs no download.
 # A grammar that is already built at its pinned commit is skipped.
-# It builds one grammar per core at a time, so every line starts with the name
-# of its grammar. If a grammar fails, the script starts no more of them, and
+# It builds several grammars at a time, so every line starts with the name of
+# its grammar. If a grammar fails, the script starts no more of them, and
 # stops with an error once the ones in progress have finished.
 
 # Requirements:
@@ -114,19 +114,22 @@ names = ARGV.empty? ? grammars.keys : ARGV.uniq
 names.each { |name| abort "Unknown grammar: #{name}" unless grammars.key?(name) }
 FileUtils.mkdir_p(BUILD_DIR)
 
-# Generating a parser.c can take minutes, so those grammars go first, while
-# the other cores compile the rest.
-queue = Queue.new(names.partition { |name| grammars[name]["generate"] }.flatten).close
 failures = Queue.new
 
-workers = Array.new(Etc.nprocessors) do
+# Generating a parser.c can take more than half of a CI runner's memory, so one
+# worker builds all of those grammars, one after another. The others compile
+# the rest.
+generated, committed = names.partition { |name| grammars[name]["generate"] }.map { |group| Queue.new(group).close }
+queues = [generated, *Array.new([Etc.nprocessors - 1, 1].max, committed)]
+
+workers = queues.map do |queue|
   Thread.new do
     while (name = queue.pop)
       begin
         build(name, grammars[name])
       rescue StandardError => e
         failures << "#{name}: #{e.message}"
-        queue.clear
+        [generated, committed].each(&:clear)
       end
     end
   end

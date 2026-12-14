@@ -18,7 +18,7 @@ docker run --rm --entrypoint ruby exercism/rosetta \
     -e 'abort "YJIT is not enabled" unless RubyVM::YJIT.enabled?'
 
 # The requests below use only a few grammars, so this loads all of them.
-docker run --rm --env EXERCISM_ENV=test --entrypoint ruby exercism/rosetta \
+docker run --rm --entrypoint ruby exercism/rosetta \
     -r bundler/setup -r ./lib/rosetta \
     -e 'Rosetta::Engine::Grammar::CONFIG.each_key { |name| Rosetta::Engine::Grammar[name] }'
 

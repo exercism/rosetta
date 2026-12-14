@@ -1,0 +1,107 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+# One deploy runs at a time. The newest commit waits for it to finish.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-push-image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+
+    env:
+      ECR_REGISTRY: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      - name: Build Docker image and store in cache
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          push: false
+          load: true
+          tags: exercism/rosetta
+          platforms: linux/amd64
+          # With provenance, the image would have a manifest list, which Lambda
+          # can't run.
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Check the image
+        run: bin/check-docker-image.sh
+
+      # If main has moved on, or this is an old run started again, the newest
+      # commit's own run deploys it.
+      - name: Check that this is the newest commit on main
+        id: commit
+        run: |
+          newest=$(git ls-remote --exit-code origin refs/heads/main)
+          if [[ "${newest%%[[:space:]]*}" == "${GITHUB_SHA}" ]]; then
+            echo "newest=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "::notice::main has a newer commit, so this run doesn't push its image"
+          fi
+
+      - name: Login to DockerHub
+        if: steps.commit.outputs.newest == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Login to ECR
+        if: steps.commit.outputs.newest == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ${{ env.ECR_REGISTRY }}
+          username: ${{ secrets.AWS_LAMBDA_ACCESS_KEY_ID }}
+          password: ${{ secrets.AWS_LAMBDA_SECRET_ACCESS_KEY }}
+
+      # This pushes the image that was checked above. Lambda runs the
+      # production tag, so that one goes last.
+      - name: Push the image
+        id: push
+        if: steps.commit.outputs.newest == 'true'
+        run: |
+          for tag in \
+            "exercism/rosetta:${GITHUB_SHA}" \
+            "exercism/rosetta:latest" \
+            "${ECR_REGISTRY}/rosetta:${GITHUB_SHA}" \
+            "${ECR_REGISTRY}/rosetta:production"
+          do
+            docker tag exercism/rosetta "${tag}"
+            docker push "${tag}"
+          done
+          echo "pushed=true" >> "${GITHUB_OUTPUT}"
+
+  deploy-lambda:
+    uses: exercism/github-actions/.github/workflows/deploy-lambda.yml@main
+    needs: build-and-push-image
+    if: needs.build-and-push-image.outputs.pushed == 'true'
+    with:
+      function_name: rosetta
+    secrets:
+      AWS_ACCOUNT_ID: ${{secrets.AWS_ACCOUNT_ID}}
+      AWS_REGION: ${{secrets.AWS_REGION}}
+      AWS_ECR_ACCESS_KEY_ID: ${{secrets.AWS_LAMBDA_ACCESS_KEY_ID}}
+      AWS_ECR_SECRET_ACCESS_KEY: ${{secrets.AWS_LAMBDA_SECRET_ACCESS_KEY}}

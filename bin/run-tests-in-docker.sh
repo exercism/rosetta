@@ -29,9 +29,7 @@ if [[ -z "${SKIP_BUILD:-}" ]]; then
     docker build --rm -t exercism/rosetta .
 fi
 
-# The image runs in production, where Rosetta reads Exercism's config to set up
-# Sentry. Here it runs as a test, so it needs no config and sends nothing.
-container_id=$(docker run --detach --env EXERCISM_ENV=test --publish ${container_port}:8080 exercism/rosetta)
+container_id=$(docker run --detach --publish ${container_port}:8080 exercism/rosetta)
 
 cleanup() {
     status=$?

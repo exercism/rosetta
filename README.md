@@ -135,6 +135,12 @@ From Ruby, call `Rosetta::Generate` with the outputs as symbols:
 Rosetta::Generate.("ruby", solution_files, outputs: %i[representation snippet], exercise_files:)
 ```
 
+### Deploying
+
+When a change lands on `main`, [`deploy.yml`](./.github/workflows/deploy.yml) builds the Docker image and runs `./bin/check-docker-image.sh` on it.
+If the check passes and the commit is still the newest on `main`, the workflow pushes that image and deploys it.
+If the check fails, nothing is pushed.
+
 ## How it works
 
 For a language with a grammar, Rosetta parses each file with tree-sitter, and then runs the language's stages on the tree.
