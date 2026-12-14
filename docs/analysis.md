@@ -34,11 +34,11 @@ Each comment has a key, a type, and `params` if its text has any. The types mean
 The analysis reads the exercise's `.meta/config.json` from the request's `exercise_files`, to find the solution's main file, and only analyses that file.
 The main file is the first file listed in `files.solution` that the student submitted, or else the student's first file.
 
-If Rosetta can't generate the analysis, the output holds an error with the shape described in the README's "Deployment" section, and `error` is one of these reasons:
+If Rosetta can't generate the analysis, the output has an `error` with the shape described in the README's "The response" section, and its `type` is one of these:
 
 - `not_supported`: the track has no analysis.
-- `parse_error`: the solution's main file doesn't parse.
-- `internal_error`: the exercise's analysis raised an error. Rosetta reports it to Sentry, as it does for the representation (see [representation.md](./representation.md)).
+- `parse_error`: the solution's main file doesn't parse. The error says where.
+- `internal_error`: the exercise's analysis raised an error. The error's `class` gives the class of the error raised.
 
 ## Versions
 

@@ -56,10 +56,12 @@ module Rosetta::Engine
     end
   end
 
-  # representer is the class that made the representation. reason and
-  # message say why a solution has no representation (representation is
-  # then nil).
-  Result = Struct.new(:representation, :mapping, :version, :language, :reason, :message, keyword_init: true)
+  # language is the class that made the representation. error says why a
+  # solution has no representation (representation is then nil), and has the
+  # shape given to the website.
+  Result = Struct.new(:representation, :mapping, :version, :language, :error, keyword_init: true) do
+    def reason = error&.fetch(:type)
+  end
 
   # Source code arrives as JSON strings, which are UTF-8 but may hold
   # invalid bytes from a student's editor. The editor also chooses Windows

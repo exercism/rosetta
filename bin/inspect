@@ -54,9 +54,9 @@ end
 result = Rosetta::RepresentSolution.(track_slug, { filename => source })
 language_name = result.language.name.delete_suffix("::Common::Spec").split("::").last
 puts "\nRepresentation (#{language_name}, version #{result.version}):"
-puts result.representation || "None (#{result.reason}: #{result.message})"
+puts result.representation || "None (#{result.reason}: #{result.error[:message]})"
 puts "\nMapping: #{result.mapping}"
 
 snippet = Rosetta::Generate.(track_slug, { filename => source }, outputs: [:snippet])[:snippet]
 puts "\nSnippet (version #{snippet[:version]}):"
-puts snippet[:snippet] || snippet[:message]
+puts snippet[:snippet] || snippet[:error][:message]

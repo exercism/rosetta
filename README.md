@@ -19,7 +19,7 @@ Two solutions with the same approach then generate the same representation, so t
 
 Each language with a `common/spec.rb` in its folder in [`lib/rosetta/languages/`](./lib/rosetta/languages/) has a language of its own in Rosetta, which parses its solutions with [tree-sitter][tree-sitter].
 A track with no language of its own gets the error `not_supported`.
-If a solution file doesn't parse, the solution gets no representation, and Rosetta reports the file to Sentry, so the grammar can be fixed.
+If a solution file doesn't parse, the solution gets no representation, and the response says where the grammar first found an error, so the grammar can be fixed.
 [docs/representation.md](./docs/representation.md) describes the output, versions, the golden data tests and the declarations each language makes.
 
 ## Analysis
@@ -41,8 +41,8 @@ If the file doesn't parse, or the track has no language of its own, the snippet 
 
 Rosetta runs as an AWS Lambda function behind Exercism's internal load balancer.
 One service handles every track.
-The Docker image sets `EXERCISM_ENV` to `production`, and Rosetta then reads the Sentry DSN from Exercism's config, as `sentry_rosetta_dsn`.
-In development and in the tests, Rosetta sends nothing to Sentry. `bin/run-in-docker.sh` runs the image with `EXERCISM_ENV=test`, so it needs no config.
+The Docker image needs no settings, no credentials and no network access.
+Rosetta returns its errors in the response, and the website reports them.
 
 ### The request
 
@@ -83,10 +83,49 @@ Rosetta responds with `200` and one key for each output asked for:
 Each output's doc lists its fields: [representation](./docs/representation.md#the-representation-output), [analysis](./docs/analysis.md#the-analysis-output) and [snippet](./docs/snippets.md#the-snippet-output).
 Each output has its own version, so a change to one output never makes the website generate the others again.
 
-If Rosetta can't generate an output, that output holds an error instead, and the other outputs still come back.
-An error has the same shape for every output: `error` gives the reason, `message` says what went wrong, and `version` is the output's version for the track, if it has one.
-If a track doesn't support an output yet, the error is `not_supported`.
-Each output's doc lists its other reasons.
+If something goes wrong with an output, that output has an `error` key, and the other outputs still come back.
+An error has the same shape for every output:
+
+```json
+{
+  "representation": {
+    "version": 12,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
+  },
+  "snippet": {
+    "snippet": "def two_fer(name = 'you')\n ...",
+    "version": 1,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
+  }
+}
+```
+
+- `type` says what kind of error it is, and `message` says what went wrong. Every error has both.
+- `file`, `line` and `column` are in a `parse_error`, and say where the grammar first found an error. `file` is the file's name in `solution_files`. The line and the column count from 1, and the column counts bytes. An error that has no one place, such as a PHP file that holds no PHP code, has only the `file`.
+- `class` is in an `internal_error`, and gives the class of the error raised by one of Rosetta's rules, such as `KeyError`.
+
+An output can have an `error` and still hold its result.
+If the main file doesn't parse, the snippet is the code as the student wrote it, with the `parse_error` beside it.
+A representation or an analysis with an `error` holds no result.
+
+The output's `version` is beside the `error`, if the track has a version for that output.
+If a track doesn't support an output yet, the error's type is `not_supported`.
+Each output's doc lists its other types.
+
+The website reports the whole `error`, so nothing in it ever holds the student's code.
+The message of an error raised by a rule can quote that code, so an `internal_error` has a fixed `message`, and Rosetta's log gets the original message and the backtrace.
 
 The response is a `400` if the request is invalid, including when `outputs` is missing or empty.
 

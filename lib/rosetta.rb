@@ -1,11 +1,5 @@
-# The Docker image sets EXERCISM_ENV to production. Everywhere else,
-# Rosetta runs in development, and sends nothing to Sentry.
-ENV["EXERCISM_ENV"] ||= "development"
-
 require "json"
 require "mandate"
-require "exercism-config"
-require "sentry-ruby"
 
 module Rosetta
   # The most bytes the solution files may hold in total. Larger solutions
@@ -30,11 +24,16 @@ module Rosetta
       @reason = reason
       super(message)
     end
+
+    # The output's error (see README.md). The website reports all of it, so
+    # nothing in it may hold the student's code.
+    def details = { type: reason, message: }
   end
 
-  # A file doesn't parse with its grammar. line and column (from 1) and node
-  # say where the grammar first found an error, such as "ERROR" or
-  # "MISSING )". Represent adds the file's name.
+  # A file doesn't parse with its grammar. line and column (from 1, and the
+  # column counts bytes) say where the grammar first found an error, and node
+  # says what it found, such as "ERROR" or "MISSING )". The code that parses
+  # the file adds its name.
   class ParseError < CannotRepresent
     attr_reader :line, :column, :node
     attr_accessor :file
@@ -45,29 +44,16 @@ module Rosetta
       @node = node
       super("parse_error", message)
     end
-  end
 
-  # One of Rosetta's rules raised an error. ReportInternalError sends one of
-  # these to Sentry, with the original error's class and backtrace and
-  # without its message.
-  class InternalError < StandardError; end
+    # The file's name may hold invalid bytes, as a file's code can (see
+    # Engine.clean), and JSON can't.
+    def details = super.merge({ file: file&.scrub, line:, column: }.compact)
+  end
 
   # The request is invalid (400).
   class BadRequest < StandardError; end
 
   def self.process(event:, context:) = ProcessRequest.(event, context)
-end
-
-if Exercism.env.production?
-  Sentry.init do |config|
-    config.dsn = Exercism.config.sentry_rosetta_dsn
-    config.environment = "production"
-    config.send_default_pii = false
-
-    # Lambda freezes the process between requests, so send each event before
-    # the response goes back.
-    config.background_worker_threads = 0
-  end
 end
 
 require_relative "rosetta/engine/node"
@@ -116,8 +102,7 @@ require_relative "rosetta/engine/analysis"
 require_relative "rosetta/engine/analyse"
 require_relative "rosetta/engine/language"
 require_relative "rosetta/languages"
-require_relative "rosetta/report_parse_error"
-require_relative "rosetta/report_internal_error"
+require_relative "rosetta/log_internal_error"
 require_relative "rosetta/represent_solution"
 require_relative "rosetta/generate"
 require_relative "rosetta/process_request"

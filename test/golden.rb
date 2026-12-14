@@ -61,7 +61,7 @@ module Golden
     }
     response = JSON.parse(Rosetta.process(event: { "body" => body.to_json }, context: {})[:body])
     output = response["representation"]
-    output["representation"] ? "#{output['representation']}\n" : "unrepresentable: #{output['error']}\n"
+    output["representation"] ? "#{output['representation']}\n" : "unrepresentable: #{output['error']['type']}\n"
   rescue StandardError => e
     "error: #{e.class}: #{e.message.lines.first.strip}\n"
   end

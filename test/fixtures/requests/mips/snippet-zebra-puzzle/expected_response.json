@@ -16,7 +16,9 @@
     "version": 2
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The mips track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The mips track has no analysis rules yet"
+    }
   }
 }

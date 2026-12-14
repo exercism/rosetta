@@ -11,7 +11,9 @@
     "version": 1
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The j track has no analysis rules yet"
+    "error": {
+      "type": "not_supported",
+      "message": "The j track has no analysis rules yet"
+    }
   }
 }

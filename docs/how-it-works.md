@@ -43,8 +43,8 @@ The snippet works on the grammar's own tree, before step 3.
 ## Files that don't parse
 
 Every solution passes its tests, so a file that doesn't parse shows a gap in the grammar, such as syntax newer than the pinned commit.
-The solution gets no representation, with the reason `parse_error`, and Rosetta reports the file to Sentry, so the grammar can be fixed.
-The solution's snippet is then the code as the student wrote it.
+The solution gets no representation, with the error `parse_error`, which says where the grammar first found an error, so the grammar can be fixed.
+The solution's snippet is then the code as the student wrote it, and it comes with the same error.
 A track that Rosetta has no language for gets the error `not_supported` for its representation.
 
 ## The analysis

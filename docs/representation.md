@@ -32,20 +32,25 @@ The `representation` output has these fields:
 The representation doesn't use the request's `exercise_files`.
 
 Some solutions can't be represented.
-For those, the `representation` output is an error with the language's version, and `error` is one of these reasons:
+For those, the `representation` output is an `error` with the language's version, and the error's `type` is one of these:
 
-- `parse_error`: a solution file doesn't parse with the language's grammar. Every solution passes its tests, so this shows a gap in the grammar, such as syntax newer than the pinned commit. Rosetta reports each one to Sentry, with the track, the exercise, the file's name and where the grammar first found an error, so the grammar can be fixed. The report never holds the student's code.
+- `parse_error`: a solution file doesn't parse with the language's grammar. Every solution passes its tests, so this shows a gap in the grammar, such as syntax newer than the pinned commit. The `error` gives the file's name and where the grammar first found an error, so the grammar can be fixed.
 - `too_deep`: the code nests deeper than 1,000 levels.
 - `too_large`: the solution files hold more than 200 KB, or the exercise files more than 500 KB. The load balancer limits bodies to 1 MB.
 - `no_source_files`: none of the solution's files is a source file of the language. Rosetta ignores files in other formats, such as Rust's `Cargo.toml` or a `HELP.md`, and test and config files, such as `leap_test.go` or `babel.config.js`.
-- `internal_error`: one of Rosetta's rules raised an error. This is a bug in Rosetta, so it also writes the error to the log and reports it to Sentry, with the track, the exercise and the output. The report holds the error's class and backtrace, and never its message, which can quote the student's code.
+- `internal_error`: one of Rosetta's rules raised an error. This is a bug in Rosetta, so it also writes the whole error to the log. The `error` gives the class of the error raised. It leaves out that error's own message, which can quote the student's code.
 
 ```json
 {
   "representation": {
-    "error": "parse_error",
-    "message": "The code has a syntax error",
-    "version": 12
+    "version": 12,
+    "error": {
+      "type": "parse_error",
+      "message": "The code has a syntax error",
+      "file": "two_fer.rb",
+      "line": 2,
+      "column": 9
+    }
   }
 }
 ```
