@@ -60,7 +60,8 @@ class FuzzTest < Minitest::Test
   end
 
   def self.fixture_dirs(track)
-    [track, "#{track}-multi-file"].flat_map { |name| UpstreamTests.dirs(name) }.select { |dir| File.directory?(dir) }
+    root = File.expand_path("fixtures", __dir__)
+    [track, "#{track}-multi-file"].flat_map { |name| Dir.glob(File.join(root, name, "*")).sort }.select { |dir| File.directory?(dir) }
   end
 
   def self.fixture_files(dir)

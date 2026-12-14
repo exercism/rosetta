@@ -136,15 +136,11 @@ module UpstreamTests
     Array(first.deviation[:merges_with]).include?(second.name) || Array(second.deviation[:merges_with]).include?(first.name)
   end
 
-  # The folder of each of the track's tests. Its snippets/ folder holds
-  # snippet tests, which snippet_fixtures_test.rb runs.
-  def self.dirs(track) = Dir[File.join(__dir__, "fixtures", track, "*")].sort.reject { |dir| File.basename(dir) == "snippets" }
-
   PLACEHOLDER_KEY = /\A@?(PLACEHOLDER|IDENTIFIER|IDENT|FUNCVAR|FUNC|fn|v|C|m)_?\d+@?\z/i
 
   private
   def load_cases(extension, deviations, renamed)
-    UpstreamTests.dirs(track).map do |dir|
+    Dir[File.join(__dir__, "fixtures", track, "*")].sort.map do |dir|
       name = File.basename(dir)
       deviation = deviations.fetch(name, {})
       files = Dir.children(dir).sort

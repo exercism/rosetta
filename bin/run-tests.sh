@@ -37,7 +37,7 @@ else
     if [ -d "test/golden/$1" ]; then
         bundle exec ruby -Itest test/golden_test.rb -n "/\Atest_${name}_/"
     fi
-    if [ -d "test/fixtures/$1/snippets" ]; then
+    if [ -d "test/languages/${name}/snippet/fixtures" ]; then
         bundle exec ruby -Itest test/snippet_fixtures_test.rb -n "/\Atest_${name}_/"
     fi
     FUZZ_TRACKS="$1" bundle exec ruby -Itest test/fuzz_test.rb

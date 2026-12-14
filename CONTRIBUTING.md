@@ -75,7 +75,7 @@ Each one lives in `test/fixtures/<track>/<name>/`, and holds:
 - `expected_representation.txt` (optional): the expected output, for a fixture that gives the output by hand and not as code.
 
 A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the syntactic sugar listed in its `transition/<language>/representer.md`.
-Snippet tests are separate. They live in `test/fixtures/<track>/snippets/` and are described in step 5.
+Snippet tests are separate. They live in `test/languages/<language>/snippet/fixtures/` and are described in step 5.
 Request tests are separate too. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
 
 Then create `test/languages/<track>_test.rb`:
@@ -463,7 +463,7 @@ If a change only touches one language's files (its folder, its grammar's pin or 
 ./bin/run-tests.sh ruby
 ```
 
-With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and the files in `test/languages/<track>/`), its golden tests (if it has golden data), its snippet tests in `test/fixtures/<track>/snippets/` (if it has any), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
+With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and the files in `test/languages/<track>/`), its golden tests (if it has golden data), its snippet tests in `test/languages/<language>/snippet/fixtures/` (if it has any), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
 To run one of those on its own, use these commands:
 
 ```shell

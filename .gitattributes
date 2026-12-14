@@ -1,2 +1,2 @@
 test/golden/** -text
-test/fixtures/*/snippets/** -text -whitespace
+test/languages/*/snippet/fixtures/** -text -whitespace

@@ -74,7 +74,7 @@ The snippet has its own version, separate from the representation's, so a change
 ## Snippet tests
 
 Each snippet test checks one thing, and its folder is named after what it checks.
-For example, [`test/fixtures/elixir/snippets/removes-doc/`](../test/fixtures/elixir/snippets/removes-doc/) holds two files:
+For example, [`test/languages/elixir/snippet/fixtures/removes-doc/`](../test/languages/elixir/snippet/fixtures/removes-doc/) holds two files:
 
 - `solution.ex` is the student's code:
   ```elixir
@@ -92,10 +92,14 @@ For example, [`test/fixtures/elixir/snippets/removes-doc/`](../test/fixtures/eli
 
 To add a test:
 
-1. Create `test/fixtures/<track>/snippets/<what it checks>/`, with a name that starts with a verb, such as `removes-doc` or `keeps-imports-and-aliases`.
-2. Write `solution.<ext>`, with the fewest lines that show what the test checks. It must parse.
+1. Create `test/languages/<language>/snippet/fixtures/<what it checks>/`.
+   The language's folder is the track's slug with underscores, such as `common_lisp`.
+   Give the test a name that starts with a verb, such as `removes-doc` or `keeps-imports-and-aliases`.
+2. Write `solution.<ext>`, with the fewest lines that show what the test checks.
+   It must parse.
 3. Write `snippet.<ext>` by hand, with the snippet you expect from Rosetta.
-4. Run the track's tests with `./bin/run-tests.sh <track>`. If Rosetta's snippet is different, the test fails, names its folder and shows a diff.
+4. Run the track's tests with `./bin/run-tests.sh <track>`.
+   If Rosetta's snippet is different, the test fails, names its folder and shows a diff.
 
 To run only the snippet tests, run `bundle exec ruby -Itest test/snippet_fixtures_test.rb`.
 [`test/snippet_fixtures_test.rb`](../test/snippet_fixtures_test.rb) finds the tests of every track, so a language's first snippet test needs no other setup.

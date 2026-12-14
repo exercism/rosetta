@@ -2,17 +2,23 @@ require "test_helper"
 require "open3"
 
 # Runs every language's snippet tests. Each one checks one thing, is named
-# after it, and lives in test/fixtures/<track>/snippets/<what it checks>/:
+# after it, and lives in test/languages/<language>/snippet/fixtures/<what it
+# checks>/:
 #
 # - solution.<ext>: the student's code.
 # - snippet.<ext>: the expected snippet.
 class SnippetFixturesTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
 
-  Dir.glob("test/fixtures/*/snippets/*/", base: ROOT).sort.each do |dir|
-    track, name = dir.match(%r{fixtures/(.+)/snippets/(.+)/}).captures
+  # A language's folder is its track's slug with underscores, such as
+  # common_lisp for common-lisp.
+  TRACKS = Rosetta::Languages.registry.keys.to_h { |track| [track.tr("-", "_"), track] }
 
-    define_method("test_#{track}_#{name}".tr("-", "_")) { check(track, dir) }
+  Dir.glob("test/languages/*/snippet/fixtures/*/", base: ROOT).sort.each do |dir|
+    language, name = dir.match(%r{languages/(.+)/snippet/fixtures/(.+)/}).captures
+    track = TRACKS.fetch(language)
+
+    define_method("test_#{language}_#{name.tr('-', '_')}") { check(track, dir) }
   end
 
   private
