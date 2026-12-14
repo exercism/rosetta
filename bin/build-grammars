@@ -10,7 +10,11 @@
 # Each grammar is compiled into grammars/build/<name>.so on Linux, or
 # grammars/build/<name>.dylib on macOS. The source is kept in
 # grammars/src/<name>, so a rebuild at the same commit needs no download.
-# A grammar that is already built at its pinned commit is skipped.
+# A grammar that is already built from the same grammars.yml entry, by the same
+# version of this script and the same compiler, is skipped. So CI can keep the
+# compiled grammars from one build and give them to the next.
+# With no arguments, it also deletes any compiled grammar that grammars.yml no
+# longer lists.
 # It builds several grammars at a time, so every line starts with the name of
 # its grammar. If a grammar fails, the script starts no more of them, and
 # stops with an error once the ones in progress have finished.
@@ -25,6 +29,7 @@
 # ./bin/build-grammars
 # ./bin/build-grammars ruby javascript
 
+require "digest"
 require "etc"
 require "fileutils"
 require "open3"
@@ -35,6 +40,8 @@ ROOT = File.expand_path("..", __dir__)
 SRC_DIR = File.join(ROOT, "grammars", "src")
 BUILD_DIR = File.join(ROOT, "grammars", "build")
 EXTENSION = RbConfig::CONFIG["host_os"].include?("darwin") ? "dylib" : "so"
+
+COMPILER = `cc --version`.freeze
 
 OUTPUT_LOCK = Mutex.new
 
@@ -81,9 +88,10 @@ end
 
 def build(name, config)
   output = File.join(BUILD_DIR, "#{name}.#{EXTENSION}")
-  stamp = File.join(BUILD_DIR, "#{name}.commit")
+  stamp = File.join(BUILD_DIR, "#{name}.stamp")
+  inputs = Digest::SHA256.hexdigest([config.sort, File.read(__FILE__), COMPILER].inspect)
 
-  if File.exist?(output) && File.exist?(stamp) && File.read(stamp).strip == config["commit"]
+  if File.exist?(output) && File.exist?(stamp) && File.read(stamp) == inputs
     say(name, "already built at #{config['commit'][0, 12]}")
     return
   end
@@ -95,7 +103,7 @@ def build(name, config)
 
   say(name, "compiling")
   compile(name, src, output)
-  File.write(stamp, config["commit"])
+  File.write(stamp, inputs)
   say(name, "built")
 end
 
@@ -113,6 +121,10 @@ grammars = YAML.safe_load_file(File.join(ROOT, "grammars.yml"))
 names = ARGV.empty? ? grammars.keys : ARGV.uniq
 names.each { |name| abort "Unknown grammar: #{name}" unless grammars.key?(name) }
 FileUtils.mkdir_p(BUILD_DIR)
+if ARGV.empty?
+  listed = names.flat_map { |name| ["#{name}.#{EXTENSION}", "#{name}.stamp"] }
+  (Dir.children(BUILD_DIR) - listed).each { |file| FileUtils.rm(File.join(BUILD_DIR, file)) }
+end
 
 failures = Queue.new
 

@@ -206,6 +206,7 @@ To run only some languages' requests, give their track slugs.
 On a pull request, CI runs all of these tests without Docker.
 If the pull request changes something that can break the image, such as the `Dockerfile`, the gems or `grammars.yml`, CI also builds the image and runs `./bin/check-docker-image.sh`.
 This checks that every grammar loads, and that the image starts and answers a few requests.
+CI keeps the compiled grammars from each build, so the next one compiles only the grammars that have changed.
 
 ## Credit & Contributing
 

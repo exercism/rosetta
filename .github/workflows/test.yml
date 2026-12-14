@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # GitHub deletes a cache that nothing has used for 7 days, so this keeps the
+  # compiled grammars cached on main.
+  schedule:
+    - cron: "0 4 */5 * *"
   workflow_dispatch:
 
 jobs:
@@ -27,6 +31,7 @@ jobs:
         with:
           path: grammars/build
           key: grammars-${{ runner.os }}-${{ hashFiles('grammars.yml', 'bin/build-grammars') }}
+          restore-keys: grammars-${{ runner.os }}-
 
       # Some grammars (marked `generate: true` in grammars.yml) don't commit
       # their parser.c, so building them needs the tree-sitter CLI (node is

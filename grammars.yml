@@ -244,13 +244,11 @@ cfscript:
 
 abap:
   repo: https://github.com/exercism/tree-sitter-abap
-  commit: 5d9ddf2730c8ac7d1160d526cb3146c28deaf246
-  generate: true
+  commit: 2c3755a3bfda256529edf68634ea82ea9197c9a2
 
 perl:
   repo: https://github.com/exercism/tree-sitter-perl
-  commit: 08c35611ea62736369c8e9af57219b15c17c1df9
-  generate: true
+  commit: 0723023da20527dd20a9cd1614c5d6b91cbd7884
 
 groovy:
   repo: https://github.com/exercism/tree-sitter-groovy
@@ -266,8 +264,7 @@ powershell:
 
 sql:
   repo: https://github.com/exercism/tree-sitter-sql
-  commit: 451110de1fa5d781f621b4fc25beebc93bc7e112
-  generate: true
+  commit: 6e625f09b539ee0b6f2a3bf703cdd76dc35f9211
 
 bash:
   repo: https://github.com/exercism/tree-sitter-bash
