@@ -9,8 +9,8 @@
     "version": 10
   },
   "snippet": {
-    "snippet": "public class Twofer {\n    public String twofer(String name) {\n        return \"One for \" + (name == null ? \"you\" : name) + \", one for me.\";\n    }\n}\n",
-    "version": 2
+    "snippet": "public String twofer(String name) {\n    return \"One for \" + (name == null ? \"you\" : name) + \", one for me.\";\n}\n",
+    "version": 3
   },
   "analysis": {
     "comments": [],
