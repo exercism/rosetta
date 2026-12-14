@@ -75,7 +75,8 @@ Each one lives in `test/fixtures/<track>/<name>/`, and holds:
 - `expected_representation.txt` (optional): the expected output, for a fixture that gives the output by hand and not as code.
 
 A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the syntactic sugar listed in its `transition/<language>/representer.md`.
-Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
+Snippet tests are separate. They live in `test/fixtures/<track>/snippets/` and are described in step 5.
+Request tests are separate too. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
 
 Then create `test/languages/<track>_test.rb`:
 
@@ -424,7 +425,8 @@ end
 A language's snippet reads the comments and docstrings declared in `common/spec.rb`, so `remove :comments, :docstrings` needs nothing else.
 [docs/snippets.md](./docs/snippets.md) explains every declaration.
 To choose the words, look at the start of the track's example solutions.
-Add a test to [`test/engine/snippet_test.rb`](./test/engine/snippet_test.rb) for anything unusual, and run the track's request tests, whose expected responses include the snippet.
+Add a snippet test for each rule, as a solution and its expected snippet ([docs/snippets.md](./docs/snippets.md#snippet-tests) explains how).
+Then run the track's tests, which also include its request tests, whose expected responses include the snippet.
 If a file doesn't parse, its snippet is the code as the student wrote it, so the rules apply only to files that parse.
 
 Bump the snippet's version whenever its snippets could change. The snippet's version is separate from the representation's version.
@@ -461,12 +463,13 @@ If a change only touches one language's files (its folder, its grammar's pin or 
 ./bin/run-tests.sh ruby
 ```
 
-With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and the files in `test/languages/<track>/`), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
+With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and the files in `test/languages/<track>/`), its golden tests (if it has golden data), its snippet tests in `test/fixtures/<track>/snippets/` (if it has any), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
 To run one of those on its own, use these commands:
 
 ```shell
 bundle exec ruby -Itest test/languages/ruby_test.rb
 bundle exec ruby -Itest test/golden_test.rb -n /test_ruby_/
+bundle exec ruby -Itest test/snippet_fixtures_test.rb -n /test_elixir_/
 FUZZ_TRACKS=ruby bundle exec ruby -Itest test/fuzz_test.rb
 ```
 

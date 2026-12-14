@@ -5,7 +5,7 @@
 # each request in test/fixtures/requests/ and compare its response with the
 # expected one.
 # With a track slug, run only that track's tests: its language tests, its
-# golden tests, its fuzz test and its request tests.
+# golden tests, its snippet tests, its fuzz test and its request tests.
 
 # Arguments:
 # $1: track slug (optional, limits every test to that track)
@@ -36,6 +36,9 @@ else
     # A track that isn't live yet has no golden data.
     if [ -d "test/golden/$1" ]; then
         bundle exec ruby -Itest test/golden_test.rb -n "/\Atest_${name}_/"
+    fi
+    if [ -d "test/fixtures/$1/snippets" ]; then
+        bundle exec ruby -Itest test/snippet_fixtures_test.rb -n "/\Atest_${name}_/"
     fi
     FUZZ_TRACKS="$1" bundle exec ruby -Itest test/fuzz_test.rb
 fi

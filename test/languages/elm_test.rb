@@ -55,7 +55,7 @@ class ElmTest < RosettaTest
   BOB = %w[exports-exposed-things exports-module-name].freeze
   MODULES = {
     ["Bob"] => BOB,
-    ["Boilerplate"] => Dir[File.join(__dir__, "../fixtures/elm/*")].map { |dir| File.basename(dir) } - BOB -
+    ["Boilerplate"] => UpstreamTests.dirs("elm").map { |dir| File.basename(dir) } - BOB -
                        ["pattern-uncons"]
   }.freeze
 

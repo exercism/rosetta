@@ -103,6 +103,11 @@ analyse("def is_leap?(y), do: y")
     assert_equal ["elixir.solution.no_rescue"], analyse("def f(x) do\n  String.to_integer(x)\nrescue\n  _ -> 0\nend")
   end
 
+  def test_an_exercise_without_its_own_analysis_gets_the_common_checks
+    assert_empty comments("maths", "defmodule Maths do\n  def f, do: 1\nend\n")
+    assert_equal ["elixir.solution.todo_comment"], comments("maths", "defmodule Maths do\n  # TODO: tidy this\n  def f, do: 1\nend\n")
+  end
+
   def test_an_exercise_can_leave_out_a_check
     assert_empty comments("rpn-calculator", "defmodule RPNCalculator do\n  def f(x) do\n    x.()\n  rescue\n    _ -> 0\n  end\nend\n")
   end
