@@ -1,39 +1,75 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Test Rosetta's Docker image by running it against each request in
-# test/fixtures/requests/ and comparing its response with the expected one.
-# The Docker image is built automatically.
+# Test Rosetta's Docker image by running it against the requests in
+# test/fixtures/requests/ and comparing its responses with the expected ones.
+# One container answers every request.
 
 # Arguments:
-# $1: track slug (optional, limits the tests to that track)
+# $@: track slugs (optional, limits the tests to those tracks)
 
 # Output:
 # The diff of any test whose response doesn't match expected_response.json.
+# If a test fails, also prints the container's log.
+
+# Environment:
+# SKIP_BUILD: skip building the image
 
 # Example:
 # ./bin/run-tests-in-docker.sh
+# SKIP_BUILD=1 ./bin/run-tests-in-docker.sh ruby python
 
-# Stop executing when a command returns a non-zero return code
-set -e
+set -euo pipefail
 
-track_slug="${1:-*}"
+container_port=9876
+container_url="http://localhost:${container_port}"
 exit_code=0
 
-# Pre-build the image, so that it isn't built for every test
-docker build --rm -t exercism/rosetta .
+if [[ -z "${SKIP_BUILD:-}" ]]; then
+    docker build --rm -t exercism/rosetta .
+fi
 
-for test_dir in test/fixtures/requests/${track_slug}/*/; do
-    test_dir="${test_dir%/}"
-    response_file="${test_dir}/response.json"
-    expected_response_file="${test_dir}/expected_response.json"
+# The image runs in production, where Rosetta reads Exercism's config to set up
+# Sentry. Here it runs as a test, so it needs no config and sends nothing.
+container_id=$(docker run --detach --env EXERCISM_ENV=test --publish ${container_port}:8080 exercism/rosetta)
 
-    SKIP_BUILD=1 bin/run-in-docker.sh "${test_dir}/request.json" "${test_dir}" > /dev/null
-
-    echo "${test_dir}: comparing response.json to expected_response.json"
-    if ! diff <(jq -S . "${response_file}") <(jq -S . "${expected_response_file}"); then
-        exit_code=1
+cleanup() {
+    status=$?
+    if [[ ${status} -ne 0 ]]; then
+        echo "The container's log:"
+        docker logs "${container_id}" 2>&1 || true
     fi
+    docker rm --force "${container_id}" > /dev/null
+}
+trap cleanup EXIT
+
+attempts=0
+until curl --silent --output /dev/null "${container_url}/"; do
+    attempts=$((attempts + 1))
+    if [[ ${attempts} -ge 150 ]]; then
+        echo "The container didn't start within 30 seconds"
+        exit 1
+    fi
+    sleep 0.2
+done
+
+for track_slug in "${@:-*}"; do
+    for test_dir in test/fixtures/requests/${track_slug}/*/; do
+        test_dir="${test_dir%/}"
+        response_file="${test_dir}/response.json"
+        expected_response_file="${test_dir}/expected_response.json"
+
+        response=$(jq -n --rawfile b "${test_dir}/request.json" '{body: $b}' |
+            curl --silent --show-error --max-time 60 --data-binary @- "${container_url}/2015-03-31/functions/function/invocations")
+
+        echo "${test_dir}: comparing response.json to expected_response.json"
+        if ! jq '.body | fromjson' <<< "${response}" > "${response_file}"; then
+            echo "The response has no JSON body: ${response}"
+            exit_code=1
+        elif ! diff <(jq -S . "${response_file}") <(jq -S . "${expected_response_file}"); then
+            exit_code=1
+        fi
+    done
 done
 
 exit ${exit_code}

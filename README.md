@@ -155,6 +155,12 @@ Run `./bin/setup-hooks` to install a pre-commit hook that regenerates them for y
 The hook runs with the Ruby named in `.ruby-version`, whatever Ruby your shell has.
 
 To run the request tests against the Docker image, which is how Rosetta runs in production, run `./bin/run-tests-in-docker.sh`.
+It builds the image first. To use an image you have already built, set `SKIP_BUILD=1`.
+To run only some languages' requests, give their track slugs.
+
+On a pull request, CI runs all of these tests without Docker.
+If the pull request changes something that can break the image, such as the `Dockerfile`, the gems or `grammars.yml`, CI also builds the image and runs `./bin/check-docker-image.sh`.
+This checks that every grammar loads, and that the image starts and answers a few requests.
 
 ## Credit & Contributing
 

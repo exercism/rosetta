@@ -11,6 +11,9 @@
 # grammars/build/<name>.dylib on macOS. The source is kept in
 # grammars/src/<name>, so a rebuild at the same commit needs no download.
 # A grammar that is already built at its pinned commit is skipped.
+# It builds one grammar per core at a time, so every line starts with the name
+# of its grammar. If a grammar fails, the script starts no more of them, and
+# stops with an error once the ones in progress have finished.
 
 # Requirements:
 # git, and a C compiler (cc). A grammar with a C++ scanner also needs c++.
@@ -22,17 +25,29 @@
 # ./bin/build-grammars
 # ./bin/build-grammars ruby javascript
 
-require "yaml"
+require "etc"
 require "fileutils"
+require "open3"
 require "rbconfig"
+require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
 SRC_DIR = File.join(ROOT, "grammars", "src")
 BUILD_DIR = File.join(ROOT, "grammars", "build")
 EXTENSION = RbConfig::CONFIG["host_os"].include?("darwin") ? "dylib" : "so"
 
-def run!(*cmd, chdir: ROOT)
-  system(*cmd, chdir:, exception: true, out: File::NULL)
+OUTPUT_LOCK = Mutex.new
+
+def say(name, text)
+  OUTPUT_LOCK.synchronize { text.each_line(chomp: true) { |line| puts "#{name}: #{line}" } }
+end
+
+# Prints what the command writes to stderr once it has finished, so two
+# grammars' warnings never mix.
+def run!(name, *cmd, chdir: ROOT)
+  _, errors, status = Open3.capture3(*cmd, chdir:)
+  say(name, errors.scrub)
+  raise "`#{cmd.join(' ')}` failed (#{status})" unless status.success?
 end
 
 def fetch(name, repo, commit)
@@ -42,56 +57,80 @@ def fetch(name, repo, commit)
 
   FileUtils.rm_rf(dir)
   FileUtils.mkdir_p(dir)
-  run!("git", "init", "--quiet", chdir: dir)
-  run!("git", "fetch", "--quiet", "--depth", "1", repo, commit, chdir: dir)
-  run!("git", "-c", "advice.detachedHead=false", "checkout", "--quiet", "FETCH_HEAD", chdir: dir)
+  run!(name, "git", "init", "--quiet", chdir: dir)
+  run!(name, "git", "fetch", "--quiet", "--depth", "1", repo, commit, chdir: dir)
+  run!(name, "git", "-c", "advice.detachedHead=false", "checkout", "--quiet", "FETCH_HEAD", chdir: dir)
   File.write(stamp, commit)
   dir
 end
 
-def compile(src, output)
+def compile(name, src, output)
   sources = [File.join(src, "parser.c")]
   sources << File.join(src, "scanner.c") if File.exist?(File.join(src, "scanner.c"))
   cpp_scanner = File.join(src, "scanner.cc")
 
   if File.exist?(cpp_scanner)
     objects = sources.map { |source| "#{output}-#{File.basename(source)}.o" }
-    sources.zip(objects).each { |source, object| run!("cc", "-O2", "-fPIC", "-std=c11", "-I", src, "-c", source, "-o", object) }
-    run!("c++", "-O2", "-fPIC", "-shared", "-I", src, cpp_scanner, *objects, "-o", output)
+    sources.zip(objects).each { |source, object| run!(name, "cc", "-O2", "-fPIC", "-std=c11", "-I", src, "-c", source, "-o", object) }
+    run!(name, "c++", "-O2", "-fPIC", "-shared", "-I", src, cpp_scanner, *objects, "-o", output)
     FileUtils.rm_f(objects)
   else
-    run!("cc", "-O2", "-fPIC", "-shared", "-std=c11", "-I", src, *sources, "-o", output)
+    run!(name, "cc", "-O2", "-fPIC", "-shared", "-std=c11", "-I", src, *sources, "-o", output)
   end
 end
 
-grammars = YAML.safe_load_file(File.join(ROOT, "grammars.yml"))
-names = ARGV.empty? ? grammars.keys : ARGV
-FileUtils.mkdir_p(BUILD_DIR)
-
-names.each do |name|
-  config = grammars.fetch(name) { abort "Unknown grammar: #{name}" }
+def build(name, config)
   output = File.join(BUILD_DIR, "#{name}.#{EXTENSION}")
   stamp = File.join(BUILD_DIR, "#{name}.commit")
 
   if File.exist?(output) && File.exist?(stamp) && File.read(stamp).strip == config["commit"]
-    puts "#{name}: already built at #{config['commit'][0, 12]}"
-    next
+    say(name, "already built at #{config['commit'][0, 12]}")
+    return
   end
 
-  puts "#{name}: fetching #{config['repo']} at #{config['commit'][0, 12]}"
+  say(name, "fetching #{config['repo']} at #{config['commit'][0, 12]}")
   dir = fetch(name, config["repo"], config["commit"])
+  src = File.join(dir, config.fetch("src", "src"))
+  generate(name, dir) if config["generate"] && !File.exist?(File.join(src, "parser.c"))
 
-  parser = File.join(dir, config.fetch("src", "src"), "parser.c")
-  if config["generate"] && !File.exist?(parser)
-    abort "#{name}: needs the tree-sitter CLI (npm install -g tree-sitter-cli@0.25.10) to generate parser.c" unless system(
-      "tree-sitter", "--version", out: File::NULL, err: File::NULL
-    )
-
-    puts "#{name}: generating parser.c"
-    run!("tree-sitter", "generate", chdir: dir)
-  end
-
-  puts "#{name}: compiling"
-  compile(File.join(dir, config.fetch("src", "src")), output)
+  say(name, "compiling")
+  compile(name, src, output)
   File.write(stamp, config["commit"])
+  say(name, "built")
 end
+
+def generate(name, dir)
+  raise "needs the tree-sitter CLI (npm install -g tree-sitter-cli@0.25.10) to generate parser.c" unless system(
+    "tree-sitter", "--version", out: File::NULL, err: File::NULL
+  )
+
+  say(name, "generating parser.c")
+  run!(name, "tree-sitter", "generate", chdir: dir)
+end
+
+$stdout.sync = true
+grammars = YAML.safe_load_file(File.join(ROOT, "grammars.yml"))
+names = ARGV.empty? ? grammars.keys : ARGV.uniq
+names.each { |name| abort "Unknown grammar: #{name}" unless grammars.key?(name) }
+FileUtils.mkdir_p(BUILD_DIR)
+
+# Generating a parser.c can take minutes, so those grammars go first, while
+# the other cores compile the rest.
+queue = Queue.new(names.partition { |name| grammars[name]["generate"] }.flatten).close
+failures = Queue.new
+
+workers = Array.new(Etc.nprocessors) do
+  Thread.new do
+    while (name = queue.pop)
+      begin
+        build(name, grammars[name])
+      rescue StandardError => e
+        failures << "#{name}: #{e.message}"
+        queue.clear
+      end
+    end
+  end
+end
+workers.each(&:join)
+
+abort "Failed to build:\n#{Array.new(failures.size) { failures.pop }.join("\n")}" unless failures.empty?
