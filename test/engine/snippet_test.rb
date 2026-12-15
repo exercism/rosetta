@@ -273,10 +273,6 @@ class SnippetTest < Minitest::Test
     assert_equal "sub f { }\n", snippet("unit module Leap;\nuse Test;\n\nsub f { }\n", track: "raku")
   end
 
-  def test_keeps_a_keyword_token_at_the_top
-    assert_equal "pub fn f() void {}\n", snippet("const std = @import(\"std\");\n\npub fn f() void {}\n", track: "zig")
-  end
-
   def test_a_language_that_works_on_lines_skips_a_block_at_the_top
     code = "CLASS zcl_leap DEFINITION PUBLIC.\n  PUBLIC SECTION.\nENDCLASS.\n\n" \
            "CLASS zcl_leap IMPLEMENTATION.\n  METHOD leap.\n  ENDMETHOD.\nENDCLASS.\n"

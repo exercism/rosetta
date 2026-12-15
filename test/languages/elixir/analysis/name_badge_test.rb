@@ -13,7 +13,7 @@ class ElixirNameBadgeAnalysisTest < RosettaTest
   end
 
   def test_no_if
-    assert_comments ["elixir.name-badge.use_if"], <<~'SOLUTION'
+    assert_comments ["elixir.name-badge.use_if (essential)"], <<~'SOLUTION'
       defmodule NameBadge do
         def print(nil, name), do: name
         def print(id, name), do: "[#{id}] - #{name}"

@@ -13,7 +13,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_close_log_ends_with_ok
-    assert_comments ["elixir.newsletter.close_log_returns_implicitly"], <<~SOLUTION
+    assert_comments ["elixir.newsletter.close_log_returns_implicitly (actionable)"], <<~SOLUTION
       defmodule Newsletter do
         def close_log(pid) do
           File.close(pid)
@@ -41,7 +41,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_log_sent_email_ends_with_ok
-    assert_comments ["elixir.newsletter.log_sent_email_returns_implicitly"], <<~SOLUTION
+    assert_comments ["elixir.newsletter.log_sent_email_returns_implicitly (actionable)"], <<~SOLUTION
       defmodule Newsletter do
         def log_sent_email(pid, email) do
           IO.puts(pid, email)
@@ -52,7 +52,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_log_sent_email_with_io_write
-    assert_comments ["elixir.newsletter.log_sent_email_prefer_io_puts"], <<~'SOLUTION'
+    assert_comments ["elixir.newsletter.log_sent_email_prefer_io_puts (actionable)"], <<~'SOLUTION'
       defmodule Newsletter do
         def log_sent_email(pid, email), do: IO.write(pid, email <> "\n")
       end
@@ -60,7 +60,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_open_log_with_append
-    assert_comments ["elixir.newsletter.open_log_uses_option_write"], <<~SOLUTION
+    assert_comments ["elixir.newsletter.open_log_uses_option_write (essential)"], <<~SOLUTION
       defmodule Newsletter do
         def open_log(path), do: File.open!(path, [:append])
       end
@@ -68,7 +68,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_send_newsletter_ends_with_ok
-    assert_comments ["elixir.newsletter.send_newsletter_returns_implicitly"], <<~SOLUTION
+    assert_comments ["elixir.newsletter.send_newsletter_returns_implicitly (actionable)"], <<~SOLUTION
       defmodule Newsletter do
         def send_newsletter(emails_path, log_path, send_fun) do
           log = open_log(log_path)
@@ -81,7 +81,7 @@ class ElixirNewsletterAnalysisTest < RosettaTest
   end
 
   def test_send_newsletter_without_close_log
-    assert_comments ["elixir.newsletter.send_newsletter_reuses_functions"], <<~SOLUTION
+    assert_comments ["elixir.newsletter.send_newsletter_reuses_functions (actionable)"], <<~SOLUTION
       defmodule Newsletter do
         def send_newsletter(emails_path, log_path, send_fun) do
           log = open_log(log_path)

@@ -121,8 +121,12 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_anonymous_function_that_could_be_a_capture
-    expected = [["elixir.solution.use_function_capture",
-                 { expected: "&String.upcase/1", actual: "fn name -> String.upcase(name) end" }]]
+    expected = [
+      [
+        "elixir.solution.use_function_capture (informative)",
+        { expected: "&String.upcase/1", actual: "fn name -> String.upcase(name) end" }
+      ]
+    ]
     assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         def shout(names), do: Enum.map(names, fn name -> String.upcase(name) end)
@@ -131,7 +135,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_assigns_on_last_line
-    assert_comments ["elixir.solution.last_line_assignment"], <<~'SOLUTION'
+    assert_comments ["elixir.solution.last_line_assignment (informative)"], <<~'SOLUTION'
       defmodule Greeter do
         def greet(name) do
           greeting = "Hello, #{name}!"
@@ -141,8 +145,9 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_attribute_name_in_camel_case
-    expected = [["elixir.solution.module_attribute_name_snake_case",
-                 { expected: "max_length", actual: "maxLength" }]]
+    expected = [
+      ["elixir.solution.module_attribute_name_snake_case (actionable)", { expected: "max_length", actual: "maxLength" }]
+    ]
     assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         @maxLength 10
@@ -152,7 +157,10 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_capture_with_arguments_that_could_be_shorter
-    assert_comments [["elixir.solution.use_function_capture", { expected: "&add/2", actual: "&add(&1, &2)" }]], <<~SOLUTION
+    expected = [
+      ["elixir.solution.use_function_capture (informative)", { expected: "&add/2", actual: "&add(&1, &2)" }]
+    ]
+    assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         def total(numbers), do: Enum.reduce(numbers, 0, &add(&1, &2))
         defp add(left, right), do: left + right
@@ -161,7 +169,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_doc_between_clauses
-    assert_comments ["elixir.solution.function_annotation_order"], <<~SOLUTION
+    assert_comments ["elixir.solution.function_annotation_order (informative)"], <<~SOLUTION
       defmodule Greeter do
         def greet(nil), do: "Hello"
         @doc "Greets someone"
@@ -179,7 +187,10 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_function_name_in_camel_case
-    assert_comments [["elixir.solution.function_name_snake_case", { expected: "greet_all?", actual: "greetAll?" }]], <<~SOLUTION
+    expected = [
+      ["elixir.solution.function_name_snake_case (actionable)", { expected: "greet_all?", actual: "greetAll?" }]
+    ]
+    assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         def greetAll?(names), do: names
       end
@@ -187,7 +198,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_function_name_starts_with_is
-    assert_comments [["elixir.solution.def_with_is", { expected: "def polite?", actual: "def is_polite?" }]], <<~SOLUTION
+    assert_comments [["elixir.solution.def_with_is (actionable)", { expected: "def polite?", actual: "def is_polite?" }]], <<~SOLUTION
       defmodule Greeter do
         def is_polite?(greeting), do: greeting == "Hello"
       end
@@ -195,8 +206,9 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_guard_name_ends_with_question_mark
-    expected = [["elixir.solution.defguard_with_question_mark",
-                 { expected: "defguard is_polite", actual: "defguard polite?" }]]
+    expected = [
+      ["elixir.solution.defguard_with_question_mark (actionable)", { expected: "defguard is_polite", actual: "defguard polite?" }]
+    ]
     assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         defguard polite?(level) when level > 0
@@ -205,7 +217,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_indents_with_tabs
-    assert_comments ["elixir.solution.indentation"], <<~SOLUTION
+    assert_comments ["elixir.solution.indentation (informative)"], <<~SOLUTION
       defmodule Greeter do
       	def greet(name), do: name
       end
@@ -213,7 +225,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_leaves_in_boilerplate_comment
-    assert_comments ["elixir.solution.boilerplate_comment"], <<~SOLUTION
+    assert_comments ["elixir.solution.boilerplate_comment (actionable)"], <<~SOLUTION
       defmodule Greeter do
         # Please implement the greet/1 function
         def greet(name), do: name
@@ -222,7 +234,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_leaves_in_dbg
-    assert_comments ["elixir.solution.debug_functions"], <<~SOLUTION
+    assert_comments ["elixir.solution.debug_functions (informative)"], <<~SOLUTION
       defmodule Greeter do
         def greet(name), do: name |> dbg()
       end
@@ -230,7 +242,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_leaves_in_io_inspect
-    assert_comments ["elixir.solution.debug_functions"], <<~SOLUTION
+    assert_comments ["elixir.solution.debug_functions (informative)"], <<~SOLUTION
       defmodule Greeter do
         def greet(name), do: IO.inspect(name)
       end
@@ -238,7 +250,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_leaves_in_todo_comment
-    assert_comments ["elixir.solution.todo_comment"], <<~SOLUTION
+    assert_comments ["elixir.solution.todo_comment (informative)"], <<~SOLUTION
       defmodule Greeter do
         # TODO: tidy this
         def greet(name), do: name
@@ -247,8 +259,12 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_macro_name_has_is_and_question_mark
-    expected = [["elixir.solution.defmacro_with_is_and_question_mark",
-                 { actual: "defmacro is_polite?", option1: "defmacro polite?", option2: "defmacro is_polite" }]]
+    expected = [
+      [
+        "elixir.solution.defmacro_with_is_and_question_mark (actionable)",
+        { actual: "defmacro is_polite?", option1: "defmacro polite?", option2: "defmacro is_polite" }
+      ]
+    ]
     assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         defmacro is_polite?(greeting), do: greeting
@@ -257,8 +273,9 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_module_name_with_underscore
-    expected = [["elixir.solution.module_pascal_case",
-                 { expected: "Greeter.PoliteGreeter", actual: "Greeter.Polite_greeter" }]]
+    expected = [
+      ["elixir.solution.module_pascal_case (actionable)", { expected: "Greeter.PoliteGreeter", actual: "Greeter.Polite_greeter" }]
+    ]
     assert_comments expected, <<~SOLUTION
       defmodule Greeter.Polite_greeter do
       end
@@ -266,7 +283,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_prepends_with_concatenation
-    assert_comments ["elixir.solution.list_prepend_head"], <<~SOLUTION
+    assert_comments ["elixir.solution.list_prepend_head (informative)"], <<~SOLUTION
       defmodule Greeter do
         def add(name, names), do: [name] ++ names
       end
@@ -274,7 +291,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_raises_function_clause_error_struct
-    assert_comments ["elixir.solution.raise_fn_clause_error"], <<~SOLUTION
+    assert_comments ["elixir.solution.raise_fn_clause_error (actionable)"], <<~SOLUTION
       defmodule Greeter do
         def greet(_), do: raise(%FunctionClauseError{})
       end
@@ -282,7 +299,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_raises_function_clause_error
-    assert_comments ["elixir.solution.raise_fn_clause_error"], <<~SOLUTION
+    assert_comments ["elixir.solution.raise_fn_clause_error (actionable)"], <<~SOLUTION
       defmodule Greeter do
         def greet(_), do: raise(FunctionClauseError)
       end
@@ -290,7 +307,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_spec_before_doc
-    assert_comments ["elixir.solution.function_annotation_order"], <<~SOLUTION
+    assert_comments ["elixir.solution.function_annotation_order (informative)"], <<~SOLUTION
       defmodule Greeter do
         @spec greet(String.t()) :: String.t()
         @doc "Greets someone"
@@ -300,7 +317,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_unless_with_else
-    assert_comments ["elixir.solution.unless_with_else"], <<~'SOLUTION'
+    assert_comments ["elixir.solution.unless_with_else (informative)"], <<~'SOLUTION'
       defmodule Greeter do
         def greet(name) do
           unless name do
@@ -314,7 +331,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_uses_deprecated_random_module
-    assert_comments ["elixir.solution.deprecated_random_module"], <<~SOLUTION
+    assert_comments ["elixir.solution.deprecated_random_module (actionable)"], <<~SOLUTION
       defmodule Greeter do
         def roll, do: :random.uniform(6)
       end
@@ -322,7 +339,7 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_uses_rescue
-    assert_comments ["elixir.solution.no_rescue"], <<~SOLUTION
+    assert_comments ["elixir.solution.no_rescue (essential)"], <<~SOLUTION
       defmodule Greeter do
         def parse(text) do
           String.to_integer(text)
@@ -334,7 +351,10 @@ class ElixirGeneralAnalysisTest < RosettaTest
   end
 
   def test_variable_name_in_camel_case
-    assert_comments [["elixir.solution.variable_name_snake_case", { expected: "first_name", actual: "firstName" }]], <<~SOLUTION
+    expected = [
+      ["elixir.solution.variable_name_snake_case (actionable)", { expected: "first_name", actual: "firstName" }]
+    ]
+    assert_comments expected, <<~SOLUTION
       defmodule Greeter do
         def greet(firstName), do: firstName
       end

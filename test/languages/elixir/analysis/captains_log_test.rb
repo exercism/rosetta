@@ -26,7 +26,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_format_stardate_without_erlang
-    assert_comments ["elixir.captains-log.use_erlang"], <<~SOLUTION
+    assert_comments ["elixir.captains-log.use_erlang (essential)"], <<~SOLUTION
       defmodule CaptainsLog do
         def format_stardate(stardate), do: Float.to_string(stardate)
       end
@@ -34,7 +34,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_registry_number_without_enum_random
-    assert_comments ["elixir.captains-log.use_enum_random"], <<~'SOLUTION'
+    assert_comments ["elixir.captains-log.use_enum_random (essential)"], <<~'SOLUTION'
       defmodule CaptainsLog do
         def random_ship_registry_number, do: "NCC-#{:rand.uniform(9000) + 999}"
       end
@@ -42,7 +42,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_stardate_with_deprecated_random_module
-    assert_comments ["elixir.solution.deprecated_random_module"], <<~SOLUTION
+    assert_comments ["elixir.solution.deprecated_random_module (actionable)"], <<~SOLUTION
       defmodule CaptainsLog do
         def random_stardate, do: :random.uniform() * 1000 + 41_000
       end
@@ -50,7 +50,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_stardate_with_enum_random
-    assert_comments ["elixir.captains-log.do_not_use_enum_random"], <<~SOLUTION
+    assert_comments ["elixir.captains-log.do_not_use_enum_random (essential)"], <<~SOLUTION
       defmodule CaptainsLog do
         def random_stardate, do: Enum.random(41_000..42_000)
       end
@@ -58,7 +58,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_stardate_with_uniform_real
-    assert_comments ["elixir.captains-log.do_not_use_rand_uniform_real"], <<~SOLUTION
+    assert_comments ["elixir.captains-log.do_not_use_rand_uniform_real (essential)"], <<~SOLUTION
       defmodule CaptainsLog do
         def random_stardate, do: :rand.uniform_real() * 1000 + 41_000
       end
@@ -66,7 +66,7 @@ class ElixirCaptainsLogAnalysisTest < RosettaTest
   end
 
   def test_stardate_without_rand_uniform
-    assert_comments ["elixir.captains-log.use_rand_uniform"], <<~SOLUTION
+    assert_comments ["elixir.captains-log.use_rand_uniform (essential)"], <<~SOLUTION
       defmodule CaptainsLog do
         def random_stardate, do: 41_000.0
       end

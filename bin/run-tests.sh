@@ -40,6 +40,7 @@ else
     FUZZ_TRACKS="$1" bundle exec ruby -Itest test/fuzz_test.rb
 fi
 
+shopt -s nullglob
 for test_dir in test/fixtures/requests/${track_slug}/*/; do
     test_dir="${test_dir%/}"
     response_file="${test_dir}/response.json"

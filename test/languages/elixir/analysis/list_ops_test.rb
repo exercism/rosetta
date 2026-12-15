@@ -14,7 +14,7 @@ class ElixirListOpsAnalysisTest < RosettaTest
   end
 
   def test_uses_concatenation_operator
-    assert_comments ["elixir.list-ops.do_not_use_list_functions"], <<~SOLUTION
+    assert_comments ["elixir.list-ops.do_not_use_list_functions (essential)"], <<~SOLUTION
       defmodule ListOps do
         def append(a, b), do: a ++ b
       end
@@ -22,7 +22,7 @@ class ElixirListOpsAnalysisTest < RosettaTest
   end
 
   def test_uses_length
-    assert_comments ["elixir.list-ops.do_not_use_list_functions"], <<~SOLUTION
+    assert_comments ["elixir.list-ops.do_not_use_list_functions (essential)"], <<~SOLUTION
       defmodule ListOps do
         def count(list), do: length(list)
       end

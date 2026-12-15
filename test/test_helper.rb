@@ -62,10 +62,12 @@ class RosettaTest < Minitest::Test
     assert_equal expected, generate(code, :snippet)[:snippet]
   end
 
-  # Each comment is its key, or its key and params if it has any.
+  # Each comment is its key and type, such as "elixir.two-fer.use_guards (actionable)",
+  # or that and its params if it has any.
   def assert_comments(expected, code)
     comments = generate(code, :analysis).fetch(:comments).map do |comment|
-      comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment]
+      label = "#{comment[:comment]} (#{comment[:type]})"
+      comment[:params] ? [label, comment[:params]] : label
     end
     assert_equal expected, comments
   end

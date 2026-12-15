@@ -13,7 +13,7 @@ class ElixirCommunityGardenAnalysisTest < RosettaTest
   end
 
   def test_register_without_get_and_update
-    assert_comments ["elixir.community-garden.use_get_and_update"], <<~SOLUTION
+    assert_comments ["elixir.community-garden.use_get_and_update (essential)"], <<~SOLUTION
       defmodule CommunityGarden do
         def register(pid, name) do
           Agent.update(pid, &add(&1, name))

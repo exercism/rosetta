@@ -16,7 +16,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_no_default_argument
-    assert_comments ["elixir.two-fer.use_default_param"], <<~'SOLUTION'
+    assert_comments ["elixir.two-fer.use_default_param (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 
@@ -28,7 +28,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_no_guard
-    assert_comments ["elixir.two-fer.use_guards"], <<~'SOLUTION'
+    assert_comments ["elixir.two-fer.use_guards (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 
@@ -39,7 +39,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_no_interpolation
-    assert_comments ["elixir.two-fer.use_string_interpolation"], <<~'SOLUTION'
+    assert_comments ["elixir.two-fer.use_string_interpolation (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 
@@ -50,7 +50,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_no_moduledoc
-    assert_comments ["elixir.solution.use_module_doc"], <<~'SOLUTION'
+    assert_comments ["elixir.solution.use_module_doc (informative)"], <<~'SOLUTION'
       defmodule TwoFer do
         @spec two_fer(String.t()) :: String.t()
         def two_fer(name \\ "you") when is_binary(name), do: "One for #{name}, one for me."
@@ -59,7 +59,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_no_spec
-    assert_comments ["elixir.solution.use_specification"], <<~'SOLUTION'
+    assert_comments ["elixir.solution.use_specification (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 
@@ -69,7 +69,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_unneeded_function_header
-    assert_comments ["elixir.two-fer.use_of_function_header"], <<~'SOLUTION'
+    assert_comments ["elixir.two-fer.use_of_function_header (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 
@@ -81,7 +81,7 @@ class ElixirTwoFerAnalysisTest < RosettaTest
   end
 
   def test_unneeded_helper_function
-    assert_comments ["elixir.two-fer.use_of_aux_functions"], <<~'SOLUTION'
+    assert_comments ["elixir.two-fer.use_of_aux_functions (actionable)"], <<~'SOLUTION'
       defmodule TwoFer do
         @moduledoc "Shares things"
 

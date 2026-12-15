@@ -18,7 +18,7 @@ class ElixirLibraryFeesAnalysisTest < RosettaTest
   end
 
   def test_late_fee_without_monday
-    assert_comments ["elixir.library-fees.function_reuse"], <<~SOLUTION
+    assert_comments ["elixir.library-fees.function_reuse (essential)"], <<~SOLUTION
       defmodule LibraryFees do
         def calculate_late_fee(checkout, return, rate) do
           planned = checkout |> datetime_from_string() |> return_date()

@@ -14,7 +14,7 @@ class ElixirAccumulateAnalysisTest < RosettaTest
   end
 
   def test_uses_enum_map
-    assert_comments ["elixir.accumulate.use_recursion"], <<~SOLUTION
+    assert_comments ["elixir.accumulate.use_recursion (essential)"], <<~SOLUTION
       defmodule Accumulate do
         def accumulate(list, fun), do: Enum.map(list, fun)
       end

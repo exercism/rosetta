@@ -51,7 +51,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_increase_quantity_with_map_inside_map_new
-    assert_comments ["elixir.boutique-inventory.increase_quantity_best_function_choice"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.increase_quantity_best_function_choice (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def increase_quantity(item, count), do: Map.new(Enum.map(item, &{&1, count}))
       end
@@ -59,7 +59,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_increase_quantity_with_map
-    assert_comments ["elixir.boutique-inventory.increase_quantity_best_function_choice"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.increase_quantity_best_function_choice (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def increase_quantity(item, count), do: Enum.map(item, &{&1, count})
       end
@@ -67,7 +67,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_sort_by_price_with_sort
-    assert_comments ["elixir.boutique-inventory.use_enum_sort_by"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.use_enum_sort_by (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def sort_by_price(inventory), do: Enum.sort(inventory, &(&1.price <= &2.price))
       end
@@ -75,7 +75,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_total_quantity_with_sum
-    assert_comments ["elixir.boutique-inventory.use_enum_reduce"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.use_enum_reduce (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def total_quantity(item), do: Enum.sum(Map.values(item.quantity_by_size))
       end
@@ -83,7 +83,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_update_names_with_comprehension
-    assert_comments ["elixir.boutique-inventory.use_enum_map"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.use_enum_map (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def update_names(inventory, old_word, new_word) do
           for item <- inventory, do: rename(item, old_word, new_word)
@@ -93,7 +93,7 @@ class ElixirBoutiqueInventoryAnalysisTest < RosettaTest
   end
 
   def test_with_missing_price_with_comprehension
-    assert_comments ["elixir.boutique-inventory.use_enum_filter_or_enum_reject"], <<~SOLUTION
+    assert_comments ["elixir.boutique-inventory.use_enum_filter_or_enum_reject (essential)"], <<~SOLUTION
       defmodule BoutiqueInventory do
         def with_missing_price(inventory) do
           for item <- inventory, is_nil(item.price), do: item

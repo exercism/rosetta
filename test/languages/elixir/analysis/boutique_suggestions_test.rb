@@ -15,7 +15,7 @@ class ElixirBoutiqueSuggestionsAnalysisTest < RosettaTest
   end
 
   def test_no_comprehension
-    assert_comments ["elixir.boutique-suggestions.use_list_comprehensions"], <<~SOLUTION
+    assert_comments ["elixir.boutique-suggestions.use_list_comprehensions (essential)"], <<~SOLUTION
       defmodule BoutiqueSuggestions do
         def get_combinations(tops, bottoms), do: tops |> zip(bottoms)
       end
@@ -23,7 +23,7 @@ class ElixirBoutiqueSuggestionsAnalysisTest < RosettaTest
   end
 
   def test_uses_enum_beside_comprehension
-    assert_comments ["elixir.boutique-suggestions.use_list_comprehensions"], <<~SOLUTION
+    assert_comments ["elixir.boutique-suggestions.use_list_comprehensions (essential)"], <<~SOLUTION
       defmodule BoutiqueSuggestions do
         def get_combinations(tops, bottoms) do
           Enum.zip(for(top <- tops, do: top), bottoms)

@@ -13,7 +13,7 @@ class ElixirRemoteControlCarAnalysisTest < RosettaTest
   end
 
   def test_no_default_argument
-    assert_comments ["elixir.remote-control-car.use_default_argument"], <<~SOLUTION
+    assert_comments ["elixir.remote-control-car.use_default_argument (actionable)"], <<~SOLUTION
       defmodule RemoteControlCar do
         def new, do: new("none")
         def new(nickname), do: %RemoteControlCar{nickname: nickname}

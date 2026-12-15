@@ -13,7 +13,7 @@ class ElixirLanguageListAnalysisTest < RosettaTest
   end
 
   def test_uses_enum_count
-    assert_comments ["elixir.language-list.do_not_use_enum"], <<~SOLUTION
+    assert_comments ["elixir.language-list.do_not_use_enum (essential)"], <<~SOLUTION
       defmodule LanguageList do
         def count(list), do: Enum.count(list)
       end

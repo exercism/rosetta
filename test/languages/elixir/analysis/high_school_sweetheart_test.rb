@@ -21,7 +21,7 @@ class ElixirHighSchoolSweetheartAnalysisTest < RosettaTest
   end
 
   def test_initials_without_initial
-    assert_comments ["elixir.high-school-sweetheart.function_reuse"], <<~'SOLUTION'
+    assert_comments ["elixir.high-school-sweetheart.function_reuse (actionable)"], <<~'SOLUTION'
       defmodule HighSchoolSweetheart do
         def initials(full_name) do
           full_name |> String.split() |> Enum.map_join(" ", &String.first/1)
@@ -37,7 +37,7 @@ class ElixirHighSchoolSweetheartAnalysisTest < RosettaTest
   end
 
   def test_pair_without_multiline_string
-    assert_comments ["elixir.high-school-sweetheart.multiline_string"], <<~'SOLUTION'
+    assert_comments ["elixir.high-school-sweetheart.multiline_string (actionable)"], <<~'SOLUTION'
       defmodule HighSchoolSweetheart do
         def pair(full_name1, full_name2) do
           "#{initials(full_name1)} + #{initials(full_name2)}\n"

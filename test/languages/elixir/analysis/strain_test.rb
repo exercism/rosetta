@@ -17,7 +17,7 @@ class ElixirStrainAnalysisTest < RosettaTest
   end
 
   def test_uses_enum_filter
-    assert_comments ["elixir.strain.use_recursion"], <<~SOLUTION
+    assert_comments ["elixir.strain.use_recursion (essential)"], <<~SOLUTION
       defmodule Strain do
         def keep(list, fun), do: Enum.filter(list, fun)
       end

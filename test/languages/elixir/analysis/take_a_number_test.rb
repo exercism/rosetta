@@ -19,7 +19,7 @@ class ElixirTakeANumberAnalysisTest < RosettaTest
   end
 
   def test_uses_agent
-    assert_comments ["elixir.take-a-number.do_not_use_abstractions"], <<~SOLUTION
+    assert_comments ["elixir.take-a-number.do_not_use_abstractions (essential)"], <<~SOLUTION
       defmodule TakeANumber do
         def start, do: Agent.start(fn -> 0 end)
       end
@@ -27,7 +27,7 @@ class ElixirTakeANumberAnalysisTest < RosettaTest
   end
 
   def test_uses_genserver
-    assert_comments ["elixir.take-a-number.do_not_use_abstractions"], <<~SOLUTION
+    assert_comments ["elixir.take-a-number.do_not_use_abstractions (essential)"], <<~SOLUTION
       defmodule TakeANumber do
         use GenServer
 

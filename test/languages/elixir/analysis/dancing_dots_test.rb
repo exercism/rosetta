@@ -5,7 +5,7 @@ class ElixirDancingDotsAnalysisTest < RosettaTest
   exercise "dancing-dots"
 
   def test_callback_without_impl
-    assert_comments ["elixir.dancing-dots.annotate_impl_animation"], <<~SOLUTION
+    assert_comments ["elixir.dancing-dots.annotate_impl_animation (actionable)"], <<~SOLUTION
       defmodule DancingDots.Flicker do
         use DancingDots.Animation
 
@@ -38,7 +38,7 @@ class ElixirDancingDotsAnalysisTest < RosettaTest
   end
 
   def test_reimplements_init_in_flicker
-    assert_comments ["elixir.dancing-dots.do_not_reimplement_init"], <<~SOLUTION
+    assert_comments ["elixir.dancing-dots.do_not_reimplement_init (essential)"], <<~SOLUTION
       defmodule DancingDots.Flicker do
         use DancingDots.Animation
 

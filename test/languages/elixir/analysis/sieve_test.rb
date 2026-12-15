@@ -13,7 +13,7 @@ class ElixirSieveAnalysisTest < RosettaTest
   end
 
   def test_uses_division
-    assert_comments ["elixir.sieve.do_not_use_div_rem"], <<~SOLUTION
+    assert_comments ["elixir.sieve.do_not_use_div_rem (essential)"], <<~SOLUTION
       defmodule Sieve do
         def half(number), do: number / 2
       end
@@ -21,7 +21,7 @@ class ElixirSieveAnalysisTest < RosettaTest
   end
 
   def test_uses_rem
-    assert_comments ["elixir.sieve.do_not_use_div_rem"], <<~SOLUTION
+    assert_comments ["elixir.sieve.do_not_use_div_rem (essential)"], <<~SOLUTION
       defmodule Sieve do
         def prime?(number, divisor), do: rem(number, divisor) != 0
       end

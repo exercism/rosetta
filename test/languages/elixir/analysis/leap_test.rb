@@ -15,7 +15,7 @@ class ElixirLeapAnalysisTest < RosettaTest
   end
 
   def test_leaves_in_todo_comment
-    assert_comments ["elixir.solution.todo_comment"], <<~SOLUTION
+    assert_comments ["elixir.solution.todo_comment (informative)"], <<~SOLUTION
       defmodule Year do
         # TODO: tidy this
         def leap_year?(year), do: rem(year, 4) == 0
@@ -24,7 +24,7 @@ class ElixirLeapAnalysisTest < RosettaTest
   end
 
   def test_uses_erlang_calendar
-    assert_comments ["elixir.leap.erlang_calendar"], <<~SOLUTION
+    assert_comments ["elixir.leap.erlang_calendar (essential)"], <<~SOLUTION
       defmodule Year do
         def leap_year?(year), do: :calendar.is_leap_year(year)
       end

@@ -25,7 +25,7 @@ class ElixirLogLevelAnalysisTest < RosettaTest
   end
 
   def test_to_label_without_cond
-    assert_comments ["elixir.log-level.use_cond"], <<~SOLUTION
+    assert_comments ["elixir.log-level.use_cond (essential)"], <<~SOLUTION
       defmodule LogLevel do
         def to_label(level, _), do: label(level)
 

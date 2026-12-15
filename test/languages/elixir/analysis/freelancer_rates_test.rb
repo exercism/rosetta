@@ -21,7 +21,7 @@ class ElixirFreelancerRatesAnalysisTest < RosettaTest
   end
 
   def test_monthly_rate_without_apply_discount
-    assert_comments ["elixir.freelancer-rates.apply_discount_function_reuse"], <<~SOLUTION
+    assert_comments ["elixir.freelancer-rates.apply_discount_function_reuse (actionable)"], <<~SOLUTION
       defmodule FreelancerRates do
         def monthly_rate(hourly_rate, discount) do
           ceil(hourly_rate * 8.0 * 22 * (1 - discount / 100))

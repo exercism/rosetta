@@ -16,7 +16,7 @@ class ElixirSquareRootAnalysisTest < RosettaTest
   end
 
   def test_uses_math_sqrt
-    assert_comments ["elixir.square-root.do_not_use_built_in_sqrt"], <<~SOLUTION
+    assert_comments ["elixir.square-root.do_not_use_built_in_sqrt (essential)"], <<~SOLUTION
       defmodule SquareRoot do
         def calculate(radicand), do: :math.sqrt(radicand)
       end
@@ -24,7 +24,7 @@ class ElixirSquareRootAnalysisTest < RosettaTest
   end
 
   def test_uses_power_of_a_half
-    assert_comments ["elixir.square-root.do_not_use_built_in_sqrt"], <<~SOLUTION
+    assert_comments ["elixir.square-root.do_not_use_built_in_sqrt (essential)"], <<~SOLUTION
       defmodule SquareRoot do
         def calculate(radicand), do: radicand ** 0.5
       end

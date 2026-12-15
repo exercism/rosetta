@@ -20,7 +20,7 @@ class ElixirRpgCharacterSheetAnalysisTest < RosettaTest
   end
 
   def test_inspect_without_a_label
-    assert_comments ["elixir.rpg-character-sheet.IO_inspect_uses_label"], <<~SOLUTION
+    assert_comments ["elixir.rpg-character-sheet.IO_inspect_uses_label (essential)"], <<~SOLUTION
       defmodule RPG.CharacterSheet do
         def run do
           welcome()
@@ -33,7 +33,7 @@ class ElixirRpgCharacterSheetAnalysisTest < RosettaTest
   end
 
   def test_run_without_welcome
-    assert_comments ["elixir.rpg-character-sheet.run_uses_other_functions"], <<~SOLUTION
+    assert_comments ["elixir.rpg-character-sheet.run_uses_other_functions (actionable)"], <<~SOLUTION
       defmodule RPG.CharacterSheet do
         def run do
           %{name: ask_name(), class: ask_class(), level: ask_level()}
@@ -44,7 +44,7 @@ class ElixirRpgCharacterSheetAnalysisTest < RosettaTest
   end
 
   def test_welcome_ends_with_ok
-    assert_comments ["elixir.rpg-character-sheet.welcome_ends_with_IO_puts"], <<~SOLUTION
+    assert_comments ["elixir.rpg-character-sheet.welcome_ends_with_IO_puts (actionable)"], <<~SOLUTION
       defmodule RPG.CharacterSheet do
         def welcome do
           IO.puts("Welcome!")

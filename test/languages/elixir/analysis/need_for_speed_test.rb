@@ -16,7 +16,7 @@ class ElixirNeedForSpeedAnalysisTest < RosettaTest
   end
 
   def test_imports_ansi_without_except
-    assert_comments ["elixir.need-for-speed.import_ANSI_with_except"], <<~SOLUTION
+    assert_comments ["elixir.need-for-speed.import_ANSI_with_except (actionable)"], <<~SOLUTION
       defmodule NeedForSpeed do
         import IO, only: [puts: 1]
         import IO.ANSI
@@ -25,7 +25,7 @@ class ElixirNeedForSpeedAnalysisTest < RosettaTest
   end
 
   def test_imports_io_without_only
-    assert_comments ["elixir.need-for-speed.import_IO_with_only"], <<~SOLUTION
+    assert_comments ["elixir.need-for-speed.import_IO_with_only (actionable)"], <<~SOLUTION
       defmodule NeedForSpeed do
         import IO
         import IO.ANSI, except: [color: 1]

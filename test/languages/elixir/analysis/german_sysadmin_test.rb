@@ -5,7 +5,7 @@ class ElixirGermanSysadminAnalysisTest < RosettaTest
   exercise "german-sysadmin"
 
   def test_code_point_as_an_integer
-    assert_comments ["elixir.solution.no_integer_literal"], <<~SOLUTION
+    assert_comments ["elixir.solution.no_integer_literal (actionable)"], <<~SOLUTION
       defmodule Username do
         def sanitize([head | tail]) do
           cleaned =
@@ -41,7 +41,7 @@ class ElixirGermanSysadminAnalysisTest < RosettaTest
   end
 
   def test_no_case
-    assert_comments ["elixir.german-sysadmin.use_case"], <<~SOLUTION
+    assert_comments ["elixir.german-sysadmin.use_case (essential)"], <<~SOLUTION
       defmodule Username do
         def sanitize(username), do: username
       end
@@ -49,7 +49,7 @@ class ElixirGermanSysadminAnalysisTest < RosettaTest
   end
 
   def test_uses_bitstring
-    assert_comments ["elixir.german-sysadmin.no_string"], <<~SOLUTION
+    assert_comments ["elixir.german-sysadmin.no_string (essential)"], <<~SOLUTION
       defmodule Username do
         def sanitize(username) do
           case username do
@@ -61,7 +61,7 @@ class ElixirGermanSysadminAnalysisTest < RosettaTest
   end
 
   def test_uses_string_function
-    assert_comments ["elixir.german-sysadmin.no_string"], <<~SOLUTION
+    assert_comments ["elixir.german-sysadmin.no_string (essential)"], <<~SOLUTION
       defmodule Username do
         def sanitize(username) do
           case username do

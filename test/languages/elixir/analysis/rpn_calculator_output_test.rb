@@ -25,7 +25,7 @@ class ElixirRpnCalculatorOutputAnalysisTest < RosettaTest
   end
 
   def test_try_without_after
-    assert_comments ["elixir.rpn-calculator-output.try_rescue_else_after"], <<~SOLUTION
+    assert_comments ["elixir.rpn-calculator-output.try_rescue_else_after (essential)"], <<~SOLUTION
       defmodule RPNCalculator.Output do
         def write(resource, filename, equation) do
           {:ok, file} = resource.open(filename)

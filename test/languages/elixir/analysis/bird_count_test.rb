@@ -14,7 +14,7 @@ class ElixirBirdCountAnalysisTest < RosettaTest
   end
 
   def test_uses_comprehension
-    assert_comments ["elixir.bird-count.use_recursion"], <<~SOLUTION
+    assert_comments ["elixir.bird-count.use_recursion (essential)"], <<~SOLUTION
       defmodule BirdCount do
         def busy_days(list), do: length(for count <- list, count >= 5, do: count)
       end
@@ -22,7 +22,7 @@ class ElixirBirdCountAnalysisTest < RosettaTest
   end
 
   def test_uses_enum_sum
-    assert_comments ["elixir.bird-count.use_recursion"], <<~SOLUTION
+    assert_comments ["elixir.bird-count.use_recursion (essential)"], <<~SOLUTION
       defmodule BirdCount do
         def total(list), do: Enum.sum(list)
       end

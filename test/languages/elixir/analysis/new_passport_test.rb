@@ -20,7 +20,7 @@ class ElixirNewPassportAnalysisTest < RosettaTest
   end
 
   def test_no_with
-    assert_comments ["elixir.new-passport.use_with"], <<~SOLUTION
+    assert_comments ["elixir.new-passport.use_with (essential)"], <<~SOLUTION
       defmodule NewPassport do
         def get_new_passport(now, _, _), do: enter_building(now)
       end
@@ -28,7 +28,7 @@ class ElixirNewPassportAnalysisTest < RosettaTest
   end
 
   def test_with_without_else
-    assert_comments ["elixir.new-passport.use_with_else"], <<~SOLUTION
+    assert_comments ["elixir.new-passport.use_with_else (essential)"], <<~SOLUTION
       defmodule NewPassport do
         def get_new_passport(now, _, form) do
           with {:ok, timestamp} <- enter_building(now) do

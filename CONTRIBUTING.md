@@ -117,7 +117,7 @@ If the code holds `#{` or a backslash, quote the terminator (`<<~'SOLUTION'`), s
 - `assert_representation` checks the whole representation and its mapping. Use it only for a rule that the other assertions can't show.
 - `assert_parse_error` checks that a solution doesn't parse, and so gets no representation. `assert_unrepresentable` checks that a solution gets no representation, for a given reason.
 - `assert_snippet` checks a solution's snippet.
-- `assert_comments` checks the analysis's comments on a solution. Each comment is its key, or its key and params if it has any.
+- `assert_comments` checks the analysis's comments on a solution. Each comment is its key and its type in brackets, such as `"elixir.two-fer.use_guards (actionable)"`, or that and its params if it has any, such as `["go.general.use_variable_assignment (actionable)", { name: "count" }]`.
 
 Also give `snippet/rules_test.rb` two or three tests of full, realistic solutions where several snippet rules apply at once, such as docs, comments, imports and blank lines.
 The representation needs no such tests, because the golden tests run every rule together over real solutions.

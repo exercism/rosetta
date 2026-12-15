@@ -13,7 +13,7 @@ class ElixirWineCellarAnalysisTest < RosettaTest
   end
 
   def test_filters_without_get_values
-    assert_comments ["elixir.wine-cellar.use_keyword_get_values"], <<~SOLUTION
+    assert_comments ["elixir.wine-cellar.use_keyword_get_values (essential)"], <<~SOLUTION
       defmodule WineCellar do
         def filter(cellar, color) do
           for {^color, wine} <- cellar, do: wine

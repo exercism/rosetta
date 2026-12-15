@@ -15,7 +15,7 @@ class ElixirHighScoreAnalysisTest < RosettaTest
   end
 
   def test_attribute_without_a_zero
-    assert_comments ["elixir.high-score.use_module_attribute"], <<~'SOLUTION'
+    assert_comments ["elixir.high-score.use_module_attribute (essential)"], <<~'SOLUTION'
       defmodule HighScore do
         @initial_score 1
 
@@ -25,7 +25,7 @@ class ElixirHighScoreAnalysisTest < RosettaTest
   end
 
   def test_default_argument_without_the_attribute
-    assert_comments ["elixir.high-score.use_default_argument_with_module_attribute"], <<~'SOLUTION'
+    assert_comments ["elixir.high-score.use_default_argument_with_module_attribute (actionable)"], <<~'SOLUTION'
       defmodule HighScore do
         @initial_score 0
 
@@ -47,7 +47,7 @@ class ElixirHighScoreAnalysisTest < RosettaTest
   end
 
   def test_reset_score_with_a_zero
-    assert_comments ["elixir.high-score.use_module_attribute"], <<~SOLUTION
+    assert_comments ["elixir.high-score.use_module_attribute (essential)"], <<~SOLUTION
       defmodule HighScore do
         @initial_score 0
 
@@ -57,7 +57,7 @@ class ElixirHighScoreAnalysisTest < RosettaTest
   end
 
   def test_update_score_without_map_update
-    assert_comments ["elixir.high-score.use_map_update"], <<~SOLUTION
+    assert_comments ["elixir.high-score.use_map_update (actionable)"], <<~SOLUTION
       defmodule HighScore do
         @initial_score 0
 

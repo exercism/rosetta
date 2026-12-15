@@ -5,7 +5,7 @@ class ElixirTopSecretAnalysisTest < RosettaTest
   exercise "top-secret"
 
   def test_decodes_without_to_ast
-    assert_comments ["elixir.top-secret.function_reuse"], <<~SOLUTION
+    assert_comments ["elixir.top-secret.function_reuse (essential)"], <<~SOLUTION
       defmodule TopSecret do
         def decode_secret_message(string) do
           ast = Code.string_to_quoted!(string)

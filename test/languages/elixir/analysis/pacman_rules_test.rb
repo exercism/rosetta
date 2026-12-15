@@ -13,7 +13,7 @@ class ElixirPacmanRulesAnalysisTest < RosettaTest
   end
 
   def test_uses_double_ampersand
-    assert_comments ["elixir.pacman-rules.use_strictly_boolean_operators"], <<~SOLUTION
+    assert_comments ["elixir.pacman-rules.use_strictly_boolean_operators (actionable)"], <<~SOLUTION
       defmodule Rules do
         def eat_ghost?(power_pellet_active?, touching_ghost?), do: power_pellet_active? && touching_ghost?
       end
@@ -21,7 +21,7 @@ class ElixirPacmanRulesAnalysisTest < RosettaTest
   end
 
   def test_uses_exclamation_mark
-    assert_comments ["elixir.pacman-rules.use_strictly_boolean_operators"], <<~SOLUTION
+    assert_comments ["elixir.pacman-rules.use_strictly_boolean_operators (actionable)"], <<~SOLUTION
       defmodule Rules do
         def lose?(power_pellet_active?, _), do: !power_pellet_active?
       end
