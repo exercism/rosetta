@@ -1,0 +1,192 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1) (alias PLACEHOLDER_2)))
+    (module_body
+      (call def
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_3
+              (arguments
+                (binary_operator
+                  (map
+                    (struct
+                      (variable PLACEHOLDER_4))
+                    (map_content
+                      (tuple :open
+                        (boolean true)))) =
+                  (variable PLACEHOLDER_5))
+                (variable PLACEHOLDER_6))) when
+            (binary_operator PLACEHOLDER_6 > 0)))
+        (do_block
+          (tuple :ok
+            (map
+              (map_content
+                (binary_operator PLACEHOLDER_5 |
+                  (map_update
+                    (tuple :balance
+                      (binary_operator
+                        (call
+                          (dot PLACEHOLDER_5 . PLACEHOLDER_7)) + PLACEHOLDER_6)))))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_3
+            (arguments
+              (map
+                (struct
+                  (variable PLACEHOLDER_4))
+                (map_content
+                  (tuple :open
+                    (boolean false))))
+              (variable PLACEHOLDER_8))))
+        (do_block
+          (tuple :error :account_closed)))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_3
+            (arguments
+              (variable PLACEHOLDER_9)
+              (variable PLACEHOLDER_8))))
+        (do_block
+          (tuple :error :amount_must_be_positive)))
+      (call defstruct
+        (arguments
+          (list
+            (tuple :balance 0)
+            (tuple :open
+              (boolean true)))))
+      (unary_operator @
+        (call type
+          (arguments
+            (type_definition PLACEHOLDER_10 ::
+              (map
+                (struct PLACEHOLDER_4)
+                (map_content
+                  (tuple :balance integer)
+                  (tuple :open boolean)))))))))
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_3
+            (arguments
+              (variable PLACEHOLDER_11)
+              (variable PLACEHOLDER_6))))
+        (do_block
+          (call
+            (dot
+              (aliases Agent) . get_and_update)
+            (arguments PLACEHOLDER_11
+              (anonymous_function
+                (stab_clause
+                  (arguments
+                    (variable PLACEHOLDER_5)) ->
+                  (body
+                    (call case
+                      (arguments
+                        (call
+                          (dot
+                            (aliases (alias PLACEHOLDER_2)) . PLACEHOLDER_3)
+                          (arguments PLACEHOLDER_5 PLACEHOLDER_6)))
+                      (do_block
+                        (stab_clause
+                          (arguments
+                            (tuple :ok
+                              (variable PLACEHOLDER_12))) ->
+                          (body
+                            (tuple :ok PLACEHOLDER_12)))
+                        (stab_clause
+                          (arguments
+                            (variable PLACEHOLDER_13)) ->
+                          (body
+                            (tuple PLACEHOLDER_13 PLACEHOLDER_5))))))))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_14
+            (arguments
+              (variable PLACEHOLDER_11))))
+        (do_block
+          (call
+            (dot
+              (aliases Agent) . update)
+            (arguments PLACEHOLDER_11
+              (unary_operator &
+                (map
+                  (map_content
+                    (binary_operator
+                      (unary_operator & 1) |
+                      (map_update
+                        (tuple :open
+                          (boolean false)))))))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_7
+            (arguments
+              (variable PLACEHOLDER_11))))
+        (do_block
+          (call case
+            (arguments
+              (call
+                (dot
+                  (aliases Agent) . get)
+                (arguments PLACEHOLDER_11
+                  (unary_operator &
+                    (unary_operator & 1)))))
+            (do_block
+              (stab_clause
+                (arguments
+                  (map
+                    (struct
+                      (aliases (alias PLACEHOLDER_2)))
+                    (map_content
+                      (tuple :open
+                        (boolean false))))) ->
+                (body
+                  (tuple :error :account_closed)))
+              (stab_clause
+                (arguments
+                  (map
+                    (struct
+                      (aliases (alias PLACEHOLDER_2)))
+                    (map_content
+                      (tuple :balance
+                        (variable PLACEHOLDER_7))))) ->
+                (body PLACEHOLDER_7))))))
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_15))
+        (do_block
+          (binary_operator
+            (call
+              (dot
+                (aliases Agent) . start_link)
+              (arguments
+                (anonymous_function
+                  (stab_clause ->
+                    (body
+                      (map
+                        (struct
+                          (aliases (alias PLACEHOLDER_2))))))))) |>
+            (call elem
+              (arguments 1)))))
+      (call use
+        (arguments
+          (aliases Agent))))))
+
+PLACEHOLDER_1: BankAccount
+PLACEHOLDER_2: Account
+PLACEHOLDER_3: deposit
+PLACEHOLDER_4: __MODULE__
+PLACEHOLDER_5: account
+PLACEHOLDER_6: amount
+PLACEHOLDER_7: balance
+PLACEHOLDER_8: _amount
+PLACEHOLDER_9: _account
+PLACEHOLDER_10: t
+PLACEHOLDER_11: pid
+PLACEHOLDER_12: updated
+PLACEHOLDER_13: error
+PLACEHOLDER_14: close
+PLACEHOLDER_15: open

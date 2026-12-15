@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+
+# Synopsis:
+# Write what Rosetta returns for a fixture into the fixture's folder. Read
+# the files before you commit them, because the tests will then expect them.
+
+# Arguments:
+# $@: one or more fixture folders, or folders that hold fixtures
+
+# Output:
+# Each fixture gets its snippet or representation.txt. It prints each file
+# that changes. If Rosetta returns an error, the script prints it and stops,
+# because the solution may have a typo.
+
+# Example:
+# ./bin/write-expected test/languages/elixir/snippet/fixtures/two-fer-with-docs
+# ./bin/write-expected test/languages/elixir
+
+require_relative "../test/fixture_case"
+
+abort "usage: ./bin/write-expected path/to/fixture..." if ARGV.empty?
+
+ARGV.each do |folder|
+  folder = File.expand_path(folder).delete_prefix("#{FixtureCase::ROOT}/")
+  fixtures = FixtureCase.all.select { |fixture| "#{fixture.path}/".start_with?("#{folder}/") }
+  abort "#{folder} holds no fixtures" if fixtures.empty?
+
+  fixtures.each do |fixture|
+    actual = fixture.actual
+    next if fixture.expected == actual
+
+    File.binwrite(fixture.full(fixture.result_name), actual)
+    puts "wrote #{fixture.path}/#{fixture.result_name}"
+  end
+end

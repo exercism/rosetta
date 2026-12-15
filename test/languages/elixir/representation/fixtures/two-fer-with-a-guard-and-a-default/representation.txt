@@ -1,0 +1,33 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (binary_operator
+            (function_head PLACEHOLDER_2
+              (arguments
+                (binary_operator
+                  (variable PLACEHOLDER_3) "\\\\" "you"))) when
+            (call is_binary
+              (arguments PLACEHOLDER_3))))
+        (do_block
+          (string "One for "
+            (interpolation PLACEHOLDER_3) ", one for me."))
+        (unary_operator @
+          (call spec
+            (arguments
+              (binary_operator
+                (call PLACEHOLDER_2
+                  (arguments
+                    (call
+                      (dot
+                        (aliases String) . t)))) ::
+                (call
+                  (dot
+                    (aliases String) . t))))))))))
+
+PLACEHOLDER_1: TwoFer
+PLACEHOLDER_2: two_fer
+PLACEHOLDER_3: name

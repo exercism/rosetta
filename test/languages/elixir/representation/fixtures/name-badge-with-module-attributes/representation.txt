@@ -1,0 +1,89 @@
+(source
+  (call defmodule
+    (arguments
+      (module_name (alias PLACEHOLDER_1)))
+    (module_body
+      (call def
+        (arguments
+          (function_head PLACEHOLDER_2
+            (arguments
+              (variable PLACEHOLDER_3)
+              (variable PLACEHOLDER_4)
+              (variable PLACEHOLDER_5))))
+        (do_block
+          (binary_operator
+            (variable PLACEHOLDER_5) =
+            (call if
+              (arguments PLACEHOLDER_5)
+              (do_block
+                (call
+                  (dot
+                    (aliases String) . upcase)
+                  (arguments PLACEHOLDER_5))
+                (else_block
+                  (attribute PLACEHOLDER_6)))))
+          (binary_operator
+            (binary_operator
+              (list
+                (call PLACEHOLDER_7
+                  (arguments PLACEHOLDER_3)) PLACEHOLDER_4 PLACEHOLDER_5) |>
+              (call
+                (dot
+                  (aliases Enum) . reject)
+                (arguments
+                  (unary_operator &
+                    (binary_operator is_nil / 1))))) |>
+            (call
+              (dot
+                (aliases Enum) . join)
+              (arguments
+                (attribute PLACEHOLDER_8)))))
+        (unary_operator @
+          (call spec
+            (arguments
+              (binary_operator
+                (call PLACEHOLDER_2
+                  (arguments
+                    (binary_operator integer |
+                      (nil))
+                    (call
+                      (dot
+                        (aliases String) . t))
+                    (binary_operator
+                      (call
+                        (dot
+                          (aliases String) . t)) |
+                      (nil)))) ::
+                (call
+                  (dot
+                    (aliases String) . t)))))))
+      (call defp
+        (arguments
+          (function_head PLACEHOLDER_7
+            (arguments
+              (nil))))
+        (do_block
+          (nil)))
+      (call defp
+        (arguments
+          (function_head PLACEHOLDER_7
+            (arguments
+              (variable PLACEHOLDER_3))))
+        (do_block
+          (string "["
+            (interpolation PLACEHOLDER_3) "]")))
+      (unary_operator @
+        (call PLACEHOLDER_8
+          (arguments " - ")))
+      (unary_operator @
+        (call PLACEHOLDER_6
+          (arguments "OWNER"))))))
+
+PLACEHOLDER_1: NameBadge
+PLACEHOLDER_2: print
+PLACEHOLDER_3: id
+PLACEHOLDER_4: name
+PLACEHOLDER_5: department
+PLACEHOLDER_6: owner_department
+PLACEHOLDER_7: id_label
+PLACEHOLDER_8: separator
