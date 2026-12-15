@@ -102,8 +102,8 @@ def test_keeps_library_modules
     <<~SOLUTION,
       def shout(text), do: String.upcase(text)
     SOLUTION
-    renames: %w[shout text],
-    keeps: %w[String upcase]
+    placeholders: %w[shout text],
+    unchanged: %w[String upcase]
   )
 end
 ```
@@ -113,7 +113,7 @@ If the code holds `#{` or a backslash, quote the terminator (`<<~'SOLUTION'`), s
 `RosettaTest` (in [`test/test_helper.rb`](./test/test_helper.rb)) gives you these assertions:
 
 - `assert_same_representation` and `refute_same_representation` check that two solutions generate the same representation, or different ones. Either one also takes a hash of files by their names, for a rule about several files.
-- `assert_names` checks a solution's names. `renames:` lists every name that gets a placeholder, in the order of the placeholders, and each name in `keeps:` must appear in the representation as written. Leave `keeps:` empty only for a rule that is purely about renaming.
+- `assert_names` checks a solution's names. `placeholders:` lists every name that gets a placeholder, in the order of the placeholders, and each name in `unchanged:` must appear in the representation as written. Leave `unchanged:` empty only for a rule that is purely about renaming.
 - `assert_representation` checks the whole representation and its mapping. Use it only for a rule that the other assertions can't show.
 - `assert_parse_error` checks that a solution doesn't parse, and so gets no representation. `assert_unrepresentable` checks that a solution gets no representation, for a given reason.
 - `assert_snippet` checks a solution's snippet.

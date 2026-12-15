@@ -24,8 +24,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           @limit 3
         end
       SOLUTION
-      renames: %w[Shop],
-      keeps: %w[limit]
+      placeholders: %w[Shop],
+      unchanged: %w[limit]
     )
   end
 
@@ -38,8 +38,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           @optional_callbacks sides: 1
         end
       SOLUTION
-      renames: %w[Shape],
-      keeps: %w[area sides]
+      placeholders: %w[Shape],
+      unchanged: %w[area sides]
     )
   end
 
@@ -56,8 +56,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def size, do: 1
         end
       SOLUTION
-      renames: %w[Counter size],
-      keeps: %w[behaviour compile dialyzer impl deprecated]
+      placeholders: %w[Counter size],
+      unchanged: %w[behaviour compile dialyzer impl deprecated]
     )
   end
 
@@ -66,8 +66,8 @@ class ElixirRepresentationNamesTest < RosettaTest
       <<~SOLUTION,
         [&is_integer/1, &Kernel.is_integer/1, &+/2, &Kernel.+/2]
       SOLUTION
-      renames: %w[],
-      keeps: %w[is_integer Kernel +]
+      placeholders: %w[],
+      unchanged: %w[is_integer Kernel +]
     )
   end
 
@@ -76,8 +76,8 @@ class ElixirRepresentationNamesTest < RosettaTest
       <<~SOLUTION,
         def shout(text), do: String.upcase(text)
       SOLUTION
-      renames: %w[shout text],
-      keeps: %w[String upcase]
+      placeholders: %w[shout text],
+      unchanged: %w[String upcase]
     )
   end
 
@@ -88,8 +88,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def to_string(number), do: Integer.to_string(number)
         end
       SOLUTION
-      renames: %w[to_string number],
-      keeps: %w[String Chars Integer]
+      placeholders: %w[to_string number],
+      unchanged: %w[String Chars Integer]
     )
   end
 
@@ -98,8 +98,8 @@ class ElixirRepresentationNamesTest < RosettaTest
       <<~SOLUTION,
         def midnight, do: %Time{hour: 0}
       SOLUTION
-      renames: %w[midnight],
-      keeps: %w[Time]
+      placeholders: %w[midnight],
+      unchanged: %w[Time]
     )
   end
 
@@ -112,8 +112,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           _ = other
         end
       SOLUTION
-      renames: %w[split text first],
-      keeps: %w[default expected other]
+      placeholders: %w[split text first],
+      unchanged: %w[default expected other]
     )
   end
 
@@ -122,8 +122,8 @@ class ElixirRepresentationNamesTest < RosettaTest
       <<~SOLUTION,
         def start(name), do: registry.(name)
       SOLUTION
-      renames: %w[start name],
-      keeps: %w[registry]
+      placeholders: %w[start name],
+      unchanged: %w[registry]
     )
   end
 
@@ -135,8 +135,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def swap(a, b), do: {b, a}
         end
       SOLUTION
-      renames: %w[Shop swap a b],
-      keeps: %w[left item other]
+      placeholders: %w[Shop swap a b],
+      unchanged: %w[left item other]
     )
   end
 
@@ -148,8 +148,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           defmacro caller(_), do: {__CALLER__, __STACKTRACE__}
         end
       SOLUTION
-      renames: %w[Maths place caller],
-      keeps: %w[__MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__]
+      placeholders: %w[Maths place caller],
+      unchanged: %w[__MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__]
     )
   end
 
@@ -181,8 +181,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           @type pair(item) :: {item, item}
         end
       SOLUTION
-      renames: %w[Shop],
-      keeps: %w[pair item]
+      placeholders: %w[Shop],
+      unchanged: %w[pair item]
     )
   end
 
@@ -194,8 +194,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def max_items, do: @limit
         end
       SOLUTION
-      renames: %w[Shop max_items limit],
-      keeps: %w[]
+      placeholders: %w[Shop max_items limit],
+      unchanged: %w[]
     )
   end
 
@@ -207,8 +207,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           clock.minute + minute
         end
       SOLUTION
-      renames: %w[tick clock minute],
-      keeps: %w[]
+      placeholders: %w[tick clock minute],
+      unchanged: %w[]
     )
   end
 
@@ -221,8 +221,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def qualified_doubler, do: &Maths.double/1
         end
       SOLUTION
-      renames: %w[Maths double number qualified_doubler doubler],
-      keeps: %w[]
+      placeholders: %w[Maths double number qualified_doubler doubler],
+      unchanged: %w[]
     )
   end
 
@@ -236,8 +236,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           defp hello(name), do: name
         end
       SOLUTION
-      renames: %w[Greeter greet name hello greet_me greet_world],
-      keeps: %w[]
+      placeholders: %w[Greeter greet name hello greet_me greet_world],
+      unchanged: %w[]
     )
   end
 
@@ -248,8 +248,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def reverse(list), do: Enum.reverse(list)
         end
       SOLUTION
-      renames: %w[Lists reverse list],
-      keeps: %w[]
+      placeholders: %w[Lists reverse list],
+      unchanged: %w[]
     )
   end
 
@@ -263,8 +263,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           defmacrop triple(number), do: number
         end
       SOLUTION
-      renames: %w[Maths is_even number is_odd double triple],
-      keeps: %w[]
+      placeholders: %w[Maths is_even number is_odd double triple],
+      unchanged: %w[]
     )
   end
 
@@ -276,8 +276,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def twice, do: Shop.Counter.count() * 2
         end
       SOLUTION
-      renames: %w[Shop Counter twice count],
-      keeps: %w[]
+      placeholders: %w[Shop Counter twice count],
+      unchanged: %w[]
     )
   end
 
@@ -291,8 +291,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def counter, do: Shop.Counter
         end
       SOLUTION
-      renames: %w[Shop counter Counter],
-      keeps: %w[]
+      placeholders: %w[Shop counter Counter],
+      unchanged: %w[]
     )
   end
 
@@ -303,8 +303,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def area(shape)
         end
       SOLUTION
-      renames: %w[Shape area shape],
-      keeps: %w[]
+      placeholders: %w[Shape area shape],
+      unchanged: %w[]
     )
   end
 
@@ -316,8 +316,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           def new, do: %Car{wheels: 4}
         end
       SOLUTION
-      renames: %w[Car new],
-      keeps: %w[]
+      placeholders: %w[Car new],
+      unchanged: %w[]
     )
   end
 
@@ -330,8 +330,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           @opaque item :: {name, price}
         end
       SOLUTION
-      renames: %w[Shop item name price],
-      keeps: %w[]
+      placeholders: %w[Shop item name price],
+      unchanged: %w[]
     )
   end
 
@@ -343,8 +343,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           Enum.map(order, fn {_, price} -> price end)
         end
       SOLUTION
-      renames: %w[first orders order price],
-      keeps: %w[]
+      placeholders: %w[first orders order price],
+      unchanged: %w[]
     )
   end
 
@@ -360,8 +360,8 @@ class ElixirRepresentationNamesTest < RosettaTest
           end
         end
       SOLUTION
-      renames: %w[total first rest _ignored start fun sum others number],
-      keeps: %w[]
+      placeholders: %w[total first rest _ignored start fun sum others number],
+      unchanged: %w[]
     )
   end
 end
