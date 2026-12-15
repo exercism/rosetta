@@ -124,39 +124,6 @@ The representation needs no such tests, because the golden tests run every rule 
 
 Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
 
-### The older layout
-
-Some languages still test their representation in `test/languages/<track>_test.rb`, against fixtures from the track's old representer in `test/fixtures/<track>/<name>/`.
-Each fixture holds the input files, `equivalent.<ext>` (code that should generate the same representation as the input), `expected_mapping.json` and, optionally, `expected_representation.txt`.
-`upstream_tests` (in [`test/test_helper.rb`](./test/test_helper.rb)) checks three things for every fixture:
-
-1. Equivalence: the input and `equivalent.<ext>` generate the same representation.
-2. Mapping: the names renamed are the ones in `expected_mapping.json`.
-3. Distinctness: two fixtures generate the same representation exactly when they have the same expected output.
-
-If Rosetta deliberately differs from a fixture, a deviation says how and why:
-
-```ruby
-DEVIATIONS = {
-  "Braces-BracesOnSameLine" => {
-    restore: { "PLACEHOLDER_2" => "Add" },
-    remove: ["Add"],
-    why: "Add is a library method name (DateTime.Add), so a method the student calls Add keeps its name."
-  }
-}.freeze
-```
-
-- `restore`: placeholders in `equivalent.<ext>` to turn back into names, for names that `expected_mapping.json` lists but Rosetta keeps.
-- `replace`: text in `equivalent.<ext>` to replace with other text, for names that Rosetta renames and the fixture keeps.
-- `add` and `remove`: names to add to or remove from the mapping in `expected_mapping.json`.
-- `parse_error: true`: the input has a syntax error that tree-sitter rejects, so it gets no representation. The test checks that, and nothing else.
-- `merges_with`: other fixtures that generate the same representation as this one, although their expected outputs differ. Use it only for solutions that differ in code that makes no difference to them working, such as imports.
-- `why`: the reason. Every deviation needs one.
-
-If a fixture's mapping lacks names that Rosetta renames (it keeps the names of library methods, even if the solution defines them), list the fixture in `upstream_tests`'s `renamed:` argument, with one reason for all of them in `renamed_why:`.
-Never use a deviation to hide a merge of two fixtures with different expected outputs.
-When a language moves to the layout above, its rule tests must run every rule line and branch that its fixtures ran.
-
 ## 3. Declare the names and write the stages
 
 [docs/common.md](./docs/common.md) defines the declarations that every output shares, [docs/code-patterns.md](./docs/code-patterns.md) explains code patterns, and [docs/representation.md](./docs/representation.md) defines the representation's declarations and the verbs used in this step.
@@ -489,7 +456,7 @@ If a change only touches one language's files (its folder, its grammar's pin or 
 ./bin/run-tests.sh ruby
 ```
 
-With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and every test file in `test/languages/<track>/` and its folders), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
+With a track slug, the script runs the language's own tests (every test file in `test/languages/<language>/` and its folders), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
 To run one of those on its own, use these commands:
 
 ```shell

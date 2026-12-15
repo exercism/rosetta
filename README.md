@@ -185,14 +185,14 @@ To see how Rosetta parses and represents a file, and the file's snippet, run:
 
 To run only one language's tests, give its track slug: `./bin/run-tests.sh ruby` (see "Running the tests" in [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
-With no slug, this runs the unit tests in `test/` (including every golden test ported from the old per-track representers), and then the request tests in `test/fixtures/requests/`.
+With no slug, this runs the unit tests in `test/` (including every language's rule tests and every golden test), and then the request tests in `test/fixtures/requests/`.
 Each request test runs `test/fixtures/requests/<track>/<name>/request.json` and compares the response's body with `expected_response.json`.
 
 The unit tests also include the golden data tests in [`test/golden/`](./test/golden/), which run over about 20,000 real published solutions.
 They check that every solution keeps its representation, and that the solutions stay in the same groups as on production, apart from the differences listed for each track.
 Each solution that was alone in its production representation also has a near-miss variant, a copy with one small change to its code, and the tests check that the two get different representations.
 [`test/golden/README.md`](./test/golden/README.md) explains them, and how to regenerate them with `./bin/regenerate-golden` after a deliberate change.
-[`test/fuzz_test.rb`](./test/fuzz_test.rb) runs every track over golden solutions and fixtures with simple changes, such as Windows line endings, a byte-order mark, invalid UTF-8, empty files and files cut short.
+[`test/fuzz_test.rb`](./test/fuzz_test.rb) runs every track over its golden solutions and the solutions in its snippet rule tests, with simple changes, such as Windows line endings, a byte-order mark, invalid UTF-8, empty files and files cut short.
 It checks that no request raises, and that the same request always gets the same response.
 It takes one solution per track by default. Set `FUZZ_SAMPLE` (and `FUZZ_TRACKS`) to run it over more.
 

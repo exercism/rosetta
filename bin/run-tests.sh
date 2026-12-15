@@ -29,7 +29,7 @@ if [ -z "${1:-}" ]; then
 else
     # Test names and files use underscores where track slugs use hyphens.
     name="${1//-/_}"
-    language_tests=$(ls "test/languages/${name}_test.rb" test/languages/"${name}"/*_test.rb test/languages/"${name}"/*/*_test.rb 2>/dev/null || true)
+    language_tests=$(ls test/languages/"${name}"/*_test.rb test/languages/"${name}"/*/*_test.rb 2>/dev/null || true)
     for test_file in ${language_tests}; do
         bundle exec ruby -Itest "${test_file}"
     done

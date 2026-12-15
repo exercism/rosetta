@@ -9,8 +9,8 @@
 # $2...: extra source files to include
 
 # Output:
-# For each language, every anonymous token left in the trees of its test
-# fixtures and request tests after the stages that each file goes through
+# For each language, every anonymous token left in the trees of its golden
+# solutions, the solutions in its snippet rule tests and its request tests after the stages that each file goes through
 # (see Engine::PrepareFile), grouped by the type of the token's parent
 # node, with counts.
 
@@ -20,6 +20,7 @@
 
 require "json"
 require_relative "../lib/rosetta"
+require_relative "../test/rule_solutions"
 
 root = File.expand_path("..", __dir__)
 only, *extra_files = ARGV
@@ -30,9 +31,11 @@ languages.group_by { |_, language| language }.each do |language, entries|
   slugs = entries.map(&:first)
   sources = []
   slugs.each do |slug|
-    Dir[File.join(root, "test/fixtures", slug, "**/*")].each do |path|
+    Dir[File.join(root, "test/golden", slug, "*/solutions/*/solution/**/*")].each do |path|
       sources << File.read(path) if File.file?(path) && language.source_file?(path)
     end
+    rules = File.join(root, "test/languages", slug.tr("-", "_"), "snippet/rules_test.rb")
+    sources.concat(RuleSolutions.(rules)) if File.exist?(rules)
     Dir[File.join(root, "test/fixtures/requests", slug, "*/request.json")].each do |path|
       request = JSON.parse(File.read(path))
       request.fetch("solution_files", {}).each { |name, source| sources << source if language.source_file?(name) }
