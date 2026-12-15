@@ -12,6 +12,7 @@ AllCops:
     - "vendor/**/*"
     - "grammars/**/*"
     - "test/fixtures/**/*"
+    - "test/languages/ruby/common/parser_sources/**/*"
     - "test/golden/**/*"
 
 Bundler/OrderedGems:
