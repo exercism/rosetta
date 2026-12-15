@@ -450,13 +450,16 @@ Write new code this way, and convert older code to it when you change that code.
 
 If a change only touches comments, docs or the Rubocop config, run `bundle exec rubocop --except Metrics` and skip the tests.
 
-If a change only touches one language's files (its folder, its grammar's pin or its golden data), run only that language's tests:
+If a change only touches one language's files (its folder, its grammar's pin or its golden data), give its track slug to run only that language's tests and the shared tests:
 
 ```shell
 ./bin/run-tests.sh ruby
 ```
 
-With a track slug, the script runs the language's own tests (every test file in `test/languages/<language>/` and its folders), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
+To test several languages, give all of their slugs.
+The script always runs the shared tests, which are the engine's tests in `test/engine/` and the tests in `test/` that aren't split by language.
+They take about a second, and some of them use real languages, so a change to one language can break them.
+For each track slug, the script also runs the language's own tests (every test file in `test/languages/<language>/` and its folders), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
 To run one of those on its own, use these commands:
 
 ```shell
@@ -466,7 +469,19 @@ FUZZ_TRACKS=ruby bundle exec ruby -Itest test/fuzz_test.rb
 ```
 
 If a change touches the engine or anything shared by the languages, run the full suite with `./bin/run-tests.sh`.
-CI runs the full suite on every push either way.
+
+CI makes the same choice on a pull request.
+If the pull request only touches files that belong to languages, CI runs only those languages' tests and the shared tests.
+These files are in `lib/rosetta/languages/<language>/`, `test/languages/<language>/`, `test/golden/<track>/`, `test/fixtures/requests/<track>/` and `transition/<language>/`.
+If the pull request changes a language's rules in `lib/`, CI also tests the languages that use those rules, as TypeScript uses JavaScript's.
+If it touches any other file, CI runs the full suite.
+CI also runs the full suite on every push to `main`.
+
+To run the tests that CI would choose for your branch, compared with `origin/main`, use this command:
+
+```shell
+./bin/run-tests.sh $(./bin/tracks-to-test)
+```
 
 ## Writing comments and docs
 

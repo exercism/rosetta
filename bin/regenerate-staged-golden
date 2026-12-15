@@ -14,7 +14,7 @@
 # It regenerates with the code in the working tree, which is the staged code
 # unless you only staged part of your changes. It doesn't look at changes to
 # the engine, which can change every language: run bin/regenerate-golden
-# for those (CI checks every track either way).
+# for those (CI checks every track if the engine changes).
 
 require "bundler/setup"
 require "open3"

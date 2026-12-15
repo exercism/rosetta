@@ -18,6 +18,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # On a pull request, HEAD is the merge of the PR into main, so this
+          # also fetches the commit on main that the PR is compared with.
+          fetch-depth: 2
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
@@ -43,5 +47,11 @@ jobs:
       - name: Build grammars
         run: bin/build-grammars
 
-      - name: Run tests
+      # If bin/tracks-to-test fails, it names no tracks, so every test runs.
+      - name: Run the tests that the PR needs
+        if: github.event_name == 'pull_request'
+        run: bin/run-tests.sh $(bin/tracks-to-test HEAD^1)
+
+      - name: Run every test
+        if: github.event_name != 'pull_request'
         run: bin/run-tests.sh
