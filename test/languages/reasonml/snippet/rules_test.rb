@@ -77,6 +77,15 @@ class ReasonmlSnippetRulesTest < RosettaTest
     SNIPPET
   end
 
+  def test_removes_comments_from_types_with_one_constructor
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      /* The only shape */
+      type shape = Circle(float);
+    SOLUTION
+      type shape = Circle(float);
+    SNIPPET
+  end
+
   def test_removes_comments
     assert_snippet <<~SOLUTION, <<~SNIPPET
       // Adds two numbers

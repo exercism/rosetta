@@ -4,7 +4,7 @@
 module Rosetta::Languages::FSharp::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Remove every comment, wherever it is.
     remove :comments # let x = 1 «// The answer»
@@ -18,5 +18,8 @@ module Rosetta::Languages::FSharp::Snippet
     containers :named_module, # «module Leap» ...
                :module_defn,  # «module Helpers =» ...
                :namespace     # «namespace Exercism» ...
+
+    # Remove the indentation of the code inside a module or namespace.
+    unindent
   end
 end

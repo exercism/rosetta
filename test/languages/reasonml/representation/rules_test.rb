@@ -76,6 +76,14 @@ class ReasonmlRepresentationRulesTest < RosettaTest
     SAME
   end
 
+  def test_ignores_the_bar_before_a_lone_constructor
+    assert_same_representation <<~SOLUTION, <<~SAME
+      type shape = | Circle(float);
+    SOLUTION
+      type shape = Circle(float);
+    SAME
+  end
+
   def test_ignores_trailing_commas
     assert_same_representation <<~SOLUTION, <<~SAME
       let items = [1, 2,];

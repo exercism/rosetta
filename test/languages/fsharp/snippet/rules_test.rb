@@ -126,6 +126,25 @@ class FSharpSnippetRulesTest < RosettaTest
     SNIPPET
   end
 
+  def test_unindents_several_lines_inside_a_module
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      module Helpers =
+          let one = 1
+
+          let twice number =
+              number * 2
+
+          let two = twice one
+    SOLUTION
+      let one = 1
+
+      let twice number =
+          number * 2
+
+      let two = twice one
+    SNIPPET
+  end
+
   def test_skips_namespace_and_module_headers
     assert_snippet <<~SOLUTION, <<~SNIPPET
       namespace Exercism
