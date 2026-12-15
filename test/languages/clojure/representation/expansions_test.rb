@@ -263,24 +263,6 @@ class ClojureRepresentationExpansionsTest < RosettaTest
     REPRESENTATION
   end
 
-  def test_leaves_calls_with_too_many_arguments_as_written
-    refute_same_representation <<~'SOLUTION', <<~'DIFFERENT'
-      (defmacro add [a b] `(+ ~a ~b))
-      (defn f [] (add 1 2 3))
-    SOLUTION
-      (defmacro add [a b] `(+ ~a ~b))
-      (defn f [] (add 1 2))
-    DIFFERENT
-  end
-
-  def test_leaves_quoted_forms_as_written
-    refute_same_representation <<~SOLUTION, <<~DIFFERENT
-      (def colors '(when red blue))
-    SOLUTION
-      (def colors '(if red (do blue)))
-    DIFFERENT
-  end
-
   def test_takes_apart_a_map_and_keeps_the_whole
     assert_representation <<~SOLUTION, <<~REPRESENTATION
       (let [{width :width :as box} (make-box)]

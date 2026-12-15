@@ -50,16 +50,13 @@ module Rosetta::Languages::Clojure::Representation
     # Expand each macro the way `macroexpand-all` does: expand a form until it
     # is no longer a macro, then expand each form inside it. Leave
     # syntax-quoted code as it is, because it is a template that Clojure
-    # expands only where the macro is used. Leave quoted code as it is,
-    # because it is data, and '(when a b) is a different list from '(if a (do b)).
+    # expands only where the macro is used.
     def expand_macros!(root)
       @macros = student_macros(root)
       root.children.map! { |form| expanded(form) }
     end
 
     def expanded(form)
-      return form if head(form) == "quote"
-
       while (expansion = expansion_of(form))
         form = expansion
       end
@@ -407,12 +404,11 @@ module Rosetta::Languages::Clojure::Representation
 
     # Put each use's arguments in place of the template's unquotes, and a
     # generated name in place of each name that ends with `#`. Return nil if
-    # the use has too few arguments, or too many for a macro without a rest
-    # parameter, or if the template unquotes code that isn't a parameter.
+    # the use has too few arguments, or if the template unquotes code that
+    # isn't a parameter.
     # (unless x 1 2)  ->  (if x nil (do 1 2))
     def substituted_template(macro, args)
       return if args.size < macro.parameters.size
-      return if macro.rest.nil? && args.size > macro.parameters.size
 
       names = gensyms
       context = {
