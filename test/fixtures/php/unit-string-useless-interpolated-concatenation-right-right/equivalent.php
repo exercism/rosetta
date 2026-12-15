@@ -1,2 +1,0 @@
-<?php
-'testAtestB' . $v0;

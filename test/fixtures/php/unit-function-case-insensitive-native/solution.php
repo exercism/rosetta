@@ -1,2 +1,0 @@
-<?php
-FunCtioN_ExiStS();

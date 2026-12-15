@@ -1,4 +1,0 @@
-<?php
-<<<'EOD'
-test
-EOD;
