@@ -1,11 +1,13 @@
 module Rosetta::Languages::Powershell::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename variables without their `$`, and splatted variables without
-    # their `@`, so `$count`, `@count` and `.count` share one name.
-    names_are :variable, without_prefix: "$"         # «$count»
-    names_are :splat_expression, without_prefix: "@" # «@options»
+    # their `@`, so `$count`, `@count` and `.count` share one name. A scope
+    # or drive stays as written, so `$global:total` and `$script:total`
+    # stay apart, and `$global:total` and `$global:sum` don't.
+    names_are :variable, without_prefix: "$", qualified_by: /\A\w+:/         # «$global:total»
+    names_are :splat_expression, without_prefix: "@", qualified_by: /\A\w+:/ # «@options»
 
     # Rename a command's parameter without its `-`, so `-Year` and `$year`
     # share one name.

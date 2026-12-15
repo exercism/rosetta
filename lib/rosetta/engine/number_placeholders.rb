@@ -15,23 +15,27 @@ module Rosetta::Engine
 
     def call
       placeholders = {}
+      mapping = {}
       tree.each_descendant do |node|
         next unless node.renamed
 
         name = representation.name_text(node)
         placeholders[name] ||= "PLACEHOLDER_#{placeholders.size + 1}"
+        mapping[placeholders[name]] ||= name.delete_prefix(representation.qualifier(node))
         node.placeholder = written(node, placeholders[name])
       end
-      placeholders.invert
+      mapping
     end
 
     private
     # A leaf keeps the prefix it was written with, so a name with an
-    # optional prefix keeps it apart from the same name without one.
+    # optional prefix keeps it apart from the same name without one. It
+    # keeps its qualifier too, and the placeholder replaces only the rest.
     # _year and year  ->  _PLACEHOLDER_1 and PLACEHOLDER_1
+    # $global:total  ->  $global:PLACEHOLDER_1
     def written(leaf, placeholder)
       prefix = representation.names[leaf.type]
-      text = "#{prefix if leaf.text.start_with?(prefix)}#{placeholder}"
+      text = "#{prefix if leaf.text.start_with?(prefix)}#{representation.qualifier(leaf)}#{placeholder}"
       leaf.type == representation.names.keys.first ? text : "(#{leaf.type} #{text})"
     end
   end
