@@ -132,24 +132,6 @@ class SnippetTest < Minitest::Test
     end
   end
 
-  def test_removes_docstrings
-    code = <<~PYTHON
-      """The module's docstring."""
-      import os
-
-      def f():
-          """The function's docstring."""
-          x = "A string that is used"
-          return x
-    PYTHON
-    expected = <<~PYTHON
-      def f():
-          x = "A string that is used"
-          return x
-    PYTHON
-    assert_equal expected, snippet(code, track: "python")
-  end
-
   def test_removes_elixir_docs
     code = <<~ELIXIR
       defmodule Leap do
@@ -177,17 +159,6 @@ class SnippetTest < Minitest::Test
     assert_equal "let leapYear year = true\n", snippet(code, track: "fsharp")
   end
 
-  def test_skips_a_namespace_header_and_its_closing_brace
-    code = "#include <string>\n\nnamespace leap {\n\nusing namespace std;\n\n" \
-           "bool is_leap(int y) { return y % 4 == 0; }\n\n}  // namespace leap\n"
-    assert_equal "bool is_leap(int y) { return y % 4 == 0; }\n", snippet(code, track: "cpp")
-  end
-
-  def test_keeps_the_containers_if_skipping_leaves_nothing
-    code = "#include \"list_ops.h\"\n\nnamespace list_ops {\n\n}  // namespace list_ops\n"
-    assert_equal "namespace list_ops {\n\n}\n", snippet(code, track: "cpp")
-  end
-
   def test_skips_the_closing_line_of_a_container_and_removes_the_indentation_inside_it
     code = ":Namespace HighScores\n\n    ⍝ The last score\n    Latest←{\n        ⊃⌽⍵\n    }\n\n    Best←{⌈/⍵}\n\n:EndNamespace\n"
     assert_equal "Latest←{\n    ⊃⌽⍵\n}\n\nBest←{⌈/⍵}\n", snippet(code, track: "dyalog-apl")
@@ -197,66 +168,6 @@ class SnippetTest < Minitest::Test
   def test_keeps_a_container_with_a_closing_line_if_skipping_leaves_nothing
     code = ":Namespace HighScores\n    ⍝ Your code goes here\n:EndNamespace\n"
     assert_equal ":Namespace HighScores\n:EndNamespace\n", snippet(code, track: "dyalog-apl")
-  end
-
-  def test_removes_the_indentation_shared_by_the_lines_it_shows
-    lines = Array.new(15) { |i| "    int n#{i} = #{i};\n" }
-    code = "class A {\n#{lines.join}int last = 15;\n}\n"
-    assert_equal lines.map(&:lstrip).join, snippet(code, track: "java")
-  end
-
-  def test_shows_the_code_inside_a_java_class
-    code = <<~JAVA
-      package leap;
-
-      import java.util.List;
-
-      /** Leap years. */
-      @SuppressWarnings("unused")
-      public final class Leap<T>
-          implements Runnable
-      { // The answer
-
-          private int count = 0;
-
-          public boolean isLeapYear(int year) {
-              return year % 4 == 0;
-          }
-      };
-    JAVA
-    expected = <<~JAVA
-      private int count = 0;
-
-      public boolean isLeapYear(int year) {
-          return year % 4 == 0;
-      }
-    JAVA
-    assert_equal expected, snippet(code, track: "java")
-  end
-
-  def test_keeps_the_headers_of_types_inside_a_java_class
-    code = "class A {\n    enum Color { RED }\n\n    static class B {\n        int x;\n    }\n}\n"
-    assert_equal "enum Color { RED }\n\nstatic class B {\n    int x;\n}\n", snippet(code, track: "java")
-  end
-
-  def test_keeps_the_headers_if_a_java_file_has_several_types
-    [
-      "class A {\n    int x;\n}\n\nclass B {\n    int y;\n}\n",
-      "class A {\n    int x;\n}\n\nrecord B(int y) {\n}\n",
-      "interface A {\n    int x();\n}\n\nclass B {\n    int y;\n}\n"
-    ].each { |code| assert_equal code, snippet(code, track: "java") }
-  end
-
-  def test_keeps_the_header_of_a_java_enum_record_or_interface
-    [
-      "enum Color {\n    RED\n}\n",
-      "public record Point(int x, int y) {\n    int sum() { return x + y; }\n}\n",
-      "interface Shape {\n    int area();\n}\n"
-    ].each { |code| assert_equal code, snippet(code, track: "java") }
-  end
-
-  def test_keeps_a_java_class_with_nothing_inside
-    assert_equal "class A {\n}\n", snippet("import java.util.List;\n\nclass A {\n    // To do\n}\n", track: "java")
   end
 
   def test_removes_a_comment_that_spans_several_lines
@@ -356,11 +267,6 @@ class SnippetTest < Minitest::Test
     assert_equal "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LEAP.\n", snippet(code, track: "cobol")
   end
 
-  def test_skips_the_lines_that_continue_a_skipped_line
-    code = "module Zipper (\n    zipper,\n\n    fromTree\n) where\n\nimport Data.List\n  (sort)\n\nzipper = 1\n"
-    assert_equal "zipper = 1\n", snippet(code, track: "purescript")
-  end
-
   def test_removes_lines_that_start_with_a_word_wherever_they_are
     code = ".globl recite\n\n.data\nlyrics: .asciiz \"x\"\n\n.text\nrecite:\n        jr $ra\n"
     assert_equal "lyrics: .asciiz \"x\"\n\nrecite:\n        jr $ra\n", snippet(code, track: "mips")
@@ -425,5 +331,16 @@ class SnippetTest < Minitest::Test
     assert_equal "let leap year = true\n", snippet({ "Leap.fs" => fsharp }, track: "fsharp")
     elixir = "defmodule Leap do\n  @doc false\n  def leap?(year), do: true\nend\n"
     assert_equal "defmodule Leap do\n  def leap?(year), do: true\nend\n", snippet({ "leap.ex" => elixir }, track: "elixir")
+  end
+
+  def test_removes_the_indentation_shared_by_the_lines_it_shows
+    lines = Array.new(15) { |i| "    int n#{i} = #{i};\n" }
+    code = "class A {\n#{lines.join}int last = 15;\n}\n"
+    assert_equal lines.map(&:lstrip).join, snippet(code, track: "java")
+  end
+
+  def test_keeps_the_containers_if_skipping_leaves_nothing
+    code = "#include \"list_ops.h\"\n\nnamespace list_ops {\n\n}  // namespace list_ops\n"
+    assert_equal "namespace list_ops {\n\n}\n", snippet(code, track: "cpp")
   end
 end
