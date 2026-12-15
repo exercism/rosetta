@@ -90,10 +90,14 @@ In the inline examples, «» marks the captured name: the part of the code that 
 A language lists the leaf types that hold names, as they are after `GenerateAST`.
 If a type's text starts with something that isn't part of the name, the language gives that text as `without_prefix:`.
 A leaf of that type written without the prefix is the same name, so Objective-C's `_year` and `year` get the same placeholder. Each placeholder keeps the prefix only where the name was written with it, so they stay apart as `_PLACEHOLDER_1` and `PLACEHOLDER_1`.
+If a name can start with a qualifier that is part of the name, such as the scope in PowerShell's `$global:total`, the language gives a pattern for it as `qualified_by:`.
+The qualifier keeps names apart, so `$global:total` and `$script:total` get different placeholders, and each placeholder keeps it as written: `$global:PLACEHOLDER_1`.
+The mapping gives the name without its qualifier.
 A language can call `names_are` more than once.
 
 ```ruby
 names_are :simple_symbol, without_prefix: ":"
+names_are :variable, without_prefix: "$", qualified_by: /\A\w+:/
 ```
 
 ### names_are_defined_by

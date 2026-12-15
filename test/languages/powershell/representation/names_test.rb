@@ -95,8 +95,8 @@ class PowershellRepresentationNamesTest < RosettaTest
         $global:count = 1
         $count = 2
       SOLUTION
-      placeholders: %w[global:count count],
-      unchanged: %w[]
+      placeholders: %w[count count],
+      unchanged: %w[global]
     )
   end
 
@@ -225,13 +225,40 @@ class PowershellRepresentationNamesTest < RosettaTest
     )
   end
 
-  def test_renames_variables_with_a_scope_as_one_name
+  def test_keeps_the_scope_of_renamed_variables
     assert_names(
       <<~SOLUTION,
         $global:total = 1
       SOLUTION
-      placeholders: %w[global:total],
-      unchanged: %w[]
+      placeholders: %w[total],
+      unchanged: %w[global]
+    )
+  end
+
+  def test_keeps_variables_in_different_scopes_apart
+    refute_same_representation <<~SOLUTION, <<~DIFFERENT
+      $global:total = 1
+    SOLUTION
+      $script:total = 1
+    DIFFERENT
+  end
+
+  def test_ignores_names_of_variables_in_the_same_scope
+    assert_same_representation <<~SOLUTION, <<~SAME
+      $global:total = 1
+    SOLUTION
+      $global:sum = 1
+    SAME
+  end
+
+  def test_keeps_environment_variables_that_are_only_read
+    assert_names(
+      <<~SOLUTION,
+        $home = 1
+        $path = $env:HOME
+      SOLUTION
+      placeholders: %w[home path],
+      unchanged: %w[env:home]
     )
   end
 end

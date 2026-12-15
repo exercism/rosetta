@@ -1,6 +1,6 @@
 (source_file
-  (assignment_statement $PLACEHOLDER_1 =
-    (assignment_statement $PLACEHOLDER_2 = 256))
+  (assignment_statement $global:PLACEHOLDER_1 =
+    (assignment_statement $global:PLACEHOLDER_2 = 256))
   (class_definition (identifier PLACEHOLDER_3)
     (class_body
       (class_property $PLACEHOLDER_4 0)
@@ -28,11 +28,11 @@
         (statement_block
           (if_statement
             (condition
-              (binary_expression $PLACEHOLDER_4 -gt $PLACEHOLDER_2))
+              (binary_expression $PLACEHOLDER_4 -gt $global:PLACEHOLDER_2))
             (statement_block
               (assignment_statement
                 (member_access $this . (identifier PLACEHOLDER_4)) =
-                (binary_expression $PLACEHOLDER_4 - $PLACEHOLDER_2)))
+                (binary_expression $PLACEHOLDER_4 - $global:PLACEHOLDER_2)))
             (else_clause
               (statement_block
                 (assignment_statement
