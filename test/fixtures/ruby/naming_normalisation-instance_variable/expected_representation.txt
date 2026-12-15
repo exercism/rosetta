@@ -1,1 +1,0 @@
-(ivasgn :@placeholder_0  (send nil :bar))
