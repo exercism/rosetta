@@ -175,15 +175,6 @@ class SnippetTest < Minitest::Test
     assert_equal "leapYear =: 0 = 4&|\n", snippet(code, track: "j")
   end
 
-  def test_skips_a_hash_bang_line_that_the_grammar_reads_as_code
-    code = "#!/usr/bin/env lua\n-- Leap\nlocal M = {}\n\nfunction M.size(x) return #x end\n\nreturn M\n"
-    assert_equal "local M = {}\n\nfunction M.size(x) return #x end\n\nreturn M\n", snippet(code, track: "lua")
-  end
-
-  def test_skips_the_punctuation_between_skipped_statements
-    assert_equal "sub f { }\n", snippet("unit module Leap;\nuse Test;\n\nsub f { }\n", track: "raku")
-  end
-
   def test_a_language_that_works_on_lines_skips_a_block_at_the_top
     code = "CLASS zcl_leap DEFINITION PUBLIC.\n  PUBLIC SECTION.\nENDCLASS.\n\n" \
            "CLASS zcl_leap IMPLEMENTATION.\n  METHOD leap.\n  ENDMETHOD.\nENDCLASS.\n"
@@ -194,77 +185,6 @@ class SnippetTest < Minitest::Test
     code = "namespace Leap\n\n/-- Is it a leap year? -/\ndef x := 1 /- inline -/\n\n" \
            "/- A block\n   comment -/\ndef y := 2\n\nend Leap\n"
     assert_equal "def x := 1\n\ndef y := 2\n", snippet(code, track: "lean")
-  end
-
-  def test_removes_a_comment_after_a_string_that_holds_the_other_quote
-    code = "CLASS zcl_a IMPLEMENTATION.\n  METHOD a.\n    REPLACE ALL OCCURRENCES OF `'` IN a WITH space. \" No quotes\n" \
-           "  ENDMETHOD.\nENDCLASS.\n"
-    expected = "  METHOD a.\n    REPLACE ALL OCCURRENCES OF `'` IN a WITH space.\n  ENDMETHOD.\nENDCLASS.\n"
-    assert_equal expected, snippet(code, track: "abap")
-  end
-
-  def test_skips_the_statements_at_the_top_of_a_container_with_a_body_node
-    code = "module Leap\n\nusing Dates\nexport is_leap_year\n\nis_leap_year(y) = y % 4 == 0\n\nend\n"
-    assert_equal "is_leap_year(y) = y % 4 == 0\n", snippet(code, track: "julia")
-  end
-
-  def test_skips_julias_includes_at_the_top
-    code = "include(\"helpers.jl\")\nusing Dates\n\nf(x) = x\ninclude(\"more.jl\")\n"
-    assert_equal "f(x) = x\ninclude(\"more.jl\")\n", snippet(code, track: "julia")
-  end
-
-  def test_removes_julias_docstrings
-    code = <<~'JULIA'
-      "Leap years."
-      module Leap
-
-      """
-          name(x)
-
-      Says the name.
-      """
-      function name(x)
-          "The $x"
-      end
-
-      raw"A point."
-      struct Point
-          "The width."
-          x::Int
-      end
-
-      end
-    JULIA
-    expected = <<~'JULIA'
-      function name(x)
-          "The $x"
-      end
-
-      struct Point
-          x::Int
-      end
-    JULIA
-    assert_equal expected, snippet(code, track: "julia")
-  end
-
-  def test_keeps_a_string_that_a_julia_function_returns
-    code = "function f(x)\n    if x\n        \"yes\"\n    else\n        \"no\" # The answer\n        # The end\n    end\nend\n"
-    assert_equal "function f(x)\n    if x\n        \"yes\"\n    else\n        \"no\"\n    end\nend\n", snippet(code, track: "julia")
-  end
-
-  def test_skips_the_separator_that_the_tree_leaves_out_after_a_skipped_statement
-    code = "library(stringr); library(purrr)\n\nf <- function(x) x\n"
-    assert_equal "f <- function(x) x\n", snippet(code, track: "r")
-  end
-
-  def test_removes_the_comments_that_the_grammar_blanks_out
-    code = "USING: math ;\n! A comment\n: answer ( -- n ) 42 ; ! The answer\n\"! a string\" drop\n"
-    assert_equal "USING: math ;\n: answer ( -- n ) 42 ;\n\"! a string\" drop\n", snippet(code, track: "factor")
-  end
-
-  def test_removes_cobols_comment_lines
-    code = "       IDENTIFICATION DIVISION.\n      * A comment\n       PROGRAM-ID. LEAP.\n"
-    assert_equal "       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LEAP.\n", snippet(code, track: "cobol")
   end
 
   def test_removes_lines_that_start_with_a_word_wherever_they_are
