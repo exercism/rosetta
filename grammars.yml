@@ -335,7 +335,7 @@ x86_64_assembly:
 
 reasonml:
   repo: https://github.com/exercism/tree-sitter-reasonml
-  commit: 04252fee1ea6d691a7c63065fc2d270367e3184b
+  commit: 748e461236f2a7f447cda663e4ea5cfa045662ab
 
 eighth:
   repo: https://github.com/exercism/tree-sitter-8th
