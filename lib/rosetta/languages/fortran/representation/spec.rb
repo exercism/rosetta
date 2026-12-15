@@ -1,16 +1,19 @@
 module Rosetta::Languages::Fortran::Representation
   class Spec < Rosetta::Engine::Representation
-    version 7
+    version 8
 
     # Rename identifiers, and the names of programs, modules, types, type
-    # components, type-bound procedures and labelled constructs.
-    names_are :identifier,          # «count»
-              :name,                # function «count»(x)
-              :type_name,           # type(«point») :: p
-              :type_member,         # p%«x»
-              :method_name,         # procedure :: area => «circle_area»
-              :block_label,         # exit «outer»
-              :procedure_interface  # procedure(«compare») :: f
+    # components, type-bound procedures, labelled constructs and statement
+    # labels.
+    names_are :identifier,                # «count»
+              :name,                      # function «count»(x)
+              :type_name,                 # type(«point») :: p
+              :type_member,               # p%«x»
+              :method_name,               # procedure :: area => «circle_area»
+              :block_label,               # exit «outer»
+              :statement_label,           # «10» continue
+              :statement_label_reference, # go to «10»
+              :procedure_interface        # procedure(«compare») :: f
 
     # Rename the names of programs, modules, interfaces, types, functions and
     # subroutines, and their parameters and results.
@@ -31,10 +34,12 @@ module Rosetta::Languages::Fortran::Representation
                          pointer_init_declarator: :left,     # integer, pointer :: «p» => null()
                          assignment_statement: :left         # «count» = 0
 
-    # Rename type-bound procedures, the names given by `associate`, and the
-    # labels of constructs.
+    # Rename type-bound procedures, the names given by `associate`, the
+    # labels of constructs and statement labels. A statement label defines
+    # itself.
     names_are_defined_by :binding_name,                     # procedure :: «area» => circle_area
                          :block_label_start_expression,     # «outer»: do i = 1, n
+                         :statement_label,                  # «10» continue
                          procedure_statement: :declarator,  # procedure :: «area»
                          association: :name                 # associate («r» => c%radius)
 

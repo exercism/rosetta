@@ -10,6 +10,8 @@ These are the Fortran-specific changes:
 - **The name after `end`, and the kind of unit it ends, no longer matter.** For example, `end function is_leap_year`, `end function` and `end` used to give three representations, and now give one. Fortran's parser reads all three as the same end of the unit.
 - **`.eq.` and `==` are the same**, and so are `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.` and their symbols. For example, `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` now generate the same representation. Fortran defines each pair as the same operator.
 - **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now generate the same representation. Both are syntactic sugar for Fortran's array constructor.
+- **Statement labels are renamed like other names.** For example, a solution with `go to 20` and labels `10` and `20` generates the same representation as one with `go to 200` and labels `100` and `200`.
+  A jump to a different label still generates a different representation.
 
 ## Global changes
 

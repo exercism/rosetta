@@ -61,9 +61,11 @@ module Rosetta::Engine
 
       # The leaves of the names defined by the node (see names_are_defined_by).
       # A field can hold several children, as Go's `var a, b int` does, and
-      # each of them that is a name counts.
+      # each of them that is a name counts. A name of a listed type defines
+      # itself, as Fortran's statement label `10` does in `10 continue`.
       def names_defined_by(node)
         return [] unless @definitions&.key?(node.type)
+        return [node] if name?(node)
 
         field = @definitions[node.type]
         children = field ? node.children.select { |child| child.field == field } : node.children

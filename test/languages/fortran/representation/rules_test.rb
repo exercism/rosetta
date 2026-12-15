@@ -350,6 +350,22 @@ class FortranRepresentationRulesTest < RosettaTest
     SAME
   end
 
+  def test_ignores_label_numbers
+    assert_same_representation <<~SOLUTION, <<~SAME
+      program main
+        go to 20
+      10 print *, "a"
+      20 print *, "b"
+      end program
+    SOLUTION
+      program main
+        go to 200
+      100 print *, "a"
+      200 print *, "b"
+      end program
+    SAME
+  end
+
   def test_ignores_leading_zeros
     assert_same_representation <<~SOLUTION, <<~SAME
       program main
@@ -671,6 +687,22 @@ class FortranRepresentationRulesTest < RosettaTest
       subroutine reset(count)
         integer, intent(out) :: count
       end subroutine
+    DIFFERENT
+  end
+
+  def test_keeps_jumps_to_different_labels_apart
+    refute_same_representation <<~SOLUTION, <<~DIFFERENT
+      program main
+        go to 10
+      10 print *, "a"
+      20 print *, "b"
+      end program
+    SOLUTION
+      program main
+        go to 20
+      10 print *, "a"
+      20 print *, "b"
+      end program
     DIFFERENT
   end
 

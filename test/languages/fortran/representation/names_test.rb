@@ -152,6 +152,21 @@ class FortranRepresentationNamesTest < RosettaTest
     )
   end
 
+  def test_renames_statement_labels
+    assert_names(
+      <<~SOLUTION,
+        program main
+          do 10 i = 1, 3
+            if (i == 2) go to 20
+        10 continue
+        20 print *, i
+        end program
+      SOLUTION
+      placeholders: %w[main 10 20],
+      unchanged: %w[]
+    )
+  end
+
   def test_renames_subroutines
     assert_names(
       <<~SOLUTION,
