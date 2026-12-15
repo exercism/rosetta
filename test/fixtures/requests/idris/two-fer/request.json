@@ -1,1 +1,0 @@
-{"track_slug":"idris","exercise_slug":"two-fer","outputs":["representation","snippet","analysis"],"solution_files":{"src/TwoFer.idr":"module TwoFer\n\n-- Greets the person by name, or \"you\" if there is none.\nexport\ntwoFer : Maybe String -> String\ntwoFer name = \"One for \" ++ fromMaybe \"you\" name ++ \", one for me.\"\n"},"exercise_files":{}}
