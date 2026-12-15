@@ -183,7 +183,7 @@ To see how Rosetta parses and represents a file, and the file's snippet, run:
 ./bin/run-tests.sh
 ```
 
-To run only one language's tests, give its track slug: `./bin/run-tests.sh ruby` (see "Running the tests" in [CONTRIBUTING.md](./CONTRIBUTING.md)).
+To run only one language's tests and the shared tests, give its track slug: `./bin/run-tests.sh ruby` (see "Running the tests" in [CONTRIBUTING.md](./CONTRIBUTING.md)).
 
 With no slug, this runs the unit tests in `test/` (including every language's rule tests and every golden test), and then the request tests in `test/fixtures/requests/`.
 Each request test runs `test/fixtures/requests/<track>/<name>/request.json` and compares the response's body with `expected_response.json`.
@@ -203,7 +203,8 @@ To run the request tests against the Docker image, which is how Rosetta runs in 
 It builds the image first. To use an image you have already built, set `SKIP_BUILD=1`.
 To run only some languages' requests, give their track slugs.
 
-On a pull request, CI runs all of these tests without Docker.
+On a pull request, CI runs the tests without Docker.
+If the pull request only touches some languages' files, CI runs only those languages' tests and the shared tests (see "Running the tests" in [CONTRIBUTING.md](./CONTRIBUTING.md)).
 If the pull request changes something that can break the image, such as the `Dockerfile`, the gems or `grammars.yml`, CI also builds the image and runs `./bin/check-docker-image.sh`.
 This checks that every grammar loads, and that the image starts and answers a few requests.
 CI keeps the compiled grammars from each build, so the next one compiles only the grammars that have changed.

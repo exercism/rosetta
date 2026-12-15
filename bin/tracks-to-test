@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+
+# Synopsis:
+# Find the tracks whose tests a change needs (see test/tracks_to_test.rb).
+# On a pull request, CI runs only these tracks' tests and the shared tests.
+
+# Arguments:
+# $1: the commit or branch to compare with (optional, defaults to origin/main)
+
+# Output:
+# The track slugs on one line, ready for bin/run-tests.sh. If the change needs
+# every test, the line is empty. The reasons go to stderr.
+
+# Example:
+# ./bin/tracks-to-test
+# ./bin/run-tests.sh $(./bin/tracks-to-test)
+
+require "bundler/setup"
+require_relative "../test/tracks_to_test"
+
+choice = TracksToTest.new(TracksToTest.changed_files(ARGV.fetch(0, "origin/main")))
+warn choice.explanation
+puts choice.tracks.join(" ")
