@@ -66,13 +66,20 @@ module Rosetta::Languages::Cobol::Common
     private
     # Write the name in each paragraph header, section header and parameter
     # as a name, because the grammar only gives its text. A paragraph or
-    # section can also be named by a number.
+    # section can also be named by a number. A parameter with no BY phrase
+    # comes as a leaf that holds only its name.
     # MAIN-PARA.  ->  (paragraph_header (WORD main-para))
     # MAIN SECTION.  ->  (section_header (WORD main) section)
     # USING BY VALUE WS-X  ->  (procedure_param (procedure_type VALUE) (WORD ws-x))
+    # USING WS-X  ->  (procedure_param (WORD ws-x))
     def write_names_held_in_fragments!
       each_node(tree) do |node, _|
         next unless NAMED_BY_FRAGMENT.include?(node.type) && node.children.first&.type != "integer"
+
+        if node.leaf?
+          node.children = [leaf(:fragment, node.text)]
+          node.text = nil
+        end
 
         index = node.children.index { |child| child.type == "fragment" }
         next unless index

@@ -116,6 +116,18 @@ class CobolRepresentationNamesTest < RosettaTest
     )
   end
 
+  def test_renames_procedure_parameters
+    assert_names(
+      <<-'SOLUTION',
+       PROGRAM-ID. COUNTER.
+       PROCEDURE DIVISION USING WS-COUNT.
+           MOVE 1 TO WS-COUNT.
+      SOLUTION
+      placeholders: %w[counter ws-count],
+      unchanged: %w[]
+    )
+  end
+
   def test_renames_programs
     assert_names(
       <<-'SOLUTION',
