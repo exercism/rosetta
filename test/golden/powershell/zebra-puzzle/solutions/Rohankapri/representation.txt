@@ -6,7 +6,7 @@
       (enum_member (identifier PLACEHOLDER_4))
       (enum_member (identifier PLACEHOLDER_5))
       (enum_member (identifier PLACEHOLDER_6))))
-  (assignment_statement $PLACEHOLDER_7 =
+  (assignment_statement $global:PLACEHOLDER_7 =
     (hashtable_expression
       (hash_entry "Nation"
         (invocation_expression
@@ -23,7 +23,7 @@
       (hash_entry "Pet"
         (array_expression
           (array_literal_expression "Dog" "Horse" "Snails" "Fox" "Zebra")))))
-  (assignment_statement $PLACEHOLDER_8 =
+  (assignment_statement $global:PLACEHOLDER_8 =
     (hashtable_expression
       (hash_entry "Nation"
         (array_expression
@@ -37,7 +37,7 @@
       (hash_entry "Pet"
         (array_expression
           (array_literal_expression "" "Horse" "" "" "")))))
-  (assignment_statement $PLACEHOLDER_9 =
+  (assignment_statement $global:PLACEHOLDER_9 =
     (array_expression
       (array_literal_expression
         (array_expression
@@ -86,14 +86,14 @@
       (for_statement
         (assignment_statement $PLACEHOLDER_15 = 0)
         (binary_expression $PLACEHOLDER_15 -lt
-          (member_access $PLACEHOLDER_9 . length))
+          (member_access $global:PLACEHOLDER_9 . length))
         (unary_expression $PLACEHOLDER_15 ++)
         (statement_block
           (assignment_statement $PLACEHOLDER_16 =
             (hashtable_expression))
           (pipeline
             (invocation_expression
-              (member_access $PLACEHOLDER_8 . getenumerator)
+              (member_access $global:PLACEHOLDER_8 . getenumerator)
               (argument_list))
             (command foreach-object
               (command_argument
@@ -109,7 +109,7 @@
             (array_literal_expression
               (array_literal_expression $cat1 $PLACEHOLDER_18)
               (array_literal_expression $cat2 $PLACEHOLDER_19)) =
-            (element_access $PLACEHOLDER_9 $PLACEHOLDER_15))
+            (element_access $global:PLACEHOLDER_9 $PLACEHOLDER_15))
           (assignment_statement
             (array_literal_expression
               (element_access
@@ -124,7 +124,7 @@
             (hashtable_expression))
           (foreach_statement $PLACEHOLDER_22
             (invocation_expression
-              (member_access $PLACEHOLDER_7 . getenumerator)
+              (member_access $global:PLACEHOLDER_7 . getenumerator)
               (argument_list))
             (statement_block
               (assignment_statement

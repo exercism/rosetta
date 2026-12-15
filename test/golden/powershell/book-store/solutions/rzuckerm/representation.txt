@@ -1,6 +1,6 @@
 (source_file
-  (assignment_statement $PLACEHOLDER_1 = 8.0)
-  (assignment_statement $PLACEHOLDER_2 =
+  (assignment_statement $global:PLACEHOLDER_1 = 8.0)
+  (assignment_statement $global:PLACEHOLDER_2 =
     (array_expression
       (array_literal_expression 0.0 1.0
         (binary_expression 2 * 0.95)
@@ -42,7 +42,7 @@
           (type_name int [ ])) $PLACEHOLDER_5))
     (script_block
       (assignment_statement $PLACEHOLDER_7 =
-        (binary_expression $PLACEHOLDER_1 *
+        (binary_expression $global:PLACEHOLDER_1 *
           (member_access
             (parenthesized_expression
               (pipeline $PLACEHOLDER_5
@@ -81,8 +81,8 @@
                   (type_name math)) :: min)
               (argument_list $PLACEHOLDER_7
                 (binary_expression
-                  (binary_expression $PLACEHOLDER_1 *
-                    (element_access $PLACEHOLDER_2 $PLACEHOLDER_9)) +
+                  (binary_expression $global:PLACEHOLDER_1 *
+                    (element_access $global:PLACEHOLDER_2 $PLACEHOLDER_9)) +
                   (parenthesized_expression
                     (command (command_name PLACEHOLDER_6)
                       (command_argument $PLACEHOLDER_10))))))))) $PLACEHOLDER_7)))

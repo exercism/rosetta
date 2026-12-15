@@ -24,6 +24,15 @@ class NumberPlaceholdersTest < Minitest::Test
     assert_equal "(program (simple_symbol PLACEHOLDER_1) (simple_symbol :PLACEHOLDER_1))", Rosetta::Engine::Serialize.(tree)
   end
 
+  def test_keeps_a_qualifier_and_replaces_only_the_rest_of_the_name
+    tree = node(:program, renamed(leaf("$global:total", :global_variable)), renamed(leaf("$script:total", :global_variable)),
+                renamed(leaf("$global:total", :global_variable)))
+    mapping = Rosetta::Engine::NumberPlaceholders.(tree, ToyLanguage::Representation::Spec)
+    assert_equal({ "PLACEHOLDER_1" => "total", "PLACEHOLDER_2" => "total" }, mapping)
+    assert_equal "(program (global_variable $global:PLACEHOLDER_1) (global_variable $script:PLACEHOLDER_2) " \
+                 "(global_variable $global:PLACEHOLDER_1))", Rosetta::Engine::Serialize.(tree)
+  end
+
   private
   def renamed(leaf) = leaf.tap { leaf.renamed = true }
 end

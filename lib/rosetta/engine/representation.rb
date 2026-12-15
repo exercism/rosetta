@@ -13,7 +13,7 @@ module Rosetta::Engine
     STAGE_FILES = { Normalise: "normalise", Reorder: "reorder" }.freeze
 
     declarations_in :@version, :@names, :@definitions, :@imports, :@imports_appear_in, :@pattern_contexts,
-                    :@placeholder_suffix, :@keywords_used_as_names
+                    :@placeholder_suffix, :@keywords_used_as_names, :@qualifiers
 
     class << self
       # Ruby calls this when a language defines its Representation::Spec.
@@ -42,11 +42,19 @@ module Rosetta::Engine
       # The node types that are names (see docs/representation.md). A language
       # can call it more than once. With no arguments, it returns each
       # type with its prefix.
-      def names_are(*types, without_prefix: "")
+      def names_are(*types, without_prefix: "", qualified_by: nil)
         @names = (@names || {}).merge(types.to_h { |type| [type.to_s, without_prefix] })
+        @qualifiers = (@qualifiers || {}).merge(types.to_h { |type| [type.to_s, qualified_by] }) if qualified_by
       end
 
       def names = @names || {}
+
+      # The qualifier at the start of a name's text, such as `global:` in
+      # PowerShell's `$global:total`, or "" if it has none.
+      def qualifier(leaf)
+        pattern = @qualifiers&.[](leaf.type)
+        pattern ? name_text(leaf)[pattern].to_s : ""
+      end
 
       # The node types that define a name (see docs/representation.md). A
       # language can call it more than once.

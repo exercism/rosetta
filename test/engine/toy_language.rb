@@ -17,6 +17,7 @@ module ToyLanguage
       version 2
       names_are :identifier, :constant
       names_are :simple_symbol, without_prefix: ":"
+      names_are :global_variable, without_prefix: "$", qualified_by: /\A\w+:/
       names_are_defined_by :def, assignment: :left
       imports 'require "{{...}}"'
 
