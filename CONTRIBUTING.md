@@ -94,11 +94,26 @@ def test_sorts_maps
 end
 ```
 
+When an assertion takes more arguments after a heredoc, put each argument on its own line, so the code comes first and the rest sits under it:
+
+```ruby
+def test_keeps_library_modules
+  assert_names(
+    <<~SOLUTION,
+      def shout(text), do: String.upcase(text)
+    SOLUTION
+    renames: %w[shout text],
+    keeps: %w[String upcase]
+  )
+end
+```
+
+Give each test the least code that shows its rule, and nothing that shows another rule.
 If the code holds `#{` or a backslash, quote the terminator (`<<~'SOLUTION'`), so Ruby reads the code as written.
 `RosettaTest` (in [`test/test_helper.rb`](./test/test_helper.rb)) gives you these assertions:
 
 - `assert_same_representation` and `refute_same_representation` check that two solutions generate the same representation, or different ones. Either one also takes a hash of files by their names, for a rule about several files.
-- `assert_renames` checks which names a solution's mapping renames, in the order of their placeholders. Every other name must keep its name.
+- `assert_names` checks a solution's names. `renames:` lists every name that gets a placeholder, in the order of the placeholders, and each name in `keeps:` must appear in the representation as written. Leave `keeps:` empty only for a rule that is purely about renaming.
 - `assert_representation` checks the whole representation and its mapping. Use it only for a rule that the other assertions can't show.
 - `assert_parse_error` checks that a solution doesn't parse, and so gets no representation. `assert_unrepresentable` checks that a solution gets no representation, for a given reason.
 - `assert_snippet` checks a solution's snippet.

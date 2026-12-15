@@ -47,12 +47,15 @@ class RosettaTest < Minitest::Test
     assert_equal expected, [result.representation, "\n", *(["\n"] if names.any?), *names].join
   end
 
-  # The names are in the order of their placeholders. Every other name keeps
-  # its name.
-  def assert_renames(code, names)
+  # renames lists every name that gets a placeholder, in the order of the
+  # placeholders. Each name in keeps must appear in the representation as written.
+  def assert_names(code, renames:, keeps:)
     result = represent(code)
     refute_nil result.representation, "The solution got no representation: #{result.reason}"
-    assert_equal names, result.mapping.values
+    assert_equal renames, result.mapping.values, "The names renamed differ"
+    keeps.each do |name|
+      assert_match(/(?<![\w@?!])#{Regexp.escape(name)}(?![\w?!])/, result.representation, "#{name} should keep its name")
+    end
   end
 
   def assert_snippet(code, expected)

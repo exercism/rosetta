@@ -18,104 +18,139 @@ class ElixirRepresentationNamesTest < RosettaTest
   end
 
   def test_keeps_attributes_that_are_never_read
-    assert_renames <<~SOLUTION, %w[Shop full? items]
-      defmodule Shop do
-        @limit 3
-        def full?(items), do: length(items) == 3
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          @limit 3
+        end
+      SOLUTION
+      renames: %w[Shop],
+      keeps: %w[limit]
+    )
   end
 
   def test_keeps_callback_names
-    assert_renames <<~SOLUTION, %w[Shape]
-      defmodule Shape do
-        @callback area(shape :: term) :: number
-        @macrocallback sides(shape :: term) :: Macro.t()
-        @optional_callbacks sides: 1
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shape do
+          @callback area(term) :: number
+          @macrocallback sides(term) :: Macro.t()
+          @optional_callbacks sides: 1
+        end
+      SOLUTION
+      renames: %w[Shape],
+      keeps: %w[area sides]
+    )
   end
 
   def test_keeps_elixirs_own_attributes
-    assert_renames <<~SOLUTION, %w[Counter area size]
-      defmodule Counter do
-        @behaviour Shape
-        @compile {:inline, area: 1}
-        @dialyzer {:nowarn_function, area: 1}
+    assert_names(
+      <<~SOLUTION,
+        defmodule Counter do
+          @behaviour Shape
+          @compile {:inline, size: 0}
+          @dialyzer {:nowarn_function, size: 0}
 
-        @impl true
-        @deprecated "Use size/1"
-        def area(size), do: size
-      end
-    SOLUTION
+          @impl true
+          @deprecated "Use length/0"
+          def size, do: 1
+        end
+      SOLUTION
+      renames: %w[Counter size],
+      keeps: %w[behaviour compile dialyzer impl deprecated]
+    )
   end
 
   def test_keeps_library_function_captures
-    assert_renames <<~SOLUTION, %w[]
-      [
-        &is_integer/1,
-        &Kernel.is_integer/1,
-        &+/2,
-        &Kernel.+/2
-      ]
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        [&is_integer/1, &Kernel.is_integer/1, &+/2, &Kernel.+/2]
+      SOLUTION
+      renames: %w[],
+      keeps: %w[is_integer Kernel +]
+    )
   end
 
   def test_keeps_library_modules
-    assert_renames <<~SOLUTION, %w[Shop names items price item]
-      defmodule Shop do
-        def names(items), do: Enum.map(items, &String.upcase/1)
-        def price(item), do: Shop.Prices.find(item)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        def shout(text), do: String.upcase(text)
+      SOLUTION
+      renames: %w[shout text],
+      keeps: %w[String upcase]
+    )
   end
 
   def test_keeps_library_protocols
-    assert_renames <<~'SOLUTION', %w[to_string number]
-      defimpl String.Chars, for: Integer do
-        def to_string(number), do: "Number #{number}"
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defimpl String.Chars, for: Integer do
+          def to_string(number), do: Integer.to_string(number)
+        end
+      SOLUTION
+      renames: %w[to_string number],
+      keeps: %w[String Chars Integer]
+    )
   end
 
   def test_keeps_library_structs
-    assert_renames <<~SOLUTION, %w[midnight]
-      def midnight, do: %Time{hour: 0, minute: 0, second: 0}
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        def midnight, do: %Time{hour: 0}
+      SOLUTION
+      renames: %w[midnight],
+      keeps: %w[Time]
+    )
   end
 
   def test_keeps_names_that_a_pattern_only_reads
-    assert_renames <<~'SOLUTION', %w[split text first]
-      def split(text \\ default) do
-        <<first::binary>> = text
-        ^expected = first
-        _ = other
-      end
-    SOLUTION
+    assert_names(
+      <<~'SOLUTION',
+        def split(text \\ default) do
+          <<first::binary>> = text
+          ^expected = first
+          _ = other
+        end
+      SOLUTION
+      renames: %w[split text first],
+      keeps: %w[default expected other]
+    )
   end
 
   def test_keeps_names_that_are_never_defined
-    assert_renames <<~SOLUTION, %w[start name]
-      def start(name), do: registry.(name, :counter)
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        def start(name), do: registry.(name)
+      SOLUTION
+      renames: %w[start name],
+      keeps: %w[registry]
+    )
   end
 
   def test_keeps_names_used_only_in_specs
-    assert_renames <<~SOLUTION, %w[Shop swap a b]
-      defmodule Shop do
-        @spec swap(left :: item, other) :: {other, item} when item: var, other: var
-        def swap(a, b), do: {b, a}
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          @spec swap(left :: item, other) :: {other, item} when item: var, other: var
+          def swap(a, b), do: {b, a}
+        end
+      SOLUTION
+      renames: %w[Shop swap a b],
+      keeps: %w[left item other]
+    )
   end
 
   def test_keeps_special_variables
-    assert_renames <<~SOLUTION, %w[Maths place caller]
-      defmodule Maths do
-        def place, do: {__MODULE__, __DIR__, __ENV__}
-        defmacro caller(_), do: {__CALLER__, __STACKTRACE__}
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Maths do
+          def place, do: {__MODULE__, __DIR__, __ENV__}
+          defmacro caller(_), do: {__CALLER__, __STACKTRACE__}
+        end
+      SOLUTION
+      renames: %w[Maths place caller],
+      keeps: %w[__MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__]
+    )
   end
 
   def test_keeps_the_names_of_fields
@@ -140,139 +175,182 @@ class ElixirRepresentationNamesTest < RosettaTest
   end
 
   def test_keeps_types_with_parameters
-    assert_renames <<~SOLUTION, %w[Shop]
-      defmodule Shop do
-        @type pair(item) :: {item, item}
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          @type pair(item) :: {item, item}
+        end
+      SOLUTION
+      renames: %w[Shop],
+      keeps: %w[pair item]
+    )
   end
 
   def test_renames_attributes_that_are_read
-    assert_renames <<~SOLUTION, %w[Shop full? items limit]
-      defmodule Shop do
-        @limit 3
-        def full?(items), do: length(items) == @limit
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          @limit 3
+          def max_items, do: @limit
+        end
+      SOLUTION
+      renames: %w[Shop max_items limit],
+      keeps: %w[]
+    )
   end
 
-  def test_renames_field_with_the_name_of_a_variable
-    assert_renames <<~SOLUTION, %w[tick clock minute]
-      def tick(clock) do
-        minute = clock.minute + 1
-        %{clock | minute: minute}
-      end
-    SOLUTION
+  def test_renames_a_field_with_the_name_of_a_variable
+    assert_names(
+      <<~SOLUTION,
+        def tick(clock) do
+          minute = 1
+          clock.minute + minute
+        end
+      SOLUTION
+      renames: %w[tick clock minute],
+      keeps: %w[]
+    )
   end
 
   def test_renames_function_captures
-    assert_renames <<~SOLUTION, %w[Maths double number double_each numbers double_all]
-      defmodule Maths do
-        def double(number), do: number * 2
-        def double_all(numbers), do: Enum.map(numbers, &double/1)
-        def double_each(numbers), do: Enum.map(numbers, &Maths.double/1)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Maths do
+          def double(number), do: number * 2
+          def doubler, do: &double/1
+          def qualified_doubler, do: &Maths.double/1
+        end
+      SOLUTION
+      renames: %w[Maths double number qualified_doubler doubler],
+      keeps: %w[]
+    )
   end
 
   def test_renames_functions
-    assert_renames <<~'SOLUTION', %w[Greeter greet_all names name greet hello greet_world]
-      defmodule Greeter do
-        def greet(name), do: hello(name)
-        def greet_all(names), do: Enum.map(names, fn name -> Greeter.greet(name) end)
-        def greet_world, do: __MODULE__.greet("world")
-        defp hello(name), do: "Hello, #{name}"
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Greeter do
+          def greet(name), do: hello(name)
+          def greet_world, do: __MODULE__.greet("world")
+          def greet_me, do: Greeter.greet("me")
+          defp hello(name), do: name
+        end
+      SOLUTION
+      renames: %w[Greeter greet name hello greet_me greet_world],
+      keeps: %w[]
+    )
   end
 
   def test_renames_library_names_defined_in_the_solution
-    assert_renames <<~SOLUTION, %w[Lists reverse list]
-      defmodule Lists do
-        def reverse(list), do: Enum.reverse(list)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Lists do
+          def reverse(list), do: Enum.reverse(list)
+        end
+      SOLUTION
+      renames: %w[Lists reverse list],
+      keeps: %w[]
+    )
   end
 
   def test_renames_macros_and_guards
-    assert_renames <<~SOLUTION, %w[Maths even? number is_odd is_even double triple]
-      defmodule Maths do
-        defguard is_even(number) when rem(number, 2) == 0
-        defguardp is_odd(number) when rem(number, 2) == 1
-        defmacro double(number), do: number
-        defmacrop triple(number), do: number
-
-        def even?(number) when is_even(number), do: true
-        def even?(number) when is_odd(number), do: false
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Maths do
+          defguard is_even(number) when rem(number, 2) == 0
+          defguardp is_odd(number) when rem(number, 2) == 1
+          defmacro double(number), do: number
+          defmacrop triple(number), do: number
+        end
+      SOLUTION
+      renames: %w[Maths is_even number is_odd double triple],
+      keeps: %w[]
+    )
   end
 
   def test_renames_modules
-    assert_renames <<~SOLUTION, %w[Shop Counter twice count]
-      defmodule Shop.Counter do
-        def count, do: 1
-        def twice, do: Shop.Counter.count() * 2
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop.Counter do
+          def count, do: 1
+          def twice, do: Shop.Counter.count() * 2
+        end
+      SOLUTION
+      renames: %w[Shop Counter twice count],
+      keeps: %w[]
+    )
   end
 
   def test_renames_nested_modules
-    assert_renames <<~SOLUTION, %w[Shop total Counter count]
-      defmodule Shop do
-        defmodule Counter do
-          def count, do: 1
-        end
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          defmodule Counter do
+          end
 
-        def total, do: Shop.Counter.count()
-      end
-    SOLUTION
+          def counter, do: Shop.Counter
+        end
+      SOLUTION
+      renames: %w[Shop counter Counter],
+      keeps: %w[]
+    )
   end
 
   def test_renames_protocols
-    assert_renames <<~SOLUTION, %w[Shape area shape]
-      defprotocol Shape do
-        def area(shape)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defprotocol Shape do
+          def area(shape)
+        end
+      SOLUTION
+      renames: %w[Shape area shape],
+      keeps: %w[]
+    )
   end
 
   def test_renames_structs
-    assert_renames <<~SOLUTION, %w[Car repaint car new color]
-      defmodule Car do
-        defstruct [:wheels, :color]
-
-        def new(color), do: %__MODULE__{wheels: 4, color: color}
-        def repaint(car), do: %Car{car | color: "red"}
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Car do
+          defstruct [:wheels]
+          def new, do: %Car{wheels: 4}
+        end
+      SOLUTION
+      renames: %w[Car new],
+      keeps: %w[]
+    )
   end
 
   def test_renames_types
-    assert_renames <<~SOLUTION, %w[Shop total items item price name]
-      defmodule Shop do
-        @type price :: integer
-        @typep name :: String.t()
-        @opaque item :: {name, price}
-
-        @spec total([item, ...]) :: price
-        def total(items), do: length(items)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        defmodule Shop do
+          @type price :: integer
+          @typep name :: atom
+          @opaque item :: {name, price}
+        end
+      SOLUTION
+      renames: %w[Shop item name price],
+      keeps: %w[]
+    )
   end
 
   def test_renames_variables_in_matches_and_functions
-    assert_renames <<~SOLUTION, %w[first_total orders order price]
-      def first_total(orders) do
-        {:ok, order} = Enum.fetch(orders, 0)
-        Enum.map(order, fn {_, price} -> price end)
-      end
-    SOLUTION
+    assert_names(
+      <<~SOLUTION,
+        def first(orders) do
+          {:ok, order} = Enum.fetch(orders, 0)
+          Enum.map(order, fn {_, price} -> price end)
+        end
+      SOLUTION
+      renames: %w[first orders order price],
+      keeps: %w[]
+    )
   end
 
   def test_renames_variables
-    assert_renames <<~SOLUTION, %w[Maths total first rest _ignored start fun sum others number]
-      defmodule Maths do
+    assert_names(
+      <<~SOLUTION,
         def total([first | rest], {_ignored, start}, fun) do
           sum = fun.(first) + start
 
@@ -281,7 +359,9 @@ class ElixirRepresentationNamesTest < RosettaTest
             others -> for number <- others, do: number + sum
           end
         end
-      end
-    SOLUTION
+      SOLUTION
+      renames: %w[total first rest _ignored start fun sum others number],
+      keeps: %w[]
+    )
   end
 end
