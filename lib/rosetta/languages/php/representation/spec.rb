@@ -1,6 +1,6 @@
 module Rosetta::Languages::PHP::Representation
   class Spec < Rosetta::Engine::Representation
-    version 10
+    version 11
 
     # Rename names, and variables with their `$`. PHP keeps variables apart
     # from functions, so `$count` and `count()` are different names.
@@ -13,12 +13,24 @@ module Rosetta::Languages::PHP::Representation
                          trait_declaration: :name,      # trait «Greets» { ... }
                          enum_declaration: :name        # enum «Suit» { ... }
 
-    # Rename the names of functions, methods, constants, enum cases and properties.
+    # Rename the names of functions and constants.
     names_are_defined_by function_definition: :name,  # function «area»($width) { ... }
-                         method_declaration: :name,   # public function «area»() { ... }
-                         const_element: :name,        # const «LIMIT» = 10;
-                         enum_case: :name,            # case «Hearts»;
-                         property_element: :name      # private $«count» = 0;
+                         const_element: :name         # const «LIMIT» = 10;
+
+    # Rename the names of methods, properties, class constants and enum cases
+    # only where they are used as members, so a class with a method `max`
+    # keeps the name of PHP's own `max()`.
+    members_are_defined_by method_declaration: :name,  # public function «area»() { ... }
+                           property_element: :name,    # private $«count» = 0;
+                           const_element: :name,       # const «LIMIT» = 10;
+                           enum_case: :name            # case «Hearts»;
+    members_are_used_by member_call_expression: :name,              # $this->«area»()
+                        nullsafe_member_call_expression: :name,     # $this?->«area»()
+                        scoped_call_expression: :name,              # self::«area»()
+                        member_access_expression: :name,            # $this->«count»
+                        nullsafe_member_access_expression: :name,   # $this?->«count»
+                        scoped_property_access_expression: :name,   # self::$«count»
+                        class_constant_access_expression: :name     # Suit::«Hearts»
 
     # Rename parameters.
     names_are_defined_by simple_parameter: :name,             # function area(«$width»)

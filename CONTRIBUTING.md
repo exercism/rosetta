@@ -32,6 +32,8 @@ A merge is only harmful if a mentor would comment differently on the two solutio
 Names follow from the same principle, and give one rule: **rename every name the solution defines, wherever it appears.**
 A name the solution doesn't define, such as a call to a library method, keeps its name.
 If the solution defines a method called `sum`, the engine renames it, even though the library has a `sum` too.
+If a language keeps its members apart from its other names, as PHP does, the engine renames a member's name where the code uses it as a member, and nowhere else.
+A class with a method `max` then keeps the name of PHP's own `max()`.
 
 When in doubt, keep two solutions apart.
 A missed merge only means a mentor sees one more solution.
@@ -381,6 +383,8 @@ The engine renames names in one step, [`Engine::RenameUserDefinedNodes`](./lib/r
 The first walk collects the text of every name defined by a node listed in `names_are_defined_by`.
 The second walk renames every name with one of those texts, wherever it appears: in its definition, and in every use, call and symbol.
 Renaming goes by name, so every use of a renamed name gets the same placeholder.
+If a language lists its members in `members_are_defined_by` and `members_are_used_by`, the first walk collects the members' names apart from the other names.
+The second walk then renames the members' names in the fields that use a member, and the other names everywhere else.
 The engine never reads the exercise's tests or stub for names.
 
 ## 4. Add tests for each rule

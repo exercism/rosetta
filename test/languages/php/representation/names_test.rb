@@ -36,6 +36,37 @@ class PHPRepresentationNamesTest < RosettaTest
     )
   end
 
+  def test_keeps_library_functions_with_the_name_of_a_method_or_property
+    assert_names(
+      <<~SOLUTION,
+        <?php
+        class Stats
+        {
+            private $count = 0;
+            public function max($numbers) { return max($numbers) + count($numbers); }
+        }
+      SOLUTION
+      placeholders: %w[Stats count max $numbers],
+      unchanged: %w[max count]
+    )
+  end
+
+  def test_keeps_library_functions_apart_in_a_class_with_a_method_of_the_same_name
+    refute_same_representation <<~SOLUTION, <<~DIFFERENT
+      <?php
+      class Stats
+      {
+          public function max($numbers) { return max($numbers); }
+      }
+    SOLUTION
+      <?php
+      class Stats
+      {
+          public function min($numbers) { return min($numbers); }
+      }
+    DIFFERENT
+  end
+
   def test_keeps_library_methods
     assert_names(
       <<~SOLUTION,
@@ -265,6 +296,20 @@ class PHPRepresentationNamesTest < RosettaTest
     )
   end
 
+  def test_renames_variables_that_hold_a_member_name
+    assert_names(
+      <<~'SOLUTION',
+        <?php
+        foreach ($names as $name) {
+            $character->{$name} = 1;
+            $character->$name();
+        }
+      SOLUTION
+      placeholders: %w[$name],
+      unchanged: %w[$character]
+    )
+  end
+
   def test_renames_methods
     assert_names(
       <<~SOLUTION,
@@ -276,6 +321,28 @@ class PHPRepresentationNamesTest < RosettaTest
         }
       SOLUTION
       placeholders: %w[Counter add $count total],
+      unchanged: %w[]
+    )
+  end
+
+  def test_renames_members_where_they_are_used_as_members
+    assert_names(
+      <<~SOLUTION,
+        <?php
+        enum Suit
+        {
+            case Hearts;
+        }
+        class Hand
+        {
+            const WILD = Suit::Hearts;
+            public static $count = 0;
+            public $total = 0;
+            public function max() { return $this?->total + self::$count + self::WILD; }
+            public static function min() { return static::max() + (new Hand)->max(); }
+        }
+      SOLUTION
+      placeholders: %w[Suit Hearts Hand WILD count total max min],
       unchanged: %w[]
     )
   end

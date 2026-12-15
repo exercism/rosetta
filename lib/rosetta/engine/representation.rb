@@ -12,8 +12,8 @@ module Rosetta::Engine
 
     STAGE_FILES = { Normalise: "normalise", Reorder: "reorder" }.freeze
 
-    declarations_in :@version, :@names, :@definitions, :@imports, :@imports_appear_in, :@pattern_contexts,
-                    :@placeholder_suffix, :@keywords_used_as_names
+    declarations_in :@version, :@names, :@definitions, :@member_definitions, :@member_uses, :@imports,
+                    :@imports_appear_in, :@pattern_contexts, :@placeholder_suffix, :@keywords_used_as_names
 
     class << self
       # Ruby calls this when a language defines its Representation::Spec.
@@ -59,16 +59,32 @@ module Rosetta::Engine
 
       def name_text(leaf) = leaf.text.delete_prefix(names[leaf.type])
 
+      # The node types that define a member, each with the field that holds
+      # the member's name (see docs/representation.md). A language can call
+      # it more than once.
+      def members_are_defined_by(**fields)
+        @member_definitions = (@member_definitions || {}).merge(fields.to_h { |type, field| [type.to_s, field.to_s] })
+      end
+
+      # The node types that use a member, each with the field that holds the
+      # member's name (see docs/representation.md). A language can call it
+      # more than once.
+      def members_are_used_by(**fields)
+        @member_uses = (@member_uses || {}).merge(fields.to_h { |type, field| [type.to_s, field.to_s] })
+      end
+
       # The leaves of the names defined by the node (see names_are_defined_by).
       # A field can hold several children, as Go's `var a, b int` does, and
       # each of them that is a name counts.
-      def names_defined_by(node)
-        return [] unless @definitions&.key?(node.type)
+      def names_defined_by(node) = names_in(node, @definitions)
 
-        field = @definitions[node.type]
-        children = field ? node.children.select { |child| child.field == field } : node.children
-        children.select { |child| name?(child) }
-      end
+      # The leaves of the members defined by the node (see
+      # members_are_defined_by).
+      def members_defined_by(node) = names_in(node, @member_definitions)
+
+      # The leaves of the node that name a member, where it is defined or
+      # used.
+      def member_names_in(node) = names_in(node, @member_definitions) + names_in(node, @member_uses)
 
       # The code that counts as an import, as code patterns (see
       # docs/representation.md). With no arguments, it returns the compiled
@@ -110,6 +126,14 @@ module Rosetta::Engine
       def run_stage(name, tree) = Rosetta::Engine.run_stage(Rosetta::Engine.output_module(self), name, tree)
 
       private
+      def names_in(node, declarations)
+        return [] unless declarations&.key?(node.type)
+
+        field = declarations[node.type]
+        children = field ? node.children.select { |child| child.field == field } : node.children
+        children.select { |child| name?(child) }
+      end
+
       def form_pattern(form)
         return Pattern.parse("(#{form})") if form.is_a?(Symbol)
 

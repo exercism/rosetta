@@ -58,8 +58,10 @@ module Rosetta::Languages::PHP::Common
         drop_the_text_outside_php_tags!
         write_properties_without_their_dollar!
         write_each_variable_as_one_name!
+        unmark_each_variable_used_as_a_member_name!
         name_the_loop_variable_of_each_foreach!
         name_the_constant_of_each_const_element!
+        name_the_constant_of_each_class_constant_access!
         write_strings_as_their_values!
         write_every_exit_and_die_as_a_call_to_exit!
         drop_empty_brackets_after_new!
@@ -121,6 +123,20 @@ module Rosetta::Languages::PHP::Common
 
     def variable(node, name) = leaf(:variable_name, "$#{name.text}").tap { |variable| variable.field = node.field }
 
+    # Unmark the variable that holds a member's name after `->`, because the
+    # variable is the solution's own, while the name after `->` is a member's.
+    # $character->{$ability}  ->  (member_access_expression object: $character $ability)
+    def unmark_each_variable_used_as_a_member_name!
+      types = ["member_access_expression", "nullsafe_member_access_expression",
+               "member_call_expression", "nullsafe_member_call_expression"]
+      each_node(tree) do |node, _|
+        next unless types.include?(node.type)
+
+        name = node["name"]
+        name.field = nil if name&.type == "variable_name"
+      end
+    end
+
     # Mark the loop variable of each `foreach`, which is the code after `as`.
     # foreach ($xs as $x)  ->  (foreach_statement $xs value: $x ...)
     def name_the_loop_variable_of_each_foreach!
@@ -137,6 +153,15 @@ module Rosetta::Languages::PHP::Common
     def name_the_constant_of_each_const_element!
       each_node(tree) do |node, _|
         node.named_children.first.field = "name" if node.type == "const_element"
+      end
+    end
+
+    # Mark the name of each class constant or enum case that is read, which
+    # comes after `::`.
+    # Suit::Hearts  ->  (class_constant_access_expression Suit name: Hearts)
+    def name_the_constant_of_each_class_constant_access!
+      each_node(tree) do |node, _|
+        node.named_children.last.field = "name" if node.type == "class_constant_access_expression"
       end
     end
 

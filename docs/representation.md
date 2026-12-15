@@ -108,6 +108,21 @@ A language can call `names_are_defined_by` more than once.
 names_are_defined_by :method_parameters, assignment: :left
 ```
 
+### members_are_defined_by and members_are_used_by
+
+Some languages keep the members of a class apart from their other names.
+In PHP, a method `max` can only be called as `$this->max()` or `self::max()`, so a plain `max()` never calls the method.
+Such a language lists the node types that define a member in `members_are_defined_by`, and the node types that use one in `members_are_used_by`, each with the field that holds the member's name.
+If the solution defines a member with a name, the engine renames that name in each of these fields.
+If a node listed in `names_are_defined_by` defines a name, the engine renames that name everywhere else.
+A node type can be in both lists, as PHP's `const_element` is, because `const LIMIT = 10;` defines a member inside a class and a name outside one.
+A language can call each of these more than once.
+
+```ruby
+members_are_defined_by method_declaration: :name
+members_are_used_by member_call_expression: :name
+```
+
 ### imports
 
 A solution that passes its tests has already loaded everything it needs.

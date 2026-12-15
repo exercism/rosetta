@@ -24,4 +24,10 @@ class CollectDefinedNamesTest < Minitest::Test
     tree = node(:program, node(:def, node(:call, leaf("inner")), leaf("go")))
     assert_equal Set["go"], Rosetta::Engine::CollectDefinedNames.([tree], ToyLanguage::Representation::Spec)
   end
+
+  def test_collects_members_apart_from_names
+    tree = node(:program, node(:def, leaf("go")), member_def(leaf("max")))
+    assert_equal Set["go"], Rosetta::Engine::CollectDefinedNames.([tree], ToyLanguage::Representation::Spec)
+    assert_equal Set["max"], Rosetta::Engine::CollectDefinedNames.([tree], ToyLanguage::Representation::Spec, members: true)
+  end
 end

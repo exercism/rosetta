@@ -35,6 +35,21 @@ class RenameUserDefinedNodesTest < Minitest::Test
     assert_equal "(program\n  (call xs max))", represent(tree)
   end
 
+  def test_renames_a_member_where_it_is_defined_and_used_as_a_member
+    tree = node(:program, member_def(leaf("max")), member_call(leaf("xs"), leaf("max")))
+    assert_equal "(program\n  (member_def PLACEHOLDER_1)\n  (member_call xs PLACEHOLDER_1))", represent(tree)
+  end
+
+  def test_keeps_a_library_name_that_the_solution_defines_as_a_member
+    tree = node(:program, member_def(leaf("max")), node(:call, leaf("max")))
+    assert_equal "(program\n  (member_def PLACEHOLDER_1)\n  (call max))", represent(tree)
+  end
+
+  def test_keeps_a_library_member_that_the_solution_defines_as_a_name
+    tree = node(:program, node(:def, leaf("first")), member_call(leaf("xs"), leaf("first")))
+    assert_equal "(program\n  (def PLACEHOLDER_1)\n  (member_call xs first))", represent(tree)
+  end
+
   def test_numbers_placeholders_in_the_order_they_first_appear
     tree = node(:program, node(:def, leaf("b")), node(:def, leaf("a")), node(:call, leaf("b")))
     assert_equal "(program\n  (def PLACEHOLDER_1)\n  (def PLACEHOLDER_2)\n  (call PLACEHOLDER_1))", represent(tree)
