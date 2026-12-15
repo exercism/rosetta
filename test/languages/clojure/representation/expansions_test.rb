@@ -232,6 +232,37 @@ class ClojureRepresentationExpansionsTest < RosettaTest
     REPRESENTATION
   end
 
+  def test_leaves_calls_with_too_few_arguments_as_written
+    assert_representation <<~'SOLUTION', <<~REPRESENTATION
+      (defmacro add [a b] `(+ ~a ~b))
+      (defn f [] (add 1))
+    SOLUTION
+      (source
+        (list_lit defmacro
+          (definition PLACEHOLDER_1)
+          (list_lit fn*
+            (list_lit
+              (vec_lit
+                (local PLACEHOLDER_2)
+                (local PLACEHOLDER_3))
+              (syn_quoting_lit `
+                (list_lit +
+                  (unquoting_lit ~ PLACEHOLDER_2)
+                  (unquoting_lit ~ PLACEHOLDER_3))))))
+        (list_lit def
+          (definition PLACEHOLDER_4)
+          (list_lit fn*
+            (list_lit
+              (vec_lit)
+              (list_lit PLACEHOLDER_1 1)))))
+
+      PLACEHOLDER_1: add
+      PLACEHOLDER_2: a
+      PLACEHOLDER_3: b
+      PLACEHOLDER_4: f
+    REPRESENTATION
+  end
+
   def test_takes_apart_a_map_and_keeps_the_whole
     assert_representation <<~SOLUTION, <<~REPRESENTATION
       (let [{width :width :as box} (make-box)]

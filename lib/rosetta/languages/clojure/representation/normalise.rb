@@ -404,9 +404,12 @@ module Rosetta::Languages::Clojure::Representation
 
     # Put each use's arguments in place of the template's unquotes, and a
     # generated name in place of each name that ends with `#`. Return nil if
-    # the template unquotes code that isn't a parameter.
+    # the use has too few arguments, or if the template unquotes code that
+    # isn't a parameter.
     # (unless x 1 2)  ->  (if x nil (do 1 2))
     def substituted_template(macro, args)
+      return if args.size < macro.parameters.size
+
       names = gensyms
       context = {
         values: macro.parameters.zip(args).to_h,
