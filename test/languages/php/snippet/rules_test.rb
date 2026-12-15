@@ -43,23 +43,66 @@ class PHPSnippetRulesTest < RosettaTest
     SNIPPET
   end
 
-  def test_keeps_require_at_top
+  def test_skips_require_and_include
     assert_snippet <<~SOLUTION, <<~SNIPPET
       <?php
 
-      require_once 'Helpers.php';
+      require 'A.php';
+      require_once 'B.php';
+      include 'C.php';
+      include_once 'D.php';
 
       function add($left, $right)
       {
           return $left + $right;
       }
     SOLUTION
+      function add($left, $right)
+      {
+          return $left + $right;
+      }
+    SNIPPET
+  end
+
+  def test_skips_use_after_require
+    assert_snippet <<~'SOLUTION', <<~SNIPPET
+      <?php
+
+      declare(strict_types=1);
+
       require_once 'Helpers.php';
+
+      use App\Helpers;
 
       function add($left, $right)
       {
           return $left + $right;
       }
+    SOLUTION
+      function add($left, $right)
+      {
+          return $left + $right;
+      }
+    SNIPPET
+  end
+
+  def test_keeps_require_below_code
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      <?php
+
+      function add($left, $right)
+      {
+          return $left + $right;
+      }
+
+      require_once 'Helpers.php';
+    SOLUTION
+      function add($left, $right)
+      {
+          return $left + $right;
+      }
+
+      require_once 'Helpers.php';
     SNIPPET
   end
 
@@ -326,8 +369,6 @@ class PHPSnippetRulesTest < RosettaTest
 
 
     SOLUTION
-      require_once 'Helpers.php';
-
       function twoFer(?string $name = null): string
       {
           $who = $name ?? 'you';
