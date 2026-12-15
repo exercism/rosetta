@@ -1,2 +1,0 @@
-<?php
-'testA' . "{$c}testB";

@@ -1,2 +1,0 @@
-<?php
-function_exists();

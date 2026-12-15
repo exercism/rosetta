@@ -1,3 +1,0 @@
-Factors←{(⍵=1.0):(⍬) ⋄ candidates←(1)↓⍳⌊⍵*÷2
-    first←(⊃(candidates/⍨0=candidates∣⍵),(⍵))
-    (first),∇ ⍵÷first}

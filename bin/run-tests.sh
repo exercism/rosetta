@@ -29,7 +29,7 @@ if [ -z "${1:-}" ]; then
 else
     # Test names and files use underscores where track slugs use hyphens.
     name="${1//-/_}"
-    language_tests=$(ls "test/languages/${name}_test.rb" test/languages/"${name}"/*_test.rb 2>/dev/null || true)
+    language_tests=$(ls test/languages/"${name}"/*_test.rb test/languages/"${name}"/*/*_test.rb 2>/dev/null || true)
     for test_file in ${language_tests}; do
         bundle exec ruby -Itest "${test_file}"
     done
@@ -40,6 +40,7 @@ else
     FUZZ_TRACKS="$1" bundle exec ruby -Itest test/fuzz_test.rb
 fi
 
+shopt -s nullglob
 for test_dir in test/fixtures/requests/${track_slug}/*/; do
     test_dir="${test_dir%/}"
     response_file="${test_dir}/response.json"

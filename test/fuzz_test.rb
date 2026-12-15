@@ -1,14 +1,15 @@
 require "test_helper"
 require "golden"
+require "rule_solutions"
 
-# Runs every track over its golden solutions and its fixtures, with simple
-# changes to each file, and checks two things:
+# Runs every track over its golden solutions and the solutions in its snippet
+# rule tests, with simple changes to each file, and checks two things:
 #
 # - The request never raises. It returns a representation, or a 200 with a
 #   reason the website knows.
 # - The same request gets the same response twice.
 #
-# By default it takes one golden solution and one fixture per track, picked
+# By default it takes one golden solution and one rule test solution per track, picked
 # with a fixed seed. To take more, set FUZZ_SAMPLE, and to limit it to some
 # tracks, set FUZZ_TRACKS:
 #
@@ -54,18 +55,17 @@ class FuzzTest < Minitest::Test
     golden = golden.sample(SAMPLE, random:)
     solutions = golden.map { |solution| [solution.id, solution.files, Golden.exercise_files(track, solution.exercise)] }
 
-    fixtures = fixture_dirs(track)
-    fixtures = fixtures.sample(SAMPLE, random:)
-    solutions + fixtures.map { |dir| ["fixture #{File.basename(dir)}", fixture_files(dir), {}] }
+    rule_solutions = rule_solutions(track).sample(SAMPLE, random:)
+    solutions + rule_solutions.map { |name, files| ["rule test #{name}", files, {}] }
   end
 
-  def self.fixture_dirs(track)
-    root = File.expand_path("fixtures", __dir__)
-    [track, "#{track}-multi-file"].flat_map { |name| Dir.glob(File.join(root, name, "*")).sort }.select { |dir| File.directory?(dir) }
-  end
+  # The language's file extension matters, as the engine ignores other files.
+  def self.rule_solutions(track)
+    path = File.expand_path("languages/#{track.tr('-', '_')}/snippet/rules_test.rb", __dir__)
+    return [] unless File.exist?(path)
 
-  def self.fixture_files(dir)
-    Golden.read_files(dir).reject { |path, _| path.start_with?("expected_", "equivalent") }
+    filename = Class.new(RosettaTest) { track(track) }.new("").default_filename
+    RuleSolutions.(path).each_with_index.map { |source, index| [index + 1, { filename => source }] }
   end
 
   def self.tracks

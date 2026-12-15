@@ -1,1 +1,0 @@
-struct my_struct;
