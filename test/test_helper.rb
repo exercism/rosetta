@@ -3,7 +3,6 @@ $LOAD_PATH.unshift(File.expand_path("../lib", __dir__))
 require "rosetta"
 require "minitest/autorun"
 require "minitest/pride" if $stdout.tty?
-require_relative "fixture_case"
 
 class RosettaTest < Minitest::Test
   # Every language's test sets this, and the helpers below use it.
@@ -39,10 +38,21 @@ class RosettaTest < Minitest::Test
     refute_equal(*representations)
   end
 
-  # The expected text is laid out as in a fixture's representation.txt.
+  # The expected text is the representation, then a blank line and each
+  # placeholder with the name it replaced, such as "PLACEHOLDER_1: Maths".
   def assert_representation(code, expected)
     result = represent(code)
-    assert_equal expected, FixtureCase.representation_text(result.representation, result.mapping)
+    refute_nil result.representation, "The solution got no representation: #{result.reason}"
+    names = result.mapping.map { |placeholder, name| "#{placeholder}: #{name}\n" }
+    assert_equal expected, [result.representation, "\n", *(["\n"] if names.any?), *names].join
+  end
+
+  # The names are in the order of their placeholders. Every other name keeps
+  # its name.
+  def assert_renames(code, names)
+    result = represent(code)
+    refute_nil result.representation, "The solution got no representation: #{result.reason}"
+    assert_equal names, result.mapping.values
   end
 
   def assert_snippet(code, expected)

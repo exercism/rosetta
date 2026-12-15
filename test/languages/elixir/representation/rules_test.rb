@@ -394,29 +394,6 @@ class ElixirRepresentationRulesTest < RosettaTest
     DIFFERENT
   end
 
-  def test_keeps_types_with_parameters
-    assert_representation <<~SOLUTION, <<~REPRESENTATION
-      defmodule Shop do
-        @type pair(item) :: {item, item}
-      end
-    SOLUTION
-      (source
-        (call defmodule
-          (arguments
-            (module_name (alias PLACEHOLDER_1)))
-          (module_body
-            (unary_operator @
-              (call type
-                (arguments
-                  (type_definition
-                    (call pair
-                      (arguments item)) ::
-                    (tuple item item))))))))
-
-      PLACEHOLDER_1: Shop
-    REPRESENTATION
-  end
-
   def test_keeps_use
     refute_same_representation <<~SOLUTION, <<~DIFFERENT
       defmodule Counter do

@@ -7,9 +7,9 @@ Ruby, in [`lib/rosetta/languages/ruby/`](./lib/rosetta/languages/ruby/), is the 
 The steps are:
 
 1. Pin and build the grammar.
-2. Add fixture tests.
+2. Plan the tests.
 3. Declare the language's names and write its stages.
-4. Add tests for each stage.
+4. Add tests for each rule.
 5. Write the snippet.
 6. Set the version.
 
@@ -64,43 +64,62 @@ If it reports syntax errors on valid code, try a newer commit or another grammar
 
 Changing a grammar's commit later can change the representation of any solution in that language, so bump the language's version in the same commit (see step 6).
 
-## 2. Add fixture tests
+## 2. Plan the tests
 
-A fixture test checks Rosetta's output for one solution against files that sit beside it.
-Each one lives in `test/fixtures/<track>/<name>/`, and holds:
+Each rule a language adds gets one Ruby test, named after the rule, in a folder for its output:
 
-- The input files, which are the solution being tested.
-- `equivalent.<ext>`: code that should generate the same representation as the input. Take the input, rename the names the student chose, change the formatting, and use other syntactic sugar that the representation treats as the same.
-- `expected_mapping.json`: the mapping from placeholders to the names they replace.
-- `expected_representation.txt` (optional): the expected output, for a fixture that gives the output by hand and not as code.
+```
+test/languages/<track>/
+  snippet/rules_test.rb           one test per snippet rule
+  representation/rules_test.rb    one test per representation rule
+  analysis/general_test.rb        one test per general analysis rule
+  analysis/<exercise>_test.rb     one file per exercise, testing only its own rules
+```
 
-A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the syntactic sugar listed in its `transition/<language>/representer.md`.
-Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
+If a rules file gets long, split it by subject in the same folder, such as `representation/names_test.rb`.
+[`test/languages/elixir/`](./test/languages/elixir/) is the worked example.
 
-Then create `test/languages/<track>_test.rb`:
+Each test class extends `RosettaTest` and names its track with `track "<track>"`.
+An exercise's test class also names its exercise with `exercise "<slug>"`, and the general analysis tests leave it out.
+The student's code goes in heredocs.
+When a test compares two pieces of code, give the heredocs different terminators, so the test reads as the solution and what it becomes:
 
 ```ruby
-require "test_helper"
-
-class PythonTest < RosettaTest
-  extend UpstreamTests
-
-  track "python"
-
-  DEVIATIONS = {}.freeze
-
-  upstream_tests ".py", deviations: DEVIATIONS
+def test_sorts_maps
+  assert_same_representation <<~SOLUTION, <<~SAME
+    def new(color), do: %{wheels: 4, color: color}
+  SOLUTION
+    def new(color), do: %{color: color, wheels: 4}
+  SAME
 end
 ```
 
+If the code holds `#{` or a backslash, quote the terminator (`<<~'SOLUTION'`), so Ruby reads the code as written.
+`RosettaTest` (in [`test/test_helper.rb`](./test/test_helper.rb)) gives you these assertions:
+
+- `assert_same_representation` and `refute_same_representation` check that two solutions generate the same representation, or different ones. Either one also takes a hash of files by their names, for a rule about several files.
+- `assert_renames` checks which names a solution's mapping renames, in the order of their placeholders. Every other name must keep its name.
+- `assert_representation` checks the whole representation and its mapping. Use it only for a rule that the other assertions can't show.
+- `assert_parse_error` checks that a solution doesn't parse, and so gets no representation. `assert_unrepresentable` checks that a solution gets no representation, for a given reason.
+- `assert_snippet` checks a solution's snippet.
+- `assert_comments` checks the analysis's comments on a solution. Each comment is its key, or its key and params if it has any.
+
+Also give `snippet/rules_test.rb` two or three tests of full, realistic solutions where several snippet rules apply at once, such as docs, comments, imports and blank lines.
+The representation needs no such tests, because the golden tests run every rule together over real solutions.
+
+Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
+
+### The older layout
+
+Some languages still test their representation in `test/languages/<track>_test.rb`, against fixtures from the track's old representer in `test/fixtures/<track>/<name>/`.
+Each fixture holds the input files, `equivalent.<ext>` (code that should generate the same representation as the input), `expected_mapping.json` and, optionally, `expected_representation.txt`.
 `upstream_tests` (in [`test/test_helper.rb`](./test/test_helper.rb)) checks three things for every fixture:
 
 1. Equivalence: the input and `equivalent.<ext>` generate the same representation.
 2. Mapping: the names renamed are the ones in `expected_mapping.json`.
 3. Distinctness: two fixtures generate the same representation exactly when they have the same expected output.
 
-Every fixture must pass.
-If Rosetta deliberately differs from a fixture, add a deviation that says how and why:
+If Rosetta deliberately differs from a fixture, a deviation says how and why:
 
 ```ruby
 DEVIATIONS = {
@@ -120,8 +139,8 @@ DEVIATIONS = {
 - `why`: the reason. Every deviation needs one.
 
 If a fixture's mapping lacks names that Rosetta renames (it keeps the names of library methods, even if the solution defines them), list the fixture in `upstream_tests`'s `renamed:` argument, with one reason for all of them in `renamed_why:`.
-
 Never use a deviation to hide a merge of two fixtures with different expected outputs.
+When a language moves to the layout above, its rule tests must run every rule line and branch that its fixtures ran.
 
 ## 3. Declare the names and write the stages
 
@@ -163,7 +182,7 @@ languages/ruby/
 - `snippet/spec.rb` declares the snippet's `version` and what to leave out of it (see step 5).
 - `common/` also holds the stages that every output needs, which are the representation and the analysis.
 - `representation/` also holds the stages that only the representation needs.
-- `analysis/` also holds the Normalise stage that only the analysis needs, an `ExerciseAnalysis` with the questions and helpers shared by every exercise, and one analysis for each exercise, named after the exercise's slug ([docs/analysis.md](./docs/analysis.md) describes them). Give each exercise's analysis a test file in `test/languages/<track>/`, such as `two_fer_analysis_test.rb`.
+- `analysis/` also holds the Normalise stage that only the analysis needs, an `ExerciseAnalysis` with the questions and helpers shared by every exercise, and one analysis for each exercise, named after the exercise's slug ([docs/analysis.md](./docs/analysis.md) describes them). Give each exercise's analysis a test file in `test/languages/<track>/analysis/`, such as `two_fer_test.rb` (see step 2).
 
 A rewrite goes in `common/normalise.rb` only if no analysis rule needs to see the syntactic sugar that it hides. If you aren't sure, put it in `representation/normalise.rb`.
 Every `Reorder` goes in `representation/`, and so does dropping docstrings, as the analysis may read them.
@@ -382,16 +401,10 @@ The second walk renames every name with one of those texts, wherever it appears:
 Renaming goes by name, so every use of a renamed name gets the same placeholder.
 The engine never reads the exercise's tests or stub for names.
 
-## 4. Add tests for each stage
+## 4. Add tests for each rule
 
-Give each stage a test file of its own in `test/languages/<track>/`, which tests that stage's job, and test the language's names in `test/languages/<track>/names_test.rb`.
-See [`test/languages/ruby/`](./test/languages/ruby/).
-
-Test `GenerateAST` against the language's own parser: for a set of snippets (from the tests and the golden data), check that two snippets get the same tree from `GenerateAST` exactly when the parser gives them the same tree, ignoring locations and names.
-Ruby's test uses the `parser` gem, which the old Ruby representer used, and lists each pair where `GenerateAST` deliberately differs, with the reason.
-
-Keep the fixture tests and the tests of Rosetta as a whole in `test/languages/<track>_test.rb`.
-`RosettaTest` gives you `assert_same_representation`, `refute_same_representation`, `assert_parse_error` (which checks that a solution doesn't parse, and so gets no representation) and `assert_unrepresentable` (which checks that a solution gets no representation, for a given reason).
+Give every rule from step 3 its test, in the files described in step 2.
+A test checks one rule, and its name says what the rule does, such as `test_sorts_maps` or `test_keeps_the_short_name_of_an_alias`.
 
 Also add a request test: a `test/fixtures/requests/<track>/<name>/request.json` with a typical solution and its tests, and an `expected_response.json` made by running `./bin/run.sh test/fixtures/requests/<track>/<name>/request.json test/fixtures/requests/<track>/<name>` and copying `response.json` after checking it.
 
@@ -424,7 +437,7 @@ end
 A language's snippet reads the comments and docstrings declared in `common/spec.rb`, so `remove :comments, :docstrings` needs nothing else.
 [docs/snippets.md](./docs/snippets.md) explains every declaration.
 To choose the words, look at the start of the track's example solutions.
-Add a test to [`test/engine/snippet_test.rb`](./test/engine/snippet_test.rb) for anything unusual, and run the track's request tests, whose expected responses include the snippet.
+Give each snippet rule a test in `test/languages/<track>/snippet/rules_test.rb` (see step 2), and run the track's request tests, whose expected responses include the snippet.
 If a file doesn't parse, its snippet is the code as the student wrote it, so the rules apply only to files that parse.
 
 Bump the snippet's version whenever its snippets could change. The snippet's version is separate from the representation's version.
@@ -461,11 +474,11 @@ If a change only touches one language's files (its folder, its grammar's pin or 
 ./bin/run-tests.sh ruby
 ```
 
-With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and the files in `test/languages/<track>/`), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
+With a track slug, the script runs the language's own tests (`test/languages/<track>_test.rb` and every test file in `test/languages/<track>/` and its folders), its golden tests (if it has golden data), its fuzz test and its request tests in `test/fixtures/requests/<track>/`.
 To run one of those on its own, use these commands:
 
 ```shell
-bundle exec ruby -Itest test/languages/ruby_test.rb
+bundle exec ruby -Itest test/languages/elixir/representation/names_test.rb
 bundle exec ruby -Itest test/golden_test.rb -n /test_ruby_/
 FUZZ_TRACKS=ruby bundle exec ruby -Itest test/fuzz_test.rb
 ```

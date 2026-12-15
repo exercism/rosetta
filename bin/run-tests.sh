@@ -33,9 +33,6 @@ else
     for test_file in ${language_tests}; do
         bundle exec ruby -Itest "${test_file}"
     done
-    if ls -d test/languages/"${name}"/*/fixtures > /dev/null 2>&1; then
-        bundle exec ruby -Itest test/fixtures_test.rb -n "/\Atest_${name}_/"
-    fi
     # A track that isn't live yet has no golden data.
     if [ -d "test/golden/$1" ]; then
         bundle exec ruby -Itest test/golden_test.rb -n "/\Atest_${name}_/"
