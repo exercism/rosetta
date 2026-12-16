@@ -10,7 +10,7 @@ module Rosetta::Languages::Raku::Snippet
     remove :comments # my $x = 1; «# The answer»
 
     # Skip the unit declarations and imports at the top of the file, up to the first other statement.
-    skip_at_top :unit, # «unit module Leap;»
-                :use   # «use v6;»
+    skip_at_top "unit", # «unit module Leap;»
+                "use"   # «use v6;»
   end
 end

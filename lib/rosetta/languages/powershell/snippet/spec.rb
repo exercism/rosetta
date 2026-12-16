@@ -11,6 +11,6 @@ module Rosetta::Languages::Powershell::Snippet
 
     # Skip the `using` statements at the top of the file, up to the first
     # other statement.
-    skip_at_top :using # «using namespace System.Text»
+    skip_at_top "using" # «using namespace System.Text»
   end
 end

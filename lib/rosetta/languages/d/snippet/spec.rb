@@ -11,8 +11,8 @@ module Rosetta::Languages::D::Snippet
 
     # Skip the module declaration and the imports at the top of the file, up
     # to the first other statement.
-    skip_at_top :module, # «module leap;»
-                :import  # «import std.format : format;»
+    skip_at_top "module", # «module leap;»
+                "import"  # «import std.format : format;»
 
     # A D file with a module declaration holds all its other statements inside
     # one module_def node. Skip only the declaration and show the code after it.

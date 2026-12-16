@@ -10,9 +10,9 @@ module Rosetta::Languages::Nim::Snippet
     remove :comments # let x = 1 «# The answer»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import,  # «import strutils»
-                :from,    # «from math import sqrt»
-                :include, # «include helpers»
-                :export   # «export sqrt»
+    skip_at_top "import",  # «import strutils»
+                "from",    # «from math import sqrt»
+                "include", # «include helpers»
+                "export"   # «export sqrt»
   end
 end

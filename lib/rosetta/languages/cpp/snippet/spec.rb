@@ -13,7 +13,7 @@ module Rosetta::Languages::Cpp::Snippet
     skip_at_top "#include",        # «#include <string>»
                 "#pragma",         # «#pragma once»
                 "using namespace", # «using namespace std;»
-                :namespace         # «namespace leap {»
+                "namespace"        # «namespace leap {»
 
     # Skip only the header line of a namespace, and show the code inside it.
     containers :namespace_definition # «namespace leap {» ... «}»

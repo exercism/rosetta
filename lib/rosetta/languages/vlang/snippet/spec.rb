@@ -10,7 +10,7 @@ module Rosetta::Languages::Vlang::Snippet
     remove :comments # x := 1 «// The answer»
 
     # Skip the module clause and imports at the top of the file, up to the first other statement.
-    skip_at_top :module, # «module main»
-                :import  # «import strings»
+    skip_at_top "module", # «module main»
+                "import"  # «import strings»
   end
 end

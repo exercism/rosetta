@@ -12,11 +12,11 @@ module Rosetta::Languages::Julia::Snippet
 
     # Skip the module header, the imports, the includes and the exports at the
     # top of the file, up to the first other statement.
-    skip_at_top :module,  # «module Leap»
-                :using,   # «using Test»
-                :import,  # «import Base: show»
-                :include, # «include("helpers.jl")»
-                :export   # «export is_leap_year»
+    skip_at_top "module",  # «module Leap»
+                "using",   # «using Test»
+                "import",  # «import Base: show»
+                "include", # «include("helpers.jl")»
+                "export"   # «export is_leap_year»
 
     # Skip only the header line of a module, and show the code inside it.
     containers module_definition: :block # «module Leap» ...

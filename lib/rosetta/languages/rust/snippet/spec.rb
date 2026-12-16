@@ -10,8 +10,8 @@ module Rosetta::Languages::Rust::Snippet
     remove :comments # let x = 1; «// The answer»
 
     # Skip the imports and crate attributes at the top of the file, up to the first other statement.
-    skip_at_top :use,    # «use std::collections::HashMap;»
-                :extern, # «extern crate regex;»
-                "#!["    # «#![allow(dead_code)]»
+    skip_at_top "use",    # «use std::collections::HashMap;»
+                "extern", # «extern crate regex;»
+                "#!["     # «#![allow(dead_code)]»
   end
 end

@@ -10,6 +10,6 @@ module Rosetta::Languages::Euphoria::Snippet
     remove :comments # integer x = 1 «-- The answer»
 
     # Skip the includes at the top of the file, up to the first other statement.
-    skip_at_top :include # «include std/math.e»
+    skip_at_top "include" # «include std/math.e»
   end
 end

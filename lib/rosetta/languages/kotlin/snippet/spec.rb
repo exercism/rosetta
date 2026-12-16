@@ -10,8 +10,8 @@ module Rosetta::Languages::Kotlin::Snippet
     remove :comments # val x = 1 «// The answer»
 
     # Skip the package header, imports and file annotations at the top of the file, up to the first other statement.
-    skip_at_top :package, # «package leap»
-                :import,  # «import kotlin.math.abs»
-                "@file:"  # «@file:JvmName("Leap")»
+    skip_at_top "package", # «package leap»
+                "import",  # «import kotlin.math.abs»
+                "@file:"   # «@file:JvmName("Leap")»
   end
 end

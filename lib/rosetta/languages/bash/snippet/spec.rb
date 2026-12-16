@@ -12,6 +12,6 @@ module Rosetta::Languages::Bash::Snippet
 
     # Skip the files sourced at the top of the file, up to the first other
     # statement.
-    skip_at_top :source # «source ./utils.bash»
+    skip_at_top "source" # «source ./utils.bash»
   end
 end

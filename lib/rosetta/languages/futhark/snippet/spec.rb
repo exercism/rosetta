@@ -11,7 +11,7 @@ module Rosetta::Languages::Futhark::Snippet
 
     # Skip the imports and opens at the top of the file, up to the first
     # other declaration.
-    skip_at_top :import, # «import "lib/github.com/diku-dk/sorts/merge_sort"»
-                :open    # «open i32»
+    skip_at_top "import", # «import "lib/github.com/diku-dk/sorts/merge_sort"»
+                "open"    # «open i32»
   end
 end

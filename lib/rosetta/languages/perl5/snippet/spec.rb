@@ -10,7 +10,7 @@ module Rosetta::Languages::Perl5::Snippet
     remove :comments # my $x = 1; «# The answer»
 
     # Skip the package declaration and pragmas at the top of the file, up to the first other statement.
-    skip_at_top :package,           # «package Leap;»
+    skip_at_top "package",          # «package Leap;»
                 "use strict",       # «use strict;»
                 "use warnings",     # «use warnings;»
                 "use v5",           # «use v5.36;»

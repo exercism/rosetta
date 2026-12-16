@@ -10,8 +10,8 @@ module Rosetta::Languages::Scheme::Snippet
     remove :comments # (define x 1) «; The answer»
 
     # Skip the imports and module declarations at the top of the file, up to the first other statement.
-    skip_at_top "(import",        # «(import (rnrs))»
-                "(use-modules",   # «(use-modules (srfi srfi-1))»
-                "(define-module"  # «(define-module (leap))»
+    skip_at_top "(import",       # «(import (rnrs))»
+                "(use-modules",  # «(use-modules (srfi srfi-1))»
+                "(define-module" # «(define-module (leap))»
   end
 end

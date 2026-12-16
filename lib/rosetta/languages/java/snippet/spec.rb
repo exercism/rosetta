@@ -10,8 +10,8 @@ module Rosetta::Languages::Java::Snippet
     remove :comments # int x = 1; «// The answer»
 
     # Skip the package declaration and imports at the top of the file, up to the first other statement.
-    skip_at_top :package, # «package leap;»
-                :import   # «import java.util.List;»
+    skip_at_top "package", # «package leap;»
+                "import"   # «import java.util.List;»
 
     # Show only the code inside a class that holds the whole solution. A file
     # with several classes, enums, records or interfaces keeps their headers.

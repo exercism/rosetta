@@ -40,7 +40,7 @@ class InheritDeclarationsTest < Minitest::Test
       class Spec < Rosetta::Engine::Snippet
         version 2
         remove :comments
-        skip_at_top :require
+        skip_at_top "require"
       end
     end
   end
@@ -77,7 +77,7 @@ class InheritDeclarationsTest < Minitest::Test
 
     module Snippet
       class Spec < Parent::Snippet::Spec
-        skip_at_top :load
+        skip_at_top "load"
       end
     end
   end

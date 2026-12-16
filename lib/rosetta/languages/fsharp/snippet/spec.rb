@@ -10,9 +10,9 @@ module Rosetta::Languages::FSharp::Snippet
     remove :comments # let x = 1 «// The answer»
 
     # Skip the module declaration and opens at the top of the file, up to the first other statement.
-    skip_at_top :module,    # «module Leap»
-                :namespace, # «namespace Exercism»
-                :open       # «open System»
+    skip_at_top "module",    # «module Leap»
+                "namespace", # «namespace Exercism»
+                "open"       # «open System»
 
     # Skip only the header line of a module or namespace, and show the code inside it.
     containers :named_module, # «module Leap» ...
