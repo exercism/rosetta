@@ -25,8 +25,8 @@ If you just see a problem and want to tell us, that's great too. Please open a [
 
 To see your change on a snippet, start from a fresh clone and follow these steps.
 
-1. Install Ruby 4.0.7 (the version in `.ruby-version`), git and a C compiler.
-   With rvm, run `rvm install ruby-4.0.7`.
+1. Install git, a C compiler and the Ruby version named in `.ruby-version`.
+   With rvm, run `rvm install $(cat .ruby-version)`.
 2. Run `bundle install`.
 3. Build the grammar for your language, for example `./bin/build-grammars ruby`.
    This is much quicker than building every grammar.
