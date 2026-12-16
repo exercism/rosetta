@@ -9,7 +9,7 @@
   },
   "snippet": {
     "snippet": "def two_fer(name=\"you\"):\n    return f\"One for {name}, one for me.\"\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [],

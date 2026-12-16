@@ -172,7 +172,6 @@ class SnippetTest < Minitest::Test
     ELIXIR
     expected = <<~ELIXIR
       defmodule Leap do
-
         @spec leap_year?(integer) :: boolean
         def leap_year?(year), do: rem(year, 4) == 0
       end

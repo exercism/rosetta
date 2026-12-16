@@ -4,7 +4,7 @@
 module Rosetta::Languages::Ballerina::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Work on lines, because the grammar reads the code as a flat list of tokens.
     lines_only

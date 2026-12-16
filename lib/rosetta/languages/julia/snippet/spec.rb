@@ -4,7 +4,7 @@
 module Rosetta::Languages::Julia::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 5
+    version 6
 
     # Remove every comment and docstring, wherever they are.
     remove :comments,   # x = 1 «# The answer»

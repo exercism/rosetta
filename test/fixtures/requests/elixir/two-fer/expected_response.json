@@ -10,7 +10,7 @@
   },
   "snippet": {
     "snippet": "defmodule TwoFer do\n  @spec two_fer(String.t()) :: String.t()\n  def two_fer(name \\\\ \"you\"), do: \"One for #{name}, one for me.\"\nend\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [

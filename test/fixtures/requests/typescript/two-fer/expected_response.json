@@ -9,7 +9,7 @@
   },
   "snippet": {
     "snippet": "export function twoFer(name: string = 'you'): string {\n  return `One for ${name}, one for me.`\n}\n",
-    "version": 2
+    "version": 3
   },
   "analysis": {
     "comments": [],

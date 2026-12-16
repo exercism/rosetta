@@ -39,7 +39,28 @@ class ElixirSnippetRulesTest < RosettaTest
     SNIPPET
   end
 
-  def test_keeps_blank_line_after_doc
+  def test_drops_blank_line_after_moduledoc_heredoc
+    assert_snippet <<~'SOLUTION', <<~'SNIPPET'
+      defmodule TwoFer do
+        @moduledoc """
+        Says two-fer
+        """
+
+        import String
+
+        # The answer
+        def two_fer(name \\ "you"), do: "One for #{name}, one for me."
+      end
+    SOLUTION
+      defmodule TwoFer do
+        import String
+
+        def two_fer(name \\ "you"), do: "One for #{name}, one for me."
+      end
+    SNIPPET
+  end
+
+  def test_drops_blank_line_after_removed_doc
     assert_snippet <<~SOLUTION, <<~SNIPPET
       defmodule Maths do
         @moduledoc "Simple maths"
@@ -48,7 +69,6 @@ class ElixirSnippetRulesTest < RosettaTest
       end
     SOLUTION
       defmodule Maths do
-
         def add(left, right), do: left + right
       end
     SNIPPET
@@ -98,6 +118,24 @@ class ElixirSnippetRulesTest < RosettaTest
         require Logger
 
         def double(number), do: number <<< 1
+      end
+    SNIPPET
+  end
+
+  def test_keeps_one_blank_line_where_a_removed_doc_had_blank_lines_around_it
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      defmodule Maths do
+        def one, do: 1
+
+        @doc "Two"
+
+        def two, do: 2
+      end
+    SOLUTION
+      defmodule Maths do
+        def one, do: 1
+
+        def two, do: 2
       end
     SNIPPET
   end
@@ -359,7 +397,6 @@ class ElixirSnippetRulesTest < RosettaTest
       end
     SOLUTION
       defmodule BoutiqueInventory do
-
         @type item :: %{name: String.t(), price: number() | nil, quantity_by_size: map()}
 
         def sort_by_price(inventory) do
@@ -373,6 +410,7 @@ class ElixirSnippetRulesTest < RosettaTest
         def update_names(inventory, old_word, new_word) do
           Enum.map(inventory, fn item ->
             %{item | name: String.replace(item.name, old_word, new_word)}
+          end)
     SNIPPET
   end
 
@@ -415,7 +453,6 @@ class ElixirSnippetRulesTest < RosettaTest
       end
     SOLUTION
       defmodule Lasagna do
-
         @minutes_per_layer 2
 
         @spec expected_minutes_in_oven() :: pos_integer()
@@ -428,6 +465,8 @@ class ElixirSnippetRulesTest < RosettaTest
 
         @spec preparation_time_in_minutes(pos_integer()) :: pos_integer()
         def preparation_time_in_minutes(layers), do: layers * @minutes_per_layer
+
+        def total_time_in_minutes(layers, minutes) do
     SNIPPET
   end
 
