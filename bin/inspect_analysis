@@ -1,0 +1,44 @@
+#!/usr/bin/env -S ruby -W0
+
+# Synopsis:
+# Show the comments that an exercise's analysis gives a file.
+
+# Arguments:
+# $1: track slug
+# $2: exercise slug
+# $3: path to a source file
+
+# Output:
+# Each comment, with its type and params.
+
+# Example:
+# ./bin/inspect_analysis ruby leap path/to/leap.rb
+
+# -W0 in the first line stops RubyGems printing warnings about other
+# installed gems, which have nothing to do with the output.
+require "json"
+require_relative "../lib/rosetta"
+
+track_slug, exercise_slug, path = ARGV
+abort "usage: ./bin/inspect_analysis track-slug exercise-slug path/to/file" unless track_slug && exercise_slug && path
+
+# The analysis finds the solution's main file through the exercise's config,
+# so this names the given file as the only solution file.
+filename = File.basename(path)
+exercise_files = { ".meta/config.json" => JSON.generate(files: { solution: [filename] }) }
+
+analysis = Rosetta::Generate.(
+  track_slug, { filename => File.read(path) },
+  outputs: [:analysis], exercise_slug:, exercise_files:
+)[:analysis]
+
+if analysis[:error]
+  puts "No analysis (#{analysis[:error][:type]}: #{analysis[:error][:message]})"
+  exit
+end
+
+puts "No comments." if analysis[:comments].empty?
+analysis[:comments].each do |comment|
+  params = comment[:params] ? " #{comment[:params]}" : ""
+  puts "- #{comment[:comment]} (#{comment[:type]})#{params}"
+end

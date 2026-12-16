@@ -1,0 +1,25 @@
+#!/usr/bin/env -S ruby -W0
+
+# Synopsis:
+# Show the snippet that Rosetta makes from a file.
+
+# Arguments:
+# $1: track slug
+# $2: path to a source file
+
+# Output:
+# The snippet.
+
+# Example:
+# ./bin/inspect_snippet ruby path/to/two_fer.rb
+
+# -W0 in the first line stops RubyGems printing warnings about other
+# installed gems, which have nothing to do with the output.
+require_relative "../lib/rosetta"
+
+track_slug, path = ARGV
+abort "usage: ./bin/inspect_snippet track-slug path/to/file" unless track_slug && path
+
+filename = File.basename(path)
+snippet = Rosetta::Generate.(track_slug, { filename => File.read(path) }, outputs: [:snippet])[:snippet]
+puts snippet[:snippet] || snippet[:error][:message]

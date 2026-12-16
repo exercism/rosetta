@@ -1,0 +1,27 @@
+#!/usr/bin/env -S ruby -W0
+
+# Synopsis:
+# Show the representation that Rosetta makes from a file.
+
+# Arguments:
+# $1: track slug
+# $2: path to a source file
+
+# Output:
+# The representation, then the mapping from each placeholder to the name it
+# replaced.
+
+# Example:
+# ./bin/inspect_representation ruby path/to/two_fer.rb
+
+# -W0 in the first line stops RubyGems printing warnings about other
+# installed gems, which have nothing to do with the output.
+require_relative "../lib/rosetta"
+
+track_slug, path = ARGV
+abort "usage: ./bin/inspect_representation track-slug path/to/file" unless track_slug && path
+abort "#{track_slug} has no language of its own, so Rosetta doesn't represent it." unless Rosetta::Languages.for(track_slug)
+
+result = Rosetta::RepresentSolution.(track_slug, { File.basename(path) => File.read(path) })
+puts result.representation || "None (#{result.reason}: #{result.error[:message]})"
+puts "\n#{result.mapping}" if result.representation
