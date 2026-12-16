@@ -8,8 +8,8 @@ module Rosetta::Languages::Idris::Snippet
 
     # Skip the module header, the imports and the `%default` pragma at the
     # top of the file, up to the first other statement.
-    skip_at_top :module,   # «module Leap»
-                :import,   # «import Data.List»
+    skip_at_top "module",  # «module Leap»
+                "import",  # «import Data.List»
                 "%default" # «%default total»
   end
 end

@@ -11,6 +11,6 @@ module Rosetta::Languages::Moonscript::Snippet
 
     # Skip the imports at the top of the file, up to the first other
     # statement.
-    skip_at_top :import # «import fold from require 'moon'»
+    skip_at_top "import" # «import fold from require 'moon'»
   end
 end

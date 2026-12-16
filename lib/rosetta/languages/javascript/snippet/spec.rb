@@ -10,6 +10,6 @@ module Rosetta::Languages::JavaScript::Snippet
     remove :comments # const x = 1; «// The answer»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import # «import { sum } from './sum';»
+    skip_at_top "import" # «import { sum } from './sum';»
   end
 end

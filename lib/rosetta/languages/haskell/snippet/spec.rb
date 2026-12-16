@@ -11,8 +11,8 @@ module Rosetta::Languages::Haskell::Snippet
 
     # Skip the pragmas, the module header and the imports at the top of the
     # file, up to the first other statement.
-    skip_at_top "{-#",   # «{-# LANGUAGE TupleSections #-}»
-                :module, # «module Leap (isLeapYear) where»
-                :import  # «import Data.List (sort)»
+    skip_at_top "{-#",    # «{-# LANGUAGE TupleSections #-}»
+                "module", # «module Leap (isLeapYear) where»
+                "import"  # «import Data.List (sort)»
   end
 end

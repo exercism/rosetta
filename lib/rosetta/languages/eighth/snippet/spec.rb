@@ -11,6 +11,6 @@ module Rosetta::Languages::Eighth::Snippet
 
     # Skip the `needs` lines at the top of the file, up to the first other
     # statement.
-    skip_at_top :needs # «needs types/set»
+    skip_at_top "needs" # «needs types/set»
   end
 end

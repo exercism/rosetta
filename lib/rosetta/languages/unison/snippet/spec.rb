@@ -10,6 +10,6 @@ module Rosetta::Languages::Unison::Snippet
     remove :comments # x = 1 «-- The answer»
 
     # Skip the use clauses at the top of the file, up to the first other statement.
-    skip_at_top :use # «use List map»
+    skip_at_top "use" # «use List map»
   end
 end

@@ -7,7 +7,7 @@ module Rosetta::Engine
   #   module Rosetta::Languages::Ruby::Snippet
   #     class Spec < Rosetta::Engine::Snippet
   #       remove :comments
-  #       skip_at_top :require, :require_relative
+  #       skip_at_top "require", "require_relative"
   #     end
   #   end
   #
@@ -90,15 +90,17 @@ module Rosetta::Engine
       def unindent? = !!@unindent
 
       # Words that start the statements to skip at the top of the file, such
-      # as :require or "#include". For a snippet that works on lines, a pair
+      # as "require" or "#include". A word is a string, because it is text
+      # from the student's code (a symbol names something Rosetta knows, such
+      # as :comments). For a snippet that works on lines, a pair
       # skips a block of lines: from a line that starts with the first word to the
       # next line that holds the second (such as ABAP's
       # "CLASS" => "IMPLEMENTATION.").
       def skip_at_top(*words, **blocks)
         raise ArgumentError, "Only lines can be skipped as a block" if blocks.any? && !lines_only?
 
-        skipped_words.concat(words.map(&:to_s))
-        skipped_blocks.merge!(blocks.transform_keys(&:to_s))
+        skipped_words.concat(strings(:skip_at_top, words))
+        skipped_blocks.merge!(strings(:skip_at_top, blocks.keys).zip(strings(:skip_at_top, blocks.values)).to_h)
       end
 
       # For a snippet that works on lines: words that start lines to skip at
@@ -106,7 +108,7 @@ module Rosetta::Engine
       def skip_at_bottom(*words)
         raise ArgumentError, "Only lines can be skipped at the bottom" unless lines_only?
 
-        skipped_bottom_words.concat(words.map(&:to_s))
+        skipped_bottom_words.concat(strings(:skip_at_bottom, words))
       end
 
       # For a snippet that works on lines: words that start lines to remove
@@ -114,7 +116,7 @@ module Rosetta::Engine
       def remove_lines(*words)
         raise ArgumentError, "Only lines can be removed by the words that start them" unless lines_only?
 
-        removed_line_words.concat(words.map(&:to_s))
+        removed_line_words.concat(strings(:remove_lines, words))
       end
 
       # Applies the rules to lines, for a grammar with no useful tree for the
@@ -123,6 +125,13 @@ module Rosetta::Engine
       def lines_only = @lines_only = true
 
       def lines_only? = !!@lines_only
+
+      def strings(option, words)
+        symbol = words.find { |word| !word.is_a?(String) }
+        return words unless symbol
+
+        raise ArgumentError, "#{option} takes strings (text from the student's code), not #{symbol.inspect}. Write \"#{symbol}\"."
+      end
 
       def removes?(node, parent)
         (removed.include?(:comments) && comment?(node)) || (removed.include?(:docstrings) && docstring?(node, parent))
@@ -152,7 +161,7 @@ module Rosetta::Engine
 
       # Matches text that starts with one of the words, in any case (Common
       # Lisp's `(DEFPACKAGE` is `(defpackage`). If a word ends in a letter,
-      # digit or underscore, it must end there, so :require doesn't match
+      # digit or underscore, it must end there, so "require" doesn't match
       # `require_relative`. Returns nil if there are no words.
       def starts_with(words)
         return nil if words.empty?

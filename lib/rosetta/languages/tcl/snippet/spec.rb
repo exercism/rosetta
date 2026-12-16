@@ -11,6 +11,6 @@ module Rosetta::Languages::Tcl::Snippet
 
     # Skip the packages loaded at the top of the file, up to the first other
     # command.
-    skip_at_top :package # «package require Tcl 8.6»
+    skip_at_top "package" # «package require Tcl 8.6»
   end
 end

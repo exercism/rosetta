@@ -15,11 +15,11 @@ module Rosetta::Languages::Lean::Snippet
     remove :comments # def x := 1 «-- The answer»
 
     # Skip the imports, opens and namespace at the top of the file, up to the first other statement.
-    skip_at_top :import,    # «import Std»
-                :open,      # «open Nat»
-                :namespace  # «namespace Leap»
+    skip_at_top "import",   # «import Std»
+                "open",     # «open Nat»
+                "namespace" # «namespace Leap»
 
     # Skip the `end` lines at the bottom of the file, which close the namespace skipped at the top.
-    skip_at_bottom :end # «end Leap»
+    skip_at_bottom "end" # «end Leap»
   end
 end

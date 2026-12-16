@@ -11,8 +11,8 @@ module Rosetta::Languages::Jq::Snippet
 
     # Skip the module directive and the imports at the top of the file, up
     # to the first other statement.
-    skip_at_top :module,  # «module {name: "colors"};»
-                :import,  # «import "lib" as lib;»
-                :include  # «include "lib";»
+    skip_at_top "module", # «module {name: "colors"};»
+                "import", # «import "lib" as lib;»
+                "include" # «include "lib";»
   end
 end

@@ -13,6 +13,6 @@ module Rosetta::Languages::Ballerina::Snippet
     remove :comments # int x = 1; «// The answer»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import # «import ballerina/io;»
+    skip_at_top "import" # «import ballerina/io;»
   end
 end

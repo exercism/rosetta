@@ -10,7 +10,7 @@ module Rosetta::Languages::J::Snippet
     remove :comments # x =: 1 «NB. The answer»
 
     # Skip the scripts loaded at the top of the file, up to the first other sentence.
-    skip_at_top :require, # «require 'strings'»
-                :load     # «load 'helpers.ijs'»
+    skip_at_top "require", # «require 'strings'»
+                "load"     # «load 'helpers.ijs'»
   end
 end

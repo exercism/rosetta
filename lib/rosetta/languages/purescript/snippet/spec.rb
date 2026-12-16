@@ -15,7 +15,7 @@ module Rosetta::Languages::PureScript::Snippet
 
     # Skip the module header and the imports at the top of the file, up to
     # the first other statement.
-    skip_at_top :module, # «module Leap (isLeapYear) where»
-                :import  # «import Prelude»
+    skip_at_top "module", # «module Leap (isLeapYear) where»
+                "import"  # «import Prelude»
   end
 end

@@ -13,7 +13,7 @@ module SnippetRules
     module Snippet
       class Spec < Rosetta::Engine::Snippet
         remove :comments
-        skip_at_top :require
+        skip_at_top "require"
       end
     end
   end
@@ -25,8 +25,8 @@ module SnippetRules
       class Spec < Rosetta::Engine::Snippet
         lines_only
         remove :comments
-        skip_at_top :import, "BEGIN" => "END"
-        skip_at_bottom :end
+        skip_at_top "import", "BEGIN" => "END"
+        skip_at_bottom "end"
       end
     end
   end

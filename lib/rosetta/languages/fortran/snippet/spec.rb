@@ -10,6 +10,6 @@ module Rosetta::Languages::Fortran::Snippet
     remove :comments # x = 1 «! The answer»
 
     # Skip the uses of modules at the top of the file, up to the first other statement.
-    skip_at_top :use # «use iso_fortran_env»
+    skip_at_top "use" # «use iso_fortran_env»
   end
 end

@@ -10,7 +10,7 @@ module Rosetta::Languages::Elm::Snippet
     remove :comments # x = 1 «-- The answer»
 
     # Skip the module declaration and imports at the top of the file, up to the first other statement.
-    skip_at_top :module, # «module Leap exposing (isLeapYear)»
-                :import  # «import List»
+    skip_at_top "module", # «module Leap exposing (isLeapYear)»
+                "import"  # «import List»
   end
 end

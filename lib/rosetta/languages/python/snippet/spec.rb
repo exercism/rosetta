@@ -11,8 +11,8 @@ module Rosetta::Languages::Python::Snippet
            :docstrings  # «"""Says hello."""»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import, # «import os»
-                :from    # «from math import pi»
+    skip_at_top "import", # «import os»
+                "from"    # «from math import pi»
 
     # Treat a string on its own in a module, class or function body as a
     # docstring. The language's common/spec.rb can't declare it with a code
