@@ -29,7 +29,7 @@ If two solutions get the same representation, a mentor's feedback on one of them
 The analysis gives the student comments on their solution.
 Each exercise with an analysis has a list of checks, and each check can end with a comment.
 The checks are written with code patterns: code in the language itself, with placeholders such as `{{name}}`.
-Only Ruby has an analysis so far.
+Thirteen languages have analyses so far, each in its `analysis/` folder.
 [docs/analysis.md](./docs/analysis.md) explains how to write one.
 
 ## How it works
