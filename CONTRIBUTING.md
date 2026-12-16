@@ -15,7 +15,7 @@ The steps are:
 
 ## Set up
 
-You need Ruby 3.4, git and a C compiler.
+You need the Ruby version in `.ruby-version`, git and a C compiler.
 Some grammars (marked `generate: true` in `grammars.yml`) don't include their generated parser, so building them also needs node and the tree-sitter CLI (`npm install -g tree-sitter-cli@0.25.10`).
 
 1. Run `bundle install`.

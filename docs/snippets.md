@@ -21,6 +21,8 @@ PRs that make arbitrary changes, or change Rosetta's internals without prior agr
 
 If you just see a problem and want to tell us, that's great too. Please open a [forum post](https://exercism.org/forum/new?category=building_snippets) and we'll look into it.
 
+For details on how to work with this repo, see [making-changes.md](./making-changes.md).
+
 ## Options
 
 Each language sets its options in its `snippet/spec.rb` file.

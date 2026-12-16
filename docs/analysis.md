@@ -9,6 +9,7 @@ Every other track's `analysis` output gets the error `not_supported`.
 This doc covers the `analysis` output and how to write an exercise's analysis.
 [common.md](./common.md) covers the language folder and `GenerateAST`, and [code-patterns.md](./code-patterns.md) covers code patterns. The analysis shares both with the other outputs.
 
+For details on how to work with this repo, see [making-changes.md](./making-changes.md).
 ## The `analysis` output
 
 The `analysis` output holds the comments for the student, and the analysis's version:
