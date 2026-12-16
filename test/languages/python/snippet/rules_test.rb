@@ -40,6 +40,32 @@ class PythonSnippetRulesTest < RosettaTest
     SNIPPET
   end
 
+  def test_drops_blank_line_after_class_docstring
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      class Greeter:
+          """Says hello."""
+
+          def greet(self, name):
+              return f"Hello {name}"
+    SOLUTION
+      class Greeter:
+          def greet(self, name):
+              return f"Hello {name}"
+    SNIPPET
+  end
+
+  def test_drops_blank_line_after_function_docstring
+    assert_snippet <<~SOLUTION, <<~SNIPPET
+      def greet(name):
+          """Says hello."""
+
+          return f"Hello {name}"
+    SOLUTION
+      def greet(name):
+          return f"Hello {name}"
+    SNIPPET
+  end
+
   def test_keeps_comment_markers_in_strings
     assert_snippet <<~SOLUTION, <<~SNIPPET
       def tag():

@@ -107,7 +107,10 @@ Without a tree, the engine can't tell comments and imports apart from code relia
 
 Each removal cuts the bytes out of the original source, so the student's formatting stays.
 If a skipped statement is followed by punctuation that isn't in the tree, such as the `;` in R's `library(a); library(b)`, the engine cuts that too, so no stray `;` is left behind.
-The engine then drops the lines left empty by a removal and the blank lines at the top, turns each run of blank lines into one, keeps the first 15 lines and cuts each line after 200 characters.
+The engine then drops the lines left empty by a removal and the blank lines at the top, and turns each run of blank lines into one.
+If a removal comes straight after a line that opens a block, such as `defmodule TwoFer do` followed by a `@moduledoc`, the engine drops the blank lines after the removal too, so the block doesn't start with a blank line.
+A line opens a block if the next line of code is indented under it.
+Finally, the engine keeps the first 15 lines and cuts each line after 200 characters.
 If the main file is over 200 KB, or doesn't parse, the snippet is its first 15 lines, cut after 200 characters.
 A track with no language of its own gets the code as the student wrote it, cut to the same length.
 

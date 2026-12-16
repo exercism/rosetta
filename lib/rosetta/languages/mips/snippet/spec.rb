@@ -4,7 +4,7 @@
 module Rosetta::Languages::Mips::Snippet
   class Spec < Rosetta::Engine::Snippet
     # Bump the version whenever the snippet of any solution could change.
-    version 2
+    version 3
 
     # Work on lines, so that the directives below can be removed by the
     # words that start them.
