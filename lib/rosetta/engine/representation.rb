@@ -4,7 +4,7 @@ module Rosetta::Engine
   # `representation/` folder. Its settings are a class called Spec that
   # subclasses this one, such as Ruby::Representation::Spec. The Spec
   # declares the representation's version and the names and imports that
-  # the representation works with (docs/representation.md describes every
+  # the representation works with (docs/representations.md describes every
   # declaration). The stages that only the representation needs are
   # classes beside the Spec, such as Ruby::Representation::Reorder.
   class Representation
@@ -39,7 +39,7 @@ module Rosetta::Engine
         @version = number
       end
 
-      # The node types that are names (see docs/representation.md). A language
+      # The node types that are names (see docs/representations.md). A language
       # can call it more than once. With no arguments, it returns each
       # type with its prefix.
       def names_are(*types, without_prefix: "", qualified_by: nil)
@@ -56,7 +56,7 @@ module Rosetta::Engine
         pattern ? name_text(leaf)[pattern].to_s : ""
       end
 
-      # The node types that define a name (see docs/representation.md). A
+      # The node types that define a name (see docs/representations.md). A
       # language can call it more than once.
       def names_are_defined_by(*types, **fields)
         added = types.to_h { |type| [type.to_s, nil] }.merge(fields.to_h { |type, field| [type.to_s, field.to_s] })
@@ -79,7 +79,7 @@ module Rosetta::Engine
       end
 
       # The code that counts as an import, as code patterns (see
-      # docs/representation.md). With no arguments, it returns the compiled
+      # docs/representations.md). With no arguments, it returns the compiled
       # patterns.
       def imports(*codes)
         return @import_patterns ||= (@imports || []).map { |code| CodePattern[language, code, unwrap: true] } if codes.empty?
@@ -88,7 +88,7 @@ module Rosetta::Engine
       end
 
       # The forms that can hold imports, as code patterns or node types (see
-      # docs/representation.md). If a language lists any, the engine drops
+      # docs/representations.md). If a language lists any, the engine drops
       # imports only at the top level of each file and inside these forms.
       # With no arguments, it returns the compiled patterns.
       def imports_appear_in(*forms)

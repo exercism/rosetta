@@ -75,7 +75,7 @@ The website still reads comment text from `exercism/website-copy`, so the text h
 
 The engine runs the common stages on the main file, and then the analysis's own `Normalise` stage, if the language has one.
 That stage only has to keep the code's meaning, such as Ruby's, which writes every way of defining a method on a class as `def self.name`, so one pattern finds it.
-It can use the same verbs as the representation's `Normalise` (see [representation.md](./representation.md#verbs-for-normalise)).
+It can use the same verbs as the representation's `Normalise` (see [representations.md](./representations.md#normalise-verbs)).
 The analysis keeps the imports, the student's names and the brackets that only group, and doesn't reorder the code.
 The common stages take the comments out of the tree, but keep their text (see "Reading the source" below).
 

@@ -4,7 +4,7 @@ Rosetta turns a student's solution into a normal form, so that two solutions wit
 To do this for a language, it needs to know a few things that only a person who knows the language can say: which names the solution defines, which code does nothing (such as comments and imports), and which syntactic sugar means the same thing.
 A language says these things in a folder of small files of declarations, plus one file for each stage the language needs.
 This doc covers the folder's layout and its `common/` folder, which holds what every output shares: the declarations in `common/spec.rb`, `GenerateAST` and its declarations, and `common/normalise.rb`.
-Each output's own declarations and verbs are in [representation.md](./representation.md), [analysis.md](./analysis.md) and [snippets.md](./snippets.md), and [code-patterns.md](./code-patterns.md) explains the code patterns that all three use.
+Each output's own declarations and verbs are in [representations.md](./representations.md), [analysis.md](./analysis.md) and [snippets.md](./snippets.md), and [code-patterns.md](./code-patterns.md) explains the code patterns that all three use.
 [CONTRIBUTING.md](../CONTRIBUTING.md) explains how to add a language.
 
 ## How a language is laid out
@@ -157,14 +157,14 @@ Each stage inherits from the engine's class of the same name, and runs on a tree
 The engine runs the stages in this order, between its own steps (see [how-it-works.md](./how-it-works.md#the-engines-steps)):
 
 1. `GenerateAST` (in `common/generate_ast.rb`) runs on each file. It turns tree-sitter's tree into the tree that the language's own parser would give, such as Ruby's `parser` gem or Elixir's `Code.string_to_quoted`. [writing-generate-ast.md](./writing-generate-ast.md) explains how to write it.
-2. `Normalise` (in `common/normalise.rb` and `representation/normalise.rb`) runs on each file. It removes code that makes no difference and gives one form to code that means the same thing, with the verbs in [representation.md](./representation.md#verbs-for-normalise).
-3. `Reorder` (in `representation/reorder.rb`) runs on all the files joined into one tree. It sorts code that can come in any order (see [representation.md](./representation.md#verbs-for-reorder)).
+2. `Normalise` (in `common/normalise.rb` and `representation/normalise.rb`) runs on each file. It removes code that makes no difference and gives one form to code that means the same thing, with the verbs in [representations.md](./representations.md#normalise-verbs).
+3. `Reorder` (in `representation/reorder.rb`) runs on all the files joined into one tree. It sorts code that can come in any order (see [representations.md](./representations.md#reorder-verbs)).
 
 The analysis runs `GenerateAST`, the common `Normalise` and its own `analysis/normalise.rb` (see [analysis.md](./analysis.md)).
 
 ## common/normalise.rb
 
-`common/normalise.rb` holds the `Normalise` rules that both the representation and the analysis need, written with the verbs in [representation.md](./representation.md#verbs-for-normalise).
+`common/normalise.rb` holds the `Normalise` rules that both the representation and the analysis need, written with the verbs in [representations.md](./representations.md#normalise-verbs).
 A rewrite goes in `common/normalise.rb` only if no analysis rule needs to see the syntactic sugar that it hides.
 If you aren't sure, put it in `representation/normalise.rb`.
 Every `Reorder` goes in `representation/`, and so does dropping docstrings, as the analysis may read them.
