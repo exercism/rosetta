@@ -45,15 +45,7 @@ It has a `common/` folder for what every output shares, and a folder for each ou
 Each language's folder in [`transition/`](./transition/) says how Rosetta differs from the tools it replaces.
 
 [docs/flow.md](./docs/flow.md) shows what the website sends Rosetta and what it gets back.
-[CONTRIBUTING.md](./CONTRIBUTING.md) explains how to set up Rosetta and run its tests.
-
-## Deployment
-
-Rosetta runs as an AWS Lambda function, behind Exercism's internal load balancer.
-It needs no settings, credentials or network access.
-
-When a change lands on `main`, [`deploy.yml`](./.github/workflows/deploy.yml) builds the Docker image and checks it.
-If the check passes, and no newer commit has landed, it deploys the image.
+[CONTRIBUTING.md](./CONTRIBUTING.md) explains how to set up Rosetta, run its tests and deploy it.
 
 ## Credit and contributing
 

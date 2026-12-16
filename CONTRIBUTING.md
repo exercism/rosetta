@@ -511,6 +511,14 @@ It checks that Rosetta never crashes, and always gives the same answer to the sa
 `./bin/run-tests-in-docker.sh` runs the request tests against the Docker image, which is how Rosetta runs on Exercism.
 If a pull request changes the `Dockerfile`, the gems or `grammars.yml`, CI also builds the Docker image and checks it.
 
+## Deployment
+
+Rosetta runs as an AWS Lambda function, behind Exercism's internal load balancer.
+It needs no settings, credentials or network access.
+
+When a change lands on `main`, [`deploy.yml`](./.github/workflows/deploy.yml) builds the Docker image and checks it.
+If the check passes, and no newer commit has landed, it deploys the image.
+
 ## Writing comments and docs
 
 These rules apply to every comment and doc in this repo:
