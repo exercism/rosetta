@@ -17,7 +17,7 @@ module Rosetta
   # If something goes wrong with an output, its key holds an error, with a
   # type, a message and any details (see README.md). The other outputs still
   # come back. A solution that can't be represented gets one of the types
-  # listed in docs/representation.md. If the main file doesn't parse, the
+  # listed in docs/flow.md. If the main file doesn't parse, the
   # snippet is the code as the student wrote it, and comes with an error. An
   # output that the track doesn't support yet, such as the representation of
   # a track with no language, gets the type "not_supported", and a bug in the

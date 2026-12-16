@@ -13,6 +13,24 @@ The steps are:
 5. Write the snippet.
 6. Set the version.
 
+## Set up
+
+You need Ruby 3.4, git and a C compiler.
+Some grammars (marked `generate: true` in `grammars.yml`) don't include their generated parser, so building them also needs node and the tree-sitter CLI (`npm install -g tree-sitter-cli@0.25.10`).
+
+1. Run `bundle install`.
+2. Run `./bin/build-grammars`. It downloads and compiles the grammars listed in [`grammars.yml`](./grammars.yml) into `grammars/build/`.
+3. Run `./bin/setup-hooks`. It installs a pre-commit hook that updates the golden data when you change a language.
+
+To see how Rosetta parses a file, and what it gives back for it, run:
+
+```shell
+./bin/inspect ruby path/to/two_fer.rb
+```
+
+To run a whole request, save it to a file and run `./bin/run.sh path/to/request.json`.
+[`test/fixtures/requests/`](./test/fixtures/requests/) has examples.
+
 ## The goal
 
 Every solution that Rosetta sees passes its tests.
@@ -126,7 +144,7 @@ Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/
 
 ## 3. Declare the names and write the stages
 
-[docs/common.md](./docs/common.md) defines the declarations that every output shares, [docs/code-patterns.md](./docs/code-patterns.md) explains code patterns, and [docs/representation.md](./docs/representation.md) defines the representation's declarations and the verbs used in this step.
+[docs/common.md](./docs/common.md) defines the declarations that every output shares, [docs/code-patterns.md](./docs/code-patterns.md) explains code patterns, and [docs/representations.md](./docs/representations.md) defines the representation's declarations and the verbs used in this step.
 
 ### The rules for every language
 
@@ -482,6 +500,16 @@ To run the tests that CI would choose for your branch, compared with `origin/mai
 ```shell
 ./bin/run-tests.sh $(./bin/tracks-to-test)
 ```
+
+The golden tests in [`test/golden/`](./test/golden/) run over about 20,000 real solutions from Exercism.
+They check that each solution keeps its representation, and that solutions stay grouped as they are on Exercism, apart from the differences listed for each track.
+[`test/golden/README.md`](./test/golden/README.md) explains them.
+
+[`test/fuzz_test.rb`](./test/fuzz_test.rb) sends each language solutions with small faults, such as Windows line endings, invalid UTF-8 or files cut short.
+It checks that Rosetta never crashes, and always gives the same answer to the same request.
+
+`./bin/run-tests-in-docker.sh` runs the request tests against the Docker image, which is how Rosetta runs on Exercism.
+If a pull request changes the `Dockerfile`, the gems or `grammars.yml`, CI also builds the Docker image and checks it.
 
 ## Writing comments and docs
 

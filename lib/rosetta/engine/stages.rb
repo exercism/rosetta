@@ -3,7 +3,7 @@ module Rosetta::Engine
   # these classes, such as Ruby::Common::GenerateAST or
   # Ruby::Representation::Reorder. Each stage is a Mandate command that
   # takes one tree and returns the new tree, and works on it with the
-  # helpers in TreeHelpers. docs/representation.md describes the verbs.
+  # helpers in TreeHelpers. docs/representations.md describes the verbs.
   class Stage
     include Mandate
     include TreeHelpers

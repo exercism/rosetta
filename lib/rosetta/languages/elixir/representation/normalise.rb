@@ -1,4 +1,4 @@
-# docs/representation.md defines the verbs in this file.
+# docs/representations.md defines the verbs in this file.
 # Remember that all solutions pass the tests and we don't need to run the code,
 # so normalising only has to keep what a mentor would comment on.
 module Rosetta::Languages::Elixir::Representation

@@ -1,4 +1,4 @@
-# docs/representation.md defines the verbs in this file, and
+# docs/representations.md defines the verbs in this file, and
 # docs/writing-generate-ast.md defines the helpers.
 module Rosetta::Languages::Elixir::Common
   class Normalise < Rosetta::Engine::Normalise

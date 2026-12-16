@@ -1,167 +1,256 @@
 # Snippets
 
-The website shows the first lines of each solution on its card.
-A snippet is those lines: the first 15 lines of the solution's main file, without its comments or the boilerplate at its top, such as imports, so that the card shows the student's own code.
-Every track gets a snippet, even when its solution can't be represented.
+## Introduction
 
-This doc covers the `snippet` output and the declarations that say what to leave out.
-[common.md](./common.md) covers the language folder and the comments and docstrings declared in `common/spec.rb`, which the snippet reads.
+Each solution's card on the website shows the first lines of the student's code.
+We call those lines the snippet.
+To show the student's own code, a snippet leaves out comments and the boilerplate at the top of the file, such as imports and namespaces, and then takes the first 15 lines of what's left.
 
-## The `snippet` output
+This doc covers the options that decide what a snippet leaves out, so that it shows the interesting code.
+Comments and docstrings are declared once for the whole language, in `common/spec.rb`.
+Read [common.md](./common.md) for details.
 
-The `snippet` output holds the start of the solution, which the website shows on the solution's card, and the snippet's version:
+The easiest way to get started is to read a [test file](https://github.com/exercism/rosetta/blob/main/test/languages/elixir/snippet/rules_test.rb) to see what a snippet looks like, and then the [spec](https://github.com/exercism/rosetta/blob/main/lib/rosetta/languages/elixir/snippet/spec.rb) that makes it.
 
-```json
-{ "snippet": { "snippet": "def two_fer(name = 'you')\n ...", "version": 1 } }
-```
+## Contributing
 
-A snippet can come with an `error`.
-If the main file doesn't parse, the snippet is the code as the student wrote it, and the `error` says where the grammar first found an error:
+If you see a snippet on Exercism that could be better, please open a PR to improve it.
 
-```json
-{
-  "snippet": {
-    "snippet": "def two_fer(name = 'you')\n ...",
-    "version": 1,
-    "error": {
-      "type": "parse_error",
-      "message": "The code has a syntax error",
-      "file": "two_fer.rb",
-      "line": 2,
-      "column": 9
-    }
-  }
-}
-```
+PRs that improve snippets are very welcome, whether a human or an LLM wrote them.
+PRs that make arbitrary changes, or change Rosetta's internals without prior agreement, will be closed.
 
-If the track has no language of its own, the file is over 200 KB or the code nests too deeply, the snippet is also the code as the student wrote it, with no `error`.
+If you just see a problem and want to tell us, that's great too. Please open a [forum post](https://exercism.org/forum/new?category=building_snippets) and we'll look into it.
 
-If one of the snippet's rules raises an error, the output has no `snippet`, and its error's type is `internal_error`.
-The README's ["The response"](../README.md#the-response) section describes the shape of an error.
+## Options
 
-## Where the snippet comes from
-
-Each language's `Snippet::Spec` class says what to leave out of the snippet.
-A language keeps it in its folder, as `snippet/spec.rb`, and its snippet reads the comments and docstrings declared in `common/spec.rb`.
-A track with no language of its own gets the code as the student wrote it, cut to the length below.
+Each language sets its options in its `snippet/spec.rb` file.
+Ruby's looks like this:
 
 ```ruby
 module Rosetta::Languages::Ruby::Snippet
   class Spec < Rosetta::Engine::Snippet
     version 1
     remove :comments
-    skip_at_top :require, :require_relative
+    skip_at_top "require", "require_relative"
   end
 end
 ```
 
-The snippet comes from the solution's main file.
-This is the first file listed in `files.solution` in the exercise's `.meta/config.json` that the student submitted, or else the student's first file.
-The snippet reads `.meta/config.json` from the request's `exercise_files`.
-The engine runs the snippet on the tree from the language's grammar, before `GenerateAST` or any other stage changes it.
-If the file doesn't parse, the snippet is the code as the student wrote it: nothing is removed or skipped, and only the length limits below apply.
-Without a tree, the engine can't tell comments and imports apart from code reliably.
+### version
 
-Each removal cuts the bytes out of the original source, so the student's formatting stays.
-The engine then drops the lines left empty by a removal and the blank lines at the top, turns each run of blank lines into one, keeps the first 15 lines and cuts each line after 200 characters.
-If the main file is over 200 KB, or doesn't parse, the snippet is its first 15 lines, cut after 200 characters.
+Every snippet records the version of the spec that made it.
+Whenever you change a spec in a way that could change any snippet, add one to its version:
 
-## Versions
+```ruby
+version 2
+```
 
-Bump the snippet's version (`version 2`) whenever its snippets could change.
-The snippet has its own version, separate from the representation's, so a change to it never makes the website represent the track's solutions again.
+### remove
 
-## remove
-
-`remove :comments` removes every comment, wherever it is.
-A comment is any node with `comment` in its type, or a type listed in the Spec's `comments_are`, or text that matches the language's `comment_text` (see [common.md](./common.md#comment_text)).
-
-`remove :docstrings` removes every docstring. A language says which code is a docstring in its Spec, with `docstrings_are`.
-If a code pattern can't describe a language's docstrings, its snippet defines `self.docstring?(node, parent)` instead, as Python's and Julia's do.
+`remove` takes comments, docstrings or both out of the snippet, wherever they are in the file:
 
 ```ruby
 remove :comments, :docstrings
 ```
 
-## skip_at_top
+#### :comments
 
-This declaration skips the statements at the top of the file that start with one of these words, such as imports.
-A word must match a whole word, in any case, so `:require` doesn't match `require_relative`.
-The engine stops at the first other statement, so the same words further down stay.
-It also skips any punctuation straight after a skipped statement that the grammar leaves out of the tree, such as the `;` in R's `library(a); library(b)`.
+`:comments` removes every comment.
+Most grammars call their comment nodes something with `comment` in the name, and Rosetta finds those by itself.
+If a grammar uses other names, list them with `comments_are` in `common/spec.rb`.
+If its comments can only be spotted by their text, describe them with `comment_text`.
+Read [common.md](./common.md#comment_text) for details.
+
+#### :docstrings
+
+`:docstrings` removes every docstring.
+List the grammar's docstring nodes with `docstrings_are` in `common/spec.rb`.
+
+In some languages a docstring is an ordinary string in a particular place, such as the first line of a Python function.
+For those, write a `self.docstring?(node, parent)` method in the snippet's spec that says whether a node is a docstring.
+Python and Julia do this.
+
+### skip_at_top
+
+`skip_at_top` skips the imports and other boilerplate at the top of the file.
+You give it the words those lines start with.
+Python uses:
 
 ```ruby
-skip_at_top :import, :from
+skip_at_top "import", "from"
 ```
 
-If the language puts the rest of the file inside a node with a header line (as F# does with `module Leap`), list that node's type in `containers`.
-The engine then skips only the header line and the closing bracket, and goes on with the statements inside.
-If skipping would leave nothing, the engine keeps the containers, and if that leaves nothing too, it skips nothing.
+So for this solution:
+
+```python
+import math
+from typing import List
+
+def is_leap(year):
+    ...
+```
+
+the snippet skips the first two lines and starts at `def is_leap`.
+
+It only skips from the top.
+Once it reaches a line that starts with any other word, it stops, and an `import` further down the file stays in the snippet.
+
+The word has to be the whole first word of the line.
+So `"library"` skips `library(a)` and `library a`, but not `library_x(b)`.
+Case doesn't matter.
+To skip `require_relative` as well as `require`, list both:
 
 ```ruby
-containers :named_module, :namespace
+skip_at_top "require", "require_relative"
 ```
 
-If the grammar puts the statements inside a container in a node of their own, as Julia's grammar puts the body of `module Leap` in a `block`, give that node's type too.
-The engine then goes on with the statements inside that node.
+### containers
+
+In some languages, the whole file sits inside a module or namespace, like this F#:
+
+```fsharp
+module Leap
+
+open System
+
+let leapYear year = ...
+```
+
+Without `containers`, the snippet would stop at `module Leap` and show everything, including `open System`.
+`containers` tells the snippet to skip the `module Leap` line and carry on skipping imports inside it, so the snippet starts at `let leapYear`.
+If the module ends with a closing bracket, the snippet skips that too.
+
+If skipping the module line would leave nothing to show, the snippet keeps it.
+If the snippet would still be empty, it skips nothing at all.
+
+#### Node types
+
+List the node types that the grammar uses for these modules.
+F#'s grammar has three: `named_module` for `module Leap`, `module_defn` for `module Helpers =` and `namespace` for `namespace Exercism`.
+So F# uses:
+
+```ruby
+containers :named_module, :module_defn, :namespace
+```
+
+#### Node types with a body
+
+In some grammars, the code inside the module is in a node of its own.
+Julia's grammar, for example, puts the code inside `module Leap` in a `block` node.
+For those, give the module's node type and the inner node's type:
 
 ```ruby
 containers module_definition: :block
 ```
 
-If the grammar gives the container's closing line a node of its own, as Dyalog APL's grammar does with `:EndNamespace`, list that node's type in `container_ends`.
-The engine then skips it with the header line, as it does a closing bracket.
+### container_ends
+
+In some languages, a module ends with a line of its own, like this Dyalog APL:
+
+```apl
+:Namespace Leap
+    LeapYear←{...}
+:EndNamespace
+```
+
+`containers` skips the `:Namespace Leap` line.
+`container_ends` tells the snippet to skip the `:EndNamespace` line too.
+List the node type that the grammar uses for that line:
 
 ```ruby
 container_ends :endnamespace_statement
 ```
 
-If the language indents the code inside a container, as Dyalog APL does inside a `:Namespace`, add `unindent`.
-The engine then removes the indentation that every line of the snippet has, so the code starts at the left.
+### unindent
+
+Inside a module or class, code is usually indented.
+Once the snippet has skipped the module or class line, the code it shows would start part way across the card.
+`unindent` moves it back to the left edge:
 
 ```ruby
 unindent
 ```
 
-The lines that the snippet shows are the only ones that count, so a line further down the file makes no difference.
-If the lines mix tabs and spaces, the engine removes only the characters that all of them start with, so the lines stay aligned with each other.
+The snippet removes the indentation that all of its lines share, so the lines keep their indentation relative to each other.
+It only looks at the lines it shows, so code further down the file makes no difference.
+If the lines mix tabs and spaces, it only removes what they all start with.
 
-With `lines_only`, `skip_at_top` skips lines.
-It also skips the lines after a skipped line that are indented or start with a closing bracket, such as the names in a multi-line import.
-A pair skips a block of lines, from a line that starts with the first word to the next line that holds the second:
+### wrapped_in
 
-```ruby
-skip_at_top "CLASS" => "IMPLEMENTATION."
+In some languages, every solution is wrapped in a class, like this Java:
+
+```java
+package leap;
+
+class Leap {
+    boolean isLeapYear(int year) {
+        ...
+    }
+}
 ```
 
-## wrapped_in
-
-Some languages wrap every solution in a statement of its own, as Java does with `class Leap { ... }`.
-This declaration shows the code inside it.
-It gives the wrapper's node type, and the type of the node that holds its brackets and the code inside:
+`wrapped_in` tells the snippet to show what's inside the class.
+You give it the grammar's node type for the class, and its node type for the class's body.
+Java uses:
 
 ```ruby
 wrapped_in class_declaration: :class_body
 ```
 
-The engine skips the wrapper's header, from its modifiers to its opening bracket, and its closing bracket.
-It does this if the wrapper is the only statement left in the file after the ones skipped by `skip_at_top`.
-If the file has several classes, or a class and an enum, the snippet keeps every header, so the reader can tell which type each method belongs to.
-The words in `skip_at_top` don't apply to the code inside a wrapper.
-If the wrapper is empty, the snippet keeps it.
-Add `unindent` as well, so the code inside starts at the left.
+So the snippet skips `package leap;` (with `skip_at_top`), then the `class Leap {` line and the closing `}`, and starts at `boolean isLeapYear`.
+Add `unindent` as well, so the method starts at the left edge.
 
-## Rules for lines
+**The snippet only does this if the class is the only thing left in the file.
+If the file has two classes, or a class and an enum, the snippet keeps them all as they are, so the reader can see which class each method belongs to.**
 
-These declarations only work with `lines_only`:
+An empty class stays as it is too.
+The words given to `skip_at_top` aren't skipped inside the class.
 
-- `skip_at_bottom :end` skips the lines at the bottom that start with one of the words.
-- `remove_lines ".data"` removes the lines that start with one of the words, wherever they are.
+### lines_only
 
-`lines_only` makes a language apply its rules to lines, for a grammar with no useful tree for the code at the top of a file.
-Call it before the other rules.
-The engine still parses the file, and removes the comments and docstrings found in the tree.
+In some languages, the boilerplate is easier to spot line by line than in the grammar's tree, such as MIPS's `.data` lines or the `end Leap` at the bottom of a Lean file.
+`lines_only` makes the snippet work on lines of text instead.
+Put it before the other options:
 
 ```ruby
 lines_only
 ```
+
+The snippet still uses the grammar to find comments and docstrings.
+Everything else works on lines, and three options change.
+
+#### skip_at_top
+
+With `lines_only`, `skip_at_top` skips each line at the top that starts with one of its words.
+If an import runs over several lines, it also skips the lines after it that are indented or start with a closing bracket.
+
+To skip a whole section, give a pair of words.
+ABAP uses this to skip a class's `DEFINITION` section, which only lists what its `IMPLEMENTATION` section defines:
+
+```ruby
+skip_at_top "CLASS" => "IMPLEMENTATION."
+```
+
+The snippet skips from the line that starts with `CLASS` down to the line that contains `IMPLEMENTATION.`
+
+#### skip_at_bottom
+
+`skip_at_bottom` skips the lines at the bottom of the file that start with one of its words.
+Lean uses it to skip the `end Leap` that closes the namespace skipped at the top:
+
+```ruby
+skip_at_bottom "end"
+```
+
+It only works with `lines_only`.
+
+#### remove_lines
+
+`remove_lines` removes every line that starts with one of its words, wherever it is in the file.
+MIPS uses it to remove assembler directives, which only say where code and data go:
+
+```ruby
+remove_lines ".data", ".text", ".globl"
+```
+
+It only works with `lines_only`.
