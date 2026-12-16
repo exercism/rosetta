@@ -10,8 +10,8 @@ module Rosetta::Languages::Dart::Snippet
     remove :comments # var x = 1; «// The answer»
 
     # Skip the imports, exports and library declaration at the top of the file, up to the first other statement.
-    skip_at_top :import,  # «import 'dart:math';»
-                :export,  # «export 'src/leap.dart';»
-                :library  # «library leap;»
+    skip_at_top "import", # «import 'dart:math';»
+                "export", # «export 'src/leap.dart';»
+                "library" # «library leap;»
   end
 end

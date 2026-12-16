@@ -11,8 +11,8 @@ module Rosetta::Languages::Pyret::Snippet
 
     # Skip the context, provides and imports at the top of the file, up to the first other statement.
     skip_at_top "use context", # «use context essentials2020»
-                :provide,      # «provide: leap end»
-                :import,       # «import lists as L»
-                :include       # «include string-dict»
+                "provide",     # «provide: leap end»
+                "import",      # «import lists as L»
+                "include"      # «include string-dict»
   end
 end

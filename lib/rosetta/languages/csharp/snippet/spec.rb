@@ -10,6 +10,6 @@ module Rosetta::Languages::CSharp::Snippet
     remove :comments # int x = 1; «// The answer»
 
     # Skip the using directives at the top of the file, up to the first other statement.
-    skip_at_top :using # «using System;»
+    skip_at_top "using" # «using System;»
   end
 end

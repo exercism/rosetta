@@ -14,8 +14,8 @@ module Rosetta::Languages::Mips::Snippet
     remove :comments # li $t0, 1 «# The answer»
 
     # Remove the assembler directives wherever they are, because they only say where code and data go.
-    remove_lines ".data",  # «.data»
-                 ".text",  # «.text»
-                 ".globl"  # «.globl main»
+    remove_lines ".data", # «.data»
+                 ".text", # «.text»
+                 ".globl" # «.globl main»
   end
 end

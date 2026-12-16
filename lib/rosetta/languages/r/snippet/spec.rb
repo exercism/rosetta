@@ -10,7 +10,7 @@ module Rosetta::Languages::R::Snippet
     remove :comments # x <- 1 «# The answer»
 
     # Skip the library loads at the top of the file, up to the first other statement.
-    skip_at_top :library, # «library(stringr)»
-                :require  # «require(stringr)»
+    skip_at_top "library", # «library(stringr)»
+                "require"  # «require(stringr)»
   end
 end

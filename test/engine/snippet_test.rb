@@ -9,6 +9,32 @@ class SnippetTest < Minitest::Test
 
   def config(*solution) = { ".meta/config.json" => { files: { solution: } }.to_json }
 
+  ### The words ###
+
+  def test_rejects_symbols_as_words
+    [
+      -> { Class.new(Rosetta::Engine::Snippet) { skip_at_top :require } },
+      lambda {
+        Class.new(Rosetta::Engine::Snippet) do
+          lines_only
+          skip_at_top "BEGIN" => :end
+        end
+      },
+      lambda {
+        Class.new(Rosetta::Engine::Snippet) do
+          lines_only
+          skip_at_bottom :end
+        end
+      },
+      lambda {
+        Class.new(Rosetta::Engine::Snippet) do
+          lines_only
+          remove_lines :".data"
+        end
+      }
+    ].each { |declare| assert_raises(ArgumentError) { declare.() } }
+  end
+
   ### The main file ###
 
   def test_uses_the_first_solution_file_in_the_config_that_the_student_submitted

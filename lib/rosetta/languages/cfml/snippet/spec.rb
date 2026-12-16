@@ -10,6 +10,6 @@ module Rosetta::Languages::CFML::Snippet
     remove :comments # x = 1; «// The answer»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import # «import com.example.Shape;»
+    skip_at_top "import" # «import com.example.Shape;»
   end
 end

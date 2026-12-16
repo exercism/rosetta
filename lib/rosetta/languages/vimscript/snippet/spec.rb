@@ -11,7 +11,7 @@ module Rosetta::Languages::Vimscript::Snippet
 
     # Skip the encoding and the Vim9 script header at the top of the file, up
     # to the first other statement.
-    skip_at_top :scriptencoding, # «scriptencoding utf-8»
-                :vim9script      # «vim9script»
+    skip_at_top "scriptencoding", # «scriptencoding utf-8»
+                "vim9script"      # «vim9script»
   end
 end

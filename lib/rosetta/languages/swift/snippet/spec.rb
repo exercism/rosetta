@@ -10,6 +10,6 @@ module Rosetta::Languages::Swift::Snippet
     remove :comments # let x = 1 «// The answer»
 
     # Skip the imports at the top of the file, up to the first other statement.
-    skip_at_top :import # «import Foundation»
+    skip_at_top "import" # «import Foundation»
   end
 end

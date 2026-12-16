@@ -10,7 +10,7 @@ module Rosetta::Languages::Scala::Snippet
     remove :comments # val x = 1 «// The answer»
 
     # Skip the package clause and imports at the top of the file, up to the first other statement.
-    skip_at_top :package, # «package leap»
-                :import   # «import scala.math.abs»
+    skip_at_top "package", # «package leap»
+                "import"   # «import scala.math.abs»
   end
 end

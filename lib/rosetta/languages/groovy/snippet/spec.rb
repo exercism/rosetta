@@ -10,7 +10,7 @@ module Rosetta::Languages::Groovy::Snippet
     remove :comments # def x = 1 «// The answer»
 
     # Skip the package declaration and imports at the top of the file, up to the first other statement.
-    skip_at_top :package, # «package leap»
-                :import   # «import java.time.Year»
+    skip_at_top "package", # «package leap»
+                "import"   # «import java.time.Year»
   end
 end
