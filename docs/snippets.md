@@ -21,6 +21,24 @@ PRs that make arbitrary changes, or change Rosetta's internals without prior agr
 
 If you just see a problem and want to tell us, that's great too. Please open a [forum post](https://exercism.org/forum/new?category=building_snippets) and we'll look into it.
 
+### Try a change
+
+To see your change on a snippet, start from a fresh clone and follow these steps.
+
+1. Install Ruby 4.0.7 (the version in `.ruby-version`), git and a C compiler.
+   With rvm, run `rvm install ruby-4.0.7`.
+2. Run `bundle install`.
+3. Build the grammar for your language, for example `./bin/build-grammars ruby`.
+   This is much quicker than building every grammar.
+4. Save a solution in a file, such as `two_fer.rb`, and run `./bin/inspect ruby two_fer.rb`.
+   The end of the output shows the snippet.
+5. Change the language's `snippet/spec.rb`, add one to its `version`, and run the same command again.
+   Now you can compare the snippet before and after your change.
+6. Run `./bin/run-tests.sh ruby` to run Ruby's tests.
+   The snippet tests are in `test/languages/ruby/snippet/rules_test.rb`, so add a test there for your change.
+
+Read the "Set up" and "Running the tests" sections of [CONTRIBUTING.md](../CONTRIBUTING.md) for details.
+
 ## Options
 
 Each language sets its options in its `snippet/spec.rb` file.
