@@ -1,0 +1,31 @@
+{
+  "representation": {
+    "representation": "(compilation_unit\n  (class_declaration\n    (modifier public)\n    (modifier static) PLACEHOLDER_1\n    (declaration_list\n      (method_declaration\n        (modifier public)\n        (modifier static)\n        (generic_name IEnumerable\n          (type_argument_list < PLACEHOLDER_2 >)) PLACEHOLDER_3\n        (type_parameter_list <\n          (type_parameter PLACEHOLDER_2) >)\n        (parameter_list\n          (parameter this\n            (generic_name IEnumerable\n              (type_argument_list < PLACEHOLDER_2 >)) PLACEHOLDER_4)\n          (parameter\n            (generic_name Func\n              (type_argument_list < PLACEHOLDER_2 , bool >)) PLACEHOLDER_5))\n        (arrow_expression_clause\n          (invocation_expression\n            (member_access_expression PLACEHOLDER_4 Where)\n            (argument_list\n              (argument PLACEHOLDER_5)))))\n      (method_declaration\n        (modifier public)\n        (modifier static)\n        (generic_name IEnumerable\n          (type_argument_list < PLACEHOLDER_2 >)) PLACEHOLDER_6\n        (type_parameter_list <\n          (type_parameter PLACEHOLDER_2) >)\n        (parameter_list\n          (parameter this\n            (generic_name IEnumerable\n              (type_argument_list < PLACEHOLDER_2 >)) PLACEHOLDER_4)\n          (parameter\n            (generic_name Func\n              (type_argument_list < PLACEHOLDER_2 , bool >)) PLACEHOLDER_5))\n        (arrow_expression_clause\n          (query_expression\n            (from_clause from PLACEHOLDER_7 in PLACEHOLDER_4)\n            (where_clause where\n              (prefix_unary_expression !\n                (invocation_expression PLACEHOLDER_5\n                  (argument_list\n                    (argument PLACEHOLDER_7)))))\n            (select_clause select PLACEHOLDER_7)))))))",
+    "mapping": {
+      "PLACEHOLDER_1": "Strain",
+      "PLACEHOLDER_2": "T",
+      "PLACEHOLDER_3": "Keep",
+      "PLACEHOLDER_4": "collection",
+      "PLACEHOLDER_5": "predicate",
+      "PLACEHOLDER_6": "Discard",
+      "PLACEHOLDER_7": "item"
+    },
+    "version": 11
+  },
+  "snippet": {
+    "snippet": "public static class Strain\n{\n    public static IEnumerable<T> Keep<T>(this IEnumerable<T> collection, Func<T, bool> predicate) =>\n        collection.Where(predicate);\n\n    public static IEnumerable<T> Discard<T>(this IEnumerable<T> collection, Func<T, bool> predicate) =>\n        from item in collection where !predicate(item) select item;\n}\n",
+    "version": 1
+  },
+  "analysis": {
+    "comments": [
+      {
+        "comment": "csharp.general.do_not_use_linq",
+        "params": {
+          "methods": "Select`, `Where"
+        },
+        "type": "essential"
+      }
+    ],
+    "version": 3
+  }
+}
