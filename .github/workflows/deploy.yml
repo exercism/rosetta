@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: read
+      id-token: write
 
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
@@ -48,13 +49,18 @@ jobs:
             echo "::notice::main has a newer commit, so this run doesn't push its image"
           fi
 
+      - name: Assume the AWS role for ECR
+        if: steps.commit.outputs.newest == 'true'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-rosetta
+          aws-region: ${{ secrets.AWS_REGION }}
+
       - name: Login to ECR
         if: steps.commit.outputs.newest == 'true'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ${{ env.ECR_REGISTRY }}
-          username: ${{ secrets.AWS_LAMBDA_ACCESS_KEY_ID }}
-          password: ${{ secrets.AWS_LAMBDA_SECRET_ACCESS_KEY }}
 
       # This pushes the image that was checked above. Lambda runs the
       # production tag, so that one goes last.
@@ -75,6 +81,8 @@ jobs:
     uses: exercism/github-actions/.github/workflows/deploy-lambda.yml@main
     needs: build-and-push-image
     if: needs.build-and-push-image.outputs.pushed == 'true'
+    permissions:
+      id-token: write
     with:
       function_name: rosetta
     secrets:
