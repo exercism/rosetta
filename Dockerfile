@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/ruby:4.0.2026.11.24.13 AS tools
+FROM public.ecr.aws/lambda/ruby:4.0.2026.12.18.06 AS tools
 
 # The build also needs node and the tree-sitter CLI, for grammars that don't
 # commit their parser.c (marked `generate: true` in grammars.yml). The runtime
@@ -31,7 +31,7 @@ RUN --mount=type=bind,from=compiled-grammars,target=/compiled-grammars \
     ruby bin/build-grammars && \
     rm -rf grammars/src
 
-FROM public.ecr.aws/lambda/ruby:4.0.2026.11.24.13 AS runtime
+FROM public.ecr.aws/lambda/ruby:4.0.2026.12.18.06 AS runtime
 
 ENV GEM_HOME=${LAMBDA_TASK_ROOT}
 WORKDIR ${LAMBDA_TASK_ROOT}
